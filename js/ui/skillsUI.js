@@ -2344,6 +2344,7 @@ function createClassAbilityTreeLayout(container, treeId) {
     // Styl układu Magii (linie, kolumny) jest przypięty do data-tree="magic".
     layout.dataset.tree = "magic";
     layout.dataset.classTree = treeId;
+    layout.dataset.noRootCards = hasGeneral ? "0" : "1";
 
     const rootSection = document.createElement("section");
 
@@ -3728,40 +3729,32 @@ function renderSkills() {
         `;
 
         /*
-         * Kompaktowy widok: kliknięcie w nagłówek karty
-         * rozwija/zwija opis i wymagania.
+         * Widok z ikonami: ikona węzła, znacznik możliwości ulepszenia
+         * i dymek z opisem. Szczegóły otwiera okno po kliknięciu.
          */
-        if (expandedSkillIds.has(skill.id)) {
-            div.classList.add("skill-expanded");
+        const iconElement = document.createElement("div");
+        iconElement.className = "skill-node-icon";
+        iconElement.textContent = getSkillNodeIcon(skill);
+        div.insertBefore(iconElement, div.firstChild);
+
+        if (upgradeAvailable) {
+            div.classList.add("skill-can-upgrade");
         }
 
-        div.title = skill.description || "";
-
-        const cardHeader =
-            div.querySelector(".skill-card-header");
-
-        if (cardHeader) {
-            cardHeader.addEventListener("click", () => {
-                if (window.matchMedia("(max-width: 700px)").matches) {
-                    return;
-                }
-
-                const expanded =
-                    div.classList.toggle("skill-expanded");
-
-                if (expanded) {
-                    expandedSkillIds.add(skill.id);
-                } else {
-                    expandedSkillIds.delete(skill.id);
-                }
-            });
-        }
+        div.title = skill.name + " — " + (skill.description || "");
 
         const targetContainer =
             skillTargets?.[
             skill.__layoutColumn || skill.branch
             ] ||
             skillsContainer;
+
+        if (
+            targetContainer.classList &&
+            targetContainer.classList.contains("warrior-tree-root-cards")
+        ) {
+            div.classList.add("skill-root-card");
+        }
 
         targetContainer.appendChild(
             div
@@ -4174,15 +4167,27 @@ function renderCombatSpellSlots() {
     }
 
     document.addEventListener("click", function (event) {
-        if (!window.matchMedia(MOBILE_QUERY).matches) {
-            return;
-        }
-
         const node = event.target.closest(
             ".warrior-tree-layout .warrior-tree-node"
         );
 
         if (!node) {
+            return;
+        }
+
+        const iconView = Boolean(
+            node.closest(".skills-panel.skills-compact")
+        );
+
+        if (!window.matchMedia(MOBILE_QUERY).matches && !iconView) {
+            return;
+        }
+
+        if (node.classList.contains("skill-root-card")) {
+            return;
+        }
+
+        if (event.target.closest("button, a, select")) {
             return;
         }
 
@@ -4198,10 +4203,8 @@ function renderCombatSpellSlots() {
 })();
 
 /*
- * Przełącznik widoku drzewek: kompaktowy (domyślny) / pełny.
+ * Przełącznik widoku drzewek: ikony (domyślny) / pełny.
  */
-const expandedSkillIds = new Set();
-
 function isSkillsCompactView() {
     try {
         return localStorage.getItem("idler_skills_compact") !== "0";
@@ -4222,7 +4225,7 @@ function applySkillsCompactView() {
 
     if (button) {
         button.textContent = compact
-            ? "Widok: kompaktowy"
+            ? "Widok: ikony"
             : "Widok: pełny";
     }
 }
@@ -4263,3 +4266,59 @@ function toggleSkillsCompactView() {
         init();
     }
 })();
+
+/*
+ * Ikona węzła drzewka - dobierana po słowach w nazwie, a gdy nic nie pasuje,
+ * po drzewku, do którego należy umiejętność.
+ */
+function getSkillNodeIcon(skill) {
+    const name = String(skill.name || "").toLowerCase();
+
+    const rules = [
+        [/trucizn|jad/, "☠️"],
+        [/krwaw|krwi|rzeź|szał/, "🩸"],
+        [/hart|tarcz|pancerz|okrzyk|bastion|obron|ochron|osłon|niezłom/, "🛡️"],
+        [/odwet|kontr|riposta/, "↩️"],
+        [/łuk|strzał|grad|salw/, "🏹"],
+        [/kusz|celn|precyz|krytycz/, "🎯"],
+        [/ogni|płomie|żar|pożog/, "🔥"],
+        [/lód|lodow|mróz|szron/, "❄️"],
+        [/piorun|błysk|burz|elektr/, "⚡"],
+        [/mana|arkan|magi|czar|zaklęc/, "🔮"],
+        [/lecz|regener|życi|wytrzyma|witaln/, "❤️"],
+        [/cień|zabój|skrytobój|sztylet|ostrze/, "🗡️"],
+        [/szybk|zwinn|unik|sprint|powrót/, "💨"],
+        [/łup|skarb|znalezis|rzadko/, "🎁"],
+        [/zbier|zbior|zielar|ziół/, "🌿"],
+        [/kopa|górn|rud|kamień/, "⛏️"],
+        [/ryb|łow|wędk/, "🎣"],
+        [/alchem|mikstur|eliksir/, "⚗️"],
+        [/gotow|kuchn|jedzen/, "🍲"],
+        [/handl|cen|sprzed|kupi|targ|złot/, "💰"],
+        [/kuźn|rzemi|wytwarz|kowal|ulepsz/, "⚒️"],
+        [/podróż|odkryw|wędrow|zwiad/, "🧭"],
+        [/wojn|walk|miecz|sieczn|obuch|bro[ńn]/, "⚔️"],
+        [/mistrz|mistrzost|adept/, "👑"],
+    ];
+
+    for (const [pattern, icon] of rules) {
+        if (pattern.test(name)) {
+            return icon;
+        }
+    }
+
+    const treeIcons = {
+        magic: "🔮",
+        exploration: "🧭",
+        combat: "⚔️",
+        warrior: "🩸",
+        hunter: "🏹",
+        mage: "🧙",
+        guardian: "🛡️",
+        rogue: "🗡️",
+        crafting: "⚒️",
+        trade: "💰",
+    };
+
+    return treeIcons[skill.tree] || "✨";
+}
