@@ -713,3 +713,55 @@ function startActivityHudUpdates() {
             renderActivityHud();
         }, 1000);
 }
+
+/*
+ * Kliknięcie w główne okno aktualnej aktywności
+ * przenosi na ekran tej aktywności.
+ */
+function openCurrentActivityScreen() {
+    const activity = getCurrentActivity();
+
+    const openers = {
+        mining: "openMiningScreen",
+        herbalism: "openHerbalismScreen",
+        fishing: "openFishingScreen",
+        combat: "openHuntingScreen"
+    };
+
+    const openerName = openers[activity && activity.type];
+
+    if (
+        openerName &&
+        typeof window[openerName] === "function"
+    ) {
+        window[openerName]();
+    }
+}
+
+document.addEventListener("click", function (event) {
+    const main = event.target.closest(
+        "#activity-hud .activity-hud-main"
+    );
+
+    if (main) {
+        openCurrentActivityScreen();
+        return;
+    }
+
+    const workRow = event.target.closest(
+        "#activity-hud .activity-hud-work-row"
+    );
+
+    if (!workRow) {
+        return;
+    }
+
+    if (workRow.dataset.workType === "crafting") {
+        showScreen("screen-crafting");
+    } else if (
+        workRow.dataset.workType === "alchemy" &&
+        typeof openAlchemyScreen === "function"
+    ) {
+        openAlchemyScreen();
+    }
+});

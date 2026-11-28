@@ -2,7 +2,7 @@
 -- Idler: WSZYSTKIE skrypty SQL w jednym pliku (do nowego projektu Supabase).
 -- Wygenerowane przez: node tools/buildAllSql.js (nie edytuj ręcznie).
 -- Wklej całość w SQL Editor i kliknij Run. Można uruchomić ponownie.
--- Kolejność: schema, cloud_saves, anticheat_ranking, chat, avatars, bug_reports, forum, admin, dm, dm_reports, login_by_username.
+-- Kolejność: schema, username_spaces, cloud_saves, anticheat_ranking, chat, avatars, bug_reports, forum, admin, dm, dm_reports, login_by_username.
 -- ============================================================
 
 
@@ -21,7 +21,7 @@ create table if not exists public.player_profiles (
   id uuid primary key references auth.users (id) on delete cascade,
   username text not null,
   created_at timestamptz not null default now(),
-  constraint player_profiles_username_format check (username ~ '^[A-Za-z0-9_-]{3,20}$')
+  constraint player_profiles_username_format check (username ~ '^[A-Za-z0-9_-]+( [A-Za-z0-9_-]+)*$' and char_length(username) between 3 and 20)
 );
 
 -- Nazwa unikalna bez względu na wielkość liter ("Maciek" i "maciek" to ta sama nazwa).
@@ -79,6 +79,15 @@ as $$
 $$;
 
 grant execute on function public.idler_username_available(text) to anon, authenticated;
+
+
+-- >>>>>>>>>> username_spaces.sql <<<<<<<<<<
+
+-- Pozwala na pojedyncze spacje w nazwie gracza (np. "Jan Kowalski").
+-- Można uruchomić ponownie. Istniejące nazwy pozostają poprawne.
+alter table public.player_profiles drop constraint if exists player_profiles_username_format;
+alter table public.player_profiles add constraint player_profiles_username_format
+  check (username ~ '^[A-Za-z0-9_-]+( [A-Za-z0-9_-]+)*$' and char_length(username) between 3 and 20);
 
 
 -- >>>>>>>>>> cloud_saves.sql <<<<<<<<<<

@@ -637,6 +637,19 @@ function restoreLastOpenedScreen() {
             : fallbackScreenId;
 
     if (
+        screenId === "screen-admin" &&
+        typeof openAdminScreen === "function"
+    ) {
+        /*
+         * Panel admina ładuje dane dopiero po sprawdzeniu konta,
+         * więc po F5 najpierw pokazujemy ekran domyślny.
+         */
+        showScreen(fallbackScreenId);
+        openAdminScreen({ restoreFallbackScreenId: fallbackScreenId });
+        return;
+    }
+
+    if (
         screenId === "screen-tavern" &&
         typeof openTavernScreen === "function"
     ) {

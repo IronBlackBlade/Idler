@@ -13,7 +13,7 @@
  *   "recovery"     – wejście z linku "zresetuj hasło": trzeba ustawić nowe hasło
  */
 const IdlerAccounts = (function () {
-  const USERNAME_PATTERN = /^[A-Za-z0-9_-]{3,20}$/;
+  const USERNAME_PATTERN = /^[A-Za-z0-9_-]+(?: [A-Za-z0-9_-]+)*$/;
   const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const MIN_PASSWORD_LENGTH = 8;
   const MAX_PASSWORD_LENGTH = 72;
@@ -97,8 +97,8 @@ const IdlerAccounts = (function () {
       return "Podaj nazwę gracza.";
     }
 
-    if (!USERNAME_PATTERN.test(value)) {
-      return "Nazwa gracza: 3–20 znaków, tylko litery bez polskich znaków, cyfry, _ i -.";
+    if (value.length < 3 || value.length > 20 || !USERNAME_PATTERN.test(value)) {
+      return "Nazwa gracza: 3–20 znaków, litery bez polskich znaków, cyfry, _ i -, pojedyncze spacje w środku.";
     }
 
     return "";

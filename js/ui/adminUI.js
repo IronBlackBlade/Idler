@@ -152,6 +152,10 @@
     if (item) item.hidden = !isAdmin;
   }
 
+  // Odświeżenie strony (F5) na ekranie admina: konto wraca z opóźnieniem, więc panel
+  // otwieramy dopiero, gdy okaże się, że zalogowany gracz jest adminem.
+  let pendingRestoreScreenId = null;
+
   async function checkAdmin() {
     if (!isSignedIn()) {
       const was = isAdmin;
@@ -172,6 +176,15 @@
 
     if (isAdmin !== before) {
       window.dispatchEvent(new CustomEvent("idler-admin-change"));
+    }
+
+    if (
+      isAdmin &&
+      pendingRestoreScreenId &&
+      localStorage.getItem("idler_last_screen") === pendingRestoreScreenId
+    ) {
+      pendingRestoreScreenId = null;
+      window.openAdminScreen();
     }
   }
 
@@ -613,14 +626,23 @@
     else renderLog(root);
   }
 
-  window.openAdminScreen = async function openAdminScreen() {
+  window.openAdminScreen = async function openAdminScreen(options) {
     if (!isAdmin) {
       await checkAdmin();
     }
 
     if (!isAdmin) {
+      if (options && options.restoreFallbackScreenId) {
+        pendingRestoreScreenId = options.restoreFallbackScreenId;
+        setTimeout(function () {
+          pendingRestoreScreenId = null;
+        }, 20000);
+      }
+
       return;
     }
+
+    pendingRestoreScreenId = null;
 
     if (typeof showScreen === "function") {
       showScreen("screen-admin");

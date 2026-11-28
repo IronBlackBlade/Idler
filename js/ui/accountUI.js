@@ -294,7 +294,7 @@
           name: "username",
           autocomplete: "username",
           maxLength: 20,
-          hint: "3–20 znaków: litery bez polskich znaków, cyfry, _ i -. Będzie widoczna dla innych graczy.",
+          hint: "3–20 znaków: litery bez polskich znaków, cyfry, _ i - oraz pojedyncze spacje w środku. Będzie widoczna dla innych graczy.",
         }),
       );
     }

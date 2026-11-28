@@ -11,7 +11,7 @@ create table if not exists public.player_profiles (
   id uuid primary key references auth.users (id) on delete cascade,
   username text not null,
   created_at timestamptz not null default now(),
-  constraint player_profiles_username_format check (username ~ '^[A-Za-z0-9_-]{3,20}$')
+  constraint player_profiles_username_format check (username ~ '^[A-Za-z0-9_-]+( [A-Za-z0-9_-]+)*$' and char_length(username) between 3 and 20)
 );
 
 -- Nazwa unikalna bez względu na wielkość liter ("Maciek" i "maciek" to ta sama nazwa).

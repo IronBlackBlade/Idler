@@ -49,7 +49,7 @@ W panelu: **Authentication**.
 
 ## 5. Co sprawdzić po konfiguracji
 
-1. Ustawienia → Konto → **Załóż konto**. Nazwa gracza: 3–20 znaków (litery bez polskich znaków, cyfry, `_`, `-`).
+1. Ustawienia → Konto → **Załóż konto**. Nazwa gracza: 3–20 znaków (litery bez polskich znaków, cyfry, `_`, `-`, pojedyncze spacje w środku).
 2. Jeśli potwierdzanie e-maila jest włączone: kliknij link w wiadomości, wróć do gry i zaloguj się.
 3. Po zalogowaniu w panelu bohatera pojawi się linia „🌐 nazwa”, a w Supabase w **Table Editor → player_profiles** nowy wiersz.
 

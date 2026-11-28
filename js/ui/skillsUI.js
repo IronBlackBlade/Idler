@@ -3727,6 +3727,36 @@ function renderSkills() {
             ${capstoneButtonHtml}
         `;
 
+        /*
+         * Kompaktowy widok: kliknięcie w nagłówek karty
+         * rozwija/zwija opis i wymagania.
+         */
+        if (expandedSkillIds.has(skill.id)) {
+            div.classList.add("skill-expanded");
+        }
+
+        div.title = skill.description || "";
+
+        const cardHeader =
+            div.querySelector(".skill-card-header");
+
+        if (cardHeader) {
+            cardHeader.addEventListener("click", () => {
+                if (window.matchMedia("(max-width: 700px)").matches) {
+                    return;
+                }
+
+                const expanded =
+                    div.classList.toggle("skill-expanded");
+
+                if (expanded) {
+                    expandedSkillIds.add(skill.id);
+                } else {
+                    expandedSkillIds.delete(skill.id);
+                }
+            });
+        }
+
         const targetContainer =
             skillTargets?.[
             skill.__layoutColumn || skill.branch
@@ -4165,4 +4195,71 @@ function renderCombatSpellSlots() {
             closeSkillSheet();
         }
     });
+})();
+
+/*
+ * Przełącznik widoku drzewek: kompaktowy (domyślny) / pełny.
+ */
+const expandedSkillIds = new Set();
+
+function isSkillsCompactView() {
+    try {
+        return localStorage.getItem("idler_skills_compact") !== "0";
+    } catch (error) {
+        return true;
+    }
+}
+
+function applySkillsCompactView() {
+    const compact = isSkillsCompactView();
+    const panel = document.querySelector(".skills-panel");
+
+    if (panel) {
+        panel.classList.toggle("skills-compact", compact);
+    }
+
+    const button = document.getElementById("skills-compact-toggle");
+
+    if (button) {
+        button.textContent = compact
+            ? "Widok: kompaktowy"
+            : "Widok: pełny";
+    }
+}
+
+function toggleSkillsCompactView() {
+    try {
+        localStorage.setItem(
+            "idler_skills_compact",
+            isSkillsCompactView() ? "0" : "1"
+        );
+    } catch (error) {
+        /* brak dostępu do localStorage - widok zostaje bez zmian */
+    }
+
+    applySkillsCompactView();
+}
+
+(function initSkillsCompactToggle() {
+    function init() {
+        const info = document.querySelector(".skills-points-info");
+
+        if (info && !document.getElementById("skills-compact-toggle")) {
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.id = "skills-compact-toggle";
+            button.className = "skills-reset-button";
+            button.addEventListener("click", toggleSkillsCompactView);
+            info.appendChild(button);
+        }
+
+        applySkillsCompactView();
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+    } else {
+        init();
+    }
 })();

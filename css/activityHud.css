@@ -834,3 +834,28 @@
     border: 1px solid #3f3827;
     border-radius: 8px;
 }
+
+/* Główne okno aktywności jest klikalne (przenosi do aktywności). */
+.activity-hud[data-activity="mining"] .activity-hud-main,
+.activity-hud[data-activity="herbalism"] .activity-hud-main,
+.activity-hud[data-activity="fishing"] .activity-hud-main,
+.activity-hud[data-activity="combat"] .activity-hud-main {
+    cursor: pointer;
+}
+
+.activity-hud[data-activity="mining"] .activity-hud-main:hover,
+.activity-hud[data-activity="herbalism"] .activity-hud-main:hover,
+.activity-hud[data-activity="fishing"] .activity-hud-main:hover,
+.activity-hud[data-activity="combat"] .activity-hud-main:hover {
+    filter: brightness(1.12);
+}
+
+.activity-hud-work-row[data-work-type="crafting"],
+.activity-hud-work-row[data-work-type="alchemy"] {
+    cursor: pointer;
+}
+
+.activity-hud-work-row[data-work-type="crafting"]:hover,
+.activity-hud-work-row[data-work-type="alchemy"]:hover {
+    filter: brightness(1.12);
+}
