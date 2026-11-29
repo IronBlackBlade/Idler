@@ -13,9 +13,10 @@ function walk(dir) {
     return e.isDirectory() ? walk(p) : p.endsWith(".js") ? [p] : [];
   });
 }
-const allJs = walk(path.join(root, "js")).map((p) =>
-  path.relative(root, p).split(path.sep).join("/"),
-);
+// Biblioteki zewnętrzne (js/vendor) pomijamy: to cudzy, zminifikowany kod.
+const allJs = walk(path.join(root, "js"))
+  .map((p) => path.relative(root, p).split(path.sep).join("/"))
+  .filter((f) => !f.startsWith("js/vendor/"));
 
 // Usuwa komentarze oraz zawartość tekstów, zostawia kod (przybliżenie).
 function strip(src) {
@@ -79,7 +80,7 @@ const keywords = new Set(
   ),
 );
 const builtins = new Set(
-  `Object Array String Number Boolean Math Date JSON Promise Set Map WeakMap WeakSet Symbol RegExp Error TypeError RangeError parseInt parseFloat isNaN isFinite setTimeout clearTimeout setInterval clearInterval requestAnimationFrame cancelAnimationFrame alert confirm prompt fetch structuredClone Intl BigInt Reflect Proxy encodeURIComponent decodeURIComponent atob btoa queueMicrotask Function require console document window localStorage sessionStorage navigator location history performance Image Audio Event CustomEvent MutationObserver IntersectionObserver ResizeObserver URL Blob FileReader AbortController Notification getComputedStyle matchMedia addEventListener removeEventListener Uint8Array Int32Array Float64Array`.split(
+  `Object Array String Number Boolean Math Date JSON Promise Set Map WeakMap WeakSet Symbol RegExp Error TypeError RangeError parseInt parseFloat isNaN isFinite setTimeout clearTimeout setInterval clearInterval requestAnimationFrame cancelAnimationFrame alert confirm prompt fetch structuredClone Intl BigInt Reflect Proxy encodeURIComponent decodeURIComponent atob btoa queueMicrotask Function require console document window localStorage sessionStorage navigator location history performance Image Audio Event CustomEvent MutationObserver IntersectionObserver ResizeObserver URL Blob FileReader AbortController Notification getComputedStyle matchMedia addEventListener removeEventListener Uint8Array Int32Array Float64Array Uint32Array Response Request Headers URLSearchParams FormData TextEncoder TextDecoder crypto`.split(
     /\s+/,
   ),
 );
@@ -156,3 +157,6 @@ for (const name of topFunctions.keys()) {
 }
 
 console.log("\nProblemy (bez martwych funkcji): " + problems);
+
+// Kod wyjścia ≠ 0, gdy są prawdziwe problemy (martwe funkcje to tylko informacja).
+process.exitCode = problems > 0 ? 1 : 0;

@@ -28,17 +28,45 @@
     }
 
     /*
-     * Pierwsza migracja nie zmienia postępu gracza.
-     * Dopisuje jedynie brakujące informacje potrzebne
-     * nowemu systemowi zapisu.
+     * Lista migracji zapisu. Każda podnosi zapis o JEDNĄ wersję (from → to) i
+     * powinna być idempotentna (bezpieczna przy ponownym uruchomieniu).
+     * Nowa wersja zapisu = zwiększ SAVE_VERSION i dopisz tu wpis {from, to, migrate}.
+     * Migracje wykonują się po kolei, więc zapis z dowolnej starej wersji
+     * dojdzie do aktualnej.
      */
+    const SAVE_MIGRATIONS = [
+        {
+            // v0 → v1: nie zmienia postępu gracza, dopisuje informację o aktywnej czynności.
+            from: 0,
+            to: 1,
+            migrate(save) {
+                const legacyActivities = getActivityTypesFromState(save.player, save.isFighting === true);
+                save.currentActivity = legacyActivities[0] || null;
+            }
+        }
+    ];
+
+    /*
+     * Zapis z NOWSZEJ wersji gry (np. z drugiego środowiska lub chmury) nie jest
+     * migrowany ani "cofany": zostawiamy jego numer wersji, żeby nic nie zgadywać.
+     */
+    function isSaveFromNewerVersion(saveData) {
+        return Number.isInteger(saveData?.saveVersion) && saveData.saveVersion > SAVE_VERSION;
+    }
+
     function migrateSaveData(saveData) {
         const migrated = saveData && typeof saveData === "object" ? saveData : {};
-        const savedVersion = Number.isInteger(migrated.saveVersion) ? migrated.saveVersion : 0;
+        let version = Number.isInteger(migrated.saveVersion) && migrated.saveVersion > 0 ? migrated.saveVersion : 0;
 
-        if (savedVersion < 1) {
-            const legacyActivities = getActivityTypesFromState(migrated.player, migrated.isFighting === true);
-            migrated.currentActivity = legacyActivities[0] || null;
+        if (version > SAVE_VERSION) {
+            return migrated;
+        }
+
+        for (const step of SAVE_MIGRATIONS) {
+            if (step.from === version && step.to <= SAVE_VERSION) {
+                step.migrate(migrated);
+                version = step.to;
+            }
         }
 
         migrated.saveVersion = SAVE_VERSION;
@@ -107,6 +135,8 @@
         SAVE_VERSION,
         VALID_ACTIVITY_TYPES,
         getActivityTypesFromState,
+        SAVE_MIGRATIONS,
+        isSaveFromNewerVersion,
         migrateSaveData,
         resolveLoadedActivityType,
         applyActivityToPlayerState

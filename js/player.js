@@ -689,86 +689,12 @@ function resetPlayer() {
 }
 
 
-function getExpToNextLevel(level) {
-    const normalizedLevel =
-        Math.max(
-            1,
-            Math.floor(
-                Number(level) || 1
-            )
-        );
-
-    const levelIndex =
-        normalizedLevel - 1;
-
-    const lateGameIndex =
-        Math.max(
-            0,
-            levelIndex - 20
-        );
-
-    const baseRequirement =
-        120 +
-        levelIndex * 80 +
-        Math.pow(
-            levelIndex,
-            1.55
-        ) * 35 +
-        Math.pow(
-            lateGameIndex,
-            2
-        ) * 15;
-
-    const progressionMultiplier =
-        1 +
-        Math.max(
-            0,
-            normalizedLevel - 10
-        ) *
-        0.25;
-
-    // Dodatkowe wydłużenie ścieżki 1-100: ok. 1.0x na początku,
-    // ok. 6.5x na 99. poziomie (cel: ok. 60 godzin ciągłej gry).
-    const progressionPacingMultiplier =
-        1 +
-        5.5 *
-        Math.pow(
-            Math.min(
-                1,
-                levelIndex / 99
-            ),
-            1.5
-        );
-
-    return Math.floor(
-        baseRequirement *
-        progressionMultiplier *
-        progressionPacingMultiplier
-    );
-}
-
-
-
-
 /*
- * Punkty umiejętności: 1 pkt co 2 poziomy (parzyste poziomy)
- * oraz dodatkowy 1 pkt co 10 poziomów.
+ * Wzory (EXP do poziomu, punkty za poziom, nagrody) są w
+ * js/core/progressionCore.js – czyste funkcje testowane w Node.
  */
-const SKILL_POINT_EVERY_LEVELS = 2;
-const SKILL_POINT_BONUS_EVERY_LEVELS = 10;
-
-function getSkillPointsForLevel(level) {
-    let points = 0;
-
-    if (level % SKILL_POINT_EVERY_LEVELS === 0) {
-        points += 1;
-    }
-
-    if (level % SKILL_POINT_BONUS_EVERY_LEVELS === 0) {
-        points += 1;
-    }
-
-    return points;
+function getExpToNextLevel(level) {
+    return calculateExpToNextLevel(level);
 }
 
 function checkLevelUp() {
@@ -785,12 +711,8 @@ function checkLevelUp() {
 
         player.level++;
 
-        let gainedAttributePoints = 5;
+        let gainedAttributePoints = getAttributePointsForLevel(player.level);
         let gainedSkillPoints = getSkillPointsForLevel(player.level);
-
-        if (player.level % 5 === 0) {
-            gainedAttributePoints += 5;
-        }
 
         totalGainedAttributePoints += gainedAttributePoints;
         totalGainedSkillPoints += gainedSkillPoints;

@@ -16,7 +16,8 @@
     "css/bottomBar.css",
     "css/avatars.css",
     "css/tutorial.css",
-    "css/mobileCompact.css"
+    "css/mobileCompact.css",
+    "css/nextGoal.css"
   ],
   "js": [
     "js/online/testConfig.js",
@@ -76,6 +77,7 @@
     "js/data/economy/economyBalance.js",
     "js/data/economy/materialPrices.js",
     "js/data/economy/processedMaterialPrices.js",
+    "js/core/progressionCore.js",
     "js/player.js",
     "js/characterClasses.js",
     "js/core/combatCore.js",
@@ -114,7 +116,7 @@
     "js/cooking.js",
     "js/tavern.js",
     "js/garden.js",
-    "js/offlineProgress.js",
+    "js/core/offlineCore.js",
     "js/offline/offlineMining.js",
     "js/offline/offlineHerbalism.js",
     "js/offline/offlineGarden.js",
@@ -127,6 +129,7 @@
     "js/numberFormat.js",
     "js/ui/hudUI.js",
     "js/ui/activityHudUI.js",
+    "js/ui/nextGoalUI.js",
     "js/ui/systemLogUI.js",
     "js/ui/combatUI.js",
     "js/ui/locationUI.js",
@@ -194,6 +197,7 @@
     "js/ui/dungeonsUI.js",
     "js/ui/ui.js",
     "js/core/saveCore.js",
+    "js/core/goalCore.js",
     "js/saveState.js",
     "js/save.js",
     "js/pageLifecycle.js",

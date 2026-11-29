@@ -864,18 +864,18 @@ function autoAttack() {
         ? getBestiaryRewardMultipliers(player.location)
         : { gold: 1, exp: 1 };
 
-    const goldGain = Math.floor(
-      enemy.gold *
-        (1 + setRewardBonuses.goldPercent / 100) *
-        locationRewardMultiplier *
-        bestiaryMultipliers.gold,
+    const goldGain = calculateKillReward(
+      enemy.gold,
+      setRewardBonuses.goldPercent,
+      locationRewardMultiplier,
+      bestiaryMultipliers.gold,
     );
 
-    const expGain = Math.floor(
-      enemy.exp *
-        (1 + setRewardBonuses.expPercent / 100) *
-        locationRewardMultiplier *
-        bestiaryMultipliers.exp,
+    const expGain = calculateKillReward(
+      enemy.exp,
+      setRewardBonuses.expPercent,
+      locationRewardMultiplier,
+      bestiaryMultipliers.exp,
     );
 
     player.gold += goldGain;

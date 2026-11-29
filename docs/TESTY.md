@@ -64,3 +64,27 @@ migracje, wybór aktywności) działa w przeglądarce jako zwykły skrypt i jedn
 da się ją `require` w Node – jej testy (`tests/saveCore.test.js`) nie potrzebują
 przeglądarki i kończą się w ułamku sekundy. Kolejne kandydatki: obliczenia walki
 i dane gry.
+
+## Nowa wersja zapisu (migracje)
+
+1. Zwiększ `SAVE_VERSION` w `js/core/saveCore.js`.
+2. Dopisz wpis `{ from: stara, to: nowa, migrate(save) {...} }` do `SAVE_MIGRATIONS` (jedna wersja na krok, migracja ma być idempotentna).
+3. Dopisz test w `tests/saveCore.test.js` (stary zapis → oczekiwany stan). Test łańcucha wersji i idempotencji sprawdzą resztę.
+
+Zapis z nowszej wersji gry (np. z innego środowiska) nie jest migrowany ani cofany.
+
+## Audyt kodu
+
+`node tools/auditCode.js` (uruchamiany też w testach) wykrywa wywołania niezdefiniowanych funkcji, zduplikowane funkcje globalne i nieładowane pliki. Lista „martwych funkcji” na końcu jest tylko informacją, nie błędem.
+
+## Usuwanie plików
+
+Paczki ze zmianami nie usuwają plików. Gdy plik znika z projektu, w paczce jest `USUN.txt` z listą do skasowania ręcznie; test „każdy plik js/ jest w build/assets.json” przypomni o pozostawionym starym pliku.
+
+## Następny cel (HUD)
+
+Panel „🎯 Następny cel” w HUD-zie (`js/ui/nextGoalUI.js`) pokazuje jeden cel wybrany przez
+`js/core/goalCore.js` (testy: `tests/goalCore.test.js`, `tests/goal.test.js`).
+Kolejność ważności: klasa → podklasa → wejście do lochu (jest klucz) → przejście do nowszej
+lokacji (stara jest karana) → nierozdane punkty → klucz do lochu → kolejna lokacja → zestaw.
+Nowy typ celu: dopisz funkcję w `goalCore.js` i dodaj ją do `GOAL_PICKERS` we właściwym miejscu.

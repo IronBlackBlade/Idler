@@ -1,71 +1,24 @@
-const MINIMUM_OFFLINE_SUMMARY_DURATION_MS =
-    60 * 1000;
-
-function shouldDisplayOfflineSummary(
-    summary,
-    offlineSeconds = 0
-) {
-    if (
-        !summary ||
-        !Array.isArray(summary.sections) ||
-        summary.sections.length === 0
-    ) {
-        return false;
-    }
-
-    const summaryDuration = Math.max(
-        0,
-        Number(
-            summary.durationMilliseconds
-        ) || 0
-    );
-
-    const fallbackDuration = Math.max(
-        0,
-        Number(offlineSeconds) || 0
-    ) * 1000;
-
-    return Math.max(
-        summaryDuration,
-        fallbackDuration
-    ) >= MINIMUM_OFFLINE_SUMMARY_DURATION_MS;
-}
+/*
+ * Czysta matematyka offline (wyświetlanie podsumowania, łączny EXP, poziom
+ * z EXP) jest w js/core/offlineCore.js. Tu tylko wersje biorące dane z gracza.
+ */
 
 // Łączny EXP bohatera od poziomu 1 (suma progów poziomów + bieżący EXP).
 function getOfflineTotalExperience() {
-    const level = Math.max(1, Math.floor(Number(player.level) || 1));
-    let total = Math.max(0, Number(player.exp) || 0);
-
-    if (typeof getExpToNextLevel === "function") {
-        for (let current = 1; current < level; current++) {
-            total += Number(getExpToNextLevel(current)) || 0;
-        }
-    }
-
-    return total;
+    return calculateTotalExperience(
+        player.level,
+        player.exp,
+        typeof getExpToNextLevel === "function" ? getExpToNextLevel : null
+    );
 }
 
 // Poziom odpowiadający łącznemu EXP (także gdy awans nie został jeszcze przeliczony).
 function getOfflineLevelFromTotalExperience(totalExperience) {
-    if (typeof getExpToNextLevel !== "function") {
-        return Math.max(1, Math.floor(Number(player.level) || 1));
-    }
-
-    let level = 1;
-    let remaining = Math.max(0, totalExperience);
-
-    while (level < 5000) {
-        const needed = Number(getExpToNextLevel(level)) || 0;
-
-        if (needed <= 0 || remaining < needed) {
-            break;
-        }
-
-        remaining -= needed;
-        level++;
-    }
-
-    return level;
+    return calculateLevelFromTotalExperience(
+        totalExperience,
+        typeof getExpToNextLevel === "function" ? getExpToNextLevel : null,
+        player.level
+    );
 }
 
 function buildOfflineOverviewSection(before, durationMilliseconds) {

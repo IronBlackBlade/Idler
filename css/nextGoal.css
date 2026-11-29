@@ -1,0 +1,87 @@
+/* Panel „Następny cel” w HUD-zie. */
+.next-goal {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    min-width: 0;
+    padding: 8px 10px;
+    box-sizing: border-box;
+    cursor: pointer;
+    background: linear-gradient(180deg, rgba(212, 167, 44, 0.12), rgba(212, 167, 44, 0.05));
+    border: 1px solid rgba(212, 167, 44, 0.45);
+    border-radius: 8px;
+}
+
+.next-goal[hidden] {
+    display: none;
+}
+
+.next-goal:hover,
+.next-goal:focus-visible {
+    border-color: #d4a72c;
+    outline: none;
+}
+
+.next-goal-icon {
+    font-size: 22px;
+    line-height: 1;
+}
+
+.next-goal-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 180px;
+    min-width: 0;
+}
+
+.next-goal-label {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+
+.next-goal-title {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.next-goal-detail {
+    font-size: 12px;
+    opacity: 0.8;
+    overflow-wrap: anywhere;
+}
+
+.next-goal-progress {
+    flex: 1 1 100%;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.next-goal-progress-fill {
+    height: 100%;
+    background: #d4a72c;
+    border-radius: 3px;
+    transition: width 0.4s ease;
+}
+
+@media (max-width: 700px) {
+    .next-goal {
+        padding: 6px 8px;
+    }
+
+    .next-goal-detail {
+        font-size: 11px;
+    }
+}
+
+/* Globalne style span-ów w motywie nie mogą wpływać na panel. */
+#activity-hud .next-goal span {
+    background: none;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+}

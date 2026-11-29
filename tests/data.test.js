@@ -96,3 +96,7 @@ test("każdy plik js/ jest w build/assets.json (nic nie leży nieładowane)", ()
     walk(path.join(__dirname, "..", "js"));
     assert.deepEqual(missing, []);
 });
+
+test("audyt kodu: brak niezdefiniowanych wywołań, duplikatów i nieładowanych plików", () => {
+    execFileSync("node", [path.join(__dirname, "..", "tools", "auditCode.js")], { encoding: "utf8" });
+});

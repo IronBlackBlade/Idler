@@ -88,3 +88,38 @@ test("applyActivityToPlayerState: walka wyłącza pozostałe, null wyłącza wsz
     assert.equal(core.applyActivityToPlayerState(q, null), false);
     assert.deepEqual(core.getActivityTypesFromState(q, false), []);
 });
+
+test("migracje: łańcuch wersji jest ciągły i kończy się na SAVE_VERSION", () => {
+    const steps = core.SAVE_MIGRATIONS;
+    assert.ok(steps.length >= 1);
+    steps.forEach((s, i) => {
+        assert.equal(s.to, s.from + 1, "każda migracja podnosi o jedną wersję");
+        assert.equal(s.from, i, "brak dziur w łańcuchu");
+        assert.equal(typeof s.migrate, "function");
+    });
+    assert.equal(steps[steps.length - 1].to, core.SAVE_VERSION);
+});
+
+test("migrateSaveData jest idempotentna (dwa przebiegi = ten sam wynik)", () => {
+    const once = core.migrateSaveData({ player: { level: 4, mining: { isMining: true } } });
+    const twice = core.migrateSaveData(JSON.parse(JSON.stringify(once)));
+    assert.deepEqual(twice, once);
+});
+
+test("zapis z nowszej wersji gry nie jest migrowany ani cofany do starszej", () => {
+    const future = { saveVersion: core.SAVE_VERSION + 5, currentActivity: "fishing", player: { level: 3 }, nowePole: 1 };
+    const out = core.migrateSaveData(JSON.parse(JSON.stringify(future)));
+    assert.equal(core.isSaveFromNewerVersion(future), true);
+    assert.equal(out.saveVersion, future.saveVersion);
+    assert.deepEqual(out, future);
+    assert.equal(core.isSaveFromNewerVersion({ saveVersion: core.SAVE_VERSION }), false);
+    assert.equal(core.isSaveFromNewerVersion(null), false);
+});
+
+test("migrateSaveData: wersja ujemna, ułamkowa lub tekstowa traktowana jak 0", () => {
+    for (const v of [-3, 0.5, "1", NaN, null]) {
+        const out = core.migrateSaveData({ saveVersion: v, player: { fishing: { isFishing: true } } });
+        assert.equal(out.saveVersion, core.SAVE_VERSION);
+        assert.equal(out.currentActivity, "fishing");
+    }
+});
