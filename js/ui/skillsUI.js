@@ -2467,9 +2467,13 @@ function createClassAbilityTreeLayout(container, treeId) {
         treeSkillList.forEach(skill => {
             // Rozdzielamy po umiejętności, a nie po gałęzi (jedna gałąź na podklasę).
             skill.__layoutColumn =
-                skill.type === "active" && skill.spellType === "offensive"
+                skill.layoutColumn === "offense"
                     ? "__offense"
-                    : "__support";
+                    : skill.layoutColumn === "support"
+                        ? "__support"
+                        : skill.type === "active" && skill.spellType === "offensive"
+                            ? "__offense"
+                            : "__support";
         });
     }
 
@@ -3023,6 +3027,7 @@ function renderSkills() {
     }
 
     updateSkillsResetButton();
+    updateSkillsCostInflationInfo();
 
     tabsContainer.innerHTML = "";
     skillsContainer.innerHTML = "";
@@ -4284,7 +4289,7 @@ function getSkillNodeIcon(skill) {
         [/ogni|płomie|żar|pożog/, "🔥"],
         [/lód|lodow|mróz|szron/, "❄️"],
         [/piorun|błysk|burz|elektr/, "⚡"],
-        [/mana|arkan|magi|czar|zaklęc/, "🔮"],
+        [/mana|arkan|magi|czar|zaklę|przepływ|sigil|rune|runy|żywioł|burz/, "🔮"],
         [/lecz|regener|życi|wytrzyma|witaln/, "❤️"],
         [/cień|zabój|skrytobój|sztylet|ostrze/, "🗡️"],
         [/szybk|zwinn|unik|sprint|powrót/, "💨"],
@@ -4294,10 +4299,14 @@ function getSkillNodeIcon(skill) {
         [/ryb|łow|wędk/, "🎣"],
         [/alchem|mikstur|eliksir/, "⚗️"],
         [/gotow|kuchn|jedzen/, "🍲"],
-        [/handl|cen|sprzed|kupi|targ|złot/, "💰"],
+        [/handl|\bcen|sprzed|kupuj|kupn|targ|złot/, "💰"],
         [/kuźn|rzemi|wytwarz|kowal|ulepsz/, "⚒️"],
         [/podróż|odkryw|wędrow|zwiad/, "🧭"],
         [/wojn|walk|miecz|sieczn|obuch|bro[ńn]/, "⚔️"],
+        [/oko |oko$|czujn|instynkt|zmysł/, "👁️"],
+        [/szczęś|fortun/, "🍀"],
+        [/moc |siła|siły|ciężk|młot|druzgoc|brutal|waga/, "💪"],
+        [/skór|ciał|płyt|cytadel|mur|forteca|gruba/, "🧱"],
         [/mistrz|mistrzost|adept/, "👑"],
     ];
 
@@ -4321,4 +4330,32 @@ function getSkillNodeIcon(skill) {
     };
 
     return treeIcons[skill.tree] || "✨";
+}
+
+/*
+ * Informacja o podwyżce kosztu złota za wydane punkty umiejętności.
+ */
+function updateSkillsCostInflationInfo() {
+    const summary = document.querySelector(".skills-points-summary");
+
+    if (!summary || typeof getSkillGoldCostIncreasePercent !== "function") {
+        return;
+    }
+
+    let info = document.getElementById("skills-cost-inflation");
+
+    if (!info) {
+        info = document.createElement("div");
+        info.id = "skills-cost-inflation";
+        info.className = "skills-cost-inflation";
+        summary.insertAdjacentElement("afterend", info);
+    }
+
+    const percent = getSkillGoldCostIncreasePercent();
+
+    info.textContent =
+        "Koszt złota: +" + percent + "% (każdy wydany punkt: +" +
+        Math.round(SKILL_GOLD_COST_INCREASE_PER_SPENT_POINT * 100) + "%)";
+    info.title =
+        "Każdy wydany punkt umiejętności podnosi koszt złota kolejnych ulepszeń. Reset umiejętności zeruje podwyżkę.";
 }

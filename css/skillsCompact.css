@@ -158,3 +158,10 @@
 .warrior-tree-layout[data-tree][data-no-root-cards="1"] .magic-tree-lower-connector .magic-tree-connector-center {
     top: 0;
 }
+
+.skills-cost-inflation {
+    font-size: 0.82rem;
+    color: #d8b45f;
+    opacity: 0.9;
+    margin: 2px 0 4px;
+}

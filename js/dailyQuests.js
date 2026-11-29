@@ -87,8 +87,10 @@ const DAILY_QUEST_TEMPLATES = Object.freeze({
 
 const DAILY_QUEST_COUNT = 3;
 const WEEKLY_QUEST_COUNT = 2;
-const WEEKLY_TARGET_MULTIPLIER = 6;
-// Dzienny limit przerzutów (resetuje się razem ze zleceniami dziennymi).
+// Wymagania zleceń: dzienne x1.5 względem podstawy, tygodniowe = dzienne x7.
+const DAILY_TARGET_MULTIPLIER = 1.5;
+const WEEKLY_TARGET_MULTIPLIER = 7;
+// Limit przerzutów przypadający na KAŻDE zlecenie (dzienne 3, tygodniowe 1).
 const DAILY_REROLL_LIMIT = Object.freeze({ daily: 3, weekly: 1 });
 const DAILY_STREAK_BONUS_PER_DAY = 0.05;
 const DAILY_STREAK_BONUS_MAX = 0.5;
@@ -146,7 +148,9 @@ function getDailyQuestTarget(type, scope) {
     const level = Math.max(1, player.level || 1);
     const daily = Math.max(
         1,
-        Math.round(template.base + template.perLevel * level)
+        Math.round(
+            (template.base + template.perLevel * level) * DAILY_TARGET_MULTIPLIER
+        )
     );
     return scope === "weekly" ? daily * WEEKLY_TARGET_MULTIPLIER : daily;
 }
@@ -238,11 +242,6 @@ function ensureDailyQuestState() {
         changed = true;
     }
 
-    if (!state.rerolls || state.rerolls.dayKey !== today) {
-        state.rerolls = { dayKey: today, daily: 0, weekly: 0 };
-        changed = true;
-    }
-
     // Uzupełnienie, gdyby zestaw zapisany wcześniej był krótszy.
     [["daily", DAILY_QUEST_COUNT], ["weekly", WEEKLY_QUEST_COUNT]].forEach(
         ([scope, count]) => {
@@ -323,9 +322,8 @@ function claimDailyQuest(scope, index) {
     finishDailyQuestAction();
 }
 
-function getDailyRerollsLeft(scope) {
-    ensureDailyQuestState();
-    return Math.max(0, DAILY_REROLL_LIMIT[scope] - (player.dailyQuests.rerolls[scope] || 0));
+function getDailyRerollsLeft(scope, entry) {
+    return Math.max(0, DAILY_REROLL_LIMIT[scope] - ((entry && entry.rerolls) || 0));
 }
 
 function rerollDailyQuest(scope, index) {
@@ -336,7 +334,7 @@ function rerollDailyQuest(scope, index) {
     if (!entry || entry.claimed || isDailyQuestComplete(entry)) {
         return;
     }
-    if (getDailyRerollsLeft(scope) <= 0) {
+    if (getDailyRerollsLeft(scope, entry) <= 0) {
         return;
     }
     const usedTypes = list.map((e) => e.type);
@@ -349,16 +347,17 @@ function rerollDailyQuest(scope, index) {
         return;
     }
     const random = createDailyQuestRandom(
-        "reroll-" + scope + "-" + state.dayKey + "-" + index + "-" + state.rerolls[scope]
+        "reroll-" + scope + "-" + (scope === "weekly" ? state.weekKey : state.dayKey) +
+        "-" + index + "-" + (entry.rerolls || 0)
     );
     const type = candidates[Math.floor(random() * candidates.length)];
     list[index] = {
         type,
         target: getDailyQuestTarget(type, scope),
         baseline: DAILY_QUEST_TEMPLATES[type].getCounter(),
-        claimed: false
+        claimed: false,
+        rerolls: (entry.rerolls || 0) + 1
     };
-    state.rerolls[scope] = (state.rerolls[scope] || 0) + 1;
     if (typeof showNotification === "function") {
         showNotification("Przerzucono zlecenie: " + DAILY_QUEST_TEMPLATES[type].title + ".", "success");
     }
@@ -429,12 +428,13 @@ function renderDailyQuestCard(scope, entry, index) {
     const gold = Math.floor(getDailyQuestGoldReward(scope) * multiplier);
     const exp = Math.floor(getDailyQuestHeroExp(scope) * multiplier);
     const percent = Math.floor((progress / entry.target) * 100);
-    const canReroll = !entry.claimed && !complete && getDailyRerollsLeft(scope) > 0;
+    const rerollsLeft = getDailyRerollsLeft(scope, entry);
+    const canReroll = !entry.claimed && !complete && rerollsLeft > 0;
     const rerollButton = entry.claimed || complete
         ? ""
         : '<button class="daily-reroll-button" ' + (canReroll ? "" : "disabled ") +
         'onclick="rerollDailyQuest(\'' + scope + "'," + index + ')">🔄 Przerzuć (' +
-        getDailyRerollsLeft(scope) + "/" + DAILY_REROLL_LIMIT[scope] + ")</button>";
+        rerollsLeft + "/" + DAILY_REROLL_LIMIT[scope] + ")</button>";
     const button = entry.claimed
         ? '<button disabled>✔ Odebrano</button>'
         : '<button ' + (complete ? "" : "disabled ") +

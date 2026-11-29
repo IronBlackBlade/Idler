@@ -321,6 +321,29 @@ function getSkillLevel(skillId) {
     );
 }
 
+/*
+ * Każdy wydany punkt umiejętności podnosi koszt złota
+ * kolejnych ulepszeń o ten ułamek (0.02 = 2%).
+ * Reset umiejętności zeruje wydane punkty, więc i podwyżkę.
+ */
+const SKILL_GOLD_COST_INCREASE_PER_SPENT_POINT = 0.02;
+
+function getSkillGoldCostIncreasePercent() {
+    return Math.round(
+        getSpentSkillPoints() *
+        SKILL_GOLD_COST_INCREASE_PER_SPENT_POINT *
+        100
+    );
+}
+
+function getSkillGoldCostMultiplier() {
+    return (
+        1 +
+        getSpentSkillPoints() *
+        SKILL_GOLD_COST_INCREASE_PER_SPENT_POINT
+    );
+}
+
 function getSkillGoldCost(
     skillId,
     currentLevel = getSkillLevel(skillId)
@@ -341,13 +364,17 @@ function getSkillGoldCost(
         )
     );
 
-    return Math.max(
+    const baseCost = Math.max(
         0,
         Math.floor(
             Number(
                 skill.goldCosts[normalizedLevel]
             ) || 0
         )
+    );
+
+    return Math.ceil(
+        baseCost * getSkillGoldCostMultiplier()
     );
 }
 

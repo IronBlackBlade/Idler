@@ -750,8 +750,31 @@ function getExpToNextLevel(level) {
 
 
 
+/*
+ * Punkty umiejętności: 1 pkt co 2 poziomy (parzyste poziomy)
+ * oraz dodatkowy 1 pkt co 10 poziomów.
+ */
+const SKILL_POINT_EVERY_LEVELS = 2;
+const SKILL_POINT_BONUS_EVERY_LEVELS = 10;
+
+function getSkillPointsForLevel(level) {
+    let points = 0;
+
+    if (level % SKILL_POINT_EVERY_LEVELS === 0) {
+        points += 1;
+    }
+
+    if (level % SKILL_POINT_BONUS_EVERY_LEVELS === 0) {
+        points += 1;
+    }
+
+    return points;
+}
+
 function checkLevelUp() {
     let didLevelUp = false;
+    let totalGainedAttributePoints = 0;
+    let totalGainedSkillPoints = 0;
 
     while (
         player.exp >=
@@ -763,12 +786,14 @@ function checkLevelUp() {
         player.level++;
 
         let gainedAttributePoints = 5;
-        let gainedSkillPoints = 1;
+        let gainedSkillPoints = getSkillPointsForLevel(player.level);
 
         if (player.level % 5 === 0) {
             gainedAttributePoints += 5;
-            gainedSkillPoints += 1;
         }
+
+        totalGainedAttributePoints += gainedAttributePoints;
+        totalGainedSkillPoints += gainedSkillPoints;
 
         player.attributePoints += gainedAttributePoints;
         player.skillPoints += gainedSkillPoints;
@@ -779,7 +804,10 @@ function checkLevelUp() {
             showNotification(
                 "Premia za " +
                 player.level +
-                ". poziom: +5 pkt atrybutów i +1 pkt umiejętności!",
+                ". poziom: +5 pkt atrybutów" +
+                (gainedSkillPoints > 1
+                    ? " i +" + gainedSkillPoints + " pkt umiejętności!"
+                    : "!"),
                 "success"
             );
         }
@@ -830,7 +858,12 @@ function checkLevelUp() {
             addSystemLog(
                 "⭐ Awansowano na poziom " +
                 player.level +
-                ". Otrzymano 5 punktów atrybutów i 1 punkt umiejętności.",
+                ". Otrzymano " + totalGainedAttributePoints +
+                " pkt atrybutów" +
+                (totalGainedSkillPoints > 0
+                    ? " i " + totalGainedSkillPoints + " pkt umiejętności"
+                    : "") +
+                ".",
                 "level"
             );
         }
