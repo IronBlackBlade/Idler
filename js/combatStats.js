@@ -83,133 +83,18 @@ function getEquipmentFlatBonuses() {
 }
 
 
-function getSafeAttributeValue(
-    value
-) {
-    return Math.max(
-        0,
-        Number(value) || 0
-    );
-}
-
-function getSoftCappedAttributeBonus(
-    value,
-    maximumValue,
-    halfwayPoint
-) {
-    const safeValue =
-        getSafeAttributeValue(value);
-
-    if (safeValue <= 0) {
-        return 0;
-    }
-
-    return (
-        maximumValue *
-        safeValue /
-        (
-            safeValue +
-            halfwayPoint
-        )
-    );
-}
-
+/*
+ * Wzory atrybutów (miękkie limity, HP z wytrzymałości, obrona, szansa na
+ * krytyka itd.) są w js/core/combatCore.js – czysta matematyka testowana w Node.
+ * Tu zostaje tylko wersja domyślnie biorąca poziom z aktualnego gracza.
+ */
 function getMaximumHpFromEndurance(
     endurance,
     level = player.level
 ) {
-    const safeEndurance =
-        getSafeAttributeValue(
-            endurance
-        );
-
-    const safeLevel = Math.max(
-        1,
-        Math.floor(
-            Number(level) || 1
-        )
-    );
-
-    return Math.floor(
-        50 +
-        safeEndurance * 6 +
-        (safeLevel - 1) * 10
-    );
-}
-
-function getMaximumManaFromIntelligence(
-    intelligence
-) {
-    return Math.floor(
-        50 +
-        getSoftCappedAttributeBonus(
-            intelligence,
-            600,
-            150
-        )
-    );
-}
-
-function getMeleeCritDamageBonusFromStrength(
-    strength
-) {
-    return getSoftCappedAttributeBonus(
-        strength,
-        25,
-        200
-    );
-}
-
-function getDodgeChanceFromDexterity(
-    dexterity
-) {
-    return getSoftCappedAttributeBonus(
-        dexterity,
-        35,
-        250
-    );
-}
-
-function getDamageReductionFromEndurance(
-    endurance
-) {
-    return getSoftCappedAttributeBonus(
+    return calculateMaximumHp(
         endurance,
-        45,
-        300
-    );
-}
-
-function getCritChanceFromLuck(
-    luck
-) {
-    return getSoftCappedAttributeBonus(
-        luck,
-        35,
-        150
-    );
-}
-
-function getCritDamageFromLuck(
-    luck
-) {
-    return (
-        150 +
-        getSoftCappedAttributeBonus(
-            luck,
-            75,
-            200
-        )
-    );
-}
-
-function getLootBonusFromLuck(
-    luck
-) {
-    return getSoftCappedAttributeBonus(
-        luck,
-        75,
-        250
+        level
     );
 }
 
@@ -282,193 +167,70 @@ function getDerivedStats() {
             "function"
             ? getBowCapstoneDodgeBonus()
             : 0;
-    return {
-        maxHp:
-            Math.max(
-                1,
-                Math.floor(
-                    baseMaximumHp *
-                    (
-                        1 +
-                        (
-                            maximumHpSkillBonus +
-                            foodMaxHpBonus +
-                            equipmentSetBonuses
-                                .maxHpPercent
-                        ) /
-                        100
-                    )
-                )
-            ),
+    const skill = (effectKey) =>
+        typeof getSkillEffectValue === "function"
+            ? getSkillEffectValue(effectKey)
+            : 0;
 
-        maxMana:
-            Math.max(
-                0,
-                Math.floor(
-                    getMaximumManaFromIntelligence(
-                        stats.intelligence
-                    ) *
-                    (
-                        1 +
-                        (
-                            (
-                                typeof getSkillEffectValue ===
-                                    "function"
-                                    ? getSkillEffectValue(
-                                        "maxManaPercentPerLevel"
-                                    )
-                                    : 0
-                            ) +
-                            staffMaxManaBonus
-                        ) /
-                        100
-                    )
-                )
-            ),
-
-        generalDamage: 0,
-
-        meleeDamage:
-            stats.strength * 0.8,
-
-        meleeCritDamageBonus:
-            getMeleeCritDamageBonusFromStrength(
-                stats.strength
-            ),
-
-        rangedDamage:
-            stats.dexterity * 0.8,
-
-        magicDamage:
-            stats.intelligence * 0.8,
-
-        armor:
-            Math.max(
-                0,
-                Math.floor(
-                    (equipmentFlatBonuses.armor + getWeaponClassStatBonus("armor")) *
-                    (
-                        100 +
-                        (
-                            typeof getSkillEffectValue ===
-                                "function"
-                                ? getSkillEffectValue(
-                                    "armorPercentPerLevel"
-                                )
-                                : 0
-                        ) +
-                        foodArmorBonus +
-                        equipmentSetBonuses
-                            .armorPercent
-                    ) /
-                    100
-                )
-            ),
-
-        defense:
-            getDamageReductionFromEndurance(
-                stats.endurance
-            ),
-
-        dodgeChance:
-            Math.max(
-                0,
-                Math.min(
-                    75,
-                    getDodgeChanceFromDexterity(
-                        stats.dexterity
-                    ) +
-                    equipmentFlatBonuses
-                        .dodgeChance +
-                    (
-                        typeof getSkillEffectValue ===
-                            "function"
-                            ? getSkillEffectValue(
-                                "dodgeChancePercentPerLevel"
-                            )
-                            : 0
-                    ) +
-                    foodDodgeBonus +
-                    equipmentSetBonuses
-                        .dodgeChance +
-                    bowDodgeChanceBonus +
-                    bowCapstoneDodgeBonus +
-                    getWeaponClassStatBonus("dodgeChance")
-                )
-            ),
-
-        critChance:
-            Math.max(
-                0,
-                Math.min(
-                    75,
-                    getCritChanceFromLuck(
-                        stats.luck
-                    ) +
-                    equipmentFlatBonuses
-                        .critChance +
-                    (
-                        typeof getSkillEffectValue ===
-                            "function"
-                            ? getSkillEffectValue(
-                                "critChancePercentPerLevel"
-                            )
-                            : 0
-                    ) +
-                    foodCritBonus +
-                    equipmentSetBonuses
-                        .critChance +
-                    (
-                        typeof isHunterRangedAttack ===
-                            "function" &&
-                            isHunterRangedAttack()
-                            ? getSkillEffectValue(
-                                "rangedCritChancePercentPerLevel"
-                            )
-                            : 0
-                    ) +
-                    crossbowCritChanceBonus +
-                    getWeaponClassStatBonus("critChance") +
-                    (
-                        typeof getActivePotionEffectValue ===
-                            "function"
-                            ? getActivePotionEffectValue("crit_chance")
-                            : 0
-                    )
-                )
-            ),
-
-        critDamage:
-            Math.max(
-                100,
-                getCritDamageFromLuck(
-                    stats.luck
-                ) +
-                equipmentFlatBonuses
-                    .critDamage +
-                getWeaponClassStatBonus("critDamage") +
-                (
-                    typeof getSkillEffectValue ===
-                        "function"
-                        ? getSkillEffectValue(
-                            "critDamagePercentPerLevel"
-                        )
-                        : 0
-                )
-            ),
-
-        lootBonus:
-            Math.max(
-                0,
-                getLootBonusFromLuck(
-                    stats.luck
-                ) +
-                equipmentFlatBonuses
-                    .lootBonus +
-                equipmentSetBonuses
-                    .huntingLootBonusPercent
-            )
-    };
+    /*
+     * Zbieramy składniki ze stanu gry; samo składanie wzorów jest w
+     * composeDerivedStats() (js/core/combatCore.js). Kolejność składników
+     * odpowiada dawnym łańcuchom dodawania.
+     */
+    return composeDerivedStats({
+        stats,
+        level: player.level,
+        hpPercentParts: [
+            maximumHpSkillBonus,
+            foodMaxHpBonus,
+            equipmentSetBonuses.maxHpPercent
+        ],
+        manaPercentParts: [
+            skill("maxManaPercentPerLevel"),
+            staffMaxManaBonus
+        ],
+        armorFlat:
+            equipmentFlatBonuses.armor +
+            getWeaponClassStatBonus("armor"),
+        armorPercentParts: [
+            skill("armorPercentPerLevel"),
+            foodArmorBonus,
+            equipmentSetBonuses.armorPercent
+        ],
+        dodgeParts: [
+            equipmentFlatBonuses.dodgeChance,
+            skill("dodgeChancePercentPerLevel"),
+            foodDodgeBonus,
+            equipmentSetBonuses.dodgeChance,
+            bowDodgeChanceBonus,
+            bowCapstoneDodgeBonus,
+            getWeaponClassStatBonus("dodgeChance")
+        ],
+        critChanceParts: [
+            equipmentFlatBonuses.critChance,
+            skill("critChancePercentPerLevel"),
+            foodCritBonus,
+            equipmentSetBonuses.critChance,
+            typeof isHunterRangedAttack === "function" &&
+                isHunterRangedAttack()
+                ? getSkillEffectValue("rangedCritChancePercentPerLevel")
+                : 0,
+            crossbowCritChanceBonus,
+            getWeaponClassStatBonus("critChance"),
+            typeof getActivePotionEffectValue === "function"
+                ? getActivePotionEffectValue("crit_chance")
+                : 0
+        ],
+        critDamageParts: [
+            equipmentFlatBonuses.critDamage,
+            getWeaponClassStatBonus("critDamage"),
+            skill("critDamagePercentPerLevel")
+        ],
+        lootParts: [
+            equipmentFlatBonuses.lootBonus,
+            equipmentSetBonuses.huntingLootBonusPercent
+        ]
+    });
 }
 
 const weaponCombatSettings = {
@@ -1203,16 +965,6 @@ function calculatePlayerDamage() {
             )
             : 0;
 
-    const totalCritChance =
-        Math.max(
-            0,
-            Math.min(
-                75,
-                derived.critChance +
-                weaponCritChanceBonus
-            )
-        );
-
     const critRoll =
         Math.random() * 100;
 
@@ -1224,76 +976,39 @@ function calculatePlayerDamage() {
             )
             : false;
 
-    const isCritical =
-        !criticalHitsDisabled &&
-        critRoll <=
-        totalCritChance;
-
-    let attackResult;
-
-    if (isCritical) {
-        const meleeCritBonus =
-            isMeleeAttack
-                ? derived
-                    .meleeCritDamageBonus
-                : 0;
-
-        const crossbowCritDamageBonus =
-            typeof getCrossbowCritDamageSkillBonus ===
-                "function"
-                ? getCrossbowCritDamageSkillBonus(
-                    weapon
-                )
-                : 0;
-
-        const totalCritDamage =
-            derived.critDamage +
-            meleeCritBonus +
-            crossbowCritDamageBonus;
-
-
-        const weaponCritDamageBonus =
-            typeof getCombatWeaponCritDamageBonus ===
-                "function"
-                ? getCombatWeaponCritDamageBonus(
-                    weapon
-                )
-                : 0;
-
-        damage = Math.floor(
-            damage *
-            (
-                totalCritDamage /
-                100
+    const crossbowCritDamageBonus =
+        typeof getCrossbowCritDamageSkillBonus ===
+            "function"
+            ? getCrossbowCritDamageSkillBonus(
+                weapon
             )
-        );
+            : 0;
 
-        attackResult = {
-            damage: damage,
-            isCritical: true
-        };
-    } else {
-        const bluntDamageBonus =
-            typeof getBluntNonCriticalDamageSkillBonus ===
-                "function"
-                ? getBluntNonCriticalDamageSkillBonus(
-                    weapon
-                )
-                : 0;
-
-        damage = Math.floor(
-            damage *
-            (
-                1 +
-                bluntDamageBonus / 100
+    const bluntDamageBonus =
+        typeof getBluntNonCriticalDamageSkillBonus ===
+            "function"
+            ? getBluntNonCriticalDamageSkillBonus(
+                weapon
             )
-        );
+            : 0;
 
-        attackResult = {
-            damage: damage,
-            isCritical: false
-        };
-    }
+    /*
+     * Sam wynik trafienia (krytyk, mnożniki) liczy czysta funkcja
+     * resolvePlayerHit() z js/core/combatCore.js.
+     */
+    let attackResult = resolvePlayerHit({
+        baseDamage: damage,
+        critChance: derived.critChance,
+        weaponCritChanceBonus,
+        critRoll,
+        criticalHitsDisabled,
+        isMeleeAttack,
+        meleeCritDamageBonus: derived.meleeCritDamageBonus,
+        critDamage: derived.critDamage,
+        crossbowCritDamageBonus,
+        bluntDamageBonus
+    });
+
     if (
         typeof applyCombatWeaponCapstoneAttackModifiers ===
         "function"

@@ -633,13 +633,11 @@ function getPlayerAttackIntervalMs(includeWarriorBonuses = true) {
       ? getRogueAttackSpeedPercent()
       : 0;
 
-  return Math.max(
-    100,
-    Math.floor(
-      combatSettings.attackIntervalMs /
-        (1 + (warriorAttackSpeed + hunterAttackSpeed + rogueAttackSpeed) / 100),
-    ),
-  );
+  return calculateAttackIntervalMs(combatSettings.attackIntervalMs, [
+    warriorAttackSpeed,
+    hunterAttackSpeed,
+    rogueAttackSpeed,
+  ]);
 }
 
 function schedulePlayerAttack() {
@@ -1094,16 +1092,10 @@ function enemyAttackPlayer() {
 
   const flatArmor = Math.max(0, Number(derived.armor) || 0);
 
-  const damageAfterArmor = Math.max(1, rawDamage - flatArmor);
-
-  const enduranceDamageReduction = Math.max(
-    0,
-    Math.min(95, Number(derived.defense) || 0),
-  );
-
-  let reducedDamage = Math.max(
-    1,
-    Math.floor(damageAfterArmor * (1 - enduranceDamageReduction / 100)),
+  let reducedDamage = calculateIncomingDamage(
+    rawDamage,
+    flatArmor,
+    derived.defense,
   );
 
   const barrierReduction =
@@ -1112,10 +1104,7 @@ function enemyAttackPlayer() {
       : 0;
 
   if (barrierReduction > 0) {
-    reducedDamage = Math.max(
-      1,
-      Math.floor(reducedDamage * (1 - barrierReduction / 100)),
-    );
+    reducedDamage = applyPercentDamageReduction(reducedDamage, barrierReduction);
   }
 
   const potionDefenseReduction =

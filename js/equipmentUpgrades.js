@@ -102,11 +102,6 @@ function getEquipmentUpgradeCost(itemId) {
     };
 }
 
-function getInventoryItemQuantity(itemId) {
-    const entry = (player.inventory || []).find((e) => e.itemId === itemId);
-    return entry ? entry.quantity : 0;
-}
-
 function upgradeEquippedItem(slot) {
     upgradeItemById(player.equipment?.[slot]);
 }
