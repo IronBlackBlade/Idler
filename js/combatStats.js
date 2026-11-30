@@ -471,28 +471,6 @@ function getWeaponCombatSettings(
     };
 }
 
-function isSlashingWeapon(
-    weapon
-) {
-    return (
-        weapon?.weaponType ===
-        "melee" &&
-        weapon?.weaponClass ===
-        "slashing"
-    );
-}
-
-function isBluntWeapon(
-    weapon
-) {
-    return (
-        weapon?.weaponType ===
-        "melee" &&
-        weapon?.weaponClass ===
-        "blunt"
-    );
-}
-
 function getWeaponCombatLabels(
     weapon
 ) {

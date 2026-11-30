@@ -330,50 +330,6 @@ function isMiningAreaUnlocked(area) {
     );
 }
 
-function selectMiningArea(areaId) {
-    ensureMiningState();
-
-    const area = getMiningArea(areaId);
-
-    if (!area) {
-        console.warn("Nie znaleziono obszaru kopalni:", areaId);
-        return;
-    }
-
-    if (!isMiningAreaUnlocked(area)) {
-        if (typeof showNotification === "function") {
-            showNotification(
-                "Ten obszar wymaga " +
-                area.requiredMiningLevel +
-                " poziomu kopania.",
-                "error"
-            );
-        }
-
-        return;
-    }
-
-    if (player.mining.isMining) {
-        stopMining(false);
-    }
-
-    player.mining.selectedAreaId = areaId;
-    player.mining.lastResult = null;
-
-    saveGame();
-    render();
-
-    if (typeof addSystemLog === "function") {
-        addSystemLog(
-            "📍 Wybrano obszar kopalni: " +
-            area.name +
-            ".",
-            "mining"
-        );
-    }
-}
-
-
 function openMiningScreen() {
     ensureMiningState();
 
@@ -439,12 +395,6 @@ function enterMiningArea(areaId) {
     ) {
         renderMining();
     }
-}
-
-function leaveMiningArea() {
-    showScreen(
-        "screen-mining-locations"
-    );
 }
 
 function startMining() {
@@ -530,16 +480,6 @@ function stopMining(writeLog = true) {
     if (wasMining) {
         saveGame();
         render();
-    }
-}
-
-function toggleMining() {
-    ensureMiningState();
-
-    if (player.mining.isMining) {
-        stopMining();
-    } else {
-        startMining();
     }
 }
 

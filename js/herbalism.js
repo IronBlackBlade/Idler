@@ -373,48 +373,7 @@ function isHerbalismAreaUnlocked(
     );
 }
 
-function selectHerbalismArea(
-    areaId
-) {
-    ensureHerbalismState();
 
-    const area =
-        getHerbalismArea(areaId);
-
-    if (!area) {
-        console.warn(
-            "Nie znaleziono obszaru zielarstwa:",
-            areaId
-        );
-
-        return;
-    }
-
-    if (
-        !isHerbalismAreaUnlocked(
-            area
-        )
-    ) {
-        if (
-            typeof showNotification ===
-            "function"
-        ) {
-            showNotification(
-                "Ta lokacja wymaga " +
-                area.requiredHerbalismLevel +
-                " poziomu zielarstwa.",
-                "error"
-            );
-        }
-
-        return;
-    }
-
-    player.herbalism.selectedAreaId =
-        areaId;
-
-    saveGame();
-}
 
 function openHerbalismScreen() {
     ensureHerbalismState();
@@ -498,18 +457,7 @@ function enterHerbalismArea(
     }
 }
 
-function leaveHerbalismArea() {
-    showScreen(
-        "screen-herbalism-locations"
-    );
 
-    if (
-        typeof renderHerbalism ===
-        "function"
-    ) {
-        renderHerbalism();
-    }
-}
 
 function startHerbalism() {
     ensureHerbalismState();
@@ -645,17 +593,7 @@ function stopHerbalism(
     }
 }
 
-function toggleHerbalism() {
-    ensureHerbalismState();
 
-    if (
-        player.herbalism.isGathering
-    ) {
-        stopHerbalism();
-    } else {
-        startHerbalism();
-    }
-}
 
 function toggleHerbalismInViewedArea() {
     ensureHerbalismState();

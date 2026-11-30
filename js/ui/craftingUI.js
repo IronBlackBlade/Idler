@@ -34,46 +34,6 @@ function formatCraftingTime(seconds) {
   return remainingSeconds + " s";
 }
 
-function getCraftingWeaponDamageComparisonText(resultItem) {
-  if (!resultItem || resultItem.type !== "weapon") {
-    return "";
-  }
-
-  const newDamage = Math.max(0, Number(resultItem.damage) || 0);
-
-  const currentWeaponId = player.equipment?.weapon || null;
-
-  const currentWeapon = currentWeaponId ? items[currentWeaponId] : null;
-
-  const currentDamage = Math.max(0, Number(currentWeapon?.damage) || 0);
-
-  const difference = newDamage - currentDamage;
-
-  let differenceText = "0";
-
-  if (difference > 0) {
-    differenceText = "+" + difference;
-  }
-
-  if (difference < 0) {
-    differenceText = String(difference);
-  }
-
-  return (
-    "Porównanie DMG: " +
-    (currentWeapon
-      ? currentWeapon.name + " " + currentDamage
-      : "Brak broni 0") +
-    " → " +
-    resultItem.name +
-    " " +
-    newDamage +
-    " (" +
-    differenceText +
-    ")"
-  );
-}
-
 function getCraftingWeaponDamageComparisonHtml(resultItem) {
   if (!resultItem || resultItem.type !== "weapon") {
     return "";

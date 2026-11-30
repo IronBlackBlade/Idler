@@ -17,7 +17,8 @@
     "css/avatars.css",
     "css/tutorial.css",
     "css/mobileCompact.css",
-    "css/nextGoal.css"
+    "css/nextGoal.css",
+    "css/dungeons.css"
   ],
   "js": [
     "js/online/testConfig.js",

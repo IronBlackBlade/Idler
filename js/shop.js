@@ -453,52 +453,7 @@ function rebuildShopItems() {
   shopItems = Array.from(uniqueItems.values());
 }
 
-function getShopItemCategoryDataFromItem(item) {
-  if (item.type === "weapon") {
-    return {
-      category: "equipment",
-      subcategory: "weapon",
-      type:
-        item.weaponClass === "slashing"
-          ? "sword"
-          : item.weaponClass === "dagger"
-            ? "dagger"
-          : item.weaponClass === "blunt"
-            ? "blunt"
-            : item.weaponClass === "bow"
-              ? "bow"
-              : item.weaponClass === "crossbow"
-                ? "crossbow"
-                : item.weaponClass === "wand"
-                  ? "wand"
-                  : item.weaponClass === "staff"
-                    ? "staff"
-                    : null,
-    };
-  }
 
-  if (
-    ["helmet", "armor", "pants", "boots", "gloves", "shield"].includes(
-      item.type,
-    )
-  ) {
-    return {
-      category: "equipment",
-      subcategory: "armor",
-      type: item.type,
-    };
-  }
-
-  if (["ring", "amulet", "talisman"].includes(item.type)) {
-    return {
-      category: "equipment",
-      subcategory: "jewelry",
-      type: item.type,
-    };
-  }
-
-  return null;
-}
 
 function getShopItemType(itemId) {
   if (itemId.includes("dagger")) {

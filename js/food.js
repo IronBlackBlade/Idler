@@ -139,22 +139,6 @@ function setCombatFood(
     }
 }
 
-function getCombatFoodCooldownSecondsLeft() {
-    ensureCombatFoodState();
-
-    return Math.max(
-        0,
-        Math.ceil(
-            (
-                player.combatFood
-                    .cooldownUntil -
-                Date.now()
-            ) /
-            1000
-        )
-    );
-}
-
 function isCombatCurrentlyActive() {
     return (
         player.isFighting === true ||

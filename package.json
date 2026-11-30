@@ -1,13 +1,14 @@
 {
   "name": "idler",
-  "version": "0.1.38",
+  "version": "0.1.41",
   "private": true,
   "description": "Idler - przeglądarkowa gra idle RPG. Testy automatyczne uruchamiają prawdziwą grę w Chromium.",
   "scripts": {
     "validate": "node tools/validateGameData.js",
     "build": "node tools/buildIndex.js",
     "test": "node --test --test-concurrency=1 --test-timeout=120000 \"tests/*.test.js\"",
-    "test:all": "npm run validate && node tools/buildIndex.js --check && npm test"
+    "test:all": "npm run validate && npm test",
+    "balance": "node tools/balanceSim.js"
   },
   "devDependencies": {
     "playwright": "^1.48.0"

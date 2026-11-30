@@ -749,45 +749,6 @@ function upgradeProfessionToolFromPanel(
     return Boolean(result);
 }
 
-function openProfessionToolWorkshop(
-    toolType
-) {
-    if (
-        typeof setCraftingCategory ===
-        "function"
-    ) {
-        setCraftingCategory(
-            "profession_tools"
-        );
-    }
-
-    if (
-        typeof setProfessionToolsSubcategory ===
-        "function"
-    ) {
-        setProfessionToolsSubcategory(
-            toolType
-        );
-    }
-
-    if (typeof showScreen === "function") {
-        showScreen(
-            "screen-crafting"
-        );
-    }
-
-    window.requestAnimationFrame(() => {
-        document
-            .querySelector(
-                ".profession-tool-upgrade-intro"
-            )
-            ?.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
-    });
-}
-
 function openProfessionToolsInventory() {
     if (typeof showScreen === "function") {
         showScreen(

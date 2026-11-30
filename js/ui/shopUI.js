@@ -769,19 +769,7 @@ ${row.label}
   });
 }
 
-function getStatComparisonClass(label, comparison) {
-  if (!comparison || !comparison.rows) {
-    return "";
-  }
 
-  const row = comparison.rows.find((stat) => stat.label === label);
-
-  if (!row) {
-    return "";
-  }
-
-  return row.differenceClass || "";
-}
 
 function getStatComparisonHtml(label, comparison) {
   if (!comparison || !comparison.rows) {

@@ -509,63 +509,9 @@ function rollGardenSeedRecovery() {
     return Math.random() * 100 < chance;
 }
 
-function getGardenUpgradeCost() {
-    ensureGardenState();
 
-    return (
-        GARDEN_UPGRADE_COSTS[
-        player.garden.upgradeLevel
-        ] || 0
-    );
-}
 
-function upgradeGarden() {
-    ensureGardenState();
 
-    if (
-        player.garden.upgradeLevel >=
-        GARDEN_MAX_UPGRADE_LEVEL
-    ) {
-        showNotification?.(
-            "Ogród ma już maksymalny poziom.",
-            "error"
-        );
-
-        return false;
-    }
-
-    const cost = getGardenUpgradeCost();
-
-    if (player.gold < cost) {
-        showNotification?.(
-            "Brakuje złota na ulepszenie Ogrodu.",
-            "error"
-        );
-
-        return false;
-    }
-
-    player.gold -= cost;
-    player.garden.upgradeLevel++;
-
-    addSystemLog?.(
-        "🌱 Ulepszono Ogród do poziomu " +
-        player.garden.upgradeLevel +
-        ".",
-        "garden"
-    );
-
-    showNotification?.(
-        "Ogród został ulepszony!",
-        "success"
-    );
-
-    saveGame();
-    renderGarden?.();
-    render?.();
-
-    return true;
-}
 
 
 function removeGardenSeedFromInventory(

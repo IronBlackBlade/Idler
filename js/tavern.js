@@ -198,11 +198,7 @@ function getTavernArea(activityType, areaId) {
     );
 }
 
-function hasActiveTavernJob() {
-    ensureTavernState();
 
-    return Boolean(player.tavern.activeJob);
-}
 
 function getTavernTimeRemainingSeconds() {
     ensureTavernState();
@@ -409,160 +405,15 @@ function cancelTavernJob() {
     return true;
 }
 
-function getTavernAreaByJob(job) {
-    if (!job) {
-        return null;
-    }
 
-    if (job.activityType === "mining") {
-        return typeof getMiningArea === "function"
-            ? getMiningArea(job.areaId)
-            : null;
-    }
 
-    if (job.activityType === "herbalism") {
-        return typeof getHerbalismArea === "function"
-            ? getHerbalismArea(job.areaId)
-            : null;
-    }
 
-    if (job.activityType === "fishing") {
-        return typeof getFishingArea === "function"
-            ? getFishingArea(job.areaId)
-            : null;
-    }
 
-    return null;
-}
 
-function getTavernDropExpKey(activityType) {
-    if (activityType === "mining") {
-        return "miningExp";
-    }
 
-    if (activityType === "herbalism") {
-        return "herbalismExp";
-    }
 
-    if (activityType === "fishing") {
-        return "fishingExp";
-    }
 
-    return null;
-}
 
-function getRandomWeightedTavernDrop(drops) {
-    if (
-        !Array.isArray(drops) ||
-        drops.length === 0
-    ) {
-        return null;
-    }
-
-    const totalWeight =
-        drops.reduce((total, drop) => {
-            return total + Math.max(
-                0,
-                Number(drop.weight) || 0
-            );
-        }, 0);
-
-    if (totalWeight <= 0) {
-        return drops[0];
-    }
-
-    let roll =
-        Math.random() * totalWeight;
-
-    for (const drop of drops) {
-        roll -= Math.max(
-            0,
-            Number(drop.weight) || 0
-        );
-
-        if (roll <= 0) {
-            return drop;
-        }
-    }
-
-    return drops[drops.length - 1];
-}
-
-function addTavernRewardToMap(
-    rewardMap,
-    drop,
-    rarityGroup,
-    activityType
-) {
-    if (!drop || !drop.itemId) {
-        return;
-    }
-
-    if (!rewardMap[drop.itemId]) {
-        rewardMap[drop.itemId] = {
-            itemId: drop.itemId,
-            quantity: 0,
-            rarityGroup: rarityGroup,
-            experience: 0
-        };
-    }
-
-    const expKey =
-        getTavernDropExpKey(activityType);
-
-    rewardMap[drop.itemId].quantity++;
-
-    if (expKey) {
-        rewardMap[drop.itemId].experience +=
-            Math.max(
-                0,
-                Math.floor(
-                    Number(drop[expKey]) || 0
-                )
-            );
-    }
-}
-
-function setTavernMenuActive() {
-    const menuButtons =
-        document.querySelectorAll(
-            "[data-menu-section]"
-        );
-
-    menuButtons.forEach(button => {
-        button.classList.remove("active");
-    });
-
-    const tavernButton =
-        document.querySelector(
-            '[data-menu-section="tavern"]'
-        );
-
-    if (tavernButton) {
-        tavernButton.classList.add("active");
-    }
-
-    const townCategory =
-        document.getElementById(
-            "menu-category-town"
-        );
-
-    if (townCategory) {
-        townCategory.hidden = false;
-    }
-
-    const townToggle =
-        document.querySelector(
-            '[aria-controls="menu-category-town"]'
-        );
-
-    if (townToggle) {
-        townToggle.setAttribute(
-            "aria-expanded",
-            "true"
-        );
-    }
-}
 
 function openTavernScreen() {
     ensureTavernState();

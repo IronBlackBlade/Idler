@@ -211,13 +211,7 @@ function getTimedEffect(
         }) || null;
 }
 
-function hasTimedEffect(
-    effectId
-) {
-    return Boolean(
-        getTimedEffect(effectId)
-    );
-}
+
 
 function getTimedEffectRemainingMilliseconds(
     effect
@@ -261,39 +255,3 @@ function formatTimedEffectRemainingTime(
     );
 }
 
-function getTimedEffectBonus(
-    bonusName,
-    activityType = null
-) {
-    const activeEffects =
-        getActiveTimedEffects();
-
-    return activeEffects.reduce(
-        (total, effect) => {
-            if (
-                activityType &&
-                effect.activityType !==
-                "general" &&
-                effect.activityType !==
-                activityType
-            ) {
-                return total;
-            }
-
-            const bonusValue =
-                effect.bonuses?.[
-                bonusName
-                ];
-
-            if (
-                typeof bonusValue !==
-                "number"
-            ) {
-                return total;
-            }
-
-            return total + bonusValue;
-        },
-        0
-    );
-}

@@ -1097,16 +1097,6 @@ function isTradeCapstoneLocked(
     );
 }
 
-function isSkillMaxLevel(skillId) {
-    const skill = skills[skillId];
-
-    if (!skill) {
-        return false;
-    }
-
-    return getSkillLevel(skillId) >= skill.maxLevel;
-}
-
 function getSkillPrerequisites(skill) {
     if (!skill) {
         return [];
@@ -3128,31 +3118,6 @@ function getFinalTradeBulkBuyPrice(
     );
 }
 
-function getFinalTradeSellPrice(
-    basePrice
-) {
-    const safeBasePrice =
-        Math.max(
-            0,
-            Number(basePrice) || 0
-        );
-
-    const bonus =
-        getTradeSellPriceBonus();
-
-    return Math.max(
-        0,
-        Math.floor(
-            safeBasePrice *
-            (
-                1 +
-                bonus /
-                100
-            )
-        )
-    );
-}
-
 function getFinalTradeOrderGoldReward(
     baseReward
 ) {
@@ -3237,12 +3202,6 @@ function getTimelyCompletionChance() {
                 "timelyCompletionChancePercentPerLevel"
             )
         )
-    );
-}
-
-function getSellPriceSkillBonus() {
-    return getSkillEffectValue(
-        "sellPricePercentPerLevel"
     );
 }
 
@@ -3363,17 +3322,6 @@ function getSpentSkillPoints() {
     );
 }
 
-function getSpentSkillGold() {
-    return Math.max(
-        0,
-        Math.floor(
-            Number(
-                player.skillGoldSpent
-            ) || 0
-        )
-    );
-}
-
 function hasResettablePermanentCapstone() {
     const combatCapstoneId =
         typeof getLockedCombatCapstone ===
@@ -3400,14 +3348,6 @@ function hasResettablePermanentCapstone() {
     );
 }
 
-function getSkillResetGoldRefund() {
-    /*
-     * Reset zwraca punkty umiejętności,
-     * ale nie zwraca złota wydanego
-     * na ich rozwijanie.
-     */
-    return 0;
-}
 function getSkillResetCost() {
     const spentPoints =
         typeof getSpentSkillPoints ===

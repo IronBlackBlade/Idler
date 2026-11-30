@@ -98,3 +98,18 @@ Matematyka: `js/core/signatureCore.js` (testy w Node), podpięcie w walce: `js/s
 i hooki w `js/battle.js`. Nowa mechanika = nowy klucz w `signatureCore.js` + wiersz w danych + hook.
 Dodatkowo każda KLASA (bez podklasy) ma jedną wyróżniającą pasywkę od poz. 16 (`CLASS_SIGNATURE_ROWS`): Rozpęd (Wojownik), Czysty strzał (Łowca), Przepływ many (Mag), Zaparcie (Strażnik), Śliskie palce (Łotrzyk) – poza łańcuchem odblokowań, wymaga tylko adepta gałęzi.
 Mechaniki działają w walce na żywo. Symulacja offline uwzględnia je w uśrednionej postaci (`calculateOfflineSignatureModel` w `signatureCore.js`, stałe w `OFFLINE_ASSUMPTIONS`): mnożnik zadawanych obrażeń, mnożnik obrażeń otrzymywanych, leczenie na sekundę i kolce. Pomija Krwiopijcę, Wyssanie duszy i Przepływ many (offline nie modeluje zasobów). Założenia są celowo ostrożne.
+
+## Symulator balansu
+
+`node tools/balanceSim.js` buduje tę samą „standardową” postać dla każdej klasy i podklasy (ekwipunek z krzywych `js/data/equipmentBalance.js`, atrybuty 70% w główną statystykę i 30% w wytrzymałość, umiejętności kupowane zachłannie, bez mikstur) i mierzy godzinę walki modelem offline w docelowej lokacji poziomu.
+
+| Polecenie | Efekt |
+|---|---|
+| `node tools/balanceSim.js` | raport w konsoli dla poziomów 20, 35, 50, 65, 80, 100 (ok. 13 s) |
+| `node tools/balanceSim.js --levels 50,80 --md docs/BALANS.md` | wybrane poziomy, zapis do pliku |
+| `node tools/balanceSim.js --levels 50 --live 90` | dodatkowo walidacja: prawdziwa walka na zegarze testowym przez 90 s gry i korelacja rang z modelem (wolne, kilka minut) |
+| `--json` | surowe dane |
+
+Wskaźnik w raporcie to exp/h budowy ÷ mediana wszystkich budów na tym poziomie. Raport służy do **porównań** (która budowa odstaje), nie do przewidywania prawdziwego czasu gry. Wynik jest deterministyczny. Aktualny raport: `docs/BALANS.md` (odśwież po zmianie liczb balansu).
+
+Test `tests/balance.test.js` pilnuje: rozrzut podklas w jednej klasie ≤ 1,35×, wpływ sygnatur na dps w przedziale 0,9–1,3 oraz determinizmu. Różnic **między klasami** test nie wymusza (to decyzja projektowa, opisana w raporcie).

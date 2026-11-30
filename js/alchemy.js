@@ -758,13 +758,7 @@ function clearAlchemyCraftingState() {
     player.alchemy.craftingFinishesAt = 0;
 }
 
-function cancelAlchemyCrafting(
-    writeLog = true
-) {
-    return cancelAlchemyActivity(
-        writeLog
-    );
-}
+
 function resumeAlchemyCrafting() {
     ensureAlchemyState();
 

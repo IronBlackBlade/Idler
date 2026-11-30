@@ -73,65 +73,82 @@ function renderDungeonCard(dungeonId, index) {
     ][index] || (index + 1) + ".";
     const bossName = dungeon.rooms[dungeon.rooms.length - 1].name;
 
-    return `
-        <article class="game-card journal-boss-card ${unlocked ? "discovered" : "locked"}">
-            <div class="journal-boss-header">
-                <span class="journal-boss-icon">${unlocked ? dungeon.icon : "🔒"}</span>
+    const statusClass = progress.active
+        ? "active"
+        : canStart
+            ? "ready"
+            : unlocked
+                ? "missing"
+                : "";
+    const roomTotal = dungeon.rooms.length;
+    const roomPercent = Math.min(100, Math.round((progress.roomIndex / roomTotal) * 100));
 
-                <div>
+    const progressHtml = progress.active
+        ? `
+            <div class="dng-progress">
+                <div class="dng-progress-row">
+                    <span>🚪 Aktualny postęp</span>
+                    <strong>Pomieszczenie ${roomNumber}/${roomTotal}</strong>
+                </div>
+                <div class="dng-bar"><i style="width:${roomPercent}%"></i></div>
+            </div>`
+        : `
+            <div class="dng-progress ${progress.completed ? "done" : ""}">
+                <div class="dng-progress-row">
+                    <span>🏆 Ukończenia</span>
+                    <strong>${progress.completionCount}</strong>
+                </div>
+            </div>`;
+
+    return `
+        <article class="game-card dng-card ${unlocked ? "discovered" : "locked"}">
+            <div class="dng-header">
+                <span class="dng-icon">${unlocked ? dungeon.icon : "🔒"}</span>
+
+                <div class="dng-title">
                     <strong>${unlocked ? dungeon.name : "???"}</strong>
                     <span>${ordinal} loch</span>
+                    <span class="dng-status ${statusClass}">${statusText}</span>
                 </div>
-
-                <span class="journal-boss-status ${progress.active || canStart ? "defeated" : ""}">
-                    ${statusText}
-                </span>
             </div>
 
-            <p>
+            <p class="dng-desc">
                 ${unlocked
                     ? "Przebij się przez kolejne komnaty i pokonaj finałowego bossa. Porażka lub opuszczenie lochu kończy wyprawę."
                     : "Pokonaj bossa odpowiadającej lokacji, aby zdobyć pierwszy klucz."}
             </p>
 
-            <div class="journal-boss-stats">
-                <div>
+            <div class="dng-stats">
+                <div class="dng-stat">
                     <span>Zalecany poziom</span>
                     <strong>${dungeon.recommendedLevel}</strong>
                 </div>
 
-                <div>
+                <div class="dng-stat">
                     <span>Pomieszczenia</span>
-                    <strong>${dungeon.rooms.length}</strong>
+                    <strong>${roomTotal}</strong>
                 </div>
 
-                <div>
+                <div class="dng-stat">
                     <span>Koszt wejścia</span>
-                    <strong>1 klucz + ${formatCompactNumber(entryFee)} 💰</strong>
+                    <strong class="${unlocked && !hasGold ? "dng-missing" : ""}">1 klucz + ${formatCompactNumber(entryFee)} 💰</strong>
                 </div>
 
-                <div>
+                <div class="dng-stat">
                     <span>Klucze w plecaku</span>
-                    <strong>${keyQuantity}</strong>
+                    <strong class="${unlocked && keyQuantity <= 0 ? "dng-missing" : ""}">${keyQuantity}</strong>
                 </div>
             </div>
 
-            <div class="journal-boss-first-reward ${progress.completed ? "claimed" : ""}">
-                <span>${progress.active ? "🚪 Aktualny postęp" : "🏆 Ukończenia"}</span>
-                <strong>
-                    ${progress.active
-                        ? "Pomieszczenie " + roomNumber + "/" + dungeon.rooms.length
-                        : progress.completionCount}
-                </strong>
-            </div>
+            ${progressHtml}
 
-            <p>
+            <p class="dng-boss">
                 ${unlocked
-                    ? "Finałowy boss: " + bossName + ". Nagroda: " + trophyName + "."
+                    ? "Finałowy boss: <strong>" + bossName + "</strong><br>Nagroda: " + trophyName
                     : "Finałowy boss: ???"}
             </p>
 
-            <button type="button" onclick="${buttonAction}" ${buttonDisabled ? "disabled" : ""}>
+            <button type="button" class="dng-button" onclick="${buttonAction}" ${buttonDisabled ? "disabled" : ""}>
                 ${buttonText}
             </button>
         </article>

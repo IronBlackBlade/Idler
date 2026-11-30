@@ -32,27 +32,6 @@ const armorSlotsByLevel = [
     [100, { armor: 60, shield: 34, pants: 25, helmet: 25, boots: 13, gloves: 13 }],
 ];
 
-function getFullSetArmorAtLevel(level) {
-    const safeLevel = Math.max(1, Number(level) || 1);
-    const first = fullSetArmorByLevel[0];
-    const last = fullSetArmorByLevel.at(-1);
-
-    if (safeLevel <= first[0]) return first[1];
-    if (safeLevel >= last[0]) return last[1];
-
-    for (let index = 1; index < fullSetArmorByLevel.length; index++) {
-        const [nextLevel, nextArmor] = fullSetArmorByLevel[index];
-        const [previousLevel, previousArmor] = fullSetArmorByLevel[index - 1];
-
-        if (safeLevel <= nextLevel) {
-            const progress = (safeLevel - previousLevel) / (nextLevel - previousLevel);
-            return Math.round(previousArmor + (nextArmor - previousArmor) * progress);
-        }
-    }
-
-    return last[1];
-}
-
 function getMerchantWeaponDamageAtLevel(level) {
     const safeLevel = Math.max(1, Number(level) || 1);
     const first = merchantWeaponDamageByLevel[0];

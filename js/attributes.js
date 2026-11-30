@@ -45,23 +45,7 @@ function getAvailablePendingAttributePoints() {
     );
 }
 
-function getPreviewAttributeValue(statName) {
-    if (
-        !player.stats ||
-        player.stats[statName] === undefined
-    ) {
-        return 0;
-    }
 
-    return (
-        player.stats[statName] +
-        (
-            pendingAttributeChanges[
-            statName
-            ] || 0
-        )
-    );
-}
 
 function addPendingAttributePoint(
     statName,

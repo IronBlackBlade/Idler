@@ -376,14 +376,6 @@ const equipmentSetDefinitions = [
     }
 ];
 
-function getEquipmentSetDefinition(setId) {
-    return (
-        equipmentSetDefinitions.find(definition => {
-            return definition.id === setId;
-        }) || null
-    );
-}
-
 function getEquipmentSetForItemId(itemId) {
     const item =
         typeof items !== "undefined"

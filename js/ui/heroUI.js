@@ -1,8 +1,6 @@
 let currentHeroTab = "summary";
 
 
-
-
 function renderHero() {
     const stats = getTotalStats();
     const derived = getDerivedStats();
@@ -475,21 +473,6 @@ function setHeroMenuExpanded(expanded) {
     localStorage.setItem(
         "idler_hero_menu_expanded",
         expanded ? "true" : "false"
-    );
-}
-
-function toggleHeroMenuSubitems() {
-    const heroSubitems =
-        document.getElementById(
-            "hero-menu-subitems"
-        );
-
-    if (!heroSubitems) {
-        return;
-    }
-
-    setHeroMenuExpanded(
-        heroSubitems.hidden
     );
 }
 

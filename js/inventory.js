@@ -527,15 +527,6 @@ function sellAllUnusedMonsterLoot() {
   }
 }
 
-function sellCustomAmount(itemId) {
-  const input = document.getElementById("sell-" + itemId);
-  const amount = Number(input.value);
-
-  if (!amount || amount <= 0) return;
-
-  sellItem(itemId, amount);
-}
-
 function getItemTypeForEquipmentSlot(slot) {
   const slotItemTypes = {
     weapon: "weapon",

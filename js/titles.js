@@ -99,12 +99,6 @@ function isTitleUnlocked(achievementId) {
     return Boolean(player.journal?.unlockedAchievements?.[achievementId]);
 }
 
-function getUnlockedTitles() {
-    return Object.entries(ACHIEVEMENT_TITLES)
-        .filter(([id]) => isTitleUnlocked(id))
-        .map(([id, title]) => ({ id, title }));
-}
-
 function getSelectedTitle() {
     const id = player.selectedTitleId;
     if (id && ACHIEVEMENT_TITLES[id] && isTitleUnlocked(id)) {

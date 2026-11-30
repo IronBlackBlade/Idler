@@ -1832,41 +1832,6 @@ function getAdditionalCraftingResultCount(completedCraftCount) {
   return successfulQualityChecks * resultQuantityPerSuccess;
 }
 
-function createEquipmentUpgradeInstance(resultItemId) {
-  const resultItem = items[resultItemId];
-
-  if (!resultItem) {
-    return null;
-  }
-
-  const mainStat = getEquipmentUpgradeMainStat(resultItem);
-
-  const randomStats = getRandomEquipmentUpgradeStats(mainStat, resultItem.type);
-
-  const upgradedStats = {};
-
-  if (mainStat) {
-    upgradedStats[mainStat] = getEquipmentUpgradeStatValue(
-      resultItem.requiredLevel,
-      true,
-      resultItem.type,
-    );
-  }
-
-  randomStats.forEach((stat) => {
-    upgradedStats[stat] = getEquipmentUpgradeStatValue(
-      resultItem.requiredLevel,
-      false,
-      resultItem.type,
-    );
-  });
-
-  return {
-    itemId: resultItemId,
-    stats: upgradedStats,
-  };
-}
-
 /*
  * Podstawowe statystyki wyposażenia, które zwiększa Arcydzieło.
  * Nie obejmuje ceny ani wymaganego poziomu.

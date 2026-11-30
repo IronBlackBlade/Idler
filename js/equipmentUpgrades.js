@@ -55,10 +55,6 @@ function getEquipmentUpgradeLevel(itemId) {
     return Math.max(0, Math.min(EQUIPMENT_UPGRADE_MAX_LEVEL, Math.floor(level)));
 }
 
-function getEquipmentUpgradeMultiplier(itemId) {
-    return 1 + getEquipmentUpgradeLevel(itemId) * EQUIPMENT_UPGRADE_BONUS_PER_LEVEL;
-}
-
 function getItemStatAtUpgradeLevel(item, value, statKey, level) {
     const base = Number(value) || 0;
     if (!item || base === 0) {
@@ -100,10 +96,6 @@ function getEquipmentUpgradeCost(itemId) {
         ingots: Math.ceil(target / 5),
         chance: EQUIPMENT_UPGRADE_SUCCESS_CHANCE[target] || 0
     };
-}
-
-function upgradeEquippedItem(slot) {
-    upgradeItemById(player.equipment?.[slot]);
 }
 
 /*

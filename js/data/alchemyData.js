@@ -1213,12 +1213,4 @@ function getAlchemyRecipe(
     );
 }
 
-function getPotionEffect(
-    effectId
-) {
-    return (
-        potionEffects[
-        effectId
-        ] || null
-    );
-}
+

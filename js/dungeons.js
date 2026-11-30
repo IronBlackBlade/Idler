@@ -374,10 +374,6 @@ function beginDungeonRun(dungeonId, dungeon, progress) {
     return true;
 }
 
-function startGoblinHideoutDungeon() {
-    return startDungeonRun("goblinHideout");
-}
-
 /*
  * Wraca do aktywności, którą gracz miał włączoną przed wejściem do lochu
  * (polowanie, kopanie, zielarstwo, łowienie).

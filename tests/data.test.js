@@ -120,3 +120,57 @@ test("id umiejętności w tabelach klas i podklas są unikalne (duplikat po cich
     const dups = Object.entries(ids).filter(([, f]) => f.length > 1).map(([id, f]) => id + ": " + f.join(", "));
     assert.deepEqual(dups, []);
 });
+
+
+test("UI: kafelki lochów mają czytelny układ (duże czcionki, przycisk na całą szerokość, pasek postępu)", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        const ids = Object.keys(dungeons);
+        player.dungeonKeyProgress = { [ids[0]]: { firstKeyGranted: true, bossKillsSinceKey: 0 }, [ids[1]]: { firstKeyGranted: true, bossKillsSinceKey: 0 } };
+        const p = ensureDungeonProgress(ids[1]);
+        p.active = true;
+        p.roomIndex = 2;
+        showScreen("screen-dungeons");
+        renderDungeons();
+        const cards = [...document.querySelectorAll("#dungeons-list .dng-card")];
+        const card = cards[0];
+        const btn = card.querySelector(".dng-button");
+        return {
+            count: cards.length,
+            expected: ids.length,
+            fontSize: parseFloat(getComputedStyle(card.querySelector(".dng-desc")).fontSize),
+            statSize: parseFloat(getComputedStyle(card.querySelector(".dng-stat strong")).fontSize),
+            btnRatio: btn.getBoundingClientRect().width / card.getBoundingClientRect().width,
+            bar: !!cards[1].querySelector(".dng-bar"),
+            tiny: [...document.querySelectorAll("#dungeons-list *")].filter(e => e.children.length === 0 && e.textContent.trim() && parseFloat(getComputedStyle(e).fontSize) < 13).length
+        };
+    });
+    assert.equal(r.count, r.expected);
+    assert.ok(r.fontSize >= 14 && r.statSize >= 16, JSON.stringify(r));
+    assert.ok(r.btnRatio > 0.8, JSON.stringify(r));
+    assert.ok(r.bar, "wyprawa w toku powinna mieć pasek postępu");
+    assert.equal(r.tiny, 0);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
+test("smoke: każdy ekran gry otwiera się bez błędów (po usunięciu martwego kodu)", async () => {
+    const g = await openGame();
+    const ids = await g.evaluate(() => [...document.querySelectorAll("section.screen")].map(s => s.id));
+    assert.ok(ids.length >= 15, "powinno być co najmniej 15 ekranów, jest " + ids.length);
+    const failures = [];
+    for (const id of ids) {
+        const error = await g.evaluate(screenId => {
+            try {
+                showScreen(screenId);
+                return null;
+            } catch (e) {
+                return e.message;
+            }
+        }, id);
+        if (error) failures.push(id + ": " + error);
+    }
+    assert.deepEqual(failures, []);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});

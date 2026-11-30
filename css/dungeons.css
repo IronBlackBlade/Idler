@@ -1,0 +1,209 @@
+/*
+ * Ekran lochów: duże, czytelne kafelki (min. 13 px, wysoki kontrast).
+ * Niezależne od stylów dziennika bossów (.journal-boss-*).
+ */
+.locations-grid.dungeons-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+    gap: 18px;
+}
+
+.dng-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px 20px 18px;
+    box-sizing: border-box;
+    color: #e8dcb8;
+}
+
+.dng-card.locked {
+    opacity: 0.75;
+}
+
+.dng-header {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+}
+
+.dng-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border: 2px solid #6b5426;
+    border-radius: 12px;
+    background: #15120d;
+    font-size: 36px;
+}
+
+.dng-title {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.dng-title strong {
+    color: #f3dd8c;
+    font-size: 20px;
+    line-height: 1.2;
+}
+
+.dng-title span {
+    color: #c3b58a;
+    font-size: 14px;
+}
+
+.dng-status {
+    align-self: flex-start;
+    display: inline-block;
+    padding: 5px 12px;
+    border: 1px solid #5d5240;
+    border-radius: 999px;
+    background: #1b1812;
+    color: #c8bb94;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.dng-status.ready {
+    border-color: #6f9a45;
+    background: #1b2713;
+    color: #b9e286;
+}
+
+.dng-status.active {
+    border-color: #d1a437;
+    background: #2e230d;
+    color: #ffd76a;
+}
+
+.dng-status.missing {
+    border-color: #8a4b3a;
+    background: #2a1712;
+    color: #f0a590;
+}
+
+.dng-desc {
+    margin: 0;
+    color: #d3c79f;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.dng-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.dng-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 12px;
+    border: 1px solid #4a3f25;
+    border-radius: 8px;
+    background: #14110c;
+}
+
+.dng-stat span {
+    color: #b3a67f;
+    font-size: 13px;
+}
+
+.dng-stat strong {
+    color: #f0d98a;
+    font-size: 17px;
+}
+
+.dng-stat strong.dng-missing {
+    color: #f0a590;
+}
+
+.dng-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 12px;
+    border: 1px solid #5a4a26;
+    border-radius: 8px;
+    background: #1a1710;
+    font-size: 14px;
+}
+
+.dng-progress-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #d3c79f;
+}
+
+.dng-progress-row strong {
+    color: #ffd76a;
+}
+
+.dng-progress.done {
+    border-color: #5c7a3c;
+    background: #151c11;
+}
+
+.dng-progress.done .dng-progress-row strong {
+    color: #b9e286;
+}
+
+.dng-bar {
+    height: 10px;
+    border-radius: 999px;
+    background: #0d0b08;
+    border: 1px solid #3d3320;
+    overflow: hidden;
+}
+
+.dng-bar > i {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #b8861f, #ffd76a);
+}
+
+.dng-boss {
+    margin: 0;
+    color: #c3b58a;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.dng-boss strong {
+    color: #f3dd8c;
+}
+
+.dng-button {
+    margin-top: auto;
+    width: 100%;
+    min-height: 50px;
+    padding: 10px 14px;
+    font-size: 17px;
+}
+
+@media (max-width: 550px) {
+    .dng-card {
+        padding: 16px 14px;
+    }
+
+    .dng-header {
+        grid-template-columns: 52px minmax(0, 1fr);
+    }
+
+    .dng-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 28px;
+    }
+
+    .dng-title strong {
+        font-size: 18px;
+    }
+}
