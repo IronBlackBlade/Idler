@@ -418,6 +418,10 @@ function spawnEnemy() {
     recordBestiaryEncounter(enemy, player.location);
   }
 
+  if (typeof resetSignatureEnemyState === "function") {
+    resetSignatureEnemyState();
+  }
+
   player.isBossFight = false;
   enemy.isDungeonEncounter = false;
   enemy.dungeonId = null;

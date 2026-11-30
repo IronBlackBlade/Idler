@@ -2798,3 +2798,15 @@
     width: 100%;
     max-width: none;
 }
+.skill-signature-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 6px 0;
+    font-size: 12px;
+    color: #cfe8ff;
+}
+
+.skill-signature-detail strong {
+    color: #ffd978;
+}

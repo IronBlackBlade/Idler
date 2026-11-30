@@ -665,7 +665,11 @@ function autoAttack() {
     return;
   }
 
-  const attackResult = calculatePlayerDamage();
+  let attackResult = calculatePlayerDamage();
+
+  if (typeof applySignatureAttackModifiers === "function") {
+    attackResult = applySignatureAttackModifiers(attackResult);
+  }
 
   const bleedDamage =
     typeof collectWarriorBleedDamage === "function"
@@ -698,11 +702,17 @@ function autoAttack() {
         )
       : { damage: 0, healing: 0 };
 
+  const signatureDotBonus =
+    typeof getSignatureDotBonus === "function"
+      ? getSignatureDotBonus(bleedDamage + igniteDamage + poisonDamage)
+      : 0;
+
   enemy.hp -=
     attackResult.damage +
     bleedDamage +
     igniteDamage +
     poisonDamage +
+    signatureDotBonus +
     dragonBurnDamage +
     riftEchoDamage +
     prismRefraction.damage;
@@ -733,6 +743,26 @@ function autoAttack() {
     );
   } else {
     addCombatLog("⚔️ Zadałeś " + attackResult.damage + " obrażeń.");
+  }
+
+  if (attackResult.signatureBonusPercent >= 1) {
+    addCombatLog(
+      "✨ Sygnatura podklasy zwiększyła obrażenia o " +
+        attackResult.signatureBonusPercent +
+        "%.",
+    );
+  }
+
+  if (signatureDotBonus > 0) {
+    addCombatLog("☠️ Jad potęgi dodał " + signatureDotBonus + " obrażeń z efektów.");
+  }
+
+  if (attackResult.isCritical && typeof applySignatureCritLifesteal === "function") {
+    const lifesteal = applySignatureCritLifesteal(attackResult.damage);
+
+    if (lifesteal > 0) {
+      addCombatLog("🩸 Krwiopijca leczy " + lifesteal + " HP.");
+    }
   }
 
   if (attackResult.warriorPowerStrike) {
@@ -845,6 +875,18 @@ function autoAttack() {
     clearEnemyCombatEffects();
 
     addCombatLog("☠️ Pokonałeś: " + enemy.name + ".");
+
+    if (typeof onSignatureEnemyDefeated === "function") {
+      const signatureKill = onSignatureEnemyDefeated();
+
+      if (signatureKill.heal > 0) {
+        addCombatLog("🩸 Krwiożerczość leczy " + signatureKill.heal + " HP.");
+      }
+
+      if (signatureKill.mana > 0) {
+        addCombatLog("🔮 Wyssanie duszy przywraca " + signatureKill.mana + " many.");
+      }
+    }
 
     const setRewardBonuses =
       typeof getSetKillRewardBonuses === "function"
@@ -1042,6 +1084,18 @@ function enemyAttackPlayer() {
     applyGuardianCombatRegeneration();
   }
 
+  if (typeof applySignatureCombatRegen === "function") {
+    const signatureRegen = applySignatureCombatRegen();
+
+    if (signatureRegen.heal > 0) {
+      addCombatLog("🌿 Dzika regeneracja leczy " + signatureRegen.heal + " HP.");
+    }
+
+    if (signatureRegen.mana > 0) {
+      addCombatLog("🔷 Przepływ many przywraca " + signatureRegen.mana + " many.");
+    }
+  }
+
   if (
     typeof shouldSlowedEnemySkipAttack === "function" &&
     shouldSlowedEnemySkipAttack()
@@ -1065,6 +1119,14 @@ function enemyAttackPlayer() {
 
   if (didDodge) {
     addCombatLog("💨 Uniknąłeś ataku potwora.");
+
+    if (typeof onSignatureDodge === "function") {
+      const dodgeHeal = onSignatureDodge();
+
+      if (dodgeHeal > 0) {
+        addCombatLog("🤸 Śliskie palce leczą " + dodgeHeal + " HP.");
+      }
+    }
 
     const counterCharges =
       typeof registerHunterDodge === "function" ? registerHunterDodge() : 0;
@@ -1216,7 +1278,30 @@ function enemyAttackPlayer() {
   
   // Minimalne obrażenia nie mogą niwelować wartości pełnego pancerza.
   reducedDamage = Math.max(1, reducedDamage);
+
+  if (typeof applySignatureIncomingDamage === "function") {
+    const signatureIncoming = applySignatureIncomingDamage(reducedDamage);
+
+    reducedDamage = signatureIncoming.damage;
+
+    if (signatureIncoming.blocked) {
+      addCombatLog("🛡️ Zasłona tarczą zablokowała połowę obrażeń.");
+    }
+  }
+
   player.hp -= reducedDamage;
+
+  if (typeof onSignaturePlayerHit === "function") {
+    const signatureHit = onSignaturePlayerHit(reducedDamage);
+
+    if (signatureHit.heal > 0) {
+      addCombatLog("✨ Święte uzdrowienie leczy " + signatureHit.heal + " HP.");
+    }
+
+    if (signatureHit.thorns > 0) {
+      addCombatLog("🌵 Kolczasta kora odbija " + signatureHit.thorns + " obrażeń.");
+    }
+  }
 
   const royalRetributionDamage =
     typeof getRoyalRetributionDamage === "function"
@@ -1419,6 +1504,10 @@ function handleBossEscapeAfterPlayerDefeat() {
 function startRespawnCooldown() {
   if (isRespawning) return;
 
+  if (typeof resetSignatureCombatState === "function") {
+    resetSignatureCombatState();
+  }
+
   isRespawning = true;
 
   const respawnDurationSeconds =
@@ -1594,6 +1683,11 @@ function trySpawnBoss() {
 
 function startFight() {
   console.log("START");
+
+  if (typeof resetSignatureCombatState === "function") {
+    resetSignatureCombatState();
+  }
+
   const cooldownSeconds = getCombatCooldownSecondsLeft();
 
   if (cooldownSeconds > 0) {

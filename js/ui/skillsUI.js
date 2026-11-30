@@ -3693,6 +3693,8 @@ function renderSkills() {
 
             ${getSpellDetailsHtml(skill)}
 
+            ${getSignatureDetailHtml(skill, currentLevel)}
+
             <div class="skill-requirements">
                 <span>
                     Poziom bohatera:
@@ -4277,6 +4279,15 @@ function toggleSkillsCompactView() {
  * po drzewku, do którego należy umiejętność.
  */
 function getSkillNodeIcon(skill) {
+    const dataIcon =
+        typeof getSkillIconFromData === "function"
+            ? getSkillIconFromData(skill)
+            : skill.icon;
+
+    if (dataIcon) {
+        return dataIcon;
+    }
+
     const name = String(skill.name || "").toLowerCase();
 
     const rules = [
@@ -4358,4 +4369,30 @@ function updateSkillsCostInflationInfo() {
         Math.round(SKILL_GOLD_COST_INCREASE_PER_SPENT_POINT * 100) + "%)";
     info.title =
         "Każdy wydany punkt umiejętności podnosi koszt złota kolejnych ulepszeń. Reset umiejętności zeruje podwyżkę.";
+}
+
+
+/*
+ * Linia z policzoną wartością umiejętności sygnaturowej:
+ * "Teraz: +3% ..." oraz "Następny poziom: +4,5% ...".
+ */
+function getSignatureDetailHtml(skill, currentLevel) {
+    if (!skill.signatureKey || typeof formatSignatureDetail !== "function") {
+        return "";
+    }
+
+    const perLevel = Object.values(skill.effect || {})[0] || 0;
+    const now = currentLevel > 0
+        ? formatSignatureDetail(skill.signatureKey, perLevel, currentLevel)
+        : "";
+    const next = currentLevel < skill.maxLevel
+        ? formatSignatureDetail(skill.signatureKey, perLevel, currentLevel + 1)
+        : "";
+
+    return `
+        <p class="skill-signature-detail">
+            ${now ? `<span><strong>Teraz:</strong> ${now}</span>` : ""}
+            ${next ? `<span><strong>${currentLevel > 0 ? "Następny poziom" : "Poziom 1"}:</strong> ${next}</span>` : ""}
+        </p>
+    `;
 }

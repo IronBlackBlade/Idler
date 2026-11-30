@@ -100,3 +100,23 @@ test("każdy plik js/ jest w build/assets.json (nic nie leży nieładowane)", ()
 test("audyt kodu: brak niezdefiniowanych wywołań, duplikatów i nieładowanych plików", () => {
     execFileSync("node", [path.join(__dirname, "..", "tools", "auditCode.js")], { encoding: "utf8" });
 });
+
+test("id umiejętności w tabelach klas i podklas są unikalne (duplikat po cichu nadpisuje umiejętność)", () => {
+    const fs = require("node:fs");
+    const ids = {};
+    const walk = (dir) => {
+        for (const name of fs.readdirSync(dir)) {
+            const full = path.join(dir, name);
+            if (fs.statSync(full).isDirectory()) walk(full);
+            else if (full.endsWith(".js")) {
+                const text = fs.readFileSync(full, "utf8");
+                for (const m of text.matchAll(/^\s*\["([a-z0-9_]+)", "[^"]+", "(?:offense|support|offensive_arts|defensive_arts)"/gm)) {
+                    (ids[m[1]] = ids[m[1]] || []).push(path.relative(path.join(__dirname, ".."), full));
+                }
+            }
+        }
+    };
+    walk(path.join(__dirname, "..", "js"));
+    const dups = Object.entries(ids).filter(([, f]) => f.length > 1).map(([id, f]) => id + ": " + f.join(", "));
+    assert.deepEqual(dups, []);
+});

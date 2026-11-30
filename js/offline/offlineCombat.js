@@ -826,7 +826,7 @@ function getOfflineCombatSurvivalData(
             )
         );
 
-    const damageBeforeHealing =
+    const damageBeforeSignatures =
         damageAfterGuardianSkills *
         (
             1 -
@@ -842,6 +842,27 @@ function getOfflineCombatSurvivalData(
                 ? getOfflineTideWardMultiplier()
                 : 1
         );
+
+    /*
+     * Sygnaturowe mechaniki podklas i klas w uśrednionej postaci
+     * (js/core/signatureCore.js): słabsze obrażenia wroga, leczenie
+     * i kolce. Bez tych umiejętności model jest neutralny.
+     */
+    const signatureModel =
+        typeof getOfflineSignatureModel ===
+            "function"
+            ? getOfflineSignatureModel(
+                damageBeforeSignatures
+            )
+            : {
+                incomingMultiplier: 1,
+                healingPerSecond: 0,
+                thornsPerSecond: 0
+            };
+
+    const damageBeforeHealing =
+        damageBeforeSignatures *
+        signatureModel.incomingMultiplier;
 
     const defensiveSpellHealingPerSecond =
         Math.max(
@@ -911,7 +932,8 @@ function getOfflineCombatSurvivalData(
         defensiveSpellHealingPerSecond +
         guardianHealingPerSecond +
         guardianClassHealingPerSecond +
-        equipmentSetHealingPerSecond;
+        equipmentSetHealingPerSecond +
+        signatureModel.healingPerSecond;
 
 
     const averageDamagePerSecond =
@@ -1117,6 +1139,12 @@ function getOfflineCombatSurvivalData(
 
         commanderDefenseEffectiveHp:
             commanderDefenseEffectiveHp,
+
+        signatureThornsDamage:
+            signatureModel.thornsPerSecond *
+            healingPotionSimulation
+                .activeDuration /
+            1000,
 
         royalRetributionDamage:
             typeof getOfflineRoyalRetributionDamage ===
@@ -3021,6 +3049,14 @@ function calculateOfflineCombatDamage(
             100
         );
 
+    const signatureOutgoingMultiplier =
+        typeof getOfflineSignatureModel ===
+            "function"
+            ? getOfflineSignatureModel(
+                0
+            ).outgoingMultiplier
+            : 1;
+
     function calculateAttackGroupDamage(
         attackCount,
         attackDamage
@@ -3045,7 +3081,8 @@ function calculateOfflineCombatDamage(
                 1,
                 Math.floor(
                     attackDamage *
-                    combatCapstoneDamageMultiplier
+                    combatCapstoneDamageMultiplier *
+                    signatureOutgoingMultiplier
                 )
             );
 
@@ -3169,6 +3206,12 @@ function calculateOfflineCombatDamage(
                 Number(
                     survivalData
                         .royalRetributionDamage
+                ) || 0
+            ) +
+            (
+                Number(
+                    survivalData
+                        .signatureThornsDamage
                 ) || 0
             )
         );

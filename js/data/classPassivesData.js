@@ -28,6 +28,21 @@
         defensiveSpell: ["defensiveSpellPowerPercentPerLevel", "Zwiększa siłę umiejętności ochronnych i leczących o"]
     };
 
+    /*
+     * Efekty sygnaturowe podklas (mechaniki z js/core/signatureCore.js):
+     * każdy klucz mechaniki dostaje własny klucz efektu "sig<Nazwa>PerLevel".
+     */
+    const SIGNATURE_EFFECT_KEYS = {};
+
+    [...Object.values(SUBCLASS_SIGNATURE_ROWS), ...Object.values(CLASS_SIGNATURE_ROWS)].forEach(rows => {
+        rows.forEach(row => {
+            const effectKey = "sig" + row[5].charAt(0).toUpperCase() + row[5].slice(1) + "PerLevel";
+
+            SIGNATURE_EFFECT_KEYS[row[5]] = effectKey;
+            EFFECTS["sig_" + row[5]] = [effectKey, ""];
+        });
+    });
+
     const CLASS_TREES = {
         warrior: {
             tree: "warrior_arts",
@@ -161,6 +176,11 @@
             effect: { [effect[0]]: def.value }
         };
 
+        if (def.signatureKey) {
+            skills[def.id].signatureKey = def.signatureKey;
+            skills[def.id].icon = (SIGNATURE_DISPLAY[def.signatureKey] || {}).icon;
+        }
+
         if (def.subclass) {
             skills[def.id].requiredSubclass = def.subclass;
             skills[def.id].layoutColumn = def.column;
@@ -271,6 +291,24 @@
     Object.keys(SUBCLASS_TREES).forEach(treeId => {
         const config = SUBCLASS_TREES[treeId];
 
+        (SUBCLASS_SIGNATURE_ROWS[treeId] || []).forEach(row => {
+            addSkill(config.classId, treeId, {
+                id: row[0],
+                name: row[1],
+                branch: treeId.split("_")[1],
+                subclass: treeId,
+                column: row[2],
+                level: row[3],
+                max: row[4],
+                effect: "sig_" + row[5],
+                signatureKey: row[5],
+                value: row[6],
+                text: row[7],
+                cost: 2,
+                golds: subclassGoldCosts(row[3])
+            });
+        });
+
         config.rows.forEach(row => {
             addSkill(config.classId, treeId, {
                 id: row[0],
@@ -291,6 +329,24 @@
         const config = CLASS_TREES[classId];
 
         (config.extra || []).forEach(def => addSkill(classId, config.tree, def));
+
+        (CLASS_SIGNATURE_ROWS[classId] || []).forEach(row => {
+            addSkill(classId, config.tree, {
+                id: row[0],
+                name: row[1],
+                branch: row[2],
+                level: row[3],
+                max: row[4],
+                effect: "sig_" + row[5],
+                signatureKey: row[5],
+                value: row[6],
+                text: row[7],
+                cost: 2,
+                golds: [1200, 3500, 9000]
+            });
+
+            skills[row[0]].classSignature = true;
+        });
 
         config.rows.forEach(row => {
             addSkill(classId, config.tree, {
@@ -362,9 +418,21 @@
                 const adept = adepts[branch];
 
                 linkChain(
-                    treeSkills.filter(skill => skill.branch === branch),
+                    treeSkills.filter(skill => skill.branch === branch && !skill.classSignature),
                     adept ? { skillId: adept.id, requiredSkillLevel: 1 } : null
                 );
+
+                /*
+                 * Wyróżniająca pasywka klasy nie należy do łańcucha (nie blokuje
+                 * dalszych umiejętności) - wymaga tylko adepta gałęzi.
+                 */
+                treeSkills
+                    .filter(skill => skill.branch === branch && skill.classSignature)
+                    .forEach(skill => {
+                        if (adept) {
+                            addPrerequisite(skill, { skillId: adept.id, requiredSkillLevel: 1 });
+                        }
+                    });
             });
         } else if (tree.requiredSubclass) {
             const isOffense = skill =>

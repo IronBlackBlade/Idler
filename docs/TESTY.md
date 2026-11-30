@@ -88,3 +88,13 @@ Panel „🎯 Następny cel” w HUD-zie (`js/ui/nextGoalUI.js`) pokazuje jeden 
 Kolejność ważności: klasa → podklasa → wejście do lochu (jest klucz) → przejście do nowszej
 lokacji (stara jest karana) → nierozdane punkty → klucz do lochu → kolejna lokacja → zestaw.
 Nowy typ celu: dopisz funkcję w `goalCore.js` i dodaj ją do `GOAL_PICKERS` we właściwym miejscu.
+
+## Sygnaturowe mechaniki podklas
+
+Każda z 10 podklas ma 2 pasywki z unikalną mechaniką (`js/data/subclassSignatureData.js`,
+koszt 2 pkt/poziom, 3 poziomy): np. Berserker – więcej obrażeń przy niskim HP, Pogromca – bonus
+na bossów i dobijanie, Łucznik – ładunki skupienia, Bastion – blok, Druid – regeneracja i kolce.
+Matematyka: `js/core/signatureCore.js` (testy w Node), podpięcie w walce: `js/subclassSignatures.js`
+i hooki w `js/battle.js`. Nowa mechanika = nowy klucz w `signatureCore.js` + wiersz w danych + hook.
+Dodatkowo każda KLASA (bez podklasy) ma jedną wyróżniającą pasywkę od poz. 16 (`CLASS_SIGNATURE_ROWS`): Rozpęd (Wojownik), Czysty strzał (Łowca), Przepływ many (Mag), Zaparcie (Strażnik), Śliskie palce (Łotrzyk) – poza łańcuchem odblokowań, wymaga tylko adepta gałęzi.
+Mechaniki działają w walce na żywo. Symulacja offline uwzględnia je w uśrednionej postaci (`calculateOfflineSignatureModel` w `signatureCore.js`, stałe w `OFFLINE_ASSUMPTIONS`): mnożnik zadawanych obrażeń, mnożnik obrażeń otrzymywanych, leczenie na sekundę i kolce. Pomija Krwiopijcę, Wyssanie duszy i Przepływ many (offline nie modeluje zasobów). Założenia są celowo ostrożne.
