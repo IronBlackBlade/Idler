@@ -17,10 +17,21 @@ const manifest = JSON.parse(fs.readFileSync(path.join(root, "build", "assets.jso
 
 function hashOf(file) {
     const full = path.join(root, file);
+
     if (!fs.existsSync(full)) {
         throw new Error("Brak pliku z build/assets.json: " + file);
     }
-    return crypto.createHash("sha1").update(fs.readFileSync(full)).digest("hex").slice(0, 8);
+
+    // Jeden hash na Windows (CRLF) i Linuxie (LF).
+    const content = fs
+        .readFileSync(full, "utf8")
+        .replace(/\r\n/g, "\n");
+
+    return crypto
+        .createHash("sha1")
+        .update(content, "utf8")
+        .digest("hex")
+        .slice(0, 8);
 }
 
 function block(kind, tag) {
