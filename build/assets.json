@@ -18,7 +18,8 @@
     "css/tutorial.css",
     "css/mobileCompact.css",
     "css/nextGoal.css",
-    "css/dungeons.css"
+    "css/dungeons.css",
+    "css/readableTiles.css"
   ],
   "js": [
     "js/online/testConfig.js",
@@ -175,6 +176,8 @@
     "js/tutorial.js",
     "js/ui/attributeCompact.js",
     "js/saveTransfer.js",
+    "js/core/backupReminderCore.js",
+    "js/backupReminder.js",
     "js/vendor/supabase-js-2.45.4.js",
     "js/online/onlineConfig.js",
     "js/online/onlineEnvironmentApply.js",
@@ -206,6 +209,7 @@
     "js/saveState.js",
     "js/save.js",
     "js/pageLifecycle.js",
-    "js/script.js"
+    "js/script.js",
+    "js/pwa.js"
   ]
 }

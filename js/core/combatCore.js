@@ -159,6 +159,32 @@
         return { damage: Math.floor(input.baseDamage * (1 + input.bluntDamageBonus / 100)), isCritical: false };
     }
 
+    /*
+     * Atrybut zwiększający obrażenia broni w zwarciu danego rodzaju. Domyślnie to siła
+     * (0,8 obrażeń za punkt). Sztylet skaluje się też ze zręczności (tożsamość Łotrzyka),
+     * a broń obuchowa z wytrzymałości (tożsamość Strażnika, 80% siły skalowania).
+     * Liczy się wyższa z wartości, więc dotychczasowe buildy z siłą niczego nie tracą.
+     */
+    const MELEE_STAT_SCALING = {
+        dagger: { stat: "dexterity", factor: 1 },
+        blunt: { stat: "endurance", factor: 0.8 }
+    };
+
+    function calculateMeleeStatDamage(weaponClass, stats) {
+        const safeStats = stats || {};
+        const strengthDamage = getSafeAttributeValue(safeStats.strength) * 0.8;
+        const scaling = MELEE_STAT_SCALING[weaponClass];
+
+        if (!scaling) {
+            return strengthDamage;
+        }
+
+        const alternativeDamage =
+            getSafeAttributeValue(safeStats[scaling.stat]) * 0.8 * scaling.factor;
+
+        return Math.max(strengthDamage, alternativeDamage);
+    }
+
     const api = {
         getSafeAttributeValue,
         getSoftCappedAttributeBonus,
@@ -175,7 +201,9 @@
         calculateAttackIntervalMs,
         calculateIncomingDamage,
         applyPercentDamageReduction,
-        resolvePlayerHit
+        resolvePlayerHit,
+        MELEE_STAT_SCALING,
+        calculateMeleeStatDamage
     };
 
     if (typeof module !== "undefined" && module.exports) {

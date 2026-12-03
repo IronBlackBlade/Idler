@@ -33,10 +33,6 @@ function buildOfflineOverviewSection(before, durationMilliseconds) {
     const hours = durationMilliseconds / 3600000;
     const stats = [
         {
-            label: "Czas offline",
-            value: formatOfflineSummaryDuration(durationMilliseconds)
-        },
-        {
             label: "Złoto (bilans)",
             value: goldDelta,
             prefix: goldDelta > 0 ? "+" : ""
@@ -48,7 +44,9 @@ function buildOfflineOverviewSection(before, durationMilliseconds) {
         }
     ];
 
-    if (hours >= 1 / 60) {
+    // Wartości „na godzinę” mają sens tylko, gdy nieobecność różni się od godziny
+    // (przy ok. godzinie powtarzałyby sumy). Czas nieobecności jest w nagłówku okna.
+    if (hours >= 1 / 60 && (hours < 0.9 || hours > 1.1)) {
         stats.push(
             {
                 label: "Złoto na godzinę",

@@ -468,6 +468,13 @@ function showScreen(screenId) {
     }
 
     if (
+        screenId === "screen-settings" &&
+        typeof refreshBackupReminderUi === "function"
+    ) {
+        refreshBackupReminderUi();
+    }
+
+    if (
         screenId === "screen-hero" &&
         typeof refreshCurrentHeroTab ===
         "function"

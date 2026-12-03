@@ -101,7 +101,7 @@ Mechaniki działają w walce na żywo. Symulacja offline uwzględnia je w uśred
 
 ## Symulator balansu
 
-`node tools/balanceSim.js` buduje tę samą „standardową” postać dla każdej klasy i podklasy (ekwipunek z krzywych `js/data/equipmentBalance.js`, atrybuty 70% w główną statystykę i 30% w wytrzymałość, umiejętności kupowane zachłannie, bez mikstur) i mierzy godzinę walki modelem offline w docelowej lokacji poziomu.
+`node tools/balanceSim.js` buduje tę samą „standardową” postać dla każdej klasy i podklasy (ekwipunek z krzywych `js/data/equipmentBalance.js`, atrybuty 70% w główną statystykę i 30% w wytrzymałość (Strażnik w całości w wytrzymałość), umiejętności kupowane zachłannie, czary Maga z drzewka Magii, bez mikstur) i mierzy godzinę walki modelem offline w docelowej lokacji poziomu.
 
 | Polecenie | Efekt |
 |---|---|
@@ -112,4 +112,40 @@ Mechaniki działają w walce na żywo. Symulacja offline uwzględnia je w uśred
 
 Wskaźnik w raporcie to exp/h budowy ÷ mediana wszystkich budów na tym poziomie. Raport służy do **porównań** (która budowa odstaje), nie do przewidywania prawdziwego czasu gry. Wynik jest deterministyczny. Aktualny raport: `docs/BALANS.md` (odśwież po zmianie liczb balansu).
 
-Test `tests/balance.test.js` pilnuje: rozrzut podklas w jednej klasie ≤ 1,35×, wpływ sygnatur na dps w przedziale 0,9–1,3 oraz determinizmu. Różnic **między klasami** test nie wymusza (to decyzja projektowa, opisana w raporcie).
+Test `tests/balance.test.js` pilnuje: wskaźnik każdej klasy w przedziale 0,75–1,35 mediany (obecnie 0,89–1,16), rozrzut podklas w jednej klasie ≤ 1,35×, wpływ sygnatur na dps w przedziale 0,9–1,3 oraz determinizmu. Każda budowa jest mierzona od czystego stanu gracza i z tym samym ziarnem losowości, więc wynik nie zależy od kolejności.
+
+### Skalowanie broni w zwarciu
+
+Obrażenia broni w zwarciu rosną z siły (0,8 za punkt). Sztylet dodatkowo ze zręczności (Łotrzyk), a broń obuchowa z wytrzymałości (80% siły skalowania, Strażnik); liczy się wyższa wartość (`calculateMeleeStatDamage` w `js/core/combatCore.js`). Mnożniki rodzaju broni (sztylet 0,75, obuchowa 1,2) działają zgodnie z opisem przedmiotu.
+
+## Czytelność kafelków
+
+Style ekranów gry mają osobne pliki nadpisujące drobne czcionki: `css/dungeons.css` (lochy) i `css/readableTiles.css` (polowanie, zielarstwo, górnictwo, tworzenie, zadania, walka, bohater, karczma, dziennik, alchemia, wędkarstwo, sklep, ogród). Selektory są zawężone do ekranu (`#screen-...`), więc nie potrzeba `!important`. Test w `tests/data.test.js` otwiera każdy ekran i sprawdza, że żaden widoczny tekst nie jest mniejszy niż 12 px. Nowy drobny tekst dopisujesz do odpowiedniej sekcji `readableTiles.css` (lista klas pojawi się w komunikacie testu).
+
+## Eksport i import zapisu
+
+`tests/saveTransfer.test.js` (11 testów) sprawdza `js/saveTransfer.js` na prawdziwej grze: parser (format Idlera i surowy zapis przyjęte; zły JSON, obcy plik, uszkodzony zapis i brak postaci odrzucone z właściwym komunikatem), tekst eksportu (format, data, zgodność z `idler_save`, `null` bez zapisu), prawdziwe pobranie pliku `idler-zapis-RRRR-MM-DD-GGMM.json`, import przez pole pliku, import surowego zapisu, odmowę w oknie potwierdzenia, uszkodzony plik (błąd w statusie, zapis nietknięty), przywracanie kopii (także gdy jej nie ma) i przejście postaci z jednej gry do drugiej.
+
+Import i przywracanie kończą się `window.location.reload()`. Po prawdziwym przeładowaniu headless Chromium w ok. 5% przebiegów nie pokazuje nowej stronie zapisów starej (stwierdzone: stara strona zapisała poprawnie, nowa widziała pusty localStorage), więc testy nie czytają stanu po reload(). Kontrakt sprawdzają na zapisach zarejestrowanych tuż przed przeładowaniem (`recordSaveWrites` zapisuje je w `window.name`, które przeżywa reload), a wczytanie zapisu przez grę osobno, przez `openGame({ storage })`. Nie dodawaj testów, które po reload() polegają na localStorage.
+
+## Raport po powrocie offline
+
+Okno „Nieobecność: …” (`js/ui/offlineSummaryUI.js`) pokazuje się po powrocie po co najmniej minucie i ląduje w historii (20 ostatnich, Bohater → Podsumowanie). Sekcja „Polowanie” pokazuje też efekty sygnatur podklas, gdy zadziałały: „Sygnatury: zadawane obrażenia” (+%), „Sygnatury: otrzymywane obrażenia” (−%), „Leczenie z sygnatur” i „Obrażenia z kolców”. Wartości to uśredniony model offline (patrz „Sygnatury offline” wyżej), nie zliczenie trafień.
+
+`tests/offlineReport.test.js` (11 testów): wiersze sygnatur dla Wojownika, Strażnika i Łotrzyka (i ich brak bez sygnatur), treść i zamykanie okna (przycisk, Escape), puste sekcje, format czasu, limit 20 wpisów historii oraz otwarcie okna przy starcie gry po godzinie nieobecności. Układ jest kompaktowy (3 kolumny statystyk, na telefonie 2; style w `css/theme.css`, blok „Kompaktowy układ raportu”). Raport nie pokazuje wierszy z zerem (`isOfflineSummaryStatEmpty` w `offlineSummaryUI.js`; historia trzyma pełne dane), nie powtarza czasu (jest w nagłówku) ani EXP i poziomu w sekcji polowania, a „na godzinę” pokazuje tylko, gdy nieobecność różni się od godziny. Opcja `openGame({ keepOverlays: true })` nie usuwa okien z `overlay` w id (domyślnie helper je usuwa).
+
+## PWA i praca bez sieci
+
+`tests/pwa.test.js` (6 testów) uruchamia grę przez lokalny serwer http (service worker nie działa na `file://`) i sprawdza: manifest oraz rozmiary ikon PNG, rejestrację i zawartość cache (pliki z `index.html`, arkusze z `@import` i czcionki z `url(...)`), start po `context.setOffline(true)` od razu po instalacji, bez drugiego wejścia (wszystkie arkusze z `@import` załadowane, brak nieudanych żądań), wymianę pliku po zmianie skrótu (stary adres znika, nowy się pojawia, reszta zostaje), wyłącznik `?nosw=1` oraz brak rejestracji i błędów na `file://`. Opis działania: `docs/PWA.md`.
+
+## Przypomnienie o kopii zapisu
+
+Gra przypomina o eksporcie, gdy od 7 dni nie było kopii, postać ma co najmniej 5. poziom, a zapis nie jest aktualny w chmurze. Za kopię liczy się eksport do pliku lub schowka oraz zsynchronizowany zapis w chmurze. Baner jest nieblokujący (prawy dolny róg): „Eksportuj teraz”, „Później” (3 dni spokoju) i „Nie przypominaj” (wyłącza funkcję; przełącznik wraca w Ustawieniach → Zarządzanie zapisem, gdzie jest też status ostatniej kopii). Nie pokazuje się przy otwartym oknie dialogowym ani raporcie offline, a nie częściej niż raz na 20 godzin. Odliczanie 7 dni startuje przy pierwszym uruchomieniu funkcji, więc po aktualizacji nikt nie dostaje baneru od razu.
+
+Klucze w `localStorage` (poza `idler_save`, więc nie przenoszą się eksportem): `idler_backup_last_export`, `idler_backup_tracking_since`, `idler_backup_snooze_until`, `idler_backup_last_shown`, `idler_backup_reminder_off`. Reguły (progi, odstępy) są w `BACKUP_REMINDER_RULES` w `js/core/backupReminderCore.js`.
+
+Testy: `tests/backupReminderCore.test.js` (10, czysta logika: progi, chmura, odroczenie, cofnięty zegar, śmieciowe dane, teksty) i `tests/backupReminder.test.js` (10, w grze: pierwsze uruchomienie, baner i przyciski, eksport pobiera plik i zapisuje datę, schowek, „Później”, „Nie przypominaj” i przełącznik, chmura, okna dialogowe, status w Ustawieniach).
+
+## Pomiar czasu startu
+
+`npm run perf` (`tools/measureLoad.js`) mierzy start gry przy ograniczonej sieci i procesorze; wyniki i wnioski w `docs/WYDAJNOSC.md`.

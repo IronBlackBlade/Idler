@@ -14,11 +14,14 @@ const { openGame, closeBrowser } = require(path.join(__dirname, "..", "tests", "
 
 const SUBCLASS_LEVEL = 50;
 const DEFAULT_LEVELS = [20, 35, 50, 65, 80, 100];
+// Statystyka zwiększająca obrażenia klasy i jaka część punktów atrybutów w nią idzie
+// (reszta w wytrzymałość). Strażnik: cała pula w wytrzymałość (broń obuchowa skaluje się z niej).
 const MAIN_STAT = { warrior: "strength", hunter: "dexterity", mage: "intelligence", guardian: "endurance", rogue: "dexterity" };
+const MAIN_SHARE = { warrior: 0.7, hunter: 0.7, mage: 0.7, guardian: 1, rogue: 0.7 };
 const WEAPON_BY_CLASS = {
     warrior: { weaponType: "melee", weaponClass: "slashing" },
     hunter: { weaponType: "ranged", weaponClass: "bow" },
-    mage: { weaponType: "ranged", weaponClass: "staff" },
+    mage: { weaponType: "magic", weaponClass: "staff" },
     guardian: { weaponType: "melee", weaponClass: "blunt" },
     rogue: { weaponType: "melee", weaponClass: "dagger" }
 };
@@ -36,7 +39,16 @@ function parseArgs(argv) {
 
 /* Działa w przeglądarce (page.evaluate): buduje postać i mierzy godzinę walki offline. */
 function measureInPage(config) {
-    const { classId, subclassId, level, signatures, mainStat, weapon } = config;
+    const { classId, subclassId, level, signatures, mainStat, mainShare, weapon } = config;
+
+    // Czysty stan gracza z początku strony: bez tego postęp poprzednich budów
+    // (mistrzostwo lokacji, statystyki, efekty) przecieka do kolejnych pomiarów.
+    if (!window.__simPristine) window.__simPristine = JSON.parse(JSON.stringify(player));
+    Object.keys(player).forEach(key => { delete player[key]; });
+    Object.assign(player, JSON.parse(JSON.stringify(window.__simPristine)));
+
+    // To samo ziarno losowości dla każdej budowy: wynik nie zależy od kolejności pomiarów.
+    if (window.__seedRandom) window.__seedRandom(1);
 
     const resetPlayer = () => {
         player.level = level;
@@ -65,7 +77,7 @@ function measureInPage(config) {
         attributePoints += getAttributePointsForLevel(l);
         skillPoints += getSkillPointsForLevel(l);
     }
-    const main = Math.round(attributePoints * 0.7);
+    const main = Math.round(attributePoints * mainShare);
     player.stats[mainStat] += main;
     player.stats.endurance += attributePoints - main;
 
@@ -107,11 +119,12 @@ function measureInPage(config) {
     }
     player.skillPoints = skillPoints;
 
-    // Czary (tylko Mag): do slotów trafia najwyższy odblokowany czar ofensywny i obronny.
+    // Czary (tylko Mag): model offline liczy czary z drzewka Magii, więc do slotów trafiają
+    // najwyższe odblokowane z nich (ofensywny i obronny).
     player.selectedSpells = { offensive: null, defensive: null };
     Object.keys(player.selectedSpells).forEach(slot => {
         const best = Object.values(skills)
-            .filter(sk => sk.type === "active" && sk.spellType === slot && getSkillLevel(sk.id) > 0 && sk.requiredClass === classId)
+            .filter(sk => sk.type === "active" && sk.tree === "magic" && sk.spellType === slot && getSkillLevel(sk.id) > 0 && sk.requiredClass === classId)
             .sort((a, b) => b.requiredLevel - a.requiredLevel)[0];
         if (best) player.selectedSpells[slot] = best.id;
     });
@@ -183,7 +196,7 @@ async function liveRun(level, seconds) {
     for (const sub of catalog) {
         const config = {
             classId: sub.classId, subclassId: sub.id, level, signatures: true,
-            mainStat: MAIN_STAT[sub.classId], weapon: WEAPON_BY_CLASS[sub.classId], mode: "live"
+            mainStat: MAIN_STAT[sub.classId], mainShare: MAIN_SHARE[sub.classId], weapon: WEAPON_BY_CLASS[sub.classId], mode: "live"
         };
         const info = await g.evaluate(measureInPage, config);
         for (let t = 0; t < seconds; t += 30) {
@@ -248,6 +261,7 @@ async function main(argsIn) {
                     level,
                     signatures,
                     mainStat: MAIN_STAT[build.classId],
+                    mainShare: MAIN_SHARE[build.classId],
                     weapon: WEAPON_BY_CLASS[build.classId]
                 });
                 rows.push({ level, build: build.label, classId: build.classId, signatures, ...result });
@@ -334,7 +348,7 @@ function renderMarkdown({ args, rows }, analysis) {
     const lines = [];
     lines.push("# Raport balansu (symulator)");
     lines.push("");
-    lines.push("Wygenerowano: `node tools/balanceSim.js`. Model walki offline, godzina walki w docelowej lokacji, standardowy ekwipunek (krzywe z `equipmentBalance.js`), atrybuty 70% w główną statystykę i 30% w wytrzymałość, umiejętności kupowane zachłannie (z sygnaturami: sygnatury najpierw), bez mikstur i jedzenia.");
+    lines.push("Wygenerowano: `node tools/balanceSim.js`. Model walki offline, godzina walki w docelowej lokacji, standardowy ekwipunek (krzywe z `equipmentBalance.js`), atrybuty 70% w główną statystykę i 30% w wytrzymałość (Strażnik w całości w wytrzymałość), umiejętności kupowane zachłannie (z sygnaturami: sygnatury najpierw), bez mikstur i jedzenia.");
     lines.push("");
     lines.push("Wskaźnik = exp/h budowy ÷ mediana exp/h wszystkich budów na tym poziomie (1,00 = średnio). Wartości służą do **porównań**, nie do przewidywania prawdziwego czasu gry. Model offline jest uśredniony, więc wnioski o balansie walki na żywo wymagają potwierdzenia grą.");
     lines.push("");
@@ -416,9 +430,12 @@ async function liveReport(level, seconds, offlineRows) {
     });
     const rho = spearman(liveExp, model);
     lines.push("");
-    lines.push("Korelacja rang (Spearman): **" + rho.toFixed(2) + "** (1 = identyczny ranking, 0 = brak związku).");
+    const spread = values => values.length ? Math.max(...values) / Math.min(...values) : 0;
+    lines.push("Rozrzut najlepsza ÷ najgorsza podklasa: na żywo **" + spread(liveExp).toFixed(2) + "**, model offline **" + spread(model).toFixed(2) + "**.");
+    lines.push("");
+    lines.push("Korelacja rang (Spearman): **" + rho.toFixed(2) + "** (1 = identyczny ranking, 0 = brak związku). Gdy klasy są wyrównane, wartości leżą blisko siebie i ranga zależy głównie od szumu krótkiej próby, więc porównuj przede wszystkim rozrzut.");
     if (live.errors.length) lines.push("\nBłędy strony: " + live.errors.join("; "));
-    return { text: lines.join("\n"), rho, rows: live.rows };
+    return { text: lines.join("\n"), rho, spreadLive: Math.max(...liveExp) / Math.min(...liveExp), spreadModel: Math.max(...model) / Math.min(...model), rows: live.rows };
 }
 
 if (require.main === module) {
@@ -443,4 +460,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { main, liveRun, spearman, analyse, median, renderMarkdown, MAIN_STAT, WEAPON_BY_CLASS, SUBCLASS_LEVEL };
+module.exports = { MAIN_SHARE, measureInPage, main, liveRun, spearman, analyse, median, renderMarkdown, MAIN_STAT, WEAPON_BY_CLASS, SUBCLASS_LEVEL };

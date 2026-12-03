@@ -1,0 +1,218 @@
+/*
+ * Czytelność kafelków na ekranach gry: żaden tekst poniżej 12 px, większe kafelki
+ * z mniejszą liczbą kolumn. Selektory są zawężone do ekranu (#screen-...), dzięki czemu
+ * wygrywają ze starszymi stylami bez !important. Ładowany jako ostatni.
+ * Lochy mają własny plik: css/dungeons.css.
+ */
+
+/* ---------- Wspólny widżet narzędzia profesji i nagłówki postępu ---------- */
+.profession-tool-context-title small,
+.profession-tool-context-title span {
+    font-size: 12px;
+}
+
+.profession-tool-context-empty-body p,
+.profession-tool-context-empty-body small {
+    font-size: 13px;
+}
+
+[class*="-progress-header"] > span:not([class]) {
+    font-size: 12px;
+}
+
+/* ---------- Polowanie: lokacje ---------- */
+#screen-hunting .locations-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+    gap: 18px;
+}
+
+#screen-hunting .location-status,
+#screen-hunting .location-first-reward-header,
+#screen-hunting .location-first-reward-header span,
+#screen-hunting .location-first-reward-header strong {
+    font-size: 13px;
+}
+
+#screen-hunting .location-info-box span,
+#screen-hunting .location-mastery-footer,
+#screen-hunting .location-mastery-kills,
+#screen-hunting .location-boss-kill-badge,
+#screen-hunting .location-boss-loot strong,
+#screen-hunting .location-boss-loot-item,
+#screen-hunting .location-boss-loot-item span,
+#screen-hunting .location-boss-loot-item strong,
+#screen-hunting .location-first-reward-list,
+#screen-hunting .location-first-reward-list span,
+#screen-hunting .location-mastery-milestone,
+#screen-hunting .location-mastery-milestone small,
+#screen-hunting .location-mastery-milestone strong {
+    font-size: 12px;
+}
+
+#screen-hunting .location-info-box strong {
+    font-size: 15px;
+}
+
+/* ---------- Zielarstwo i górnictwo: obszary ---------- */
+#screen-herbalism-locations .herbalism-areas-list,
+#screen-herbalism-area .herbalism-areas-list {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 14px;
+}
+
+#screen-mining-locations .mining-areas-list,
+#screen-mining-area .mining-areas-list {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 14px;
+}
+
+#screen-herbalism-locations .herbalism-area-card p,
+#screen-herbalism-locations .herbalism-area-description,
+#screen-herbalism-locations .herbalism-select-button,
+#screen-herbalism-locations .herbalism-toggle-button,
+#screen-mining-locations .mining-area-card p,
+#screen-mining-locations .mining-area-description,
+#screen-mining-locations .mining-select-button,
+#screen-mining-locations .mining-toggle-button {
+    font-size: 13px;
+}
+
+#screen-herbalism-locations .herbalism-area-info span,
+#screen-herbalism-locations .herbalism-area-status,
+#screen-herbalism-locations .herbalism-level-badge,
+#screen-herbalism-locations .herbalism-drop-group,
+#screen-herbalism-locations .herbalism-drop-group span,
+#screen-herbalism-locations .herbalism-drop-group strong,
+#screen-herbalism-locations .herbalism-cycle-label,
+#screen-herbalism-locations .herbalism-cycle-label strong,
+#screen-herbalism-locations .herbalism-exp-label,
+#screen-herbalism-locations .herbalism-exp-label strong,
+#screen-herbalism-locations .herbalism-current-level,
+#screen-mining-locations .mining-area-info span,
+#screen-mining-locations .mining-area-status,
+#screen-mining-locations .mining-level-badge,
+#screen-mining-locations .mining-drop-group,
+#screen-mining-locations .mining-drop-group span,
+#screen-mining-locations .mining-drop-group strong,
+#screen-mining-locations .mining-cycle-label,
+#screen-mining-locations .mining-cycle-label strong,
+#screen-mining-locations .mining-exp-label,
+#screen-mining-locations .mining-exp-label strong,
+#screen-mining-locations .mining-current-level {
+    font-size: 12px;
+}
+
+/* ---------- Tworzenie przedmiotów ---------- */
+#screen-crafting .crafting-meta-badge,
+#screen-crafting .crafting-batch-summary,
+#screen-crafting .crafting-batch-summary span,
+#screen-crafting .crafting-batch-summary strong,
+#screen-crafting .crafting-batch-limit,
+#screen-crafting .crafting-batch-limit strong,
+#screen-crafting .crafting-level-lock-message {
+    font-size: 12px;
+}
+
+/* ---------- Zadania ---------- */
+#screen-quests .quest-category-tab-button span,
+#screen-quests .quest-category-tab-button small,
+#screen-quests .quest-progress-text,
+#screen-quests .quest-progress-text strong,
+#screen-quests .quest-reward,
+#screen-quests .quest-completion-summary-result {
+    font-size: 12px;
+}
+
+/* ---------- Walka ---------- */
+#screen-combat .combat-log-header,
+#screen-combat .combat-food-active-effect,
+#screen-combat .combat-food-active-effect small,
+#screen-combat .combat-food-active-effect span,
+#screen-combat .boss-chance-header span,
+#screen-combat .boss-chance-header strong,
+#screen-combat .boss-chance-message,
+#screen-combat .combat-spell-status,
+#screen-combat .combat-spell-type,
+#screen-combat .enemy-stat-box span,
+#screen-combat .combat-fight-button,
+#screen-combat .combat-food-use-button,
+#screen-combat .combat-location-button {
+    font-size: 12px;
+}
+
+/* ---------- Bohater ---------- */
+#screen-hero .hero-summary-content span,
+#screen-hero .hero-summary-group-header span,
+#screen-hero .hero-active-bonuses-header span {
+    font-size: 12px;
+}
+
+/* ---------- Karczma (zlecenia) ---------- */
+#screen-cooking .tavern-order-card p,
+#screen-cooking .tavern-order-rewards,
+#screen-cooking .tavern-order-rewards span,
+#screen-cooking .tavern-order-rewards strong,
+#screen-cooking .tavern-order-requirement,
+#screen-cooking .tavern-order-requirement strong,
+#screen-cooking .tavern-reputation-row,
+#screen-cooking .tavern-reputation-row small,
+#screen-cooking .tavern-reputation-row span {
+    font-size: 12px;
+}
+
+/* ---------- Dziennik: bestiariusz ---------- */
+#screen-journal .journal-bestiary-card p,
+#screen-journal .bestiary-location-bonus {
+    font-size: 12px;
+}
+
+/* ---------- Alchemia, wędkarstwo, sklep, ogród ---------- */
+#screen-alchemy .alchemy-queue-header,
+#screen-alchemy .alchemy-crafting-label,
+#screen-alchemy .alchemy-crafting-label strong,
+#screen-alchemy .alchemy-exp-label,
+#screen-alchemy .alchemy-exp-label strong,
+#screen-alchemy .alchemy-time-row,
+#screen-alchemy .alchemy-time-row strong,
+#screen-alchemy .alchemy-current-level,
+#screen-alchemy .alchemy-empty-queue,
+#screen-shop .shop-side-button,
+#screen-garden .garden-header {
+    font-size: 12px;
+}
+
+/* ---------- Pozostałe drobne teksty (zagnieżdżone znaczniki) ---------- */
+.profession-tool-context-empty-body strong {
+    font-size: 13px;
+}
+
+[class*="-activity-header"] span,
+[class*="-progress-header"] div span {
+    font-size: 12px;
+}
+
+#screen-quests .quest-reward span,
+#screen-quests .quest-completion-summary-header span,
+#screen-mining-locations .mining-area-info span strong,
+#screen-herbalism-locations .herbalism-area-info span strong,
+#screen-hunting .location-mastery-header div span,
+#screen-hunting .location-boss-header div span,
+#screen-cooking .tavern-summary div span,
+#screen-cooking header div span,
+#screen-fishing-locations .fishing-section-heading small,
+#screen-fishing-locations .fishing-inline-areas-header small,
+#screen-alchemy .alchemy-queue-header span,
+#screen-alchemy .alchemy-queue-header small,
+#screen-journal .journal-bestiary-summary span,
+#screen-combat .combat-log-header button {
+    font-size: 12px;
+}
+
+#screen-mining-locations .mining-activity-header div span,
+#screen-herbalism-locations .herbalism-activity-header div span,
+#screen-fishing-locations .fishing-activity-header div span,
+#screen-alchemy .alchemy-progress-header div span,
+#screen-shop .shop-side-button small,
+#screen-garden .garden-header span {
+    font-size: 12px;
+}

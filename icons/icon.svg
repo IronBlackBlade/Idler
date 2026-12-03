@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a2a1d"/>
+      <stop offset="1" stop-color="#1c120b"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6dc93"/>
+      <stop offset="1" stop-color="#b98a35"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#6a4a30" stroke-width="10"/>
+  <!-- klepsydra: ramy -->
+  <rect x="150" y="92" width="212" height="26" rx="8" fill="url(#gold)"/>
+  <rect x="150" y="394" width="212" height="26" rx="8" fill="url(#gold)"/>
+  <!-- szkło -->
+  <path d="M168 118 H344 C344 190 292 226 274 256 C292 286 344 322 344 394 H168 C168 322 220 286 238 256 C220 226 168 190 168 118 Z"
+        fill="#2b1d12" stroke="url(#gold)" stroke-width="12" stroke-linejoin="round"/>
+  <!-- piasek: góra i dół -->
+  <path d="M196 150 H316 C308 190 276 212 256 236 C236 212 204 190 196 150 Z" fill="#e8c76a"/>
+  <path d="M256 262 L256 330" stroke="#e8c76a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M210 394 C216 350 238 336 256 322 C274 336 296 350 302 394 Z" fill="#e8c76a"/>
+</svg>

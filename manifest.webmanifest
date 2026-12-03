@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Idler",
+  "short_name": "Idler",
+  "description": "Przeglądarkowa gra idle RPG: walka, zawody, lochy i rozwój postaci.",
+  "lang": "pl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#241810",
+  "theme_color": "#241810",
+  "categories": ["games"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

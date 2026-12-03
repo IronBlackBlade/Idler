@@ -5,11 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#241810">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icons/icon-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Idler">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <title>Idler</title>
     <!-- ASSETS:CSS:BEGIN -->
     <link rel="stylesheet" href="css/style.css?v=b9c5069a">
     <link rel="stylesheet" href="css/tablet.css?v=de3c04b8">
-    <link rel="stylesheet" href="css/theme.css?v=806afcf1">
+    <link rel="stylesheet" href="css/theme.css?v=232478e7">
     <link rel="stylesheet" href="css/quickPotions.css?v=09bb0682">
     <link rel="stylesheet" href="css/mobileMenu.css?v=1995e8a8">
     <link rel="stylesheet" href="css/dailyQuests.css?v=f4d72a7f">
@@ -25,6 +32,7 @@
     <link rel="stylesheet" href="css/mobileCompact.css?v=1532d8d2">
     <link rel="stylesheet" href="css/nextGoal.css?v=578bb2fd">
     <link rel="stylesheet" href="css/dungeons.css?v=3241b873">
+    <link rel="stylesheet" href="css/readableTiles.css?v=2ad65a13">
     <!-- ASSETS:CSS:END -->
 </head>
 
@@ -1644,6 +1652,11 @@
                         <input id="save-import-input" type="file" accept=".json,application/json" hidden onchange="importSaveFromFile(this)">
                     </div>
                     <p class="save-transfer-hint">Eksportuj zapis przed czyszczeniem danych przeglądarki albo przeniesieniem gry na inne urządzenie.</p>
+                    <p id="backup-status" class="save-transfer-hint" role="status"></p>
+                    <label class="backup-reminder-toggle">
+                        <input type="checkbox" id="backup-reminder-toggle" checked onchange="setBackupReminderEnabled(this.checked)">
+                        Przypominaj o kopii zapisu (po 7 dniach bez kopii)
+                    </label>
                     <div id="save-transfer-status" class="save-transfer-status" role="status"></div>
 
                     <hr class="save-transfer-separator">
@@ -1744,7 +1757,7 @@
     <!-- ASSETS:JS:BEGIN -->
     <script src="js/online/testConfig.js?v=02c866a5"></script>
     <script src="js/online/onlineEnvironment.js?v=e029f035"></script>
-    <script src="js/version.js?v=6a6c8847"></script>
+    <script src="js/version.js?v=d7b240f1"></script>
     <script src="js/data/locations/forest.js?v=333041cd"></script>
     <script src="js/data/locations/cave.js?v=2ef00e10"></script>
     <script src="js/data/locations/ruins.js?v=e04087d3"></script>
@@ -1804,9 +1817,9 @@
     <script src="js/core/progressionCore.js?v=398b87a3"></script>
     <script src="js/player.js?v=6abd0e4c"></script>
     <script src="js/characterClasses.js?v=ac90a972"></script>
-    <script src="js/core/combatCore.js?v=e47ff16f"></script>
+    <script src="js/core/combatCore.js?v=bcdef9b5"></script>
     <script src="js/core/signatureCore.js?v=6fa553de"></script>
-    <script src="js/combatStats.js?v=1e6a4877"></script>
+    <script src="js/combatStats.js?v=c1d8c706"></script>
     <script src="js/locationMastery.js?v=7cfa306a"></script>
     <script src="js/attributes.js?v=d59094c4"></script>
     <script src="js/skills.js?v=b8b18d1b"></script>
@@ -1849,9 +1862,9 @@
     <script src="js/offline/offlineFishing.js?v=b8121e33"></script>
     <script src="js/offline/offlineAlchemy.js?v=48643be4"></script>
     <script src="js/offline/offlineCrafting.js?v=e0750396"></script>
-    <script src="js/offline/offlineCombat.js?v=067b16a8"></script>
+    <script src="js/offline/offlineCombat.js?v=2e42d66c"></script>
     <script src="js/offline/offlineDungeons.js?v=7c5f92e4"></script>
-    <script src="js/offline/offlineManager.js?v=e5fac17f"></script>
+    <script src="js/offline/offlineManager.js?v=c9778754"></script>
     <script src="js/numberFormat.js?v=1878594b"></script>
     <script src="js/ui/hudUI.js?v=41fe16f4"></script>
     <script src="js/ui/activityHudUI.js?v=d44e057a"></script>
@@ -1888,14 +1901,16 @@
     <script src="js/ui/gardenUI.js?v=39f9e237"></script>
     <script src="js/ui/gameDialog.js?v=ff5d2401"></script>
     <script src="js/ui/mobileMenu.js?v=757132a7"></script>
-    <script src="js/ui/offlineSummaryUI.js?v=54ff38eb"></script>
+    <script src="js/ui/offlineSummaryUI.js?v=86331e0b"></script>
     <script src="js/ui/journalBestiaryUI.js?v=902c94b1"></script>
     <script src="js/ui/journalAchievementsUI.js?v=3c60ccb4"></script>
     <script src="js/titles.js?v=47830aa5"></script>
     <script src="js/avatars.js?v=2f953ad9"></script>
     <script src="js/tutorial.js?v=f0689760"></script>
     <script src="js/ui/attributeCompact.js?v=11afa989"></script>
-    <script src="js/saveTransfer.js?v=abcbd8ea"></script>
+    <script src="js/saveTransfer.js?v=f0ae2f91"></script>
+    <script src="js/core/backupReminderCore.js?v=3816b5e6"></script>
+    <script src="js/backupReminder.js?v=ae450917"></script>
     <script src="js/vendor/supabase-js-2.45.4.js?v=34035ac7"></script>
     <script src="js/online/onlineConfig.js?v=965c72c3"></script>
     <script src="js/online/onlineEnvironmentApply.js?v=bc4b72fb"></script>
@@ -1921,13 +1936,14 @@
     <script src="js/ui/questsUI.js?v=92025bee"></script>
     <script src="js/ui/forgeUI.js?v=42ff2445"></script>
     <script src="js/ui/dungeonsUI.js?v=a6cf6c1a"></script>
-    <script src="js/ui/ui.js?v=af874a70"></script>
+    <script src="js/ui/ui.js?v=727c7072"></script>
     <script src="js/core/saveCore.js?v=7a848456"></script>
     <script src="js/core/goalCore.js?v=e4e601d8"></script>
     <script src="js/saveState.js?v=f9982b19"></script>
     <script src="js/save.js?v=633c0326"></script>
     <script src="js/pageLifecycle.js?v=9f1ccfe5"></script>
     <script src="js/script.js?v=3ec46273"></script>
+    <script src="js/pwa.js?v=c4ed2a94"></script>
     <!-- ASSETS:JS:END -->
 
     <div id="notification-container" class="notification-container"></div>

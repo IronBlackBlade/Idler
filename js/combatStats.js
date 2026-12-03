@@ -248,7 +248,7 @@ const weaponCombatSettings = {
 
     dagger: {
         attackIntervalMs: 650,
-        damageMultiplier: 0.7,
+        damageMultiplier: 0.75,
         label: "Sztylet"
     },
 
@@ -520,6 +520,16 @@ function getWeaponCombatLabels(
         );
     }
 
+    const meleeScaling = MELEE_STAT_SCALING[weapon.weaponClass];
+
+    if (meleeScaling) {
+        labels.push(
+            "Obrażenia rosną też ze: " +
+            (meleeScaling.stat === "dexterity" ? "zręczności" : "wytrzymałości") +
+            (meleeScaling.factor < 1 ? " (" + Math.round(meleeScaling.factor * 100) + "%)" : "")
+        );
+    }
+
     const bonusDefinition = weaponClassBonuses[weapon.weaponClass];
 
     if (bonusDefinition) {
@@ -596,8 +606,16 @@ function getAttack() {
 
         const baseDamage =
             getUpgradedItemStat(weapon, weapon.damage) +
-            derived.meleeDamage +
+            calculateMeleeStatDamage(
+                weapon.weaponClass,
+                getTotalStats()
+            ) +
             slashingFlatDamageBonus;
+
+        const combatSettings =
+            getWeaponCombatSettings(
+                weapon
+            );
 
         damage = Math.floor(
             baseDamage *
@@ -608,7 +626,8 @@ function getAttack() {
             (
                 1 +
                 bluntDamageBonus / 100
-            )
+            ) *
+            combatSettings.damageMultiplier
         );
 
     } else if (

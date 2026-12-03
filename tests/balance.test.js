@@ -43,6 +43,11 @@ test("balans: podklasy tej samej klasy nie odstają, a sygnatury nie dominują (
         assert.ok(c.ratio <= 1.35, `${c.classId} poz. ${c.level}: rozrzut podklas ${c.ratio}`);
     });
 
+    // Klasy mają zbliżone tempo postępu (obecnie 0,89–1,16 mediany); poniżej 0,75 lub powyżej 1,35 to regres.
+    analysis.classIndex.forEach(c => {
+        assert.ok(c.index >= 0.75 && c.index <= 1.35, `${c.classId} poz. ${c.level}: wskaźnik klasy ${c.index}`);
+    });
+
     // Sygnatury to dodatek, nie podstawa budowy (obecnie dps 0,96–1,21).
     analysis.signatureImpact.forEach(r => {
         assert.ok(r.dpsRatio >= 0.9 && r.dpsRatio <= 1.3, `${r.build} poz. ${r.level}: wpływ na dps ${r.dpsRatio}`);

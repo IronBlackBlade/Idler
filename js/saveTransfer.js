@@ -60,6 +60,9 @@ function exportSaveToFile() {
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     setSaveTransferStatus("Zapisano plik: " + fileName);
+    if (typeof markBackupDone === "function") {
+        markBackupDone();
+    }
 }
 
 async function copySaveToClipboard() {
@@ -71,6 +74,9 @@ async function copySaveToClipboard() {
     try {
         await navigator.clipboard.writeText(text);
         setSaveTransferStatus("Zapis skopiowany do schowka.");
+        if (typeof markBackupDone === "function") {
+            markBackupDone();
+        }
     } catch (error) {
         setSaveTransferStatus("Nie udało się skopiować. Użyj eksportu do pliku.", true);
     }

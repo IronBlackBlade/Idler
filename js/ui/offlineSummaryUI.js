@@ -111,6 +111,22 @@ function createOfflineSummaryElement(
     return element;
 }
 
+/*
+ * Wiersze z zerem (0, 0%, 0.0%) nic nie mówią, więc raport ich nie pokazuje.
+ * Dotyczy tylko wyświetlania; dane w historii pozostają kompletne.
+ */
+function isOfflineSummaryStatEmpty(stat) {
+    const value = stat?.value;
+
+    if (typeof value === "number") {
+        return value === 0;
+    }
+
+    return /^[+-]?0(\.0+)?%?$/.test(
+        String(value ?? "").trim()
+    );
+}
+
 function renderOfflineSummarySection(
     section
 ) {
@@ -140,7 +156,9 @@ function renderOfflineSummarySection(
 
     const stats =
         Array.isArray(section?.stats)
-            ? section.stats
+            ? section.stats.filter(
+                stat => !isOfflineSummaryStatEmpty(stat)
+            )
             : [];
 
     if (stats.length > 0) {

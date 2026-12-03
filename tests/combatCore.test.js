@@ -170,3 +170,26 @@ test("resolvePlayerHit: granica szansy, limit 75% i wyłączone krytyki", () => 
     assert.equal(hit({ critChance: 500, critRoll: 75.5 }).isCritical, false);
     assert.equal(hit({ critRoll: 0, criticalHitsDisabled: true }).isCritical, false);
 });
+
+test("calculateMeleeStatDamage: sztylet ze zręczności, obuchowa z wytrzymałości, reszta z siły", () => {
+    const core = require("../js/core/combatCore.js");
+    const strong = { strength: 100, dexterity: 5, intelligence: 5, endurance: 5, luck: 5 };
+    const agile = { strength: 5, dexterity: 100, intelligence: 5, endurance: 5, luck: 5 };
+    const tough = { strength: 5, dexterity: 5, intelligence: 5, endurance: 100, luck: 5 };
+
+    // siła zawsze działa (build sprzed zmiany nic nie traci)
+    assert.equal(core.calculateMeleeStatDamage("slashing", strong), 80);
+    assert.equal(core.calculateMeleeStatDamage("dagger", strong), 80);
+    assert.equal(core.calculateMeleeStatDamage("blunt", strong), 80);
+
+    // slashing ignoruje inne atrybuty
+    assert.equal(core.calculateMeleeStatDamage("slashing", agile), 4);
+    assert.equal(core.calculateMeleeStatDamage("slashing", tough), 4);
+
+    // sztylet: zręczność w pełni, obuchowa: wytrzymałość w ułamku
+    assert.equal(core.calculateMeleeStatDamage("dagger", agile), 80);
+    assert.equal(core.calculateMeleeStatDamage("blunt", tough), 100 * 0.8 * core.MELEE_STAT_SCALING.blunt.factor);
+
+    // brak argumentów nie daje NaN
+    assert.equal(core.calculateMeleeStatDamage("dagger", undefined), 0);
+});

@@ -174,3 +174,30 @@ test("smoke: każdy ekran gry otwiera się bez błędów (po usunięciu martwego
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });
+
+test("UI: na żadnym ekranie gry nie ma widocznego tekstu mniejszego niż 12 px", async () => {
+    const g = await openGame({ seed: 3 });
+    await g.evaluate(() => {
+        player.level = 60;
+        player.gold = 100000;
+    });
+    const ids = await g.evaluate(() => [...document.querySelectorAll("section.screen")].map(s => s.id));
+    const tooSmall = [];
+    for (const id of ids) {
+        const found = await g.evaluate(screenId => {
+            showScreen(screenId);
+            const root = document.getElementById(screenId);
+            return [...root.querySelectorAll("*")]
+                .filter(e => {
+                    const box = e.getBoundingClientRect();
+                    const hasText = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+                    return box.width > 0 && box.height > 0 && hasText && parseFloat(getComputedStyle(e).fontSize) < 12;
+                })
+                .map(e => `${screenId}: ${e.tagName.toLowerCase()}.${e.classList[0] || ""} ${getComputedStyle(e).fontSize} "${e.textContent.trim().slice(0, 25)}"`);
+        }, id);
+        tooSmall.push(...found);
+    }
+    assert.deepEqual(tooSmall.slice(0, 10), []);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});

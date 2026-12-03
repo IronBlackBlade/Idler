@@ -1,6 +1,6 @@
 # Raport balansu (symulator)
 
-Wygenerowano: `node tools/balanceSim.js`. Model walki offline, godzina walki w docelowej lokacji, standardowy ekwipunek (krzywe z `equipmentBalance.js`), atrybuty 70% w główną statystykę i 30% w wytrzymałość, umiejętności kupowane zachłannie (z sygnaturami: sygnatury najpierw), bez mikstur i jedzenia.
+Wygenerowano: `node tools/balanceSim.js`. Model walki offline, godzina walki w docelowej lokacji, standardowy ekwipunek (krzywe z `equipmentBalance.js`), atrybuty 70% w główną statystykę i 30% w wytrzymałość (Strażnik w całości w wytrzymałość), umiejętności kupowane zachłannie (z sygnaturami: sygnatury najpierw), bez mikstur i jedzenia.
 
 Wskaźnik = exp/h budowy ÷ mediana exp/h wszystkich budów na tym poziomie (1,00 = średnio). Wartości służą do **porównań**, nie do przewidywania prawdziwego czasu gry. Model offline jest uśredniony, więc wnioski o balansie walki na żywo wymagają potwierdzenia grą.
 
@@ -8,237 +8,207 @@ Wskaźnik = exp/h budowy ÷ mediana exp/h wszystkich budów na tym poziomie (1,0
 
 | Klasa | poz. 20 | poz. 35 | poz. 50 | poz. 65 | poz. 80 | poz. 100 |
 |---|---:|---:|---:|---:|---:|---:|
-| warrior | 1.61 | 1.81 | 1.63 | 1.86 | 1.97 | 1.54 |
-| hunter | 1.90 | 1.95 | 1.89 | 1.90 | 2.11 | 1.64 |
-| mage | 0.66 | 0.67 | 0.64 | 0.64 | 0.57 | 0.39 |
-| guardian | 0.55 | 0.54 | 0.51 | 0.52 | 0.55 | 0.44 |
-| rogue | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+| warrior | 0.94 | 1.00 | 0.98 | 1.05 | 1.06 | 1.05 |
+| hunter | 1.13 | 1.12 | 1.14 | 1.11 | 1.12 | 1.16 |
+| mage | 1.00 | 0.96 | 1.02 | 1.01 | 0.99 | 1.02 |
+| guardian | 0.95 | 0.94 | 0.89 | 0.90 | 0.90 | 0.95 |
+| rogue | 1.04 | 1.01 | 1.01 | 0.98 | 0.96 | 0.98 |
 
 ## Rozrzut podklas w tej samej klasie (najlepsza ÷ najgorsza, exp/h)
 
 | Klasa | poz. 50 | poz. 65 | poz. 80 | poz. 100 |
 |---|---:|---:|---:|---:|
-| warrior | 1.08 | 1.10 | 1.16 | 1.15 |
-| hunter | 1.03 | 1.05 | 1.06 | 1.06 |
-| mage | 1.03 | 1.02 | 1.03 | 1.00 |
-| guardian | 1.01 | 1.00 | 1.02 | 1.03 |
-| rogue | 1.09 | 1.13 | 1.08 | 1.61 |
+| warrior | 1.03 | 1.10 | 1.12 | 1.14 |
+| hunter | 1.05 | 1.05 | 1.05 | 1.06 |
+| mage | 1.01 | 1.02 | 1.02 | 1.04 |
+| guardian | 1.00 | 1.00 | 1.00 | 1.02 |
+| rogue | 1.07 | 1.05 | 1.08 | 1.05 |
 
 ## Wpływ sygnatur (z sygnaturami ÷ bez nich)
 
 | Poziom | Podklasa | exp/h | dps | zgony z / bez |
 |---:|---|---:|---:|---:|
-| 50 | guardian_bastion | 0.92 | 0.96 | 0 / 0 |
-| 50 | guardian_light | 0.90 | 0.96 | 0 / 0 |
+| 50 | guardian_bastion | 0.95 | 0.95 | 0 / 0 |
+| 50 | guardian_light | 0.96 | 0.96 | 0 / 0 |
 | 50 | hunter_archer | 1.02 | 1.02 | 2 / 2 |
-| 50 | hunter_crossbowman | 1.04 | 1.01 | 2 / 2 |
-| 50 | mage_druid | 1.03 | 1.00 | 3 / 2 |
-| 50 | mage_warlock | 1.00 | 1.00 | 3 / 2 |
-| 50 | rogue_assassin | 0.94 | 0.99 | 0 / 2 |
-| 50 | rogue_poisoner | 1.00 | 0.97 | 0 / 2 |
-| 50 | warrior_berserker | 1.14 | 1.09 | 2 / 2 |
-| 50 | warrior_slayer | 1.11 | 1.12 | 2 / 2 |
+| 50 | hunter_crossbowman | 1.01 | 1.01 | 2 / 2 |
+| 50 | mage_druid | 0.97 | 0.97 | 0 / 0 |
+| 50 | mage_warlock | 0.97 | 0.97 | 0 / 0 |
+| 50 | rogue_assassin | 0.99 | 0.99 | 0 / 2 |
+| 50 | rogue_poisoner | 0.97 | 0.97 | 0 / 2 |
+| 50 | warrior_berserker | 1.09 | 1.09 | 2 / 2 |
+| 50 | warrior_slayer | 1.12 | 1.12 | 2 / 2 |
 | 65 | guardian_bastion | 0.96 | 0.96 | 0 / 0 |
-| 65 | guardian_light | 0.96 | 0.97 | 0 / 0 |
-| 65 | hunter_archer | 0.96 | 1.00 | 1 / 1 |
-| 65 | hunter_crossbowman | 0.95 | 1.02 | 1 / 1 |
-| 65 | mage_druid | 1.01 | 1.00 | 2 / 2 |
-| 65 | mage_warlock | 1.04 | 1.00 | 2 / 2 |
+| 65 | guardian_light | 0.97 | 0.97 | 0 / 0 |
+| 65 | hunter_archer | 1.00 | 1.00 | 1 / 1 |
+| 65 | hunter_crossbowman | 1.02 | 1.02 | 1 / 1 |
+| 65 | mage_druid | 0.97 | 0.97 | 0 / 0 |
+| 65 | mage_warlock | 0.97 | 0.97 | 0 / 0 |
 | 65 | rogue_assassin | 0.97 | 0.97 | 0 / 1 |
-| 65 | rogue_poisoner | 1.06 | 0.99 | 0 / 1 |
+| 65 | rogue_poisoner | 0.99 | 0.99 | 0 / 1 |
 | 65 | warrior_berserker | 1.18 | 1.18 | 2 / 2 |
-| 65 | warrior_slayer | 1.20 | 1.16 | 2 / 2 |
+| 65 | warrior_slayer | 1.16 | 1.16 | 2 / 2 |
 | 80 | guardian_bastion | 0.96 | 0.96 | 0 / 0 |
-| 80 | guardian_light | 0.99 | 0.96 | 0 / 0 |
-| 80 | hunter_archer | 1.06 | 1.02 | 1 / 1 |
+| 80 | guardian_light | 0.96 | 0.96 | 0 / 0 |
+| 80 | hunter_archer | 1.02 | 1.02 | 1 / 1 |
 | 80 | hunter_crossbowman | 1.03 | 1.03 | 1 / 1 |
-| 80 | mage_druid | 0.67 | 1.00 | 16 / 16 |
-| 80 | mage_warlock | 0.95 | 1.00 | 16 / 16 |
-| 80 | rogue_assassin | 0.95 | 0.98 | 0 / 1 |
+| 80 | mage_druid | 0.96 | 0.96 | 0 / 0 |
+| 80 | mage_warlock | 0.96 | 0.96 | 0 / 0 |
+| 80 | rogue_assassin | 0.98 | 0.98 | 0 / 1 |
 | 80 | rogue_poisoner | 0.97 | 0.97 | 0 / 1 |
-| 80 | warrior_berserker | 1.19 | 1.21 | 1 / 1 |
-| 80 | warrior_slayer | 1.11 | 1.16 | 1 / 1 |
-| 100 | guardian_bastion | 0.93 | 0.99 | 0 / 0 |
-| 100 | guardian_light | 1.05 | 1.05 | 0 / 0 |
+| 80 | warrior_berserker | 1.21 | 1.21 | 1 / 1 |
+| 80 | warrior_slayer | 1.16 | 1.16 | 1 / 1 |
+| 100 | guardian_bastion | 0.99 | 0.99 | 0 / 0 |
+| 100 | guardian_light | 1.06 | 1.05 | 0 / 0 |
 | 100 | hunter_archer | 0.99 | 0.99 | 8 / 2 |
 | 100 | hunter_crossbowman | 0.97 | 0.97 | 1 / 1 |
-| 100 | mage_druid | 0.94 | 1.00 | 44 / 44 |
-| 100 | mage_warlock | 0.97 | 1.00 | 45 / 45 |
-| 100 | rogue_assassin | 0.95 | 0.98 | 0 / 2 |
-| 100 | rogue_poisoner | 1.44 | 0.98 | 0 / 15 |
-| 100 | warrior_berserker | 1.25 | 1.24 | 22 / 21 |
-| 100 | warrior_slayer | 1.23 | 1.19 | 22 / 21 |
+| 100 | mage_druid | 1.03 | 1.03 | 0 / 0 |
+| 100 | mage_warlock | 0.94 | 0.94 | 0 / 0 |
+| 100 | rogue_assassin | 0.99 | 0.99 | 0 / 2 |
+| 100 | rogue_poisoner | 0.98 | 0.98 | 0 / 15 |
+| 100 | warrior_berserker | 1.24 | 1.24 | 22 / 21 |
+| 100 | warrior_slayer | 1.19 | 1.19 | 22 / 21 |
 
 ## Budowy odstające od mediany (wskaźnik > 1,50 lub < 0,60)
 
-- poz. 20: **hunter** 1.90
-- poz. 20: **warrior** 1.61
-- poz. 20: **guardian** 0.55
-- poz. 35: **hunter** 1.95
-- poz. 35: **warrior** 1.81
-- poz. 35: **guardian** 0.54
-- poz. 50: **hunter_archer** 1.91
-- poz. 50: **hunter_crossbowman** 1.86
-- poz. 50: **warrior_berserker** 1.69
-- poz. 50: **warrior_slayer** 1.56
-- poz. 50: **guardian_bastion** 0.51
-- poz. 50: **guardian_light** 0.50
-- poz. 65: **warrior_berserker** 1.95
-- poz. 65: **hunter_archer** 1.94
-- poz. 65: **hunter_crossbowman** 1.85
-- poz. 65: **warrior_slayer** 1.77
-- poz. 65: **guardian_bastion** 0.52
-- poz. 65: **guardian_light** 0.52
-- poz. 80: **hunter_archer** 2.17
-- poz. 80: **warrior_berserker** 2.12
-- poz. 80: **hunter_crossbowman** 2.05
-- poz. 80: **warrior_slayer** 1.82
-- poz. 80: **mage_druid** 0.58
-- poz. 80: **mage_warlock** 0.57
-- poz. 80: **guardian_light** 0.55
-- poz. 80: **guardian_bastion** 0.54
-- poz. 100: **hunter_archer** 1.68
-- poz. 100: **warrior_berserker** 1.65
-- poz. 100: **hunter_crossbowman** 1.59
-- poz. 100: **guardian_light** 0.44
-- poz. 100: **guardian_bastion** 0.43
-- poz. 100: **mage_warlock** 0.39
-- poz. 100: **mage_druid** 0.39
+Brak.
 
-## Poziom 20 (lokacja: ruins, mediana exp/h: 216394)
+## Poziom 20 (lokacja: ruins, mediana exp/h: 369329)
 
 | Budowa | Sygn. | exp/h | wskaźnik | dps | złoto/h | zgony | skuteczność | HP | poz. sygn. |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| hunter | tak | 412079 | 1.90 | 156.1 | 119249 | 6 | 0.983 | 474 | 1 |
-| warrior | tak | 348775 | 1.61 | 130.7 | 85386 | 6 | 0.983 | 515 | 1 |
-| rogue | tak | 216394 | 1.00 | 78.9 | 63067 | 1 | 0.997 | 474 | 1 |
-| mage | tak | 142186 | 0.66 | 55.5 | 41858 | 7 | 0.981 | 488 | 1 |
-| guardian | tak | 119410 | 0.55 | 43.6 | 31683 | 0 | 1 | 1002 | 1 |
+| hunter | tak | 416795 | 1.13 | 156.1 | 102420 | 6 | 0.983 | 474 | 1 |
+| rogue | tak | 383104 | 1.04 | 143.6 | 94317 | 1 | 0.997 | 474 | 1 |
+| mage | tak | 369329 | 1.00 | 138.4 | 90383 | 7 | 0.981 | 488 | 1 |
+| guardian | tak | 351204 | 0.95 | 131.6 | 86733 | 0 | 1 | 1002 | 1 |
+| warrior | tak | 348775 | 0.94 | 130.7 | 85386 | 6 | 0.983 | 515 | 1 |
 
-## Poziom 35 (lokacja: ice, mediana exp/h: 698865)
-
-| Budowa | Sygn. | exp/h | wskaźnik | dps | złoto/h | zgony | skuteczność | HP | poz. sygn. |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| hunter | tak | 1362895 | 1.95 | 295.4 | 426956 | 3 | 0.992 | 786 | 2 |
-| warrior | tak | 1265276 | 1.81 | 263.1 | 311422 | 4 | 0.989 | 869 | 2 |
-| rogue | tak | 698865 | 1.00 | 151.6 | 215115 | 0 | 1 | 786 | 2 |
-| mage | tak | 470083 | 0.67 | 102 | 139973 | 4 | 0.989 | 833 | 2 |
-| guardian | tak | 377004 | 0.54 | 82.1 | 112191 | 0 | 1 | 1710 | 2 |
-
-## Poziom 50 (lokacja: volcano, mediana exp/h: 2434460)
+## Poziom 35 (lokacja: ice, mediana exp/h: 1265276)
 
 | Budowa | Sygn. | exp/h | wskaźnik | dps | złoto/h | zgony | skuteczność | HP | poz. sygn. |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| hunter_archer | tak | 4638952 | 1.91 | 483 | 1343568 | 2 | 0.994 | 1098 | 2 |
-| hunter_archer | nie | 4562283 | 1.87 | 474.2 | 1388913 | 2 | 0.994 | 1098 | 0 |
-| hunter_crossbowman | tak | 4521342 | 1.86 | 458.2 | 1333249 | 2 | 0.994 | 1098 | 2 |
-| hunter_crossbowman | nie | 4364048 | 1.79 | 453.5 | 1220352 | 2 | 0.994 | 1098 | 0 |
-| warrior_berserker | tak | 4113833 | 1.69 | 409.6 | 944480 | 2 | 0.994 | 1209 | 2 |
-| warrior_slayer | tak | 3804447 | 1.56 | 395.9 | 1131161 | 2 | 0.994 | 1245 | 2 |
-| warrior_berserker | nie | 3611031 | 1.48 | 375.4 | 1106361 | 2 | 0.994 | 1209 | 0 |
-| warrior_slayer | nie | 3412518 | 1.40 | 354.8 | 1021956 | 2 | 0.994 | 1245 | 0 |
-| rogue_poisoner | nie | 2549838 | 1.05 | 265 | 770672 | 2 | 0.994 | 1098 | 0 |
-| rogue_poisoner | tak | 2537312 | 1.04 | 257.6 | 745232 | 0 | 1 | 1098 | 2 |
-| rogue_assassin | nie | 2490072 | 1.02 | 246.2 | 690943 | 2 | 0.994 | 1098 | 0 |
-| rogue_assassin | tak | 2331607 | 0.96 | 242.6 | 686055 | 0 | 1 | 1098 | 2 |
-| mage_druid | tak | 1580344 | 0.65 | 160 | 455194 | 3 | 0.992 | 1176 | 2 |
-| mage_warlock | tak | 1538962 | 0.63 | 160.2 | 453666 | 3 | 0.992 | 1163 | 2 |
-| mage_warlock | nie | 1540338 | 0.63 | 160.6 | 461054 | 2 | 0.994 | 1196 | 0 |
-| mage_druid | nie | 1541253 | 0.63 | 160.4 | 425944 | 2 | 0.994 | 1209 | 0 |
-| guardian_light | nie | 1359562 | 0.56 | 134.1 | 372500 | 0 | 1 | 2533 | 0 |
-| guardian_bastion | nie | 1342272 | 0.55 | 135 | 389515 | 0 | 1 | 2612 | 0 |
-| guardian_bastion | tak | 1239499 | 0.51 | 129.1 | 375275 | 0 | 1 | 2612 | 2 |
-| guardian_light | tak | 1228398 | 0.50 | 128.3 | 359092 | 0 | 1 | 2533 | 2 |
+| hunter | tak | 1420929 | 1.12 | 295.4 | 352325 | 3 | 0.992 | 786 | 2 |
+| rogue | tak | 1271977 | 1.01 | 264.6 | 312663 | 0 | 1 | 786 | 2 |
+| warrior | tak | 1265276 | 1.00 | 263.1 | 311422 | 4 | 0.989 | 869 | 2 |
+| mage | tak | 1220474 | 0.96 | 253.8 | 299710 | 4 | 0.989 | 833 | 2 |
+| guardian | tak | 1189180 | 0.94 | 247.3 | 292230 | 0 | 1 | 1710 | 2 |
 
-## Poziom 65 (lokacja: abyss, mediana exp/h: 7802704)
+## Poziom 50 (lokacja: volcano, mediana exp/h: 4160781)
 
 | Budowa | Sygn. | exp/h | wskaźnik | dps | złoto/h | zgony | skuteczność | HP | poz. sygn. |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| hunter_archer | nie | 15770768 | 2.02 | 638.1 | 4364570 | 1 | 0.997 | 1410 | 0 |
-| warrior_berserker | tak | 15212422 | 1.95 | 615.5 | 3453109 | 2 | 0.994 | 1549 | 4 |
-| hunter_archer | tak | 15173190 | 1.94 | 638.3 | 4681704 | 1 | 0.997 | 1410 | 3 |
-| hunter_crossbowman | nie | 15147043 | 1.94 | 598.2 | 4003613 | 1 | 0.997 | 1410 | 0 |
-| hunter_crossbowman | tak | 14448176 | 1.85 | 608.6 | 4196187 | 1 | 0.997 | 1410 | 4 |
-| warrior_slayer | tak | 13802529 | 1.77 | 562.5 | 3916143 | 2 | 0.994 | 1591 | 3 |
-| warrior_berserker | nie | 12853913 | 1.65 | 523.5 | 3625867 | 2 | 0.994 | 1549 | 0 |
-| warrior_slayer | nie | 11518541 | 1.48 | 484 | 3532313 | 2 | 0.994 | 1591 | 0 |
-| rogue_poisoner | tak | 8269285 | 1.06 | 326.8 | 2195446 | 0 | 1 | 1522 | 3 |
-| rogue_poisoner | nie | 7832411 | 1.00 | 331.1 | 2320119 | 1 | 0.997 | 1522 | 0 |
-| rogue_assassin | nie | 7594009 | 0.97 | 318.9 | 2311769 | 1 | 0.997 | 1410 | 0 |
-| rogue_assassin | tak | 7336123 | 0.94 | 309.7 | 2249794 | 0 | 1 | 1410 | 3 |
-| mage_druid | tak | 5015372 | 0.64 | 198.9 | 1290504 | 2 | 0.994 | 1549 | 2 |
-| mage_druid | nie | 4973485 | 0.64 | 198.9 | 1335771 | 2 | 0.994 | 1549 | 0 |
-| mage_warlock | tak | 4923786 | 0.63 | 199.1 | 1392254 | 2 | 0.994 | 1536 | 2 |
-| mage_warlock | nie | 4718103 | 0.60 | 199.1 | 1420229 | 2 | 0.994 | 1536 | 0 |
-| guardian_bastion | nie | 4217524 | 0.54 | 177.6 | 1215364 | 0 | 1 | 3591 | 0 |
-| guardian_light | nie | 4178818 | 0.54 | 176.2 | 1280590 | 0 | 1 | 3395 | 0 |
-| guardian_bastion | tak | 4043518 | 0.52 | 171.2 | 1169043 | 0 | 1 | 3370 | 3 |
-| guardian_light | tak | 4024413 | 0.52 | 170.2 | 1257557 | 0 | 1 | 3269 | 3 |
+| hunter_archer | tak | 4849151 | 1.17 | 483 | 1113626 | 2 | 0.994 | 1098 | 2 |
+| hunter_archer | nie | 4759524 | 1.14 | 474.1 | 1096155 | 2 | 0.994 | 1098 | 0 |
+| hunter_crossbowman | tak | 4598690 | 1.11 | 458.1 | 1056330 | 2 | 0.994 | 1098 | 2 |
+| hunter_crossbowman | nie | 4552254 | 1.09 | 453.5 | 1046795 | 2 | 0.994 | 1098 | 0 |
+| rogue_poisoner | nie | 4469466 | 1.07 | 445 | 1024760 | 2 | 0.994 | 1098 | 0 |
+| mage_warlock | nie | 4357899 | 1.05 | 434.2 | 1002004 | 0 | 1 | 1196 | 0 |
+| mage_druid | nie | 4323290 | 1.04 | 430.6 | 994387 | 0 | 1 | 1209 | 0 |
+| rogue_poisoner | tak | 4341818 | 1.04 | 432.4 | 997068 | 0 | 1 | 1098 | 2 |
+| mage_warlock | tak | 4235529 | 1.02 | 421.8 | 972775 | 0 | 1 | 1163 | 2 |
+| mage_druid | tak | 4207729 | 1.01 | 419 | 968232 | 0 | 1 | 1176 | 2 |
+| warrior_berserker | tak | 4113833 | 0.99 | 409.6 | 944480 | 2 | 0.994 | 1209 | 2 |
+| rogue_assassin | nie | 4134350 | 0.99 | 411.8 | 949998 | 2 | 0.994 | 1098 | 0 |
+| rogue_assassin | tak | 4074129 | 0.98 | 405.9 | 935845 | 0 | 1 | 1098 | 2 |
+| warrior_slayer | tak | 3976776 | 0.96 | 395.9 | 913689 | 2 | 0.994 | 1245 | 2 |
+| guardian_bastion | nie | 3886704 | 0.93 | 387.2 | 895359 | 0 | 1 | 2612 | 0 |
+| guardian_light | nie | 3879896 | 0.93 | 386.4 | 889687 | 0 | 1 | 2533 | 0 |
+| warrior_berserker | nie | 3769308 | 0.91 | 375.4 | 866619 | 2 | 0.994 | 1209 | 0 |
+| guardian_bastion | tak | 3710724 | 0.89 | 369.6 | 852961 | 0 | 1 | 2612 | 2 |
+| guardian_light | tak | 3710724 | 0.89 | 369.6 | 852961 | 0 | 1 | 2533 | 2 |
+| warrior_slayer | nie | 3561840 | 0.86 | 354.8 | 818145 | 2 | 0.994 | 1245 | 0 |
 
-## Poziom 80 (lokacja: sunkenKingdom, mediana exp/h: 13905634)
-
-| Budowa | Sygn. | exp/h | wskaźnik | dps | złoto/h | zgony | skuteczność | HP | poz. sygn. |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| hunter_archer | tak | 30122816 | 2.17 | 844 | 11645484 | 1 | 0.997 | 1722 | 3 |
-| warrior_berserker | tak | 29482059 | 2.12 | 821.4 | 9084934 | 1 | 0.997 | 1890 | 4 |
-| hunter_archer | nie | 28442883 | 2.05 | 825.8 | 11005136 | 1 | 0.997 | 1722 | 0 |
-| hunter_crossbowman | tak | 28479430 | 2.05 | 802.5 | 11043903 | 1 | 0.997 | 1722 | 4 |
-| hunter_crossbowman | nie | 27630718 | 1.99 | 778.4 | 10736400 | 1 | 0.997 | 1722 | 0 |
-| warrior_slayer | tak | 25375621 | 1.82 | 735.4 | 9562400 | 1 | 0.997 | 1972 | 3 |
-| warrior_berserker | nie | 24708524 | 1.78 | 680.5 | 9253947 | 1 | 0.997 | 1959 | 0 |
-| warrior_slayer | nie | 22764349 | 1.64 | 632.4 | 8561911 | 1 | 0.997 | 1972 | 0 |
-| rogue_poisoner | nie | 14913144 | 1.07 | 432.2 | 5717301 | 1 | 0.997 | 1928 | 0 |
-| rogue_poisoner | tak | 14471816 | 1.04 | 419.7 | 5695821 | 0 | 1 | 1928 | 3 |
-| rogue_assassin | nie | 14101672 | 1.01 | 396.7 | 5443220 | 1 | 0.997 | 1790 | 0 |
-| rogue_assassin | tak | 13339451 | 0.96 | 387.4 | 5579186 | 0 | 1 | 1722 | 3 |
-| mage_druid | nie | 12129456 | 0.87 | 229 | 3348870 | 16 | 0.956 | 1890 | 0 |
-| mage_warlock | nie | 8296674 | 0.60 | 229.2 | 3082396 | 16 | 0.956 | 1876 | 0 |
-| mage_druid | tak | 8102150 | 0.58 | 229 | 3107391 | 16 | 0.956 | 1890 | 3 |
-| mage_warlock | tak | 7890121 | 0.57 | 229.2 | 3159155 | 16 | 0.956 | 1876 | 3 |
-| guardian_bastion | nie | 7815917 | 0.56 | 226.7 | 3089668 | 0 | 1 | 4398 | 0 |
-| guardian_light | nie | 7740964 | 0.56 | 224.5 | 3103977 | 0 | 1 | 4160 | 0 |
-| guardian_light | tak | 7665047 | 0.55 | 216 | 3009059 | 0 | 1 | 4160 | 3 |
-| guardian_bastion | tak | 7479002 | 0.54 | 217.5 | 2898367 | 0 | 1 | 4398 | 3 |
-
-## Poziom 100 (lokacja: crystalPeaks, mediana exp/h: 37190354)
+## Poziom 65 (lokacja: abyss, mediana exp/h: 13884933)
 
 | Budowa | Sygn. | exp/h | wskaźnik | dps | złoto/h | zgony | skuteczność | HP | poz. sygn. |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| hunter_archer | nie | 62907581 | 1.69 | 1126 | 56142581 | 2 | 0.994 | 2138 | 0 |
-| hunter_archer | tak | 62573347 | 1.68 | 1120.2 | 55911233 | 8 | 0.978 | 2138 | 4 |
-| warrior_berserker | tak | 61210587 | 1.65 | 1053.3 | 42711959 | 22 | 0.939 | 2429 | 5 |
-| hunter_crossbowman | nie | 60574446 | 1.63 | 1086.2 | 55079293 | 1 | 0.997 | 2138 | 0 |
-| hunter_crossbowman | tak | 59050433 | 1.59 | 1058.5 | 50872853 | 1 | 0.997 | 2138 | 5 |
-| warrior_slayer | tak | 53335872 | 1.43 | 922 | 46788384 | 22 | 0.939 | 2443 | 4 |
-| warrior_berserker | nie | 49070894 | 1.32 | 848 | 42857881 | 21 | 0.942 | 2515 | 0 |
-| rogue_poisoner | tak | 45829382 | 1.23 | 537.4 | 27929933 | 0 | 1 | 2394 | 4 |
-| warrior_slayer | nie | 43376954 | 1.17 | 777 | 41674552 | 21 | 0.942 | 2486 | 0 |
-| rogue_poisoner | nie | 31716539 | 0.85 | 547.8 | 27935238 | 15 | 0.958 | 2394 | 0 |
-| rogue_assassin | nie | 29947464 | 0.81 | 520.6 | 26379549 | 2 | 0.994 | 2223 | 0 |
-| rogue_assassin | tak | 28551326 | 0.77 | 512.3 | 24624453 | 0 | 1 | 2223 | 4 |
-| guardian_bastion | nie | 17334145 | 0.47 | 292.2 | 14149102 | 0 | 1 | 5810 | 0 |
-| guardian_light | tak | 16502299 | 0.44 | 296.1 | 15850871 | 0 | 1 | 5371 | 4 |
-| guardian_bastion | tak | 16087393 | 0.43 | 289.6 | 13863647 | 0 | 1 | 5666 | 3 |
-| guardian_light | nie | 15649899 | 0.42 | 281 | 13498281 | 0 | 1 | 5371 | 0 |
-| mage_druid | nie | 15227090 | 0.41 | 259.3 | 12531305 | 44 | 0.878 | 2386 | 0 |
-| mage_warlock | nie | 14881170 | 0.40 | 258.8 | 13038019 | 45 | 0.875 | 2330 | 0 |
-| mage_warlock | tak | 14413552 | 0.39 | 258.8 | 12355045 | 45 | 0.875 | 2330 | 3 |
-| mage_druid | tak | 14368274 | 0.39 | 259.3 | 13465322 | 44 | 0.878 | 2386 | 3 |
+| hunter_archer | tak | 15773320 | 1.14 | 638.3 | 3577638 | 1 | 0.997 | 1410 | 3 |
+| hunter_archer | nie | 15765364 | 1.14 | 638.1 | 3579970 | 1 | 0.997 | 1410 | 0 |
+| warrior_berserker | tak | 15212422 | 1.10 | 615.5 | 3453109 | 2 | 0.994 | 1549 | 4 |
+| hunter_crossbowman | tak | 15034636 | 1.08 | 608.6 | 3415122 | 1 | 0.997 | 1410 | 4 |
+| hunter_crossbowman | nie | 14779983 | 1.06 | 598.2 | 3357133 | 1 | 0.997 | 1410 | 0 |
+| mage_druid | nie | 14551952 | 1.05 | 588.9 | 3305736 | 0 | 1 | 1549 | 0 |
+| mage_warlock | nie | 14246992 | 1.03 | 576.9 | 3237818 | 0 | 1 | 1536 | 0 |
+| mage_druid | tak | 14129672 | 1.02 | 572 | 3209764 | 0 | 1 | 1549 | 2 |
+| rogue_poisoner | nie | 14051458 | 1.01 | 568.6 | 3192921 | 1 | 0.997 | 1522 | 0 |
+| warrior_slayer | tak | 13892216 | 1.00 | 562.4 | 3155554 | 2 | 0.994 | 1591 | 3 |
+| mage_warlock | tak | 13877650 | 1.00 | 561.8 | 3164454 | 0 | 1 | 1536 | 2 |
+| rogue_poisoner | tak | 13863697 | 1.00 | 561.1 | 3153067 | 0 | 1 | 1522 | 3 |
+| rogue_assassin | nie | 13566571 | 0.98 | 548.9 | 3082899 | 1 | 0.997 | 1410 | 0 |
+| rogue_assassin | tak | 13147596 | 0.95 | 531.9 | 2987796 | 0 | 1 | 1410 | 3 |
+| guardian_bastion | nie | 12987741 | 0.94 | 525.9 | 2965126 | 0 | 1 | 3591 | 0 |
+| warrior_berserker | nie | 12934069 | 0.93 | 523.4 | 2942355 | 2 | 0.994 | 1549 | 0 |
+| guardian_light | nie | 12934069 | 0.93 | 523.4 | 2942355 | 0 | 1 | 3395 | 0 |
+| guardian_bastion | tak | 12517297 | 0.90 | 506.8 | 2843390 | 0 | 1 | 3370 | 3 |
+| guardian_light | tak | 12490491 | 0.90 | 505.4 | 2843089 | 0 | 1 | 3269 | 3 |
+| warrior_slayer | nie | 11951442 | 0.86 | 484 | 2717428 | 2 | 0.994 | 1591 | 0 |
+
+## Poziom 80 (lokacja: sunkenKingdom, mediana exp/h: 26312848)
+
+| Budowa | Sygn. | exp/h | wskaźnik | dps | złoto/h | zgony | skuteczność | HP | poz. sygn. |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| hunter_archer | tak | 30286594 | 1.15 | 844 | 9330040 | 1 | 0.997 | 1722 | 3 |
+| hunter_archer | nie | 29636650 | 1.13 | 825.7 | 9130248 | 1 | 0.997 | 1722 | 0 |
+| warrior_berserker | tak | 29482059 | 1.12 | 821.4 | 9084934 | 1 | 0.997 | 1890 | 4 |
+| hunter_crossbowman | tak | 28804973 | 1.09 | 802.5 | 8869671 | 1 | 0.997 | 1722 | 4 |
+| hunter_crossbowman | nie | 27936331 | 1.06 | 778.3 | 8648032 | 1 | 0.997 | 1722 | 0 |
+| mage_druid | nie | 27534186 | 1.05 | 767.3 | 8488605 | 0 | 1 | 1890 | 0 |
+| mage_warlock | nie | 27062915 | 1.03 | 753.8 | 8342998 | 0 | 1 | 1876 | 0 |
+| rogue_poisoner | nie | 27054010 | 1.03 | 753.4 | 8380196 | 1 | 0.997 | 1928 | 0 |
+| warrior_slayer | tak | 26405046 | 1.00 | 735.4 | 8180550 | 1 | 0.997 | 1972 | 3 |
+| mage_druid | tak | 26405046 | 1.00 | 735.5 | 8180550 | 0 | 1 | 1890 | 3 |
+| rogue_poisoner | tak | 26220650 | 1.00 | 730.1 | 8095715 | 0 | 1 | 1928 | 3 |
+| mage_warlock | tak | 25858407 | 0.98 | 720.7 | 7964531 | 0 | 1 | 1876 | 3 |
+| rogue_assassin | nie | 24814978 | 0.94 | 691.7 | 7649082 | 1 | 0.997 | 1790 | 0 |
+| warrior_berserker | nie | 24414760 | 0.93 | 680.5 | 7523598 | 1 | 0.997 | 1959 | 0 |
+| guardian_bastion | nie | 24577063 | 0.93 | 685.1 | 7579118 | 0 | 1 | 4398 | 0 |
+| guardian_light | nie | 24403683 | 0.93 | 680.1 | 7512883 | 0 | 1 | 4160 | 0 |
+| rogue_assassin | tak | 24225530 | 0.92 | 674.6 | 7472818 | 0 | 1 | 1722 | 3 |
+| guardian_bastion | tak | 23576565 | 0.90 | 656.7 | 7280625 | 0 | 1 | 4398 | 3 |
+| guardian_light | tak | 23469220 | 0.89 | 653.8 | 7246971 | 0 | 1 | 4160 | 3 |
+| warrior_slayer | nie | 22699049 | 0.86 | 632.4 | 6998058 | 1 | 0.997 | 1972 | 0 |
+
+## Poziom 100 (lokacja: crystalPeaks, mediana exp/h: 54653635)
+
+| Budowa | Sygn. | exp/h | wskaźnik | dps | złoto/h | zgony | skuteczność | HP | poz. sygn. |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| hunter_archer | nie | 65406490 | 1.20 | 1125.9 | 45667636 | 2 | 0.994 | 2138 | 0 |
+| hunter_archer | tak | 65065177 | 1.19 | 1120.2 | 45436912 | 8 | 0.978 | 2138 | 4 |
+| hunter_crossbowman | nie | 63108185 | 1.15 | 1086 | 44053753 | 1 | 0.997 | 2138 | 0 |
+| hunter_crossbowman | tak | 61499574 | 1.13 | 1058.4 | 42943611 | 1 | 0.997 | 2138 | 5 |
+| warrior_berserker | tak | 61210587 | 1.12 | 1053.3 | 42711959 | 22 | 0.939 | 2429 | 5 |
+| mage_warlock | nie | 57732561 | 1.06 | 993.5 | 40303923 | 0 | 1 | 2330 | 0 |
+| mage_druid | tak | 56745160 | 1.04 | 976 | 39644554 | 0 | 1 | 2386 | 3 |
+| rogue_poisoner | nie | 55799436 | 1.02 | 960.3 | 38983816 | 15 | 0.958 | 2394 | 0 |
+| mage_druid | nie | 55293159 | 1.01 | 951.4 | 38642626 | 0 | 1 | 2386 | 0 |
+| mage_warlock | tak | 54543520 | 1.00 | 938.3 | 38114518 | 0 | 1 | 2330 | 3 |
+| rogue_poisoner | tak | 54763749 | 1.00 | 942.7 | 38353043 | 0 | 1 | 2394 | 4 |
+| warrior_slayer | tak | 53587882 | 0.98 | 922 | 37448637 | 22 | 0.939 | 2443 | 4 |
+| rogue_assassin | nie | 53104923 | 0.97 | 913.7 | 37202055 | 2 | 0.994 | 2223 | 0 |
+| guardian_light | tak | 52623799 | 0.96 | 905.3 | 36883876 | 0 | 1 | 5371 | 4 |
+| rogue_assassin | tak | 52403571 | 0.96 | 901.4 | 36645351 | 0 | 1 | 2223 | 4 |
+| guardian_bastion | nie | 51794569 | 0.95 | 891.9 | 36215985 | 0 | 1 | 5810 | 0 |
+| guardian_bastion | tak | 51386243 | 0.94 | 884.1 | 35918601 | 0 | 1 | 5666 | 3 |
+| guardian_light | nie | 49837577 | 0.91 | 858.3 | 34811343 | 0 | 1 | 5371 | 0 |
+| warrior_berserker | nie | 49278056 | 0.90 | 848 | 34442921 | 21 | 0.942 | 2515 | 0 |
+| warrior_slayer | nie | 45142833 | 0.83 | 776.9 | 31552456 | 21 | 0.942 | 2486 | 0 |
 
 
 # Walidacja: walka na żywo vs model offline (poz. 50, 90 s czasu gry)
 
 | Podklasa | exp na żywo | zgony na żywo | exp/h model offline | ranga żywo | ranga model |
 |---|---:|---:|---:|---:|---:|
-| warrior_berserker | 35940 | 0 | 4113833 | 4 | 3 |
-| warrior_slayer | 42930 | 0 | 3804447 | 2 | 4 |
-| hunter_archer | 36465 | 0 | 4638952 | 3 | 1 |
-| hunter_crossbowman | 43500 | 0 | 4521342 | 1 | 2 |
-| mage_warlock | 29190 | 0 | 1538962 | 8 | 8 |
-| mage_druid | 30429 | 0 | 1580344 | 6 | 7 |
-| guardian_bastion | 23718 | 0 | 1239499 | 9 | 9 |
-| guardian_light | 18535 | 0 | 1228398 | 10 | 10 |
-| rogue_poisoner | 29445 | 0 | 2537312 | 7 | 5 |
-| rogue_assassin | 31403 | 0 | 2331607 | 5 | 6 |
+| warrior_berserker | 25725 | 0 | 4113833 | 9 | 6 |
+| warrior_slayer | 25695 | 0 | 3976776 | 10 | 8 |
+| hunter_archer | 30000 | 0 | 4849151 | 6 | 1 |
+| hunter_crossbowman | 31560 | 0 | 4598690 | 3 | 2 |
+| mage_warlock | 30885 | 0 | 4235529 | 4 | 4 |
+| mage_druid | 30885 | 0 | 4207729 | 4 | 5 |
+| guardian_bastion | 27810 | 0 | 3710724 | 7 | 9 |
+| guardian_light | 27810 | 0 | 3710724 | 7 | 9 |
+| rogue_poisoner | 31995 | 0 | 4341818 | 2 | 3 |
+| rogue_assassin | 34665 | 0 | 4074129 | 1 | 7 |
 
-Korelacja rang (Spearman): **0.90** (1 = identyczny ranking, 0 = brak związku).
+Rozrzut najlepsza ÷ najgorsza podklasa: na żywo **1.35**, model offline **1.31**.
+
+Korelacja rang (Spearman): **0.48** (1 = identyczny ranking, 0 = brak związku). Gdy klasy są wyrównane, wartości leżą blisko siebie i ranga zależy głównie od szumu krótkiej próby, więc porównuj przede wszystkim rozrzut.

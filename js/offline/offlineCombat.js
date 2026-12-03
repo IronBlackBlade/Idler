@@ -946,7 +946,29 @@ function getOfflineCombatSurvivalData(
     if (
         averageDamagePerSecond <= 0
     ) {
-        return defaultData;
+        /*
+         * Leczenie przewyższa obrażenia: postać nie umiera, ale kolce
+         * dalej ranią wrogów, a sygnatury leczą (do wysokości obrażeń).
+         */
+        return {
+            ...defaultData,
+
+            signatureThornsDamage:
+                signatureModel.thornsPerSecond *
+                safeDuration /
+                1000,
+
+            signatureIncomingMultiplier:
+                signatureModel.incomingMultiplier,
+
+            signatureHealing:
+                Math.min(
+                    signatureModel.healingPerSecond,
+                    damageBeforeHealing
+                ) *
+                safeDuration /
+                1000
+        };
     }
 
     const maximumHp = Math.max(
@@ -1145,6 +1167,15 @@ function getOfflineCombatSurvivalData(
             healingPotionSimulation
                 .activeDuration /
             1000,
+
+        signatureHealing:
+            signatureModel.healingPerSecond *
+            healingPotionSimulation
+                .activeDuration /
+            1000,
+
+        signatureIncomingMultiplier:
+            signatureModel.incomingMultiplier,
 
         royalRetributionDamage:
             typeof getOfflineRoyalRetributionDamage ===
@@ -3977,6 +4008,27 @@ function calculateOfflineCombatDamage(
             survivalData
                 .commanderDefenseEffectiveHp,
 
+        signatureHealing:
+            Number(
+                survivalData
+                    .signatureHealing
+            ) || 0,
+
+        signatureIncomingMultiplier:
+            Number(
+                survivalData
+                    .signatureIncomingMultiplier
+            ) || 1,
+
+        signatureOutgoingMultiplier:
+            signatureOutgoingMultiplier,
+
+        signatureThornsDamage:
+            Number(
+                survivalData
+                    .signatureThornsDamage
+            ) || 0,
+
         equipmentSetBurnDamage:
             equipmentSetBurnDamage,
 
@@ -6042,11 +6094,6 @@ function processOfflineCombatProgress(
                 "%"
         },
         {
-            label: "EXP bohatera",
-            value: totalExperience,
-            prefix: "+"
-        },
-        {
             label: "Złoto",
             value: totalGold,
             prefix: "+"
@@ -6060,17 +6107,7 @@ function processOfflineCombatProgress(
         }
     ];
 
-    if (
-        player.level >
-        levelBefore
-    ) {
-        summaryStats.push({
-            label:
-                "Nowy poziom bohatera",
-
-            value: player.level
-        });
-    }
+    // EXP i awans widać w sekcji „Podsumowanie offline”, więc nie powtarzamy ich tutaj.
 
     if (completedQuestCount > 0) {
         summaryStats.push({
@@ -6131,6 +6168,35 @@ function processOfflineCombatProgress(
         }
 
     }
+    // Efekty sygnatur podklas (model uśredniony) widać w raporcie tylko wtedy, gdy zadziałały.
+    if (combatDamage.signatureOutgoingMultiplier > 1.0005) {
+        summaryStats.push({
+            label: "Sygnatury: zadawane obrażenia",
+            value: "+" + ((combatDamage.signatureOutgoingMultiplier - 1) * 100).toFixed(1) + "%"
+        });
+    }
+
+    if (combatDamage.signatureIncomingMultiplier < 0.9995) {
+        summaryStats.push({
+            label: "Sygnatury: otrzymywane obrażenia",
+            value: "-" + ((1 - combatDamage.signatureIncomingMultiplier) * 100).toFixed(1) + "%"
+        });
+    }
+
+    if (combatDamage.signatureHealing > 0) {
+        summaryStats.push({
+            label: "Leczenie z sygnatur",
+            value: Math.floor(combatDamage.signatureHealing)
+        });
+    }
+
+    if (combatDamage.signatureThornsDamage > 0) {
+        summaryStats.push({
+            label: "Obrażenia z kolców",
+            value: Math.floor(combatDamage.signatureThornsDamage)
+        });
+    }
+
     const summarySections = [
         {
             icon: "⚔️",

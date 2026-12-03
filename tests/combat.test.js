@@ -94,3 +94,36 @@ test("HP gracza nigdy nie przekracza maksimum ani nie jest ujemne po walce", asy
     assert.ok(r.hp >= 0 && r.hp <= r.max);
     await g.close();
 });
+
+test("getAttack: mnożniki broni w zwarciu działają, a sztylet i broń obuchowa skalują się ze swoich atrybutów", async () => {
+    const g = await openGame({ seed: 5 });
+    const r = await g.evaluate(() => {
+        const attackWith = (weaponClass, stats) => {
+            items.sim_melee = { id: "sim_melee", name: "t", type: "weapon", rarity: "common", value: 1, weaponType: "melee", weaponClass, damage: 100 };
+            player.equipment = { weapon: "sim_melee" };
+            player.classId = null;
+            player.subclassId = null;
+            player.skills = {};
+            player.stats = Object.assign({ strength: 5, dexterity: 5, intelligence: 5, endurance: 5, luck: 5 }, stats);
+            return getAttack();
+        };
+        return {
+            slashingStrength: attackWith("slashing", { strength: 100 }),
+            daggerStrength: attackWith("dagger", { strength: 100 }),
+            daggerDexterity: attackWith("dagger", { dexterity: 100 }),
+            bluntStrength: attackWith("blunt", { strength: 100 }),
+            bluntEndurance: attackWith("blunt", { endurance: 100 }),
+            slashingDexterity: attackWith("slashing", { dexterity: 100 })
+        };
+    });
+    // (100 broń + 80 siły) * mnożnik rodzaju broni
+    assert.equal(r.slashingStrength, 180);
+    assert.equal(r.daggerStrength, Math.floor(180 * 0.75));
+    assert.equal(r.bluntStrength, Math.floor(180 * 1.2));
+    // zręczność działa tylko ze sztyletem; wytrzymałość tylko z bronią obuchową
+    assert.equal(r.daggerDexterity, r.daggerStrength);
+    assert.ok(r.slashingDexterity < 110, "miecz nie skaluje się ze zręczności: " + r.slashingDexterity);
+    assert.ok(r.bluntEndurance > 160 && r.bluntEndurance < r.bluntStrength, "obuchowa z wytrzymałości: " + r.bluntEndurance);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
