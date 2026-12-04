@@ -2,7 +2,7 @@
 -- Idler: WSZYSTKIE skrypty SQL w jednym pliku (do nowego projektu Supabase).
 -- Wygenerowane przez: node tools/buildAllSql.js (nie edytuj ręcznie).
 -- Wklej całość w SQL Editor i kliknij Run. Można uruchomić ponownie.
--- Kolejność: schema, username_spaces, cloud_saves, anticheat_ranking, chat, avatars, bug_reports, forum, admin, dm, dm_reports, login_by_username.
+-- Kolejność: schema, username_spaces, cloud_saves, anticheat_ranking, chat, avatars, bug_reports, forum, admin, dm, dm_reports, login_by_username, server_time.
 -- ============================================================
 
 
@@ -2593,4 +2593,33 @@ grant execute on function public.idler_admin_dm_dismiss(bigint) to authenticated
 -- Ten plik tylko usuwa starą funkcję, jeśli została uruchomiona. Można go uruchamiać wielokrotnie.
 
 drop function if exists public.idler_login_email(text);
+
+
+-- >>>>>>>>>> server_time.sql <<<<<<<<<<
+
+-- ============================================================
+-- Idler: wspólny czas dla wszystkich graczy (serwer czasu)
+-- Uruchom: SQL Editor → New query → wklej → Run.
+-- Skrypt można uruchomić ponownie bez szkody.
+-- ============================================================
+
+-- Zwraca aktualny czas serwera w milisekundach od 1970 (UTC).
+-- Gra używa go jako wspólnego wzorca czasu: reset zadań dziennych,
+-- kupiec wędrowny i liczenie czasu nieobecności (offline).
+-- Funkcja nie czyta żadnych danych, więc może ją wołać także gość (anon).
+create or replace function public.idler_server_time()
+returns bigint
+language sql
+stable
+set search_path = public
+as $$
+  select floor(extract(epoch from clock_timestamp()) * 1000)::bigint;
+$$;
+
+revoke all on function public.idler_server_time() from public;
+grant execute on function public.idler_server_time() to anon, authenticated;
+
+grant select on public.player_profiles to authenticated;
+grant select on public.cloud_saves to authenticated;
+grant select on public.chat_messages to authenticated;
 

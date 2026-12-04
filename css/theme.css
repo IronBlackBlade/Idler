@@ -3341,3 +3341,42 @@ button:not(:disabled):hover,
 #backup-reminder .backup-reminder-actions button{margin:0;padding:6px 12px;font-size:14px}
 .backup-reminder-toggle{display:flex;align-items:center;gap:8px;margin:6px 0 10px;font-size:15px;cursor:pointer}
 .backup-reminder-toggle input{width:18px;height:18px;margin:0}
+
+/* ---------- Towarzysze ---------- */
+#companions-content{display:flex;flex-direction:column;gap:14px;padding:4px 2px 24px}
+.companion-intro{margin:0;font-size:16px;line-height:1.4;color:var(--text-soft)}
+.companion-section h2{margin:0 0 8px;font-size:20px}
+.companion-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.companion-card{display:flex;flex-direction:column;gap:6px;padding:12px;box-sizing:border-box;background:linear-gradient(var(--oak-3),var(--oak-2));border:2px solid var(--oak-5);border-radius:3px}
+.companion-card.is-active{border-color:#c9a24a;box-shadow:0 0 0 1px #c9a24a55}
+.companion-card.is-rare{border-color:#7a5aa8}
+.companion-card.is-active.is-rare{border-color:#c9a24a}
+.companion-card.is-locked{opacity:.55}
+.companion-head{display:flex;align-items:center;gap:10px}
+.companion-icon{font-size:34px;line-height:1}
+.companion-title h3{margin:0;font-size:18px}
+.companion-badge{display:inline-block;margin:2px 6px 0 0;padding:1px 7px;font-size:12px;border:1px solid #c9a24a;border-radius:2px;color:#f2d98c}
+.companion-badge.is-rare{border-color:#a98adf;color:#cdb6f5}
+.companion-card p{margin:0;padding:0;background:transparent;box-shadow:none}
+.companion-desc{font-size:15px;line-height:1.35;color:var(--text-soft)}
+.companion-bonus{font-size:14px;color:var(--text)}
+.companion-exp{display:flex;flex-direction:column;gap:2px}
+.companion-exp-bar{height:10px;background:var(--oak-0);border:1px solid var(--oak-5);border-radius:2px;overflow:hidden}
+.companion-exp-fill{height:100%;background:linear-gradient(#8bbf6a,#5c8f45)}
+.companion-exp-text{font-size:13px;color:var(--text-dim)}
+.companion-actions{display:flex;gap:8px;flex-wrap:wrap}
+.companion-actions button,.companion-small-button{margin:0;padding:5px 12px;font-size:14px}
+.companion-feed{display:flex;flex-direction:column;gap:4px;margin-top:4px;padding-top:6px;border-top:1px solid var(--oak-5)}
+.companion-feed-hint,.companion-empty{font-size:14px;color:var(--text-dim)}
+.companion-feed-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px}
+.companion-feed-name{flex:1 1 120px}
+.companion-feed-name.is-favorite{color:#f2d98c}
+.companion-feed-exp{color:var(--text-dim)}
+.companion-egg{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;margin-bottom:6px;background:var(--oak-3);border:2px solid var(--oak-5);border-radius:3px;font-size:16px}
+.companion-egg.is-rare{border-color:#7a5aa8}
+.companion-egg-progress{color:var(--text-dim)}
+.companion-card h3{margin:0;padding:0;background:none;box-shadow:none;border:0}
+.companion-title{min-width:0}
+.companion-progress{display:flex;flex-direction:column;gap:6px}
+.companion-exp-fill.is-fed{background:linear-gradient(#d9a45b,#a8693a)}
+.companion-growth{margin:0;padding:0;background:transparent;box-shadow:none;font-size:15px;color:#b6e08f}

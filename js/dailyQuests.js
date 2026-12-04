@@ -99,12 +99,27 @@ function pad2(n) {
     return String(n).padStart(2, "0");
 }
 
-function getDailyQuestDayKey(date = new Date()) {
+/*
+ * Bez argumentu: dzień i tydzień gry według WSPÓLNEGO czasu gry (serwer) i strefy
+ * Europe/Warsaw, więc reset jest o tej samej chwili dla wszystkich graczy.
+ * Z argumentem (Date): lokalne pola daty, jak dotąd.
+ */
+function getGameDayInfoNow() {
+    return getGameDayInfo(getGameNow());
+}
+
+function getDailyQuestDayKey(date) {
+    if (!date) {
+        return getGameDayInfoNow().dayKey;
+    }
     return date.getFullYear() + "-" + pad2(date.getMonth() + 1) + "-" +
         pad2(date.getDate());
 }
 
-function getDailyQuestWeekKey(date = new Date()) {
+function getDailyQuestWeekKey(date) {
+    if (!date) {
+        return getGameDayInfoNow().weekKey;
+    }
     const monday = new Date(date.getFullYear(), date.getMonth(), date.getDate());
     const offset = (monday.getDay() + 6) % 7;
     monday.setDate(monday.getDate() - offset);
@@ -459,13 +474,7 @@ function renderDailyQuests() {
     }
     ensureDailyQuestState();
     const state = player.dailyQuests;
-    const now = new Date();
-    const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-    const nextMonday = new Date(
-        now.getFullYear(),
-        now.getMonth(),
-        now.getDate() + (8 - (now.getDay() || 7))
-    );
+    const dayInfo = getGameDayInfoNow();
     const allClaimed = state.daily.every((e) => e.claimed);
     const streak = state.streak || 0;
     const bonusPercent = Math.round((getDailyStreakMultiplier() - 1) * 100);
@@ -473,7 +482,7 @@ function renderDailyQuests() {
     container.innerHTML =
         '<section class="daily-quests-section">' +
         "<h3>📅 Zlecenia dzienne <small>reset za " +
-        formatDailyTimeLeft(tomorrow - now) + "</small></h3>" +
+        formatDailyTimeLeft(dayInfo.msToNextDay) + "</small></h3>" +
         '<p class="daily-quests-streak">🔥 Seria: ' + streak + " dni" +
         (bonusPercent > 0 ? " (+" + bonusPercent + "% do nagród dziennych)" : "") +
         "</p>" +
@@ -488,7 +497,7 @@ function renderDailyQuests() {
             : "🎁 Skrzynia za komplet (odbierz wszystkie dzienne)") +
         "</button>" +
         "<h3>🗓️ Zlecenia tygodniowe <small>reset za " +
-        formatDailyTimeLeft(nextMonday - now) + "</small></h3>" +
+        formatDailyTimeLeft(dayInfo.msToNextWeek) + "</small></h3>" +
         '<div class="daily-quest-grid">' +
         state.weekly.map((e, i) => renderDailyQuestCard("weekly", e, i)).join("") +
         "</div></section>";

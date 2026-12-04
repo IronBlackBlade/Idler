@@ -26,8 +26,20 @@ function isRandomEncounterAllowed() {
     return enemy.isDungeonEncounter !== true && player.isBossFight !== true;
 }
 
+/* Towarzysze (Lis, Orzeł) zwiększają szanse rzadkich spotkań. */
+function getEncounterLuckMultiplier() {
+    return typeof getCompanionEncounterLuckMultiplier === "function"
+        ? getCompanionEncounterLuckMultiplier()
+        : 1;
+}
+
+function getRareLootMultiplier() {
+    const bonus = typeof getCompanionBonus === "function" ? getCompanionBonus("rareLoot") : 0;
+    return RARE_ENEMY_LOOT_MULTIPLIER * (1 + bonus / 100);
+}
+
 function maybeMakeRareEnemy() {
-    if (!isRandomEncounterAllowed() || Math.random() >= RARE_ENEMY_CHANCE) {
+    if (!isRandomEncounterAllowed() || Math.random() >= RARE_ENEMY_CHANCE * getEncounterLuckMultiplier()) {
         return;
     }
     enemy.encounterType = "rare";
@@ -38,14 +50,14 @@ function maybeMakeRareEnemy() {
     enemy.gold = Math.round(enemy.gold * RARE_ENEMY_REWARD_MULTIPLIER);
     enemy.exp = Math.round(enemy.exp * RARE_ENEMY_REWARD_MULTIPLIER);
     enemy.lootChanceMultiplier =
-        (enemy.lootChanceMultiplier || 1) * RARE_ENEMY_LOOT_MULTIPLIER;
+        (enemy.lootChanceMultiplier || 1) * getRareLootMultiplier();
     if (typeof addCombatLog === "function") {
         addCombatLog("✨ Złoty potwór: " + enemy.name + "! Pokonaj go, by zdobyć bogatą nagrodę.");
     }
 }
 
 function maybeFindTreasure(defeatedEnemy) {
-    if (!isRandomEncounterAllowed() || Math.random() >= TREASURE_CHANCE) {
+    if (!isRandomEncounterAllowed() || Math.random() >= TREASURE_CHANCE * getEncounterLuckMultiplier()) {
         return;
     }
     const penalty =
@@ -101,7 +113,7 @@ if (typeof rollLoot === "function") {
     }
     globalThis[name] = function (area) {
         const result = base.apply(this, arguments);
-        if (Math.random() < LUCKY_FIND_CHANCE) {
+        if (Math.random() < LUCKY_FIND_CHANCE * getEncounterLuckMultiplier()) {
             base.call(this, area);
             if (typeof showNotification === "function") {
                 showNotification("🍀 " + label + "! Dodatkowy cykl za darmo.", "success");

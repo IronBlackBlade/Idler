@@ -56,6 +56,11 @@ function saveGame() {
                 : [],
 
         time: Date.now(),
+        // Czas serwera w chwili zapisu (gdy znamy go): pozwala liczyć nieobecność bez zegara systemowego.
+        serverTime:
+            typeof isGameTimeSynced === "function" && isGameTimeSynced()
+                ? Math.round(getGameNow())
+                : null,
         isFighting: isFighting
     };
 
@@ -827,12 +832,27 @@ function loadGame() {
     const saveTime =
         saveData.time || Date.now();
 
-    const offlineSeconds = Math.max(
-        0,
-        Math.floor(
-            (Date.now() - saveTime) / 1000
-        )
-    );
+    /*
+     * Nieobecność: mniejsza z dwóch wartości, gdy znamy czas serwera
+     * (przestawienie zegara do przodu nie daje dodatkowych nagród).
+     */
+    const offlineInfo =
+        typeof calculateOfflineSeconds === "function"
+            ? calculateOfflineSeconds({
+                savedAt: saveTime,
+                nowTime: Date.now(),
+                savedServerTime: saveData.serverTime,
+                serverNow:
+                    typeof isGameTimeSynced === "function" && isGameTimeSynced()
+                        ? getGameNow()
+                        : null
+            })
+            : {
+                seconds: Math.max(0, Math.floor((Date.now() - saveTime) / 1000)),
+                source: "clock"
+            };
+
+    const offlineSeconds = offlineInfo.seconds;
 
     let offlineSummary = null;
 
@@ -841,7 +861,10 @@ function loadGame() {
             simulateOfflineProgress(
                 offlineSeconds,
                 loadedActivityType,
-                saveTime
+                // Gdy czas serwera skrócił nieobecność, moduły offline liczą od przesuniętego początku.
+                offlineInfo.source === "server"
+                    ? Date.now() - offlineSeconds * 1000
+                    : saveTime
             );
     }
 

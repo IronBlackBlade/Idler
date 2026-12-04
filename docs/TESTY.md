@@ -149,3 +149,11 @@ Testy: `tests/backupReminderCore.test.js` (10, czysta logika: progi, chmura, odr
 ## Pomiar czasu startu
 
 `npm run perf` (`tools/measureLoad.js`) mierzy start gry przy ograniczonej sieci i procesorze; wyniki i wnioski w `docs/WYDAJNOSC.md`.
+
+## Towarzysze
+
+`tests/companionCore.test.js` (20, czysta logika: lista, awans wymagający EXP-a i karmienia naraz oraz czas wzrostu, bonusy, jaja, wykluwanie, duplikaty, naprawa i migracja stanu) i `tests/companions.test.js` (24, w grze: ekran, EXP za zabicia, prawdziwy `rollLoot`, jaja z bossów i skrzyń, karmienie i odmowy, blokada zmiany w walce, bonusy Lisa/Smoczka/Niedźwiedzia/Wydry/Wilka/Sowy, zapis i stary zapis). Opis mechaniki: `docs/TOWARZYSZE.md`.
+
+## Wspólny czas gry
+
+`tests/gameTimeCore.test.js` (14, czysta logika: zegar z synchronizacją, brak wpływu zegara systemowego, opóźnienie sieci, dwóch graczy, dzień i tydzień w strefie Europe/Warsaw z czasem letnim, nieobecność jako mniejsza wartość) i `tests/gameTime.test.js` (8, w grze: synchronizacja z atrapą serwera, brak serwera, `serverTime` w zapisie, dzień zadań i kupca, start po długiej nieobecności z serwerem, bez serwera i po krótkiej). Atrapa serwera: opcja `serverTime` w `openGame`. Opis: `docs/CZAS.md`.

@@ -86,6 +86,11 @@ function simulateOfflineProgress(
     const offlineFinishedAt =
         Date.now();
 
+    /* Towarzysze: zbieramy zabicia i cykle zgłoszone przez moduły offline. */
+    if (typeof beginOfflineCompanionStats === "function") {
+        beginOfflineCompanionStats();
+    }
+
     const overviewBefore = {
         gold: Number(player.gold) || 0,
         level: Math.max(1, Math.floor(Number(player.level) || 1)),
@@ -207,6 +212,12 @@ function simulateOfflineProgress(
             )
             : null;
 
+    /* Wzrost, EXP i jaja towarzyszy liczymy zawsze – także gdy nie ma innych nagród. */
+    const companionProgressStats =
+        typeof applyCompanionOfflineProgress === "function"
+            ? applyCompanionOfflineProgress(Math.max(0, Number(offlineSeconds) || 0) * 1000)
+            : [];
+
     const summaries = [
         dungeonSummary,
         activitySummary,
@@ -236,6 +247,17 @@ function simulateOfflineProgress(
             })
         ) || Math.max(0, offlineFinishedAt - offlineStartedAt);
 
+    /* Towarzysz (Sowa, Feniks, Wilk): premia offline liczona przed podsumowaniem. */
+    const companionSection =
+        typeof applyCompanionOfflineBonus === "function"
+            ? applyCompanionOfflineBonus(
+                overviewBefore,
+                activityType,
+                overviewDuration,
+                companionProgressStats
+            )
+            : null;
+
     const overviewSection = buildOfflineOverviewSection(
         overviewBefore,
         overviewDuration
@@ -258,7 +280,8 @@ function simulateOfflineProgress(
                 summary => {
                     return summary.sections;
                 }
-            )
+            ),
+            companionSection ? [companionSection] : []
         )
     };
 }

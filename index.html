@@ -16,7 +16,7 @@
     <!-- ASSETS:CSS:BEGIN -->
     <link rel="stylesheet" href="css/style.css?v=b9c5069a">
     <link rel="stylesheet" href="css/tablet.css?v=de3c04b8">
-    <link rel="stylesheet" href="css/theme.css?v=232478e7">
+    <link rel="stylesheet" href="css/theme.css?v=8faac3f5">
     <link rel="stylesheet" href="css/quickPotions.css?v=09bb0682">
     <link rel="stylesheet" href="css/mobileMenu.css?v=1995e8a8">
     <link rel="stylesheet" href="css/dailyQuests.css?v=f4d72a7f">
@@ -268,6 +268,7 @@
                         <button type="button" data-menu-section="hero" data-hero-menu-tab="inventory" onclick="openHeroTab('inventory')">🎒 Plecak</button>
                         <button type="button" data-menu-section="hero" data-hero-menu-tab="profession-tools" onclick="openHeroTab('profession-tools')">🧰 Narzędzia</button>
                         <button type="button" data-menu-section="hero" data-hero-menu-tab="skills" onclick="openHeroTab('skills')">🌳 Umiejętności</button>
+                        <button type="button" data-menu-section="companions" onclick="showScreen('screen-companions')">🐾 Towarzysze</button>
                     </div>
                 </section>
             </div>
@@ -1627,6 +1628,13 @@
                     </div>
                 </div>
             </section>
+            <section id="screen-companions" class="screen">
+                <div class="screen-header">
+                    <h1>🐾 Towarzysze</h1>
+                </div>
+                <div id="companions-content"></div>
+            </section>
+
             <section id="screen-settings" class="screen">
                 <h2>⚙️ Ustawienia</h2>
 
@@ -1757,7 +1765,7 @@
     <!-- ASSETS:JS:BEGIN -->
     <script src="js/online/testConfig.js?v=02c866a5"></script>
     <script src="js/online/onlineEnvironment.js?v=e029f035"></script>
-    <script src="js/version.js?v=d7b240f1"></script>
+    <script src="js/version.js?v=e1240187"></script>
     <script src="js/data/locations/forest.js?v=333041cd"></script>
     <script src="js/data/locations/cave.js?v=2ef00e10"></script>
     <script src="js/data/locations/ruins.js?v=e04087d3"></script>
@@ -1829,7 +1837,7 @@
     <script src="js/quests.js?v=180cf0b7"></script>
     <script src="js/locationPenalty.js?v=ae4e073d"></script>
     <script src="js/bestiaryRewards.js?v=c0e77228"></script>
-    <script src="js/dailyQuests.js?v=b089c898"></script>
+    <script src="js/dailyQuests.js?v=d5ae2f35"></script>
     <script src="js/equipmentUpgrades.js?v=4ce447b0"></script>
     <script src="js/travelingMerchant.js?v=19e2fcdf"></script>
     <script src="js/shop.js?v=12ea16ae"></script>
@@ -1850,21 +1858,21 @@
     <script src="js/battle.js?v=bd278cd7"></script>
     <script src="js/mining.js?v=54f2a93d"></script>
     <script src="js/herbalism.js?v=387d866c"></script>
-    <script src="js/fishing.js?v=7b19483d"></script>
+    <script src="js/fishing.js?v=1de34148"></script>
     <script src="js/alchemy.js?v=b64637ff"></script>
     <script src="js/cooking.js?v=68916b18"></script>
     <script src="js/tavern.js?v=102cc2f0"></script>
     <script src="js/garden.js?v=1d84997d"></script>
     <script src="js/core/offlineCore.js?v=db811f16"></script>
-    <script src="js/offline/offlineMining.js?v=c60bd327"></script>
-    <script src="js/offline/offlineHerbalism.js?v=f0bbdc05"></script>
+    <script src="js/offline/offlineMining.js?v=ff8c6ee3"></script>
+    <script src="js/offline/offlineHerbalism.js?v=54cd09b7"></script>
     <script src="js/offline/offlineGarden.js?v=f734f0fa"></script>
-    <script src="js/offline/offlineFishing.js?v=b8121e33"></script>
+    <script src="js/offline/offlineFishing.js?v=1270004e"></script>
     <script src="js/offline/offlineAlchemy.js?v=48643be4"></script>
     <script src="js/offline/offlineCrafting.js?v=e0750396"></script>
-    <script src="js/offline/offlineCombat.js?v=2e42d66c"></script>
+    <script src="js/offline/offlineCombat.js?v=ddc165a1"></script>
     <script src="js/offline/offlineDungeons.js?v=7c5f92e4"></script>
-    <script src="js/offline/offlineManager.js?v=c9778754"></script>
+    <script src="js/offline/offlineManager.js?v=1d2d5fd7"></script>
     <script src="js/numberFormat.js?v=1878594b"></script>
     <script src="js/ui/hudUI.js?v=41fe16f4"></script>
     <script src="js/ui/activityHudUI.js?v=d44e057a"></script>
@@ -1927,7 +1935,10 @@
     <script src="js/ui/panelResize.js?v=bddb6951"></script>
     <script src="js/ui/chatUI.js?v=fb48cfdb"></script>
     <script src="js/ui/dmUI.js?v=c1605fae"></script>
-    <script src="js/randomEncounters.js?v=067ef5f9"></script>
+    <script src="js/core/companionCore.js?v=724b41b3"></script>
+    <script src="js/companions.js?v=5f1bc54a"></script>
+    <script src="js/randomEncounters.js?v=87c35517"></script>
+    <script src="js/ui/companionsUI.js?v=74e8f304"></script>
     <script src="js/ui/journalLocationsUI.js?v=c554aa05"></script>
     <script src="js/ui/journalBossesUI.js?v=aa3fd064"></script>
     <script src="js/ui/journalProfessionsUI.js?v=75c81f25"></script>
@@ -1936,13 +1947,15 @@
     <script src="js/ui/questsUI.js?v=92025bee"></script>
     <script src="js/ui/forgeUI.js?v=42ff2445"></script>
     <script src="js/ui/dungeonsUI.js?v=a6cf6c1a"></script>
-    <script src="js/ui/ui.js?v=727c7072"></script>
+    <script src="js/ui/ui.js?v=efbd19ce"></script>
     <script src="js/core/saveCore.js?v=7a848456"></script>
     <script src="js/core/goalCore.js?v=e4e601d8"></script>
     <script src="js/saveState.js?v=f9982b19"></script>
-    <script src="js/save.js?v=633c0326"></script>
+    <script src="js/save.js?v=0b27445f"></script>
     <script src="js/pageLifecycle.js?v=9f1ccfe5"></script>
-    <script src="js/script.js?v=3ec46273"></script>
+    <script src="js/core/gameTimeCore.js?v=1d64a21e"></script>
+    <script src="js/gameTime.js?v=dd7cdb54"></script>
+    <script src="js/script.js?v=87579557"></script>
     <script src="js/pwa.js?v=c4ed2a94"></script>
     <!-- ASSETS:JS:END -->
 

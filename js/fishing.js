@@ -1062,9 +1062,17 @@ function completeFishingCycle(area) {
     });
 
     if (usedBait) {
-        consumeFishingBait(
-            usedBait.itemId
-        );
+        /* Wydra: czasem przynęta nie zostaje zużyta. */
+        const baitSaveChance =
+            typeof getCompanionBonus === "function"
+                ? getCompanionBonus("baitSave")
+                : 0;
+
+        if (Math.random() * 100 >= baitSaveChance) {
+            consumeFishingBait(
+                usedBait.itemId
+            );
+        }
     }
 
     let totalFishingExp = 0;

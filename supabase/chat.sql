@@ -206,3 +206,5 @@ revoke all on function public.idler_chat_send(text) from public, anon;
 revoke all on function public.idler_chat_report(bigint, text) from public, anon;
 grant execute on function public.idler_chat_send(text) to authenticated;
 grant execute on function public.idler_chat_report(bigint, text) to authenticated;
+
+grant select on public.chat_messages to authenticated;

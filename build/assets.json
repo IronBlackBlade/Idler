@@ -194,7 +194,10 @@
     "js/ui/panelResize.js",
     "js/ui/chatUI.js",
     "js/ui/dmUI.js",
+    "js/core/companionCore.js",
+    "js/companions.js",
     "js/randomEncounters.js",
+    "js/ui/companionsUI.js",
     "js/ui/journalLocationsUI.js",
     "js/ui/journalBossesUI.js",
     "js/ui/journalProfessionsUI.js",
@@ -209,6 +212,8 @@
     "js/saveState.js",
     "js/save.js",
     "js/pageLifecycle.js",
+    "js/core/gameTimeCore.js",
+    "js/gameTime.js",
     "js/script.js",
     "js/pwa.js"
   ]

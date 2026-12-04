@@ -321,6 +321,9 @@ function updateActiveMenuButton(
         "screen-journal":
             "journal",
 
+        "screen-companions":
+            "companions",
+
         "screen-settings":
             "settings"
     };
@@ -472,6 +475,13 @@ function showScreen(screenId) {
         typeof refreshBackupReminderUi === "function"
     ) {
         refreshBackupReminderUi();
+    }
+
+    if (
+        screenId === "screen-companions" &&
+        typeof renderCompanionsScreen === "function"
+    ) {
+        renderCompanionsScreen();
     }
 
     if (

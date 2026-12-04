@@ -194,7 +194,9 @@ test("bez sieci, tuż po instalacji (bez drugiego wejścia), gra otwiera się ze
     assert.equal(r.title, "Idler");
     assert.ok(r.imports > 20);
     assert.equal(r.importsLoaded, r.imports, "wszystkie arkusze z @import załadowane bez sieci");
-    assert.deepEqual(failed, [], "żadne żądanie nie powinno zawieść");
+    // Zapytanie o czas serwera (Supabase) bez sieci zawodzi z założenia – gra wraca do zegara systemowego.
+    const ownFailed = failed.filter(url => url.startsWith(env.origin));
+    assert.deepEqual(ownFailed, [], "żaden plik gry nie powinien zawieść");
     assert.deepEqual(pageErrors, []);
     await context.close();
 });

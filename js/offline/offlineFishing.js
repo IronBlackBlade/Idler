@@ -83,10 +83,31 @@ function processOfflineFishingProgress(
                 selectedBait.itemId
             )
             : 0;
+    /* Wydra: część przynęt nie zostaje zużyta, więc starcza ich na więcej cykli. */
+    const baitSaveRatio =
+        Math.min(
+            0.9,
+            (typeof getCompanionBonus === "function"
+                ? getCompanionBonus("baitSave")
+                : 0) / 100
+        );
     const baitedCycles = Math.min(
         completedCycles,
-        availableBaitQuantity
+        baitSaveRatio > 0
+            ? Math.floor(availableBaitQuantity / (1 - baitSaveRatio))
+            : availableBaitQuantity
     );
+    const baitConsumed =
+        baitSaveRatio > 0
+            ? Math.min(
+                availableBaitQuantity,
+                Math.ceil(baitedCycles * (1 - baitSaveRatio))
+            )
+            : baitedCycles;
+    if (typeof recordOfflineCompanionStats === "function") {
+        recordOfflineCompanionStats({ cycles: completedCycles });
+    }
+
     const regularCycles =
         completedCycles - baitedCycles;
 
@@ -225,12 +246,12 @@ function processOfflineFishingProgress(
         ) {
             removeItemFromInventory(
                 selectedBait.itemId,
-                baitedCycles
+                baitConsumed
             );
         } else {
             for (
                 let index = 0;
-                index < baitedCycles;
+                index < baitConsumed;
                 index++
             ) {
                 consumeFishingBait(
@@ -317,7 +338,7 @@ function processOfflineFishingProgress(
                     ]?.name ||
                     selectedBait.itemId
                 ),
-            value: baitedCycles
+            value: baitConsumed
         });
     }
 

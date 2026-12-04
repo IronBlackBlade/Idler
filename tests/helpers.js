@@ -51,7 +51,9 @@ const SEEDED_RANDOM_SOURCE = `
  *  - storage: obiekt {klucz: wartość} wpisany do localStorage przed startem gry
  *    (np. zapis do testu migracji),
  *  - seed: ziarno losowania,
- *  - keepOverlays: true = nie usuwa okien powitalnych/podsumowań (np. raportu offline).
+ *  - keepOverlays: true = nie usuwa okien powitalnych/podsumowań (np. raportu offline),
+ *  - serverTime: funkcja zwracająca czas serwera (ms) – atrapa funkcji idler_server_time;
+ *    domyślnie zapytania do serwera są blokowane (jak całe wyjście do sieci).
  */
 async function openGame(options = {}) {
     const browser = await getBrowser();
@@ -63,6 +65,15 @@ async function openGame(options = {}) {
 
     // Gra nie może wychodzić do sieci (Supabase) podczas testów.
     await context.route(/^https?:/, route => route.abort());
+
+    if (typeof options.serverTime === "function") {
+        await context.route(/idler_server_time/, route => route.fulfill({
+            status: 200,
+            contentType: "application/json",
+            headers: { "access-control-allow-origin": "*" },
+            body: String(options.serverTime())
+        }));
+    }
 
     // Zegar sterowany z testu: timery i Date.now() zależą od advance(), nie od czasu rzeczywistego.
     await page.clock.install({ time: options.startTime || new Date("2026-01-15T12:00:00Z") });
@@ -89,7 +100,13 @@ async function openGame(options = {}) {
 
     // Okna powitalne/samouczek nie są częścią testów logiki.
     if (!options.keepOverlays) {
+        // Bramka logowania otwiera się chwilę po starcie (gdy konta są skonfigurowane,
+        // a sieć zablokowana) – czekamy na nią krótko i zamykamy jak resztę okien.
+        await page
+            .waitForSelector(".account-dialog", { state: "attached", timeout: 3000 })
+            .catch(() => {});
         await page.evaluate(() => {
+            document.querySelectorAll(".game-dialog-overlay").forEach(element => element.remove());
             document
                 .querySelectorAll("[id*=overlay], .tutorial-overlay, .modal-overlay")
                 .forEach(element => element.remove());

@@ -47,3 +47,5 @@ drop trigger if exists idler_cloud_saves_touch on public.cloud_saves;
 create trigger idler_cloud_saves_touch
   before insert or update on public.cloud_saves
   for each row execute function public.idler_touch_cloud_save();
+
+grant select on public.cloud_saves to authenticated;

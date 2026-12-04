@@ -103,6 +103,10 @@ function processOfflineHerbalismProgress(
     const basicDropCount =
         cycleProgress.completedCycles;
 
+    if (typeof recordOfflineCompanionStats === "function") {
+        recordOfflineCompanionStats({ cycles: cycleProgress.completedCycles });
+    }
+
     const rareDropCount =
         getOfflineOccurrenceCount(
             cycleProgress.completedCycles,

@@ -5722,6 +5722,14 @@ function processOfflineCombatProgress(
     progress.eliteChestsFound +=
         chestRewards.eliteChests;
 
+    if (typeof recordOfflineCompanionStats === "function") {
+        recordOfflineCompanionStats({
+            kills: totalKills,
+            bossKills: currentEnemyWasBoss ? 1 : 0,
+            chests: chestRewards.totalChests
+        });
+    }
+
     const masteryPercentAfter =
         getLocationMasteryPercent(
             player.location

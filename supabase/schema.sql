@@ -69,3 +69,5 @@ as $$
 $$;
 
 grant execute on function public.idler_username_available(text) to anon, authenticated;
+
+grant select on public.player_profiles to authenticated;
