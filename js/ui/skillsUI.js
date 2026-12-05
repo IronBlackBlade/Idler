@@ -752,6 +752,104 @@ function getSpellNumbersLines(skill) {
         return null;
     };
 
+    if (effect.abilityKind) {
+        const at = (lvl, base, per) => number(effect[base]) + number(effect[per]) * Math.max(0, lvl - 1);
+        const kind = effect.abilityKind;
+
+        if (kind === "strike" && typeof getAttack === "function") {
+            const attack = Math.floor(number(getAttack()));
+            const hits = Math.max(1, number(effect.hits) || 1);
+            const common =
+                (typeof getClassAbilityOffensivePowerMultiplier === "function" ? getClassAbilityOffensivePowerMultiplier() : 1) *
+                (typeof getWeaponClassAbilityMultiplier === "function" ? getWeaponClassAbilityMultiplier() : 1) *
+                (typeof getClassAbilityDamageDealtMultiplier === "function" ? getClassAbilityDamageDealtMultiplier() : 1);
+            const damageAt = (lvl, extra = 1) =>
+                Math.max(1, Math.floor(number(getAttack()) * at(lvl, "baseDamageMultiplier", "damageMultiplierPerLevel") * extra * hits * common));
+            const describe = lvl => {
+                const hit = damageAt(lvl);
+                let text = hit + " obrażeń" + (hits > 1 ? " (" + hits + " trafienia w jednym)" : "");
+
+                if (effect.bleedTickMultiplier) {
+                    const tick = Math.max(1, Math.floor(hit * number(effect.bleedTickMultiplier)));
+                    const ticks = number(effect.bleedTicks) || 3;
+                    text += " + krwawienie " + tick + " × " + ticks + " = " + (tick * ticks);
+                }
+
+                if (effect.baseLifestealPercent) {
+                    const steal = at(lvl, "baseLifestealPercent", "lifestealPercentPerLevel");
+                    text += ", leczy " + steal + "% zadanych (" + Math.floor(hit * steal / 100) + " HP)";
+                }
+
+                return text;
+            };
+
+            lines.push(
+                "📐 Przelicznik: Twój atak " + attack + " × mnożnik " + percent(at(level, "baseDamageMultiplier", "damageMultiplierPerLevel")) +
+                (hits > 1 ? " × " + hits + " trafienia" : "") + " (mnożnik rośnie z poziomem czaru)"
+            );
+            lines.push("🔢 Poz. " + level + ": " + describe(level));
+
+            if (effect.executeThresholdPercent) {
+                lines.push("🎯 Wróg poniżej " + effect.executeThresholdPercent + "% HP: ×" + number(effect.executeMultiplier) + " = " + damageAt(level, number(effect.executeMultiplier) || 1) + " obrażeń");
+            }
+
+            if (effect.baseBossDamagePercent) {
+                const boss = at(level, "baseBossDamagePercent", "bossDamagePercentPerLevel");
+                lines.push("👑 Na bossach: +" + boss + "% = " + damageAt(level, 1 + boss / 100) + " obrażeń");
+            }
+
+            if (hasNext) {
+                lines.push("⬆️ Poz. " + (owned + 1) + ": " + describe(owned + 1));
+            }
+
+            return lines;
+        }
+
+        if (kind === "buff") {
+            const parts = lvl => {
+                const out = [];
+                const dealt = at(lvl, "baseDamageDealtPercent", "damageDealtPercentPerLevel");
+                const taken = at(lvl, "baseDamageTakenReductionPercent", "damageTakenReductionPercentPerLevel");
+                const power = typeof getClassAbilityDefensivePowerMultiplier === "function" ? getClassAbilityDefensivePowerMultiplier() : 1;
+
+                if (dealt > 0) out.push("+" + dealt + "% zadawanych obrażeń" + (effect.scalesWithMissingHp ? " (maks. przy niskim HP)" : ""));
+                if (taken > 0) out.push("−" + Math.min(70, Math.round(taken * power * 10) / 10) + "% otrzymywanych obrażeń");
+                if (number(effect.damageTakenPercent) > 0) out.push("+" + effect.damageTakenPercent + "% otrzymywanych obrażeń (cena za siłę)");
+
+                return out.join(", ");
+            };
+
+            lines.push("🔢 Poz. " + level + ": " + parts(level) + " przez " + number(effect.durationSeconds) + " s");
+            if (hasNext) lines.push("⬆️ Poz. " + (owned + 1) + ": " + parts(owned + 1));
+
+            return lines;
+        }
+
+        if (kind === "heal") {
+            const power = typeof getClassAbilityDefensivePowerMultiplier === "function" ? getClassAbilityDefensivePowerMultiplier() : 1;
+            const weapon = typeof getWeaponClassAbilityMultiplier === "function" ? getWeaponClassAbilityMultiplier() : 1;
+            const healAt = lvl => at(lvl, "baseHealPercent", "healPercentPerLevel");
+            const hp = lvl => Math.max(1, Math.floor(maxHp * healAt(lvl) / 100 * power * weapon));
+
+            lines.push("🔢 Poz. " + level + ": leczy " + healAt(level) + "% maks. HP = " + hp(level) + " HP");
+            if (hasNext) lines.push("⬆️ Poz. " + (owned + 1) + ": " + healAt(owned + 1) + "% = " + hp(owned + 1) + " HP");
+
+            return lines;
+        }
+
+        if (kind === "manaRestore") {
+            const maxMana = derived ? Math.floor(number(derived.maxMana)) : 0;
+            const restoreAt = lvl => at(lvl, "baseManaRestorePercent", "manaRestorePercentPerLevel");
+
+            lines.push("🔢 Poz. " + level + ": przywraca " + restoreAt(level) + "% maks. many = " + Math.floor(maxMana * restoreAt(level) / 100) + " many");
+            if (hasNext) lines.push("⬆️ Poz. " + (owned + 1) + ": " + restoreAt(owned + 1) + "% = " + Math.floor(maxMana * restoreAt(owned + 1) / 100) + " many");
+
+            return lines;
+        }
+
+        return lines;
+    }
+
     if (skill.spellType === "offensive" && typeof calculateMagicSpellDamage === "function" && derived) {
         const now = offensiveAt(level);
 

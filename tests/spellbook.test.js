@@ -99,3 +99,27 @@ test("opis czaru pokazuje przelicznik, wynik i wartość następnego poziomu", a
     assert.match(r.html, /spell-numbers/);
     await g.close();
 });
+
+test("każdy czar aktywny (wszystkie klasy) ma opis z konkretnymi liczbami", async () => {
+    const g = await openGame();
+    await prepare(g);
+    const r = await g.evaluate(() => {
+        const missing = [];
+        let count = 0;
+        Object.values(skills)
+            .filter(skill => skill.type === "active" && skill.spellType)
+            .forEach(skill => {
+                count++;
+                const lines = getSpellNumbersLines(skill);
+                const hasNumbers = lines.some(line => /\d/.test(line));
+                const html = getSpellDetailsHtml(skill);
+                if (!hasNumbers || !html.includes("spell-numbers") || /NaN|undefined|Infinity/.test(lines.join(" "))) {
+                    missing.push(skill.id + ": " + lines.join(" | "));
+                }
+            });
+        return { missing, count };
+    });
+    assert.ok(r.count > 40, "liczba czarów: " + r.count);
+    assert.deepEqual(r.missing, []);
+    await g.close();
+});
