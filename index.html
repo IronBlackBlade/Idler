@@ -16,11 +16,11 @@
     <!-- ASSETS:CSS:BEGIN -->
     <link rel="stylesheet" href="css/style.css?v=b9c5069a">
     <link rel="stylesheet" href="css/tablet.css?v=de3c04b8">
-    <link rel="stylesheet" href="css/theme.css?v=8faac3f5">
+    <link rel="stylesheet" href="css/theme.css?v=da8602a3">
     <link rel="stylesheet" href="css/quickPotions.css?v=09bb0682">
     <link rel="stylesheet" href="css/mobileMenu.css?v=1995e8a8">
     <link rel="stylesheet" href="css/dailyQuests.css?v=f4d72a7f">
-    <link rel="stylesheet" href="css/forge.css?v=15e6dbee">
+    <link rel="stylesheet" href="css/forge.css?v=f0022d9d">
     <link rel="stylesheet" href="css/account.css?v=5802ad93">
     <link rel="stylesheet" href="css/ranking.css?v=5622715e">
     <link rel="stylesheet" href="css/bugReport.css?v=9391063a">
@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="css/bottomBar.css?v=f153e882">
     <link rel="stylesheet" href="css/avatars.css?v=c5c64c32">
     <link rel="stylesheet" href="css/tutorial.css?v=6bb33008">
-    <link rel="stylesheet" href="css/mobileCompact.css?v=1532d8d2">
+    <link rel="stylesheet" href="css/mobileCompact.css?v=46eb41f5">
     <link rel="stylesheet" href="css/nextGoal.css?v=578bb2fd">
     <link rel="stylesheet" href="css/dungeons.css?v=3241b873">
     <link rel="stylesheet" href="css/readableTiles.css?v=2ad65a13">
@@ -193,6 +193,7 @@
                     </button>
 
                     <div id="menu-category-crafting" class="menu-category-items" hidden>
+                        <button data-menu-section="crafting" onclick="showScreen('screen-crafting')">🛠️ Wytwarzanie</button>
                         <button data-menu-section="alchemy" onclick="openAlchemyScreen()">🧪 Alchemia</button>
                         <button data-menu-section="cooking" onclick="openCookingScreen()">🍳 Gotowanie</button>
                     </div>
@@ -216,10 +217,6 @@
 
                         <button data-menu-section="traveling-merchant" onclick="showScreen('screen-traveling-merchant')">
                             🧳 Wędrowny kupiec
-                        </button>
-
-                        <button data-menu-section="crafting" onclick="showScreen('screen-crafting')">
-                            🛠️ Wytwarzanie
                         </button>
 
                         <button data-menu-section="forge" onclick="showScreen('screen-forge')">
@@ -442,6 +439,7 @@
                         <p id="respawn-timer" class="respawn-timer"></p>
 
                         <div class="combat-controls">
+                            <button type="button" id="spellbook-open-button" class="spellbook-open-button" onclick="openSpellBook()">📖 Księga czarów</button>
                             <div class="combat-spell-slots">
 
                                 <div id="offensive-spell-slot" class="
@@ -1765,20 +1763,20 @@
     <!-- ASSETS:JS:BEGIN -->
     <script src="js/online/testConfig.js?v=02c866a5"></script>
     <script src="js/online/onlineEnvironment.js?v=e029f035"></script>
-    <script src="js/version.js?v=e1240187"></script>
+    <script src="js/version.js?v=b3a0a231"></script>
     <script src="js/data/locations/forest.js?v=333041cd"></script>
     <script src="js/data/locations/cave.js?v=2ef00e10"></script>
     <script src="js/data/locations/ruins.js?v=e04087d3"></script>
     <script src="js/data/locations/ice.js?v=df18055c"></script>
     <script src="js/data/locations/volcano.js?v=5b99e822"></script>
-    <script src="js/data/locations/abyss.js?v=e2033b4c"></script>
+    <script src="js/data/locations/abyss.js?v=90d4b615"></script>
     <script src="js/data/locations/sunkenKingdom.js?v=d6b680cc"></script>
     <script src="js/data/locations/crystalPeaks.js?v=1d9b6b36"></script>
     <script src="js/data/locations/forgottenDepths.js?v=be785f14"></script>
     <script src="js/data/locations/stormySkies.js?v=d2a6980a"></script>
-    <script src="js/data/professionTools.js?v=e7dc37c5"></script>
+    <script src="js/data/professionTools.js?v=6fdf601e"></script>
     <script src="js/data/items.js?v=3bc5a1cc"></script>
-    <script src="js/data/shop/merchantItems.js?v=f8caabbd"></script>
+    <script src="js/data/shop/merchantItems.js?v=bc48cffa"></script>
     <script src="js/data/combatBalance.js?v=034bf4a3"></script>
     <script src="js/data/equipmentSets.js?v=f31f7aef"></script>
     <script src="js/data/mining.js?v=5ec779c9"></script>
@@ -1788,17 +1786,17 @@
     <script src="js/data/alchemyData.js?v=02d0dae3"></script>
     <script src="js/data/tavernAdventurers.js?v=c6c93889"></script>
     <script src="js/data/cookingData.js?v=8d10ece4"></script>
-    <script src="js/data/crafting/craftingBalance.js?v=a360042f"></script>
-    <script src="js/data/crafting/weaponRecipes.js?v=ee9a2062"></script>
-    <script src="js/data/crafting/armorRecipes.js?v=fd4ceeb5"></script>
-    <script src="js/data/crafting/jewelryRecipes.js?v=d731ce7f"></script>
+    <script src="js/data/crafting/craftingBalance.js?v=fd694aea"></script>
+    <script src="js/data/crafting/weaponRecipes.js?v=d2b916f8"></script>
+    <script src="js/data/crafting/armorRecipes.js?v=6a362e7e"></script>
+    <script src="js/data/crafting/jewelryRecipes.js?v=4e44793d"></script>
     <script src="js/data/crafting/materialRecipes.js?v=5a9d2c0a"></script>
     <script src="js/data/daggers.js?v=139d467c"></script>
     <script src="js/data/crafting/reinforcedGear.js?v=822c7709"></script>
     <script src="js/data/crafting/stormforgedGear.js?v=55c103b8"></script>
     <script src="js/data/crafting/recipes.js?v=8631100d"></script>
     <script src="js/data/crafting/recipeLoader.js?v=0f812acd"></script>
-    <script src="js/data/equipmentBalance.js?v=898c07b8"></script>
+    <script src="js/data/equipmentBalance.js?v=f9e39903"></script>
     <script src="js/data/skillsData.js?v=56b6887b"></script>
     <script src="js/data/classAbilitiesData.js?v=d1e7a6a4"></script>
     <script src="js/data/subclassSignatureData.js?v=d403fed7"></script>
@@ -1835,12 +1833,12 @@
     <script src="js/equipmentSetCombat.js?v=bf017a4e"></script>
     <script src="js/enemy.js?v=6fe1657a"></script>
     <script src="js/quests.js?v=180cf0b7"></script>
-    <script src="js/locationPenalty.js?v=ae4e073d"></script>
+    <script src="js/locationPenalty.js?v=6655b267"></script>
     <script src="js/bestiaryRewards.js?v=c0e77228"></script>
     <script src="js/dailyQuests.js?v=d5ae2f35"></script>
     <script src="js/equipmentUpgrades.js?v=4ce447b0"></script>
     <script src="js/travelingMerchant.js?v=19e2fcdf"></script>
-    <script src="js/shop.js?v=12ea16ae"></script>
+    <script src="js/shop.js?v=9eedb9d7"></script>
     <script src="js/ui/notificationsUI.js?v=dda91733"></script>
     <script src="js/systemLog.js?v=e940315f"></script>
     <script src="js/timedEffects.js?v=b2d37de5"></script>
@@ -1848,7 +1846,7 @@
     <script src="js/food.js?v=21202594"></script>
     <script src="js/activityHud.js?v=15f5b172"></script>
     <script src="js/inventory.js?v=0da58f84"></script>
-    <script src="js/crafting.js?v=aa7d56f3"></script>
+    <script src="js/crafting.js?v=a381a5d0"></script>
     <script src="js/loot.js?v=fa69e4a5"></script>
     <script src="js/journal.js?v=32ecadca"></script>
     <script src="js/achievements.js?v=dabf0c20"></script>
@@ -1894,12 +1892,12 @@
     <script src="js/ui/professionToolsUI.js?v=c8423086"></script>
     <script src="js/ui/professionToolContextUI.js?v=cba07bbb"></script>
     <script src="js/ui/shopItemComparisonUI.js?v=26aa3ef0"></script>
-    <script src="js/ui/shopUI.js?v=96bba783"></script>
+    <script src="js/ui/shopUI.js?v=6dd08e7e"></script>
     <script src="js/ui/craftingFiltersUI.js?v=78433568"></script>
-    <script src="js/ui/craftingUI.js?v=c97982b4"></script>
+    <script src="js/ui/craftingUI.js?v=da778dd6"></script>
     <script src="js/ui/craftingBatchUI.js?v=43806ca9"></script>
     <script src="js/ui/craftingQueueUI.js?v=5f53486a"></script>
-    <script src="js/ui/skillsUI.js?v=6ba6592c"></script>
+    <script src="js/ui/skillsUI.js?v=22cccbd1"></script>
     <script src="js/ui/miningUI.js?v=b1ef49a3"></script>
     <script src="js/ui/herbalismUI.js?v=41ac7a0c"></script>
     <script src="js/ui/fishingUI.js?v=7c67fdb7"></script>
@@ -1908,7 +1906,7 @@
     <script src="js/ui/tavernUI.js?v=470bd391"></script>
     <script src="js/ui/gardenUI.js?v=39f9e237"></script>
     <script src="js/ui/gameDialog.js?v=ff5d2401"></script>
-    <script src="js/ui/mobileMenu.js?v=757132a7"></script>
+    <script src="js/ui/mobileMenu.js?v=389bf8b4"></script>
     <script src="js/ui/offlineSummaryUI.js?v=86331e0b"></script>
     <script src="js/ui/journalBestiaryUI.js?v=902c94b1"></script>
     <script src="js/ui/journalAchievementsUI.js?v=3c60ccb4"></script>
@@ -1954,8 +1952,8 @@
     <script src="js/save.js?v=0b27445f"></script>
     <script src="js/pageLifecycle.js?v=9f1ccfe5"></script>
     <script src="js/core/gameTimeCore.js?v=1d64a21e"></script>
-    <script src="js/gameTime.js?v=dd7cdb54"></script>
-    <script src="js/script.js?v=87579557"></script>
+    <script src="js/gameTime.js?v=919e7173"></script>
+    <script src="js/script.js?v=80271321"></script>
     <script src="js/pwa.js?v=c4ed2a94"></script>
     <!-- ASSETS:JS:END -->
 

@@ -107,6 +107,10 @@ const shopCategories = [
         id: "fishing_supplies",
         name: "🎣 Zaopatrzenie",
       },
+      {
+        id: "consumables",
+        name: "🧪 Mikstury",
+      },
     ],
   },
 ];
@@ -240,6 +244,13 @@ function getShopItemCategoryData(shopItem) {
   };
 
   const oldCategory = shopItem.category;
+
+  if (shopItem.subcategory === "consumables") {
+    return {
+      category: "profession",
+      subcategory: "consumables",
+    };
+  }
 
   if (shopItem.category === "profession") {
     if (shopItem.toolType) {
@@ -436,6 +447,30 @@ function rebuildShopItems() {
         category: "profession",
         subcategory: "fishing_supplies",
         type: "fishing_bait",
+      });
+    });
+  }
+
+  // ==================================================
+  // 3b. MIKSTURY AWARYJNE (od 0.2.6)
+  //     Kupiec sprzedaje tylko podstawowe mikstury leczące.
+  //     Reszta (buffy, eliksiry, jedzenie) pochodzi z alchemii i gotowania.
+  // ==================================================
+
+  if (typeof merchantConsumables !== "undefined") {
+    Object.entries(merchantConsumables).forEach(([itemId, price]) => {
+      if (!items[itemId]) {
+        console.warn("Brak mikstury kupca:", itemId);
+
+        return;
+      }
+
+      rebuiltShopItems.push({
+        itemId,
+        price: Number(price) || 0,
+        category: "profession",
+        subcategory: "consumables",
+        type: "potion",
       });
     });
   }

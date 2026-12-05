@@ -40,7 +40,7 @@ window.craftingJewelryRecipes = [
     requiresScroll: false,
     unlockCost: 0,
     materials: [
-      { itemId: "lucky_amulet", quantity: 1 },
+      { itemId: "mana_amulet", quantity: 1 },
       { itemId: "wolf_claw", quantity: 5 },
       { itemId: "cave_crystal", quantity: 5 },
       { itemId: "quartz", quantity: 6 },
@@ -63,7 +63,7 @@ window.craftingJewelryRecipes = [
     requiresScroll: false,
     unlockCost: 0,
     materials: [
-      { itemId: "iron_amulet", quantity: 1 },
+      { itemId: "kobold_amulet", quantity: 1 },
       { itemId: "cave_crystal", quantity: 5 },
       { itemId: "prismatic_core", quantity: 5 },
       { itemId: "amethyst", quantity: 4 },
@@ -132,7 +132,7 @@ window.craftingJewelryRecipes = [
     requiresScroll: false,
     unlockCost: 0,
     materials: [
-      { itemId: "steel_amulet", quantity: 1 },
+      { itemId: "elite_guardian_amulet", quantity: 1 },
       { itemId: "ice_elemental_core", quantity: 7 },
       { itemId: "frost_essence", quantity: 7 },
       { itemId: "sapphire", quantity: 6 },
@@ -155,11 +155,11 @@ window.craftingJewelryRecipes = [
     requiresScroll: false,
     unlockCost: 0,
     materials: [
-      { itemId: "knight_amulet", quantity: 1 },
+      { itemId: "commander_amulet", quantity: 1 },
       { itemId: "ice_elemental_core", quantity: 8 },
       { itemId: "spectral_essence", quantity: 8 },
       { itemId: "ruby", quantity: 4 },
-      { itemId: "guardian_emblem", quantity: 1 },
+      { itemId: "ice_elemental_core", quantity: 1 },
       { itemId: "platinum_ingot", quantity: 6 },
     ],
   },
@@ -204,7 +204,7 @@ window.craftingJewelryRecipes = [
     requiresScroll: false,
     unlockCost: 0,
     materials: [
-      { itemId: "lucky_ring", quantity: 1 },
+      { itemId: "mana_ring", quantity: 1 },
       { itemId: "wolf_claw", quantity: 5 },
       { itemId: "cave_crystal", quantity: 5 },
       { itemId: "quartz", quantity: 6 },
@@ -227,7 +227,7 @@ window.craftingJewelryRecipes = [
     requiresScroll: false,
     unlockCost: 0,
     materials: [
-      { itemId: "iron_ring", quantity: 1 },
+      { itemId: "kobold_ring", quantity: 1 },
       { itemId: "cave_crystal", quantity: 5 },
       { itemId: "prismatic_core", quantity: 5 },
       { itemId: "amethyst", quantity: 4 },
@@ -296,7 +296,7 @@ window.craftingJewelryRecipes = [
     requiresScroll: false,
     unlockCost: 0,
     materials: [
-      { itemId: "steel_ring", quantity: 1 },
+      { itemId: "elite_guardian_ring", quantity: 1 },
       { itemId: "ice_elemental_core", quantity: 7 },
       { itemId: "frost_essence", quantity: 7 },
       { itemId: "sapphire", quantity: 6 },
@@ -319,11 +319,11 @@ window.craftingJewelryRecipes = [
     requiresScroll: false,
     unlockCost: 0,
     materials: [
-      { itemId: "knight_ring", quantity: 1 },
+      { itemId: "commander_ring", quantity: 1 },
       { itemId: "ice_elemental_core", quantity: 8 },
       { itemId: "spectral_essence", quantity: 8 },
       { itemId: "ruby", quantity: 4 },
-      { itemId: "guardian_emblem", quantity: 1 },
+      { itemId: "ice_elemental_core", quantity: 1 },
       { itemId: "platinum_ingot", quantity: 6 },
     ],
   },
@@ -368,7 +368,7 @@ window.craftingJewelryRecipes = [
     requiresScroll: false,
     unlockCost: 0,
     materials: [
-      { itemId: "lucky_talisman", quantity: 1 },
+      { itemId: "nature_talisman", quantity: 1 },
       { itemId: "wolf_claw", quantity: 5 },
       { itemId: "cave_crystal", quantity: 5 },
       { itemId: "nymph_tear", quantity: 3 },
@@ -391,7 +391,7 @@ window.craftingJewelryRecipes = [
     requiresScroll: false,
     unlockCost: 0,
     materials: [
-      { itemId: "iron_talisman", quantity: 1 },
+      { itemId: "kobold_talisman", quantity: 1 },
       { itemId: "cave_crystal", quantity: 5 },
       { itemId: "prismatic_core", quantity: 5 },
       { itemId: "swamp_heart", quantity: 3 },
@@ -460,7 +460,7 @@ window.craftingJewelryRecipes = [
     requiresScroll: false,
     unlockCost: 0,
     materials: [
-      { itemId: "steel_talisman", quantity: 1 },
+      { itemId: "elite_guardian_talisman", quantity: 1 },
       { itemId: "ice_elemental_core", quantity: 7 },
       { itemId: "frost_essence", quantity: 7 },
       { itemId: "crystal_orchid", quantity: 3 },
@@ -483,11 +483,11 @@ window.craftingJewelryRecipes = [
     requiresScroll: false,
     unlockCost: 0,
     materials: [
-      { itemId: "knight_talisman", quantity: 1 },
+      { itemId: "commander_talisman", quantity: 1 },
       { itemId: "ice_elemental_core", quantity: 8 },
       { itemId: "spectral_essence", quantity: 8 },
       { itemId: "ancient_tree_seed", quantity: 4 },
-      { itemId: "guardian_emblem", quantity: 1 },
+      { itemId: "ice_elemental_core", quantity: 1 },
       { itemId: "platinum_ingot", quantity: 6 },
     ],
   },

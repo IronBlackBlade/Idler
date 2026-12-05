@@ -73,8 +73,8 @@ function startIdlerGame() {
 }
 
 /*
- * Start gry. Po dłuższej nieobecności czekamy chwilę (max. kilka sekund) na czas serwera,
- * żeby nagrody offline liczyć według niego; w pozostałych przypadkach startujemy od razu.
+ * Start gry. Czekamy chwilę (max. kilka sekund) na czas serwera, żeby nagrody offline liczyć
+ * według niego i oprzeć Date.now na czasie gry; bez serwera startujemy na zegarze systemowym.
  */
 (function bootIdlerGame() {
     let started = false;
@@ -84,6 +84,9 @@ function startIdlerGame() {
             return;
         }
         started = true;
+        if (typeof activateGameTimeAsSystemClock === "function") {
+            activateGameTimeAsSystemClock();
+        }
         startIdlerGame();
 
         if (typeof startGameTimeSync === "function") {

@@ -127,7 +127,7 @@ const abyss = {
                 },
                 {
                     item: "herald_blade",
-                    chance: 5
+                    chance: 12
                 }
             ]
         },

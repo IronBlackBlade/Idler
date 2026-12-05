@@ -1927,3 +1927,25 @@
     letter-spacing: .05em;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
 }
+
+/* ========================================
+   Poprawki układu (telefon): plakietka „Założone” i kafelki kategorii
+======================================== */
+
+/* Plakietka wystaje 10 px nad kartę – panel ma overflow:hidden, więc dajemy jej miejsce. */
+.shop-category-tab-panel .shop-category-items {
+    padding-top: 16px;
+}
+
+/* Kafelki mają grubą ramkę i cień, które wychodziły poza panel – zostawiamy margines. */
+#screen-shop .shop-category-panel,
+#screen-shop .shop-subcategory-panel {
+    padding: 2px 10px 8px;
+    box-sizing: border-box;
+}
+
+#screen-shop .shop-category-panel > *,
+#screen-shop .shop-subcategory-panel > * {
+    box-sizing: border-box;
+    min-width: 0;
+}

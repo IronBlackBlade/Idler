@@ -172,3 +172,30 @@ button, [role="button"], .hero-attribute-buttons button { touch-action: manipula
  * kontenerem przewijania. "clip" ucina nadmiar bez tworzenia takiego kontenera.
  */
 html body { overflow-x: clip !important; }
+
+/* ===== Bardzo wąskie telefony (do 360 px): długie podpisy zawijają się zamiast wystawać ===== */
+@media (max-width: 360px) {
+  #screen-combat .combat-spell-type,
+  #screen-combat .combat-spell-status span {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    letter-spacing: 0;
+  }
+  #screen-hero .hero-summary-content,
+  #screen-hero .hero-summary-content span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 11px;
+  }
+  #screen-journal .journal-profession-stat,
+  #screen-journal .journal-profession-stat strong,
+  #screen-journal .journal-achievement-tab,
+  #screen-journal .journal-achievement-tab small {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  #screen-journal .journal-profession-stat strong,
+  #screen-journal .journal-achievement-tab small {
+    font-size: 11px;
+  }
+}

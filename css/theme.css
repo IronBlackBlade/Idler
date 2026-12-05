@@ -2057,7 +2057,7 @@ button:not(:disabled):hover,
     }
 
     #screen-shop .shop-category-items {
-        padding: 0 !important;
+        padding: 16px 0 0 !important; /* miejsce na plakietkę „Założone” */
         gap: 10px !important;
     }
 
@@ -3075,10 +3075,6 @@ button:not(:disabled):hover,
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
-    }
-
-    .mobile-topbar-screen {
-        color: #c9a24a;
     }
 
     /* HP, mana i złoto są już na górnym pasku - w szufladzie je ukrywamy */

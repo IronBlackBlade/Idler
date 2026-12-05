@@ -2810,3 +2810,22 @@
 .skill-signature-detail strong {
     color: #ffd978;
 }
+
+/* ===== Księga czarów ===== */
+.spellbook-open-button { width: 100%; margin-bottom: 8px; }
+.spellbook-overlay { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, .7); padding: 12px; }
+.spellbook { width: min(640px, 100%); max-height: 88vh; overflow-y: auto; box-sizing: border-box; padding: 14px; border: 2px solid #8a7355; border-radius: 8px; background: #1b130d; color: #f1e3c6; }
+.spellbook-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.spellbook-head h2 { margin: 0; font-size: 1.3em; }
+.spellbook-note { margin: 8px 0; font-size: .85em; opacity: .8; }
+.spellbook-group h3 { margin: 14px 0 6px; }
+.spellbook-spell { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; padding: 10px; border: 1px solid #5d4a33; border-left: 5px solid #8a7355; border-radius: 6px; background: #120d09; }
+.spellbook-spell.selected { border-color: #e6c04a; background: #2b2113; }
+.spellbook-spell.locked { opacity: .6; }
+.spellbook-spell header { display: flex; justify-content: space-between; gap: 8px; }
+.spellbook-spell p { margin: 0; opacity: .9; }
+.spellbook-spell .spell-details { display: flex; flex-direction: column; gap: 2px; font-size: .9em; }
+.spellbook-spell .spell-damage-preview { color: #ffd166; font-weight: bold; }
+.spellbook-select { min-height: 42px; }
+.spellbook-locked { font-size: .85em; opacity: .8; }
+.spell-details .spell-numbers { display: block; color: #cfe3ff; }

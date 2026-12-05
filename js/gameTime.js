@@ -6,13 +6,17 @@
  * Po odpowiedzi czas gry płynie według zegara monotonicznego, niezależnie od zegara systemowego.
  * Gdy serwer jest niedostępny, getGameNow() zwraca zegar systemowy.
  */
+/* Prawdziwy zegar systemowy – zapamiętany, zanim podmienimy Date.now (patrz niżej). */
+const nativeDateNow = Date.now.bind(Date);
+
 const gameClock = createGameClock({
-    wallNow: () => Date.now(),
+    wallNow: () => nativeDateNow(),
     perfNow: () => (typeof performance !== "undefined" ? performance.now() : 0)
 });
 
 const GAME_TIME_SYNC_INTERVAL_MS = 5 * 60 * 1000;
 const GAME_TIME_REQUEST_TIMEOUT_MS = 4000;
+const GAME_TIME_SHORT_TIMEOUT_MS = 2000;
 let gameTimeSyncPromise = null;
 
 /* Aktualny czas gry (ms od 1970): z serwera, gdy znamy go, w przeciwnym razie z zegara systemowego. */
@@ -22,6 +26,30 @@ function getGameNow() {
 
 function isGameTimeSynced() {
     return gameClock.isSynced();
+}
+
+let gameTimeIsSystemClock = false;
+
+/*
+ * Po udanej synchronizacji Date.now() w całej grze zwraca czas gry (serwer + zegar monotoniczny),
+ * więc timery rzemiosła, ogrodu, mikstur i zawodów nie dają się przyspieszyć przestawieniem
+ * zegara systemowego. Robimy to raz, przed startem gry, żeby czas nie skakał w trakcie sesji.
+ * Bez synchronizacji zostaje zegar systemowy.
+ */
+function activateGameTimeAsSystemClock() {
+    if (gameTimeIsSystemClock) {
+        return true;
+    }
+    if (!gameClock.isSynced()) {
+        return false;
+    }
+    Date.now = () => gameClock.now();
+    gameTimeIsSystemClock = true;
+    return true;
+}
+
+function isGameTimeSystemClock() {
+    return gameTimeIsSystemClock;
 }
 
 function getGameTimeConfig() {
@@ -70,9 +98,9 @@ function syncGameTime(timeoutMs = GAME_TIME_REQUEST_TIMEOUT_MS) {
 }
 
 /*
- * Przy starcie czekamy na czas serwera tylko wtedy, gdy gracz był nieobecny dłużej niż
- * kilka minut (od tego zależą nagrody offline). Zwraca obietnicę, na którą warto poczekać,
- * albo null, gdy można startować od razu (synchronizacja wtedy idzie w tle).
+ * Przy starcie czekamy na czas serwera (do kilku sekund), bo od niego zależą nagrody offline
+ * i podmiana Date.now. Po krótkiej nieobecności czekamy krócej. Zwraca obietnicę albo null,
+ * gdy serwer nie jest skonfigurowany (gra startuje od razu na zegarze systemowym).
  */
 function syncGameTimeBeforeStart() {
     let savedAt = 0;
@@ -83,11 +111,11 @@ function syncGameTimeBeforeStart() {
         savedAt = 0;
     }
 
-    if (!shouldWaitForServerTime({ savedAt, nowTime: Date.now() }) || !getGameTimeConfig()) {
-        syncGameTime().catch(() => {});
+    if (!getGameTimeConfig()) {
         return null;
     }
-    return syncGameTime();
+    const longAbsence = shouldWaitForServerTime({ savedAt, nowTime: nativeDateNow() });
+    return syncGameTime(longAbsence ? GAME_TIME_REQUEST_TIMEOUT_MS : GAME_TIME_SHORT_TIMEOUT_MS);
 }
 
 /* Okresowa ponowna synchronizacja (koryguje dryf zegara monotonicznego). */

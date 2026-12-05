@@ -586,10 +586,10 @@ function createProfessionToolUpgradeCard(recipe) {
           ${getCraftingRarityLabel(resultItem.rarity)}
         </span>
         <span class="crafting-meta-badge crafting-requirement-badge ${hasCraftingLevel ? "" : "crafting-level-missing"}">
-          ⚒️ Rzemiosło Lv. ${requiredCraftingLevel}
+          ⚒️ Wytworzenie: Rzemiosło Lv. ${requiredCraftingLevel}
         </span>
         <span class="crafting-meta-badge ${hasProfessionLevel ? "" : "crafting-level-missing"}">
-          ${professionName} Lv. ${requiredProfessionLevel}
+          Używanie: ${professionName} Lv. ${requiredProfessionLevel}
         </span>
         <span class="crafting-meta-badge crafting-time-badge">
           ⏱️ ${formatCraftingTime(craftingDurationSeconds)}
@@ -1079,11 +1079,19 @@ ${equippedText}
             resultItem.type,
           );
 
+          const weaponLineKey =
+            resultItem.type === "weapon" ? getWeaponLineKey(resultItem) : null;
+
+          const mainStatPickerHtml = weaponLineKey
+            ? getWeaponMainStatPickerHtml(weaponLineKey, mainStatKey)
+            : "";
+
           stats += `
   <span>
     ⭐ 1 główna statystyka (${mainStatLabel}):
     ${mainRange[0]}–${mainRange[1]}
   </span>
+  ${mainStatPickerHtml}
       <span>🎲 2 losowe statystyki: ${randomRange[0]}–${randomRange[1]}</span>
     `;
         }
@@ -1413,6 +1421,36 @@ ${
     details.appendChild(recipesContainer);
     container.appendChild(details);
   });
+}
+
+function getWeaponMainStatPickerHtml(lineKey, currentStat) {
+  const locked = isWeaponMainStatLocked(lineKey);
+  const options = WEAPON_MAIN_STAT_OPTIONS.map(
+    (stat) =>
+      `<option value="${stat}" ${stat === currentStat ? "selected" : ""}>${getCraftingStatLabel(stat)}</option>`,
+  ).join("");
+
+  return `
+    <label class="weapon-main-stat-picker">
+      <span>🎯 Główna statystyka tej broni${locked ? " (zablokowana)" : ""}:</span>
+      <select
+        data-weapon-main-stat="${lineKey}"
+        onchange="chooseWeaponMainStat('${lineKey}', this.value)"
+        ${locked ? "disabled" : ""}
+      >${options}</select>
+      <small>${
+        locked
+          ? "Wybrana przy pierwszym ulepszeniu – dziedziczą ją kolejne rangi."
+          : "Wybierz teraz – po pierwszym wytworzeniu nie da się zmienić."
+      }</small>
+    </label>
+  `;
+}
+
+function chooseWeaponMainStat(lineKey, stat) {
+  if (setWeaponMainStatChoice(lineKey, stat)) {
+    renderCrafting();
+  }
 }
 
 function getCraftingStatLabel(statKey) {

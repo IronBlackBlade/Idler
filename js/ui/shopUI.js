@@ -421,6 +421,7 @@ function renderShop() {
       const isFishingSupply =
         shopItem.subcategory === "fishing_supplies" ||
         shopItem.category === "fishing_supplies" ||
+        shopItem.subcategory === "consumables" ||
         shopItem.type === "fishing_bait";
       const canBuyTen = player.gold >= bulkTenTotalPrice;
 
@@ -1021,6 +1022,7 @@ function getShopItemTypeName(item) {
     amulet: "Amulet",
     talisman: "Talizman",
     fishing_bait: "Przynęta wędkarska",
+    potion: "Mikstura",
     profession_tool: "Narzędzie profesji",
   };
 

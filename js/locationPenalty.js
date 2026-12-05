@@ -4,13 +4,13 @@
  * Kara zależy od tego, ile poziomów temu odblokowała się następna lokacja
  * (ta, do której bohater powinien już przejść). Przez pierwsze
  * LOCATION_PENALTY_GRACE_LEVELS poziomów nie ma żadnej kary, potem rośnie
- * o 10% za poziom, maksymalnie do -80% złota i EXP.
+ * o 5% za poziom, maksymalnie do -60% złota i EXP (maksimum po 16 poziomach).
  * Najnowsza odblokowana lokacja nigdy nie jest karana.
  * Nie dotyczy bossów lokacji ani lochów. Nie zmienia szans na łupy.
  */
-const LOCATION_PENALTY_GRACE_LEVELS = 3;
-const LOCATION_PENALTY_PER_LEVEL = 0.1;
-const LOCATION_PENALTY_MAX = 0.8;
+const LOCATION_PENALTY_GRACE_LEVELS = 5;
+const LOCATION_PENALTY_PER_LEVEL = 0.05;
+const LOCATION_PENALTY_MAX = 0.6;
 
 function getNextLocationRequiredLevel(locationId) {
     const location = locations[locationId];

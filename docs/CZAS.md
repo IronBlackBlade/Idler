@@ -21,3 +21,9 @@ Cel: wszyscy gracze mają ten sam czas, a przestawienie zegara w systemie nie da
 - Zapis lokalny nadal da się edytować w przeglądarce. Wspólny czas chroni przed przestawianiem zegara, nie przed edycją zapisu (od tego jest walidacja `idler_submit_save`).
 - Gdy po starcie synchronizacja wykaże inną datę niż zegar gracza, dzień zadań zmieni się na wspólny. Zadania dzienne zareagują jak na normalne przejście doby.
 - Wiele innych miejsc w grze nadal używa `Date.now()` (animacje, znaczniki, cooldowny). Nie wpływają one na nagrody offline ani resety i nie zostały zmienione.
+
+## Date.now() jako czas gry (0.1.58)
+
+Po udanej synchronizacji z serwerem (przed startem gry, do 2 s po krótkiej i do 4 s po długiej nieobecności) `Date.now()` w całej grze zwraca czas gry: czas serwera plus zegar monotoniczny (`activateGameTimeAsSystemClock` w `js/gameTime.js`). Dzięki temu timery rzemiosła, alchemii, ogrodu, karczmy, mikstur i zawodów nie dają się przyspieszyć przestawieniem zegara systemowego. Podmiana następuje raz, przed startem, żeby czas nie skakał w trakcie sesji. Bez serwera (offline, brak konfiguracji, błąd) zostaje zegar systemowy. Prawdziwy zegar jest dostępny jako `nativeDateNow`.
+
+Skutki uboczne: zapisane wcześniej znaczniki czasu (np. koniec rzemiosła) przesuwają się jednorazowo o różnicę między zegarem gracza a serwerem (zwykle sekundy). Po uśpieniu komputera zegar monotoniczny może się opóźnić, a kolejna synchronizacja (co 5 min) cofa to do czasu serwera.

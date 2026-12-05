@@ -1483,6 +1483,65 @@ function initializeCraftingLocationMaterials() {
   });
 }
 
+/*
+ * Materiał z lokacji bywa jednocześnie rdzeniem bossa (np. godło strażnika),
+ * przez co receptura miała tę samą pozycję dwa razy – licznik pokazywał
+ * "15/15" i "15/1", a faktycznie potrzeba było 16 sztuk. Łączymy takie wiersze
+ * w jeden (suma ilości), więc koszt się nie zmienia, a lista jest czytelna.
+ */
+function mergeDuplicateRecipeMaterials() {
+  if (typeof recipes === "undefined") {
+    return;
+  }
+
+  recipes.forEach((recipe) => {
+    if (!recipe || !Array.isArray(recipe.materials)) {
+      return;
+    }
+
+    const merged = [];
+
+    recipe.materials.forEach((material) => {
+      const existing = merged.find((entry) => entry.itemId === material.itemId);
+
+      if (existing) {
+        existing.quantity =
+          (Number(existing.quantity) || 0) + (Number(material.quantity) || 0);
+      } else {
+        merged.push(material);
+      }
+    });
+
+    if (merged.length !== recipe.materials.length) {
+      recipe.materials = merged;
+    }
+  });
+}
+
+function applyRecipeMaterialQuantityOverrides() {
+  const overrides = craftingBalance.materialQuantityOverrides;
+
+  if (typeof recipes === "undefined" || !overrides) {
+    return;
+  }
+
+  recipes.forEach((recipe) => {
+    const recipeOverrides = overrides[recipe?.id];
+
+    if (!recipeOverrides || !Array.isArray(recipe.materials)) {
+      return;
+    }
+
+    recipe.materials.forEach((material) => {
+      const quantity = recipeOverrides[material.itemId];
+
+      if (Number.isFinite(quantity) && quantity > 0) {
+        material.quantity = quantity;
+      }
+    });
+  });
+}
+
 function initializeEquipmentUpgradeData() {
   if (typeof recipes === "undefined" || typeof items === "undefined") {
     return;
@@ -1548,9 +1607,173 @@ function initializeEquipmentUpgradeData() {
   });
 }
 
+/*
+ * Czasy ulepszeń sprzętu (od 0.2.5), liczone na jedną sztukę:
+ *  - broń i elementy pancerza: ranga 1 = 30 s, ranga 2 = 2 min,
+ *    rangi 3–12: 5 min → 20 min (rośnie z rangą),
+ *  - biżuteria (pierścień, amulet, talizman), rangi 1–12: 5 s → 30 s,
+ *  - elementy setów (Wzmocnienie, Burzowe hartowanie): 30 min / 60 min.
+ * Materiały i narzędzia zawodowe zachowują swoje czasy. Czas skracają
+ * bonusy szybkości wytwarzania (getRecipeCraftingDurationMs).
+ */
+const CRAFTING_TIME_RULES = {
+  armsAndArmorSeconds: { first: 300, last: 1200 },
+  // Start nowego gracza: rangi 1–2 są krótkie, pełna skala od rangi 3.
+  armsAndArmorEarlySeconds: { 1: 30, 2: 120 },
+  armsAndArmorFirstFullTier: 3,
+  jewelrySeconds: { first: 5, last: 30 },
+  setSecondsByTier: { 13: 1800, 14: 3600 },
+  lastOrdinaryTier: 12,
+};
+
+const CRAFTING_JEWELRY_TYPES = ["ring", "amulet", "talisman"];
+
+function getEquipmentUpgradeCraftingSeconds(recipe, resultItem) {
+  const tier = Number(recipe?.tier) || 0;
+
+  if (!resultItem || tier <= 0 || resultItem.toolType) {
+    return null;
+  }
+
+  const setSeconds = CRAFTING_TIME_RULES.setSecondsByTier[tier];
+
+  if (setSeconds) {
+    return setSeconds;
+  }
+
+  const lastTier = CRAFTING_TIME_RULES.lastOrdinaryTier;
+  const isJewelry = CRAFTING_JEWELRY_TYPES.includes(resultItem.type);
+  const earlySeconds = CRAFTING_TIME_RULES.armsAndArmorEarlySeconds[tier];
+
+  if (!isJewelry && earlySeconds) {
+    return earlySeconds;
+  }
+
+  const firstTier = isJewelry
+    ? 1
+    : CRAFTING_TIME_RULES.armsAndArmorFirstFullTier;
+  const progress = Math.min(
+    1,
+    Math.max(0, (tier - firstTier) / (lastTier - firstTier)),
+  );
+  const range = isJewelry
+    ? CRAFTING_TIME_RULES.jewelrySeconds
+    : CRAFTING_TIME_RULES.armsAndArmorSeconds;
+
+  return Math.round(range.first + (range.last - range.first) * progress);
+}
+
+function initializeEquipmentCraftingTimes() {
+  if (typeof recipes === "undefined" || typeof items === "undefined") {
+    return;
+  }
+
+  recipes.forEach((recipe) => {
+    if (!recipe || !recipe.equipmentUpgradeRank) {
+      return;
+    }
+
+    const seconds = getEquipmentUpgradeCraftingSeconds(
+      recipe,
+      items[recipe.resultItemId],
+    );
+
+    if (seconds) {
+      recipe.craftingTimeSeconds = seconds;
+    }
+  });
+}
+
+/*
+ * Wybór głównej statystyki broni (od 0.2.0): gracz wybiera ją osobno dla
+ * każdego rodzaju broni (miecz, łuk, kostur...) przy pierwszym ulepszeniu.
+ * Po pierwszym wytworzeniu wybór jest zablokowany i dziedziczą go wszystkie
+ * kolejne rangi tego rodzaju.
+ */
+const WEAPON_MAIN_STAT_OPTIONS = [
+  "strength",
+  "dexterity",
+  "intelligence",
+  "endurance",
+  "luck",
+];
+
+function getWeaponLineKey(item) {
+  if (!item || item.type !== "weapon") {
+    return null;
+  }
+
+  const itemId = item.baseItemId || item.id;
+  const recipeList = Array.isArray(window.craftingWeaponRecipes)
+    ? window.craftingWeaponRecipes
+    : [];
+  const recipe = recipeList.find((entry) => entry.resultItemId === itemId);
+
+  return recipe ? recipe.subcategory || null : null;
+}
+
+function getDefaultWeaponMainStat(resultItem) {
+  const config = craftingBalance.upgradeStats.mainStatByType.weapon;
+
+  return config[resultItem.weaponType] || null;
+}
+
+function isWeaponMainStatLocked(lineKey) {
+  return Boolean(lineKey && player.weaponMainStatLocked?.[lineKey]);
+}
+
+function setWeaponMainStatChoice(lineKey, stat) {
+  if (
+    !lineKey ||
+    !WEAPON_MAIN_STAT_OPTIONS.includes(stat) ||
+    isWeaponMainStatLocked(lineKey)
+  ) {
+    return false;
+  }
+
+  if (!player.weaponMainStats) {
+    player.weaponMainStats = {};
+  }
+
+  player.weaponMainStats[lineKey] = stat;
+
+  return true;
+}
+
+function lockWeaponMainStat(resultItem) {
+  const lineKey = getWeaponLineKey(resultItem);
+
+  if (!lineKey || isWeaponMainStatLocked(lineKey)) {
+    return;
+  }
+
+  if (!player.weaponMainStats) {
+    player.weaponMainStats = {};
+  }
+
+  if (!player.weaponMainStats[lineKey]) {
+    player.weaponMainStats[lineKey] = getDefaultWeaponMainStat(resultItem);
+  }
+
+  if (!player.weaponMainStatLocked) {
+    player.weaponMainStatLocked = {};
+  }
+
+  player.weaponMainStatLocked[lineKey] = true;
+}
+
 function getEquipmentUpgradeMainStat(resultItem) {
   if (!resultItem) {
     return null;
+  }
+
+  if (resultItem.type === "weapon") {
+    const lineKey = getWeaponLineKey(resultItem);
+    const chosen = lineKey ? player.weaponMainStats?.[lineKey] : null;
+
+    if (WEAPON_MAIN_STAT_OPTIONS.includes(chosen)) {
+      return chosen;
+    }
   }
 
   const mainStatConfig =
@@ -2029,6 +2252,8 @@ function addCompletedCraftingResults(recipe, completedCraftCount) {
       : 0;
 
   if (isEquipmentUpgrade) {
+    lockWeaponMainStat(items[recipe.resultItemId]);
+
     for (let craftIndex = 0; craftIndex < totalResultQuantity; craftIndex++) {
       const customItemId = createCustomEquipmentItem(recipe.resultItemId, {
         masterpiece: craftIndex < masterpieceEquipmentCount,
@@ -2660,4 +2885,7 @@ function unlockRecipe(recipeId) {
 startCraftingTimer();
 
 initializeCraftingLocationMaterials();
+mergeDuplicateRecipeMaterials();
+applyRecipeMaterialQuantityOverrides();
 initializeEquipmentUpgradeData();
+initializeEquipmentCraftingTimes();

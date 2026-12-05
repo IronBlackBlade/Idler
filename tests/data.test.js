@@ -201,3 +201,223 @@ test("UI: na żadnym ekranie gry nie ma widocznego tekstu mniejszego niż 12 px"
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });
+
+test("ulepszenia narzędzi: młot rzemieślniczy wymaga do wytworzenia tyle, co do używania; reszta połowy", async () => {
+    const g = await openGame();
+    const rows = await g.evaluate(() => Object.values(recipes)
+        .filter(recipe => items[recipe.resultItemId] && items[recipe.resultItemId].type === "profession_tool")
+        .map(recipe => ({
+            toolType: items[recipe.resultItemId].toolType,
+            use: items[recipe.resultItemId].requiredProfessionLevel,
+            craft: recipe.requiredCraftingLevel
+        })));
+    assert.ok(rows.length >= 24, "znaleziono receptury ulepszeń");
+    rows.forEach(row => {
+        const expected = row.toolType === "craftingHammer" ? row.use : Math.ceil(row.use / 2);
+        assert.equal(row.craft, expected, row.toolType + " poz. " + row.use);
+    });
+    await g.close();
+});
+
+/* Wersja 0.2: rzemiosło jest głównym źródłem sprzętu – kupiec sprzedaje tylko bazową broń,
+   a każda ranga broni powstaje z poprzedniej rangi (jedna ścieżka rozwoju). */
+test("kupiec sprzedaje tylko bronie bazowe (poziom 1)", async () => {
+    const g = await openGame();
+    const sold = await g.evaluate(() => Object.keys(merchantItems)
+        .filter(id => items[id] && items[id].type === "weapon")
+        .map(id => ({ id, level: items[id].requiredLevel || 1 })));
+    assert.ok(sold.length >= 7, "są bronie bazowe: " + sold.length);
+    sold.forEach(item => assert.equal(item.level, 1, item.id + " nie powinien być w sklepie"));
+    await g.close();
+});
+
+test("ścieżki broni: każda ranga ulepsza poprzednią, a pierwszą jest broń bazowa z kupca", async () => {
+    const g = await openGame();
+    const problems = await g.evaluate(() => {
+        const base = { sword: "old_sword", mace: "club", dagger: "old_dagger", bow: "old_bow", crossbow: "simple_crossbow", staff: "simple_staff", wand: "wooden_wand" };
+        const bySub = {};
+        Object.values(recipes)
+            .filter(r => items[r.resultItemId] && items[r.resultItemId].type === "weapon" && r.tier)
+            .forEach(r => { (bySub[r.subcategory] = bySub[r.subcategory] || []).push(r); });
+        const out = [];
+        Object.entries(bySub).forEach(([sub, list]) => {
+            list.sort((a, b) => a.tier - b.tier);
+            let previous = base[sub];
+            list.forEach(r => {
+                if (r.materials[0].itemId !== previous) { out.push(sub + " t" + r.tier + ": " + r.materials[0].itemId + " zamiast " + previous); }
+                previous = r.resultItemId;
+            });
+            if (list.length < 14) { out.push(sub + ": tylko " + list.length + " rang"); }
+        });
+        return { out, types: Object.keys(bySub).length };
+    });
+    assert.equal(problems.types, 7, "7 rodzajów broni");
+    assert.deepEqual(problems.out, []);
+    await g.close();
+});
+
+test("receptury nie mają dwóch wierszy tego samego materiału (koszt jest sumowany w jednym)", async () => {
+    const g = await openGame();
+    const dups = await g.evaluate(() => recipes
+        .filter(r => Array.isArray(r.materials))
+        .filter(r => new Set(r.materials.map(m => m.itemId)).size !== r.materials.length)
+        .map(r => r.id));
+    assert.deepEqual(dups, []);
+    await g.close();
+});
+
+test("kupiec sprzedaje ze sprzętu tylko poziom 1 (bazowe zbroje i biżuteria też)", async () => {
+    const g = await openGame();
+    const bad = await g.evaluate(() => Object.keys(merchantItems)
+        .filter(id => items[id] && ["weapon", "armor", "helmet", "pants", "shield", "boots", "gloves", "ring", "amulet", "talisman"].includes(items[id].type))
+        .filter(id => (items[id].requiredLevel || 1) > 1));
+    assert.deepEqual(bad, []);
+    await g.close();
+});
+
+test("ścieżki zbroi i biżuterii: każda ranga ulepsza poprzednią, a pierwszą jest przedmiot bazowy z kupca", async () => {
+    const g = await openGame();
+    const problems = await g.evaluate(() => {
+        const base = { armor: "simple_armor", helmet: "simple_helmet", pants: "simple_pants", shield: "simple_shield", boots: "simple_boots", gloves: "simple_gloves", amulet: "simple_amulet", ring: "simple_ring", talisman: "simple_talisman" };
+        const out = [];
+        Object.entries(base).forEach(([sub, start]) => {
+            const list = recipes.filter(r => r.subcategory === sub && r.tier && items[r.resultItemId]).sort((a, b) => a.tier - b.tier);
+            let previous = start;
+            list.forEach(r => {
+                if (r.materials[0].itemId !== previous) { out.push(sub + " t" + r.tier + ": " + r.materials[0].itemId + " zamiast " + previous); }
+                previous = r.resultItemId;
+            });
+            if (list.length !== 14) { out.push(sub + ": " + list.length + " rang"); }
+        });
+        return out;
+    });
+    assert.deepEqual(problems, []);
+    await g.close();
+});
+
+test("czasy wytwarzania sprzętu: broń/pancerz 30 s, 2 min, potem 5–20 min, biżuteria kilkanaście sekund, sety 30–60 min", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        const pick = (sub, tier) => recipes.find(x => x.subcategory === sub && x.tier === tier && x.equipmentUpgradeRank);
+        return {
+            sword1: pick("sword", 1).craftingTimeSeconds,
+            sword2: pick("sword", 2).craftingTimeSeconds,
+            sword3: pick("sword", 3).craftingTimeSeconds,
+            sword12: pick("sword", 12).craftingTimeSeconds,
+            armor6: pick("armor", 6).craftingTimeSeconds,
+            ring1: pick("ring", 1).craftingTimeSeconds,
+            ring12: pick("ring", 12).craftingTimeSeconds,
+            sword13: pick("sword", 13).craftingTimeSeconds,
+            sword14: pick("sword", 14).craftingTimeSeconds,
+            tool: recipes.filter(x => items[x.resultItemId] && items[x.resultItemId].toolType).every(x => x.craftingTimeSeconds <= 120),
+            ms: getRecipeCraftingDurationMs(pick("sword", 12))
+        };
+    });
+    assert.equal(r.sword1, 30);
+    assert.equal(r.sword2, 120);
+    assert.equal(r.sword3, 300);
+    assert.equal(r.sword12, 1200);
+    assert.ok(r.armor6 > 300 && r.armor6 < 1200);
+    assert.equal(r.ring1, 5);
+    assert.equal(r.ring12, 30);
+    assert.equal(r.sword13, 1800);
+    assert.equal(r.sword14, 3600);
+    assert.equal(r.tool, true, "narzędzia zawodowe bez zmian");
+    assert.ok(r.ms <= 1200000 && r.ms >= 300000);
+    await g.close();
+});
+
+test("kupiec sprzedaje podstawowe mikstury leczące w zakładce Mikstury", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        rebuildShopItems();
+        const list = shopItems.filter(x => x.subcategory === "consumables");
+        return {
+            ids: list.map(x => x.itemId).sort(),
+            ok: list.every(x => getShopItemCategoryData(x).subcategory === "consumables" && x.price > items[x.itemId].value),
+            tab: shopCategories.find(c => c.id === "profession").subcategories.some(s => s.id === "consumables")
+        };
+    });
+    assert.deepEqual(r.ids, ["health_potion", "small_health_potion"]);
+    assert.equal(r.ok, true, "cena kupna wyższa od wartości skupu");
+    assert.equal(r.tab, true);
+    await g.close();
+});
+
+test("wyrównanie kosztów: tańszy materiał zbroi/biżuterii ma podniesioną ilość", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        const get = (id, item) => recipes.find(x => x.id === id).materials.find(m => m.itemId === item).quantity;
+        const ids = Object.keys(craftingBalance.materialQuantityOverrides);
+        return {
+            count: ids.length,
+            allApplied: ids.every(id => Object.entries(craftingBalance.materialQuantityOverrides[id]).every(([item, q]) => get(id, item) === q)),
+            sample: get(ids[0], Object.keys(craftingBalance.materialQuantityOverrides[ids[0]])[0])
+        };
+    });
+    assert.ok(r.count > 0);
+    assert.equal(r.allApplied, true);
+    await g.close();
+});
+
+test("krzywa obrażeń broni: od rangi 3 każda ranga daje co najmniej +8% obrażeń", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        const out = {};
+        ["sword", "bow", "staff", "dagger"].forEach(sub => {
+            const list = recipes.filter(x => x.subcategory === sub && x.tier && items[x.resultItemId]).sort((a, b) => a.tier - b.tier);
+            out[sub] = list.map(x => items[x.resultItemId].damage);
+        });
+        return out;
+    });
+    Object.entries(r).forEach(([sub, dmg]) => {
+        assert.equal(dmg.length, 14, sub);
+        for (let tier = 3; tier < dmg.length; tier++) {
+            assert.ok(dmg[tier] / dmg[tier - 1] >= 1.08, sub + " ranga " + (tier + 1) + ": " + dmg[tier - 1] + " -> " + dmg[tier]);
+        }
+    });
+    await g.close();
+});
+
+test("krzywa pancerza: od rangi 4 do 12 każdy element rośnie o co najmniej 8% (i +1)", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        const out = {};
+        ["armor", "helmet", "pants", "shield", "boots", "gloves"].forEach(sub => {
+            const list = recipes.filter(x => x.subcategory === sub && x.tier && items[x.resultItemId]).sort((a, b) => a.tier - b.tier);
+            out[sub] = list.map(x => items[x.resultItemId].armor);
+        });
+        return out;
+    });
+    Object.entries(r).forEach(([sub, values]) => {
+        assert.equal(values.length, 14, sub);
+        for (let tier = 4; tier <= 12; tier++) {
+            const previous = values[tier - 2];
+            const current = values[tier - 1];
+            assert.ok(current >= previous + 1 && current / previous >= 1.08, sub + " ranga " + tier + ": " + previous + " -> " + current);
+        }
+        assert.ok(values[12] > values[11] && values[13] > values[12], sub + ": rangi 13–14 rosną");
+    });
+    await g.close();
+});
+
+test("krzywa biżuterii: od rangi 4 do 14 suma statystyk rośnie o co najmniej 8% (i +1)", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        const out = {};
+        ["ring", "amulet", "talisman"].forEach(sub => {
+            const list = recipes.filter(x => x.subcategory === sub && x.tier && items[x.resultItemId]).sort((a, b) => a.tier - b.tier);
+            out[sub] = list.map(x => ["strength", "dexterity", "intelligence", "endurance", "luck"].reduce((s, k) => s + (Number(items[x.resultItemId][k]) || 0), 0));
+        });
+        return out;
+    });
+    Object.entries(r).forEach(([sub, totals]) => {
+        assert.equal(totals.length, 14, sub);
+        for (let tier = 4; tier <= 14; tier++) {
+            const previous = totals[tier - 2];
+            const current = totals[tier - 1];
+            assert.ok(current >= previous + 1 && current / previous >= 1.08, sub + " ranga " + tier + ": " + previous + " -> " + current);
+        }
+    });
+    await g.close();
+});

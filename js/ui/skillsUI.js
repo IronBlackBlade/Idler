@@ -649,6 +649,171 @@ function updateSkillsResetButton() {
         spentPoints <= 0;
 }
 
+/*
+ * Przewidywane obrażenia czaru ofensywnego według AKTUALNYCH statystyk bohatera
+ * (obrażenia magiczne, bonusy umiejętności, mikstury). Dla czaru bez poziomu
+ * pokazuje poziom 1. Zwraca tekst albo "" dla czarów bez obrażeń.
+ */
+function getSpellDamagePreviewText(skill) {
+    if (
+        skill.spellType !== "offensive" ||
+        typeof calculateMagicSpellDamage !== "function"
+    ) {
+        return "";
+    }
+
+    const level = Math.max(1, getSkillLevel(skill.id));
+    const effect = skill.effect || {};
+    const perLevel = Math.max(0, level - 1);
+    const number = value => Number(value) || 0;
+    const dmg = multiplier => calculateMagicSpellDamage(multiplier);
+
+    if (skill.id === "fireball" || skill.id === "frost_bolt" || skill.id === "meteor") {
+        const multiplier =
+            number(effect.baseDamageMultiplier) +
+            number(effect.damageMultiplierPerLevel) * perLevel;
+
+        return "Obrażenia: ok. " + dmg(multiplier) + " za rzut";
+    }
+
+    if (skill.id === "arcane_missiles") {
+        const count = Math.max(1, Math.floor(number(effect.projectileCount)));
+        const multiplier =
+            number(effect.baseDamageMultiplierPerProjectile) +
+            number(effect.damageMultiplierPerProjectilePerLevel) * perLevel;
+        const each = dmg(multiplier);
+
+        return "Obrażenia: ok. " + each + " × " + count + " = " + (each * count) + " za rzut";
+    }
+
+    if (skill.id === "ignite") {
+        const initial = dmg(
+            number(effect.baseDamageMultiplier) +
+            number(effect.damageMultiplierPerLevel) * perLevel
+        );
+        const tick = dmg(
+            number(effect.baseTickDamageMultiplier) +
+            number(effect.tickDamageMultiplierPerLevel) * perLevel
+        );
+        const seconds = Math.max(0, number(effect.durationSeconds));
+
+        return "Obrażenia: ok. " + initial + " na start + " + tick + " co sekundę przez " +
+            seconds + " s (razem ok. " + (initial + tick * seconds) + ")";
+    }
+
+    return "";
+}
+
+/*
+ * Konkretne liczby czaru (od 0.2.12): przelicznik, wynik na AKTUALNYCH statystykach
+ * i wartość na następnym poziomie. Zwraca listę linii tekstu (może być pusta).
+ */
+function getSpellNumbersLines(skill) {
+    if (skill.type !== "active" || !skill.spellType) {
+        return [];
+    }
+
+    const lines = [];
+    const number = value => Number(value) || 0;
+    const owned = getSkillLevel(skill.id);
+    const level = Math.max(1, owned);
+    const maxLevel = Number(skill.maxLevel) || level;
+    const hasNext = owned > 0 && owned < maxLevel;
+    const effect = skill.effect || {};
+    const percent = value => Math.round(value * 100) + "%";
+    const derived = typeof getDerivedStats === "function" ? getDerivedStats() : null;
+    const maxHp = derived ? Math.max(0, Math.floor(number(derived.maxHp))) : 0;
+
+    const offensiveAt = lvl => {
+        const up = Math.max(0, lvl - 1);
+
+        if (skill.id === "fireball" || skill.id === "frost_bolt" || skill.id === "meteor") {
+            return { parts: [number(effect.baseDamageMultiplier) + number(effect.damageMultiplierPerLevel) * up], count: 1 };
+        }
+
+        if (skill.id === "arcane_missiles") {
+            return {
+                parts: [number(effect.baseDamageMultiplierPerProjectile) + number(effect.damageMultiplierPerProjectilePerLevel) * up],
+                count: Math.max(1, Math.floor(number(effect.projectileCount)))
+            };
+        }
+
+        if (skill.id === "ignite") {
+            return {
+                parts: [
+                    number(effect.baseDamageMultiplier) + number(effect.damageMultiplierPerLevel) * up,
+                    number(effect.baseTickDamageMultiplier) + number(effect.tickDamageMultiplierPerLevel) * up
+                ],
+                count: 1,
+                seconds: Math.max(0, number(effect.durationSeconds))
+            };
+        }
+
+        return null;
+    };
+
+    if (skill.spellType === "offensive" && typeof calculateMagicSpellDamage === "function" && derived) {
+        const now = offensiveAt(level);
+
+        if (now) {
+            const magic = Math.floor(number(derived.magicDamage));
+            const bonusFactor = magic > 0 ? calculateMagicSpellDamage(1) / number(derived.magicDamage) : 1;
+            const bonusPercent = Math.round((bonusFactor - 1) * 100);
+            const describe = data => {
+                const hit = calculateMagicSpellDamage(data.parts[0]);
+
+                if (data.parts.length === 2) {
+                    const tick = calculateMagicSpellDamage(data.parts[1]);
+                    return "start " + hit + ", potem " + tick + " co sek. przez " + data.seconds + " s (razem ok. " + (hit + tick * data.seconds) + ")";
+                }
+
+                return data.count > 1
+                    ? hit + " × " + data.count + " pociski = " + (hit * data.count) + " za rzut"
+                    : hit + " za rzut";
+            };
+
+            lines.push(
+                "📐 Przelicznik: obrażenia magiczne " + magic + " (0,8 × Inteligencja)" +
+                (bonusPercent !== 0 ? ", bonusy do czarów " + (bonusPercent > 0 ? "+" : "") + bonusPercent + "%" : "") +
+                " × mnożnik " + now.parts.map(part => percent(part)).join(" / ") + " (mnożnik rośnie z poziomem czaru)"
+            );
+            lines.push("🔢 Poz. " + level + ": " + describe(now));
+
+            if (hasNext) {
+                lines.push("⬆️ Poz. " + (owned + 1) + ": " + describe(offensiveAt(owned + 1)));
+            }
+        }
+
+        return lines;
+    }
+
+    const healAt = (lvl, base, perLevel) => number(base) + number(perLevel) * Math.max(0, lvl - 1);
+    const hpText = value => maxHp > 0 ? " = " + Math.floor(maxHp * value / 100) + " HP" : "";
+
+    if (skill.id === "healing") {
+        lines.push("🔢 Poz. " + level + ": leczy " + healAt(level, effect.baseHealingPercent, effect.healingPercentPerLevel) + "% maks. HP" + hpText(healAt(level, effect.baseHealingPercent, effect.healingPercentPerLevel)));
+        if (hasNext) lines.push("⬆️ Poz. " + (owned + 1) + ": " + healAt(owned + 1, effect.baseHealingPercent, effect.healingPercentPerLevel) + "% maks. HP" + hpText(healAt(owned + 1, effect.baseHealingPercent, effect.healingPercentPerLevel)));
+    } else if (skill.id === "regeneration") {
+        const at = lvl => healAt(lvl, effect.baseTotalHealingPercent, effect.totalHealingPercentPerLevel);
+        lines.push("🔢 Poz. " + level + ": łącznie " + at(level) + "% maks. HP" + hpText(at(level)) + " w " + number(effect.durationSeconds) + " s");
+        if (hasNext) lines.push("⬆️ Poz. " + (owned + 1) + ": " + at(owned + 1) + "% maks. HP" + hpText(at(owned + 1)));
+    } else if (skill.id === "arcane_barrier") {
+        const at = lvl => healAt(lvl, effect.baseDamageReductionPercent, effect.damageReductionPercentPerLevel);
+        lines.push("🔢 Poz. " + level + ": −" + at(level) + "% otrzymywanych obrażeń przez " + number(effect.durationSeconds) + " s");
+        if (hasNext) lines.push("⬆️ Poz. " + (owned + 1) + ": −" + at(owned + 1) + "%");
+    } else if (skill.id === "mana_shield") {
+        const at = lvl => healAt(lvl, effect.baseRedirectDamagePercent, effect.redirectDamagePercentPerLevel);
+        lines.push("🔢 Poz. " + level + ": " + at(level) + "% obrażeń trafia w manę przez " + number(effect.durationSeconds) + " s");
+        if (hasNext) lines.push("⬆️ Poz. " + (owned + 1) + ": " + at(owned + 1) + "%");
+    } else if (skill.id === "mirror_image") {
+        const chargesAt = lvl => (number(effect.baseDodgeCharges) || 1) + (lvl >= number(effect.additionalDodgeChargeAtLevel) ? 1 : 0);
+        lines.push("🔢 Poz. " + level + ": " + chargesAt(level) + " gwarantowane uniki przez " + number(effect.durationSeconds) + " s");
+        if (hasNext) lines.push("⬆️ Poz. " + (owned + 1) + ": " + chargesAt(owned + 1) + " uniki");
+    }
+
+    return lines;
+}
+
 function getSpellDetailsHtml(skill) {
     if (
         skill.type !== "active" ||
@@ -724,7 +889,7 @@ function getSpellDetailsHtml(skill) {
             (levelForPreview - 1);
 
         effectText =
-            `Obrażenia: ${multiplier.toFixed(2)}× magii, ` +
+            `Mnożnik obrażeń: ${multiplier.toFixed(2)}×, ` +
             `spowolnienie: ${slowDuration.toFixed(1)} s`;
     }
 
@@ -818,7 +983,7 @@ function getSpellDetailsHtml(skill) {
             );
 
         effectText =
-            `Obrażenia: ${multiplier.toFixed(2)}× magii`;
+            `Mnożnik obrażeń: ${multiplier.toFixed(2)}×`;
     }
 
     if (skill.id === "mana_shield") {
@@ -914,6 +1079,12 @@ function getSpellDetailsHtml(skill) {
             ? `<span>${effectText}</span>`
             : ""
         }
+
+            ${getSpellDamagePreviewText(skill)
+            ? `<span class="spell-damage-preview">${getSpellDamagePreviewText(skill)}</span>`
+            : ""
+        }
+            ${getSpellNumbersLines(skill).map(line => `<span class="spell-numbers">${line}</span>`).join("")}
         </div>
     `;
 }
@@ -3783,6 +3954,119 @@ function getUnlockedSpellsByType(spellType) {
     });
 }
 
+/*
+ * Księga czarów (ekran polowania): wszystkie czary klasy z opisem, kosztem many,
+ * odnowieniem i przewidywanymi obrażeniami oraz wyborem czaru do slotu.
+ */
+function closeSpellBook() {
+    const overlay = document.getElementById("spellbook-overlay");
+
+    if (overlay) {
+        overlay.remove();
+    }
+}
+
+function getSpellBookSpells() {
+    if (typeof skills === "undefined") {
+        return [];
+    }
+
+    return Object.values(skills).filter(skill => {
+        return (
+            skill.type === "active" &&
+            (skill.spellType === "offensive" || skill.spellType === "defensive") &&
+            (!skill.requiredClass || skill.requiredClass === player.classId)
+        );
+    });
+}
+
+function selectSpellFromBook(spellId) {
+    if (typeof selectSpell === "function") {
+        selectSpell(spellId);
+    }
+
+    openSpellBook();
+}
+
+function openSpellBook() {
+    closeSpellBook();
+
+    const spells = getSpellBookSpells();
+    const inCombat =
+        player.isFighting === true ||
+        (typeof isFighting !== "undefined" && isFighting === true);
+    const escape = text => String(text).replace(/[&<>"]/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"
+    }[ch]));
+
+    const overlay = document.createElement("div");
+    overlay.id = "spellbook-overlay";
+    overlay.className = "spellbook-overlay";
+
+    const sections = [
+        { type: "offensive", title: "🔥 Czary ofensywne" },
+        { type: "defensive", title: "🛡️ Czary ochronne" }
+    ].map(group => {
+        const list = spells
+            .filter(spell => spell.spellType === group.type)
+            .sort((a, b) => a.requiredLevel - b.requiredLevel);
+
+        if (list.length === 0) {
+            return "";
+        }
+
+        const selectedId =
+            player.selectedSpells && player.selectedSpells[group.type];
+
+        const cards = list.map(spell => {
+            const level = getSkillLevel(spell.id);
+            const unlocked = level > 0;
+            const selected = selectedId === spell.id;
+            const button = unlocked
+                ? `<button type="button" class="spellbook-select"
+                        onclick="selectSpellFromBook('${spell.id}')"
+                        ${inCombat ? "disabled" : ""}>
+                        ${selected ? "✔ Wybrany (kliknij, by zdjąć)" : "Wybierz"}
+                   </button>`
+                : `<span class="spellbook-locked">🔒 Nieodblokowany (poziom bohatera ${spell.requiredLevel})</span>`;
+
+            return `
+                <article class="spellbook-spell${selected ? " selected" : ""}${unlocked ? "" : " locked"}">
+                    <header>
+                        <strong>${escape(spell.name)}</strong>
+                        <span>${unlocked ? "poz. " + level + "/" + spell.maxLevel : "poz. 0/" + spell.maxLevel}</span>
+                    </header>
+                    <p>${escape(spell.description || "")}</p>
+                    ${getSpellDetailsHtml(spell)}
+                    ${button}
+                </article>
+            `;
+        }).join("");
+
+        return `<section class="spellbook-group"><h3>${group.title}</h3>${cards}</section>`;
+    }).join("");
+
+    overlay.innerHTML = `
+        <div class="spellbook" role="dialog" aria-modal="true" aria-label="Księga czarów">
+            <div class="spellbook-head">
+                <h2>📖 Księga czarów</h2>
+                <button type="button" class="spellbook-close" onclick="closeSpellBook()">Zamknij</button>
+            </div>
+            ${inCombat ? '<p class="spellbook-note">Czary można zmieniać tylko poza walką.</p>' : ""}
+            <p class="spellbook-note">Obrażenia są liczone z twoich obecnych statystyk (obrażenia magiczne, premie z umiejętności i mikstur) i mogą się różnić o premie jednorazowe, np. echo maga.</p>
+            ${sections || "<p>Ta klasa nie ma jeszcze czarów.</p>"}
+        </div>
+    `;
+
+    overlay.addEventListener("click", event => {
+        if (event.target === overlay) {
+            closeSpellBook();
+        }
+    });
+
+    document.body.appendChild(overlay);
+}
+
 function changeCombatSpell(spellType, spellId) {
     if (
         spellType !== "offensive" &&
@@ -4187,10 +4471,6 @@ function renderCombatSpellSlots() {
         );
 
         if (!window.matchMedia(MOBILE_QUERY).matches && !iconView) {
-            return;
-        }
-
-        if (node.classList.contains("skill-root-card")) {
             return;
         }
 

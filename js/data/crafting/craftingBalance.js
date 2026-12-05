@@ -295,6 +295,50 @@ const craftingBalance = {
       shaman: ["shardling_core", "mountain_essence"],
     },
   },
+  /*
+   * Wyrównanie kosztów (0.2.8): gdy w recepturze zbroi/biżuterii jeden materiał
+   * jest wielokrotnie tańszy w zdobyciu od drugiego (np. 17 przejść lochu
+   * kontra 200 zabójstw), tańszy materiał dostaje większą ilość – tyle,
+   * żeby koszt się zbliżył, ale najwyżej 3x względem tabeli lokacji.
+   * Klucz = id receptury, wartość = { id materiału: nowa ilość }.
+   */
+  materialQuantityOverrides: {
+    bark_shield_recipe: { broken_shield: 30 },
+    beetle_helmet_recipe: { broken_shield: 30 },
+    nature_talisman_recipe: { rat_tail: 30 },
+    tracker_pants_recipe: { broken_shield: 30 },
+    wolf_armor_recipe: { broken_shield: 30 },
+    wolf_boots_recipe: { broken_shield: 30 },
+    wolf_gloves_recipe: { broken_shield: 30 },
+    kobold_talisman_recipe: { rat_tail: 30 },
+    steel_guardian_talisman_recipe: { spectral_essence: 30 },
+    elite_guardian_amulet_recipe: { guardian_emblem: 43 },
+    elite_guardian_ring_recipe: { guardian_emblem: 43 },
+    commander_talisman_recipe: { frost_crown_fragment: 51 },
+    dragon_talisman_recipe: { frost_crown_fragment: 65 },
+    riftwoven_amulet_recipe: { memory_fragment: 39 },
+    riftwoven_ring_recipe: { memory_fragment: 39 },
+    riftwoven_talisman_recipe: { astral_pupil: 39 },
+    tidecaller_amulet_recipe: { song_crystal: 39 },
+    tidecaller_armor_recipe: { spatial_gland: 38 },
+    tidecaller_boots_recipe: { spatial_gland: 38 },
+    tidecaller_gloves_recipe: { spatial_gland: 38 },
+    tidecaller_helmet_recipe: { spatial_gland: 38 },
+    tidecaller_pants_recipe: { spatial_gland: 38 },
+    tidecaller_ring_recipe: { song_crystal: 39 },
+    tidecaller_shield_recipe: { spatial_gland: 38 },
+    tidecaller_talisman_recipe: { living_coral_shard: 39 },
+    deepcrown_amulet_recipe: { song_crystal: 30 },
+    deepcrown_ring_recipe: { song_crystal: 30 },
+    prismforged_amulet_recipe: { geode_heart: 30 },
+    prismforged_armor_recipe: { spire_armor_fragment: 30 },
+    prismforged_boots_recipe: { spire_armor_fragment: 30 },
+    prismforged_gloves_recipe: { spire_armor_fragment: 30 },
+    prismforged_helmet_recipe: { spire_armor_fragment: 30 },
+    prismforged_pants_recipe: { spire_armor_fragment: 30 },
+    prismforged_ring_recipe: { geode_heart: 30 },
+    prismforged_shield_recipe: { spire_armor_fragment: 30 },
+  },
   locationMaterialRequirements: {
     1: [
       { location: 1, quantity: 10 },
@@ -321,8 +365,8 @@ const craftingBalance = {
       { location: 4, quantity: 16 },
     ],
     7: [
-      { location: 4, quantity: 33 },
-      { location: 4, quantity: 33 },
+      { location: 4, quantity: 22 },
+      { location: 4, quantity: 22 },
     ],
     8: [
       { location: 5, quantity: 12 },

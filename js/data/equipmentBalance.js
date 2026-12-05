@@ -59,10 +59,22 @@ const CRAFTED_LOOKAHEAD_MIN_LEVEL = 20;
 const CRAFTED_LOOKAHEAD_LEVELS = 10;
 const CRAFTED_LOOKAHEAD_ADVANTAGE = 1.05;
 
+// Wyrównanie krzywej (0.2.9): rangi, których obrażenia zostawały w tyle za trendem
+// (+8–9% na rangę), podnosimy do wartości z tabeli. Tabela nigdy nie obniża wyniku.
+// Wzmocnienie (poz. 110) i Burzowe hartowanie (poz. 120) liczą się od poziomu 100.
+const craftedWeaponDamageFloorByLevel = {
+    25: 92,
+    30: 112,
+    100: 286,
+};
+
 function getCraftedWeaponDamageAtLevel(level) {
     const safeLevel = Math.max(1, Number(level) || 1);
     const baseDamage = getMerchantWeaponDamageAtLevel(safeLevel);
-    const interpolated = getCraftedWeaponDamageBase(safeLevel, baseDamage);
+    const interpolated = Math.max(
+        getCraftedWeaponDamageBase(safeLevel, baseDamage),
+        craftedWeaponDamageFloorByLevel[safeLevel] || 0
+    );
 
     if (safeLevel < CRAFTED_LOOKAHEAD_MIN_LEVEL) {
         return interpolated;
@@ -199,6 +211,110 @@ function applyCraftedArmorBalance() {
 
         item.armor = getCraftedArmorDistribution(item.requiredLevel)[item.type];
     });
+
+    enforceCraftedArmorMinimumGrowth();
+}
+
+// Wyrównanie krzywej pancerza (0.2.9): od rangi 4 do 12 każda ranga danego elementu
+// daje co najmniej +8% (i minimum +1) względem poprzedniej. Nigdy nie obniża
+// wartości, a rangi 13–14 liczą się później od rangi 12.
+const CRAFTED_ARMOR_MIN_GROWTH = 1.08;
+const CRAFTED_ARMOR_FIRST_GROWTH_TIER = 4;
+const CRAFTED_ARMOR_LAST_GROWTH_TIER = 12;
+
+function enforceCraftedArmorMinimumGrowth() {
+    const lines = {};
+
+    recipes.forEach(recipe => {
+        const item = items[recipe?.resultItemId];
+        const tier = Number(recipe?.tier) || 0;
+
+        if (!item || !Object.hasOwn(armorSlotsByLevel[0][1], item.type) || tier < 1) return;
+
+        (lines[item.type] = lines[item.type] || {})[tier] = item;
+    });
+
+    Object.values(lines).forEach(byTier => {
+        for (let tier = CRAFTED_ARMOR_FIRST_GROWTH_TIER; tier <= CRAFTED_ARMOR_LAST_GROWTH_TIER; tier++) {
+            const previous = byTier[tier - 1];
+            const current = byTier[tier];
+
+            if (!previous || !current) continue;
+
+            const minimum = Math.max(
+                previous.armor + 1,
+                Math.ceil(previous.armor * CRAFTED_ARMOR_MIN_GROWTH)
+            );
+
+            current.armor = Math.max(current.armor, minimum);
+        }
+    });
+}
+
+// Wyrównanie krzywej biżuterii (0.2.11). Statystyki pierścieni, amuletów i talizmanów
+// są wpisane ręcznie, więc krzywa miała luki (rangi 3→4 bez wzrostu, skoki x2 przy 4→5
+// i 6→7). Suma statystyk rangi 4–14 ma wzrosnąć o co najmniej 8% (i +1) względem
+// poprzedniej, a rangi 4–6 dochodzą do tabeli minimów (trend między rangą 3 i 7).
+// Statystyki są skalowane proporcjonalnie (zachowują układ), nigdy nie maleją.
+const JEWELRY_STAT_KEYS = ["strength", "dexterity", "intelligence", "endurance", "luck"];
+const CRAFTED_JEWELRY_MIN_GROWTH = 1.08;
+const craftedJewelryStatTotalFloor = {
+    ring: { 4: 14, 5: 21, 6: 32 },
+    amulet: { 4: 18, 5: 27, 6: 40 },
+    talisman: { 4: 19, 5: 28, 6: 42 },
+};
+
+function getJewelryStatTotal(item) {
+    return JEWELRY_STAT_KEYS.reduce((sum, key) => sum + (Number(item[key]) || 0), 0);
+}
+
+function scaleJewelryStatsToTotal(item, target) {
+    const current = getJewelryStatTotal(item);
+    if (current <= 0 || target <= current) return;
+
+    const factor = target / current;
+    const entries = JEWELRY_STAT_KEYS
+        .filter(key => Number(item[key]) > 0)
+        .map(key => {
+            const exact = item[key] * factor;
+            return { key, value: Math.floor(exact), fraction: exact - Math.floor(exact) };
+        });
+    let remainder = target - entries.reduce((sum, entry) => sum + entry.value, 0);
+
+    entries.sort((a, b) => b.fraction - a.fraction);
+    for (let index = 0; remainder > 0; index = (index + 1) % entries.length) {
+        entries[index].value += 1;
+        remainder -= 1;
+    }
+    entries.forEach(entry => { item[entry.key] = entry.value; });
+}
+
+function enforceCraftedJewelryGrowth() {
+    if (typeof items === "undefined" || typeof recipes === "undefined") return;
+
+    const lines = {};
+    recipes.forEach(recipe => {
+        const item = items[recipe?.resultItemId];
+        const tier = Number(recipe?.tier) || 0;
+        if (!item || !craftedJewelryStatTotalFloor[item.type] || tier < 1) return;
+        (lines[item.type] = lines[item.type] || {})[tier] = item;
+    });
+
+    Object.entries(lines).forEach(([type, byTier]) => {
+        for (let tier = 4; tier <= 14; tier++) {
+            const previous = byTier[tier - 1];
+            const current = byTier[tier];
+            if (!previous || !current) continue;
+
+            const previousTotal = getJewelryStatTotal(previous);
+            const target = Math.max(
+                Math.ceil(previousTotal * CRAFTED_JEWELRY_MIN_GROWTH),
+                previousTotal + 1,
+                craftedJewelryStatTotalFloor[type][tier] || 0
+            );
+            scaleJewelryStatsToTotal(current, target);
+        }
+    });
 }
 
 applyEquipmentArmorBalance();
@@ -213,3 +329,5 @@ if (typeof window.applyReinforcedGearBalance === "function") {
 if (typeof window.applyStormforgedGearBalance === "function") {
     window.applyStormforgedGearBalance();
 }
+
+enforceCraftedJewelryGrowth();

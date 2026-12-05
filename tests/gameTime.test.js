@@ -134,11 +134,34 @@ test("start po dłuższej nieobecności bez serwera używa zegara systemowego", 
     await g.close();
 });
 
-test("start po krótkiej nieobecności nie czeka na serwer", async () => {
+test("start po krótkiej nieobecności startuje poprawnie z serwerem czasu", async () => {
     const saved = await buildSave({ savedAt: START.getTime() - 60 * 1000 });
-    const g = await openGame({ startTime: START, storage: { idler_save: saved }, serverTime: () => Date.now() });
+    const g = await openGame({ startTime: START, storage: { idler_save: saved }, serverTime: () => START.getTime() });
     const started = await g.evaluate(() => typeof player === "object" && player.level === 10);
     assert.equal(started, true);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
+test("po synchronizacji Date.now() to czas gry: przestawienie zegara systemowego nic nie zmienia", async () => {
+    const SERVER_NOW = START.getTime() + 3 * HOUR; // serwer wyprzedza zegar gracza o 3 godziny
+    const g = await openGame({ startTime: START, serverTime: () => SERVER_NOW });
+    const first = await g.evaluate(() => ({ active: isGameTimeSystemClock(), now: Date.now() }));
+    assert.equal(first.active, true);
+    assert.ok(Math.abs(first.now - SERVER_NOW) < 60 * 1000, "Date.now ≈ czas serwera: " + (first.now - SERVER_NOW));
+
+    // Gracz przestawia zegar o rok do przodu – czas gry płynie dalej wg zegara monotonicznego.
+    await g.page.clock.setSystemTime(new Date(START.getTime() + 365 * 24 * HOUR));
+    const after = await g.evaluate(() => Date.now());
+    assert.ok(Math.abs(after - SERVER_NOW) < 5 * 60 * 1000, "Date.now po zmianie zegara: " + (after - SERVER_NOW));
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
+test("bez serwera Date.now() zostaje zegarem systemowym", async () => {
+    const g = await openGame({ startTime: START });
+    const active = await g.evaluate(() => isGameTimeSystemClock());
+    assert.equal(active, false);
     await g.close();
 });
 

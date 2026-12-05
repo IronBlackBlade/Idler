@@ -378,9 +378,13 @@ const professionToolUpgradeRecipes = professionToolTypeConfig.flatMap(
           targetToolTier: tierDefinition.tier,
           resultItemId: resultItemId,
           // Ulepszenie narzędzia wymaga połowy poziomu, którego wymaga jego używanie.
-          requiredCraftingLevel: Math.ceil(
-            tierDefinition.requiredProfessionLevel / 2,
-          ),
+          // Wyjątek: młot rzemieślniczy. Jego poziom profesji to właśnie poziom rzemiosła,
+          // więc wymóg wytworzenia jest równy wymogowi używania (nie da się go wytworzyć,
+          // a potem nie móc używać).
+          requiredCraftingLevel:
+            toolDefinition.toolType === "craftingHammer"
+              ? tierDefinition.requiredProfessionLevel
+              : Math.ceil(tierDefinition.requiredProfessionLevel / 2),
           craftingExp: [75, 250, 800, 2500][tierIndex],
           craftingTimeSeconds: [15, 30, 60, 120][tierIndex],
           requiresScroll: false,
