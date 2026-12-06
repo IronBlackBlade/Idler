@@ -3274,7 +3274,7 @@ const skills = {
         name: "Arcydzieło",
 
         description:
-            "Każde ukończone wykonanie ma 5% szansy na stworzenie Arcydzieła. Materiały i przedmioty stosowalne otrzymują 5 dodatkowych sztuk. Wyposażenie otrzymuje wersję Arcydzieło z podstawowymi statystykami zwiększonymi o 10%. Odblokowanie tej umiejętności trwale blokuje pozostałe finały Rzemiosła.",
+            "Każde ukończone wykonanie ekwipunku ma 5% szansy na stworzenie Arcydzieła: wersji z podstawowymi statystykami zwiększonymi o 10%. Arcydzieło jest dopracowywane 1–3 h (dłużej dla wyższych tierów) i trafia do plecaka, gdy będzie gotowe. Nie dotyczy materiałów ani półproduktów. Odblokowanie tej umiejętności trwale blokuje pozostałe finały Rzemiosła.",
 
         tree: "crafting",
         branch: "crafting_quality",
@@ -3295,9 +3295,6 @@ const skills = {
 
         effect: {
             craftingMasterpieceChancePercent:
-                5,
-
-            craftingMasterpieceStackBonusQuantity:
                 5,
 
             craftingMasterpieceEquipmentStatPercent:

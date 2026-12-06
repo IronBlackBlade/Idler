@@ -421,3 +421,127 @@ test("krzywa biżuterii: od rangi 4 do 14 suma statystyk rośnie o co najmniej 8
     });
     await g.close();
 });
+
+test("trudność walki: w Ruinach, Lodzie i Wulkanie pełny komplet sprzętu najlepszej rangi nie sprowadza obrażeń do minimum", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        const slotSub = { weapon: "sword", shield: "shield", helmet: "helmet", armor: "armor", pants: "pants", boots: "boots", gloves: "gloves", ring: "ring", amulet: "amulet", talisman: "talisman" };
+        const out = {};
+        [["ruins", 4], ["ice", 6], ["volcano", 7]].forEach(([locId, tier]) => {
+            const level = recipes.find(x => x.subcategory === "sword" && x.tier === tier).requiredPlayerLevel;
+            player.classId = "warrior"; player.characterClass = "warrior"; player.level = level;
+            let points = 0;
+            for (let l = 2; l <= level; l++) points += getAttributePointsForLevel(l);
+            player.stats = { strength: Math.ceil(points / 2), dexterity: 0, intelligence: 0, endurance: Math.floor(points / 2), luck: 0 };
+            Object.keys(player.equipment).forEach(slot => {
+                const rec = recipes.find(x => x.subcategory === slotSub[slot] && x.tier === tier);
+                player.equipment[slot] = rec ? rec.resultItemId : null;
+            });
+            const d = getDerivedStats();
+            const hits = locations[locId].enemies.map(e => calculateIncomingDamage(window.idlerMonsterBalance[e.id].attack, d.armor, d.defense));
+            out[locId] = hits.reduce((s, x) => s + x, 0) / hits.length;
+        });
+        return out;
+    });
+    Object.entries(r).forEach(([loc, avgHit]) => assert.ok(avgHit >= 4, loc + ": średnio " + avgHit + " obrażeń na trafienie"));
+    await g.close();
+});
+
+test("półprodukty (sztabki, osełki) powstają natychmiast, bez kolejki; sprzęt nadal wymaga czasu", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        const recipe = recipes.find(x => x.id === "copper_ingot_recipe");
+        const equipment = recipes.find(x => x.id === "forest_blade_recipe");
+        player.gold = 1000000;
+        player.level = 100;
+        recipe.materials.forEach(m => addItemToInventory(m.itemId, m.quantity * 5));
+        if (player.crafting) { player.crafting.level = 100; }
+        const before = getInventoryItemQuantity(recipe.resultItemId);
+        const queueBefore = getCraftingQueue().length;
+        const canCraft = canCraftRecipe(recipe, 3);
+        const job = enqueueCraftingJob(recipe, 3);
+        return {
+            instant: isInstantCraftingRecipe(recipe),
+            equipmentInstant: isInstantCraftingRecipe(equipment),
+            duration: getRecipeCraftingDurationMs(recipe),
+            equipmentDuration: getRecipeCraftingDurationMs(equipment),
+            canCraft,
+            created: getInventoryItemQuantity(recipe.resultItemId) - before,
+            queueGrew: getCraftingQueue().length - queueBefore,
+            jobDone: job ? job.completedCraftCount : null
+        };
+    });
+    assert.equal(r.instant, true);
+    assert.equal(r.equipmentInstant, false);
+    assert.equal(r.duration, 0);
+    assert.ok(r.equipmentDuration >= 1000);
+    assert.equal(r.canCraft, true, "warunki wytworzenia");
+    assert.ok(r.created >= 3, "powstały sztabki: " + r.created);
+    assert.equal(r.queueGrew, 0, "bez kolejki");
+    assert.equal(r.jobDone, 3);
+    await g.close();
+});
+
+/* Wytworzenie ekwipunku to kamień milowy: daje wyraźny kawałek poziomu rzemiosła. */
+test("wytwarzanie ekwipunku daje zdecydowanie EXP (kamień milowy)", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        const gear = ["weapon", "armor", "helmet", "pants", "boots", "gloves", "shield", "ring", "amulet", "talisman"];
+        const rows = recipes
+            .filter(rc => items[rc.resultItemId] && gear.includes(items[rc.resultItemId].type) && rc.tier)
+            .map(rc => ({
+                id: rc.id,
+                tier: rc.tier,
+                pct: getRecipeCraftingExp(rc) / getCraftingExpToNextLevel(rc.requiredCraftingLevel || 1)
+            }));
+        const material = recipes.find(rc => !rc.tier && items[rc.resultItemId] && !gear.includes(items[rc.resultItemId].type));
+        return { rows, materialExp: getRecipeCraftingExp(material), materialDefault: material.craftingExp || craftingBalance.experience.defaultRecipeExp };
+    });
+    assert.ok(r.rows.length > 100);
+    const weak = r.rows.filter(x => x.pct < 0.15);
+    assert.deepEqual(weak.map(x => x.id), [], "każda sztuka ekwipunku daje ≥15% poziomu rzemiosła");
+    r.rows.filter(x => x.tier >= 13).forEach(x => assert.ok(x.pct >= 0.3, "set " + x.id + " ≥30%"));
+    assert.ok(r.materialExp <= r.materialDefault * 2, "materiały nie dostały mnożnika ekwipunku");
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
+/* Arcydzieło: tylko ekwipunek, losowane na końcu, dopracowanie 1–3 h bez wpływu na plecak od razu. */
+test("Arcydzieło: ekwipunek idzie do dopracowania (1–3 h), materiały bez premii", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        ensureCraftingState();
+        const gearRecipe = recipes.find(rc => rc.tier === 1 && rc.upgradeFromItemId && rc.equipmentUpgradeRank);
+        const lowTierSeconds = getMasterpieceFinishingSeconds(gearRecipe);
+        const highTierSeconds = getMasterpieceFinishingSeconds({ tier: 14 });
+        const original = getCraftingMasterpieceSuccessCount;
+        window.getCraftingMasterpieceSuccessCount = (n) => n;
+        window.getCraftingMasterpieceEquipmentStatPercent = () => 10;
+        const before = Object.keys(player.inventory || {}).length;
+        addCompletedCraftingResults(gearRecipe, 2);
+        const finishing = player.crafting.finishing.length;
+        const inInventoryNowCheck = () => player.crafting.finishing.map(e => getInventoryItemQuantity(e.itemId)).reduce((a, b) => a + b, 0);
+        const inInventoryNow = inInventoryNowCheck();
+        const readyAt = player.crafting.finishing[0].readyAt;
+        const finishingIds = player.crafting.finishing.map(e => e.itemId);
+        const delivered0 = deliverFinishedMasterpieces(Date.now());
+        const deliveredLater = deliverFinishedMasterpieces(readyAt + 1);
+        const inInventoryAfter = finishingIds.map(id => getInventoryItemQuantity(id)).reduce((a, b) => a + b, 0);
+        const material = recipes.find(rc => !rc.tier && !rc.equipmentUpgradeRank && isStackableCraftingResult(rc));
+        const qBefore = getInventoryItemQuantity(material.resultItemId);
+        addCompletedCraftingResults(material, 3);
+        const qGain = getInventoryItemQuantity(material.resultItemId) - qBefore;
+        return { lowTierSeconds, highTierSeconds, finishing, inInventoryNow, delivered0, deliveredLater, inInventoryAfter, qGain, expected: getRecipeResultQuantity(material) * 3, stackApi: typeof getCraftingMasterpieceStackBonusQuantity };
+    });
+    assert.equal(r.lowTierSeconds, 3600, "tier 1 = 1 h");
+    assert.equal(r.highTierSeconds, 10800, "tier 14 = 3 h");
+    assert.equal(r.finishing, 2, "obie sztuki idą do dopracowania");
+    assert.equal(r.inInventoryNow, 0, "nic nie trafia do plecaka od razu");
+    assert.equal(r.delivered0, 0, "przed czasem nic nie jest dostarczane");
+    assert.equal(r.deliveredLater, 2, "po czasie obie sztuki trafiają do plecaka");
+    assert.equal(r.inInventoryAfter, 2, "obie sztuki są w plecaku po dostarczeniu");
+    assert.equal(r.qGain, r.expected, "materiały nie dostają premii z Arcydzieła");
+    assert.equal(r.stackApi, "undefined", "usunięto bonus dla materiałów");
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});

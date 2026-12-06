@@ -5390,7 +5390,20 @@ function processOfflineCombatProgress(
             masteryPercentBefore
         );
 
-    const additionalKills = Math.max(
+    /*
+     * Jedno uderzenie zabija najwyżej jednego przeciwnika, a nadwyżka
+     * obrażeń przepada (tak jak w walce na żywo). Bez tego limitu silna
+     * postać w słabej lokacji „zbierała” po kilkanaście zabójstw na atak.
+     * Pierwszy przeciwnik zużył już co najmniej jeden atak.
+     */
+    const killsLimitedByAttacks = Math.max(
+        0,
+        Math.floor(
+            Number(combatDamage.attackCount) || 0
+        ) - 1
+    );
+
+    const killsFromDamage = Math.max(
         0,
         Math.floor(
             remainingDamage /
@@ -5398,9 +5411,81 @@ function processOfflineCombatProgress(
         )
     );
 
+    /*
+     * Po każdym zabójstwie walka na żywo robi przerwę (NEXT_FIGHT_DELAY_MS),
+     * a ostatni cios zwykle przebija HP przeciwnika (średnio pół ataku
+     * zmarnowane). Bez tego silne postacie miały offline nawet 2x więcej
+     * zabójstw niż online. Czas jednego zabójstwa:
+     *   (ataki na przeciwnika + 0,5) * czas ataku + przerwa.
+     */
+    const activeCombatSeconds =
+        Math.max(
+            0,
+            (safeCurrentTime - safeSavedAt) / 1000
+        ) *
+        Math.max(
+            0,
+            Math.min(
+                1,
+                Number(combatDamage.combatEfficiency) || 0
+            )
+        );
+
+    const attackCountForTime = Math.max(
+        1,
+        Number(combatDamage.attackCount) || 1
+    );
+
+    const secondsPerAttack =
+        activeCombatSeconds / attackCountForTime;
+
+    const damagePerAttack =
+        Math.max(
+            1e-9,
+            combatDamage.damage / attackCountForTime
+        );
+
+    const attacksPerKill = Math.max(
+        1,
+        averageEnemyHp / damagePerAttack + 0.5
+    );
+
+    const nextFightPauseSeconds =
+        (
+            typeof NEXT_FIGHT_DELAY_MS !== "undefined"
+                ? Number(NEXT_FIGHT_DELAY_MS) || 0
+                : 2000
+        ) / 1000;
+
+    const secondsPerKill =
+        attacksPerKill * secondsPerAttack +
+        nextFightPauseSeconds;
+
+    const killsLimitedByTime = Math.max(
+        0,
+        Math.floor(
+            activeCombatSeconds /
+            Math.max(0.1, secondsPerKill)
+        ) - 1
+    );
+
+    const additionalKills = Math.min(
+        killsFromDamage,
+        killsLimitedByAttacks,
+        killsLimitedByTime
+    );
+
     remainingDamage -=
         additionalKills *
         averageEnemyHp;
+
+    if (additionalKills < killsFromDamage) {
+        /* Zmarnowana nadwyżka nie przechodzi na kolejnego przeciwnika. */
+        remainingDamage = Math.min(
+            remainingDamage,
+            averageEnemyHp * 0.5
+        );
+    }
 
     /*
      * Łączymy zabójstwa tego samego

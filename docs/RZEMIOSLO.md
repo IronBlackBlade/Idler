@@ -20,9 +20,10 @@ Kolejka już istniała (kolejność, anulowanie, rezerwacja materiałów, postę
 - broń i elementy pancerza, rangi 1–12: 5 min → 20 min (liniowo z rangą),
 - biżuteria, rangi 1–12: 5 s → 30 s,
 - elementy setów: ranga 13 = 30 min, ranga 14 = 60 min,
-- materiały podstawowe i narzędzia zawodowe: bez zmian (krótkie czasy).
+- narzędzia zawodowe: bez zmian (krótkie czasy),
+- półprodukty (sztabki, osełki, skóry, płyty, mechanizmy – receptury zawodu „materials” z wynikiem `processed_material`): od 0.2.15 powstają natychmiast, bez kolejki (`isInstantCraftingRecipe`, `craftRecipeImmediately` w js/crafting.js); w opisie receptury widać „natychmiast”.
 Bonusy szybkości wytwarzania i mikstury skracają czas jak dotąd (limit 75%).
-Nie zrobione: Arcydzieło 1–3 h – to losowy wynik zwykłego wytwarzania, nie osobna receptura, więc nie ma jak nadać mu czasu bez zmiany mechaniki.
+Arcydzieło 1–3 h (0.2.27): losowane po zakończeniu zwykłego wytwarzania (więc nie da się go „przelosować” anulowaniem), tylko dla ekwipunku. Trafia do „dopracowania” na 1–3 h (tier 1 = 1 h … tier 14 = 3 h), nie blokuje kolejki, liczy się też offline. Materiały i półprodukty nie dostają już premii z Arcydzieła.
 
 ## 0.2.6
 - Czasy wytwarzania broni i pancerza: ranga 1 = 30 s, ranga 2 = 2 min, dopiero od rangi 3 skala 5 → 20 min (start nowego gracza nie czeka 5 min na pierwszą sztukę).
@@ -30,3 +31,10 @@ Nie zrobione: Arcydzieło 1–3 h – to losowy wynik zwykłego wytwarzania, nie
 
 ## Czary: konkretne liczby (0.2.12)
 Opis czaru (drzewko umiejętności i Księga czarów, funkcja `getSpellNumbersLines`) pokazuje teraz: przelicznik (obrażenia magiczne = 0,8 × Inteligencja, bonusy do czarów, mnożnik czaru w %), wynik w obrażeniach na aktualnych statystykach oraz wartość na następnym poziomie. Czary ochronne mają liczby w HP (leczenie, regeneracja), procenty redukcji, uniki. W 0.2.13 liczby dodano też do umiejętności aktywnych wszystkich klas i podklas (Wojownik, Łowca, Strażnik, Łotrzyk, Czarnoksiężnik, Druid): przelicznik od Twojego ataku (atak × mnożnik × trafienia), krwawienie, leczenie z obrażeń, premia na bossach, egzekucja poniżej progu HP, wzmocnienia w % i sekundach, leczenie w HP, przywracanie many. Test sprawdza, że każdy czar aktywny ma liczby.
+
+## EXP za wytwarzanie ekwipunku (0.2.23)
+
+Sztuka ekwipunku (broń, zbroja, biżuteria) to kamień milowy, więc daje 6× EXP receptury (zestawy tier 13+ — 10×). Pojedyncze wytworzenie to teraz ok. 15–60
+## EXP za wytwarzanie ekwipunku (0.2.23)
+
+Sztuka ekwipunku (broń, zbroja, biżuteria) to kamień milowy, więc daje 6× EXP receptury (zestawy tier 13+ — 10×). Pojedyncze wytworzenie to teraz ok. 20–45% poziomu rzemiosła zamiast 3–9% (przy niskich poziomach więcej). Mnożniki: `craftingBalance.experience.gearMultiplier` i `setGearMultiplier`. Materiały i półprodukty bez zmian.

@@ -10,6 +10,8 @@
   background: linear-gradient(#a03b2f, #6f241c); color: #f6e8cc;
   box-shadow: inset 0 0 0 1px #e3c27a;
 }
+.ranking-group-tabs .ranking-tab { font-weight: 700; }
+.ranking-metric-tabs .ranking-tab { min-width: 0; flex: 1 1 30%; padding: 7px 6px; font-size: 14px; }
 .ranking-message { margin: 8px 0; opacity: .9; }
 .ranking-hint { margin: 10px 0 0; font-size: .85em; opacity: .7; }
 .ranking-mine {

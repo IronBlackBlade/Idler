@@ -114,3 +114,89 @@ test("offline: wszystkie aktywności działają bez błędów", async () => {
     assert.deepEqual(errors, []);
     await g.close();
 });
+
+/* Regresja: kolejka alchemii po nieobecności produkowała tylko 1 miksturę, a reszta czasu przepadała. */
+test("alchemia: po nieobecności nadrabiane są wszystkie mikstury z kolejki", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        Math.random = () => 0.99; /* bez losowej dodatkowej mikstury */
+        ensureAlchemyState();
+        player.alchemy.level = 50;
+        const rec = alchemyRecipes[0];
+        rec.ingredients.forEach(i => addItemToInventory(i.itemId, i.quantity * 500));
+        const before = getInventoryItemQuantity(rec.resultItemId);
+        startAlchemyCrafting(rec.id, 100);
+        startAlchemyCrafting(rec.id, 50);
+        const dur = player.alchemy.craftingDurationMs;
+        const shift = dur * 30 + 5000;
+        player.alchemy.craftingStartedAt -= shift;
+        player.alchemy.craftingFinishesAt -= shift;
+        resumeAlchemyCrafting();
+        const afterPartial = getInventoryItemQuantity(rec.resultItemId) - before;
+        const partialState = { crafting: player.alchemy.isCrafting, done: player.alchemy.activeCompletedQuantity, queued: player.alchemy.queue.length };
+        const shift2 = dur * 1000;
+        player.alchemy.craftingStartedAt -= shift2;
+        player.alchemy.craftingFinishesAt -= shift2;
+        resumeAlchemyCrafting();
+        const afterAll = getInventoryItemQuantity(rec.resultItemId) - before;
+        return { afterPartial, partialState, afterAll, crafting: player.alchemy.isCrafting, queued: player.alchemy.queue.length, dur };
+    });
+    assert.equal(r.afterPartial, 30, "30 mikstur po czasie 30 warzeń");
+    assert.equal(r.partialState.crafting, true);
+    assert.equal(r.partialState.done, 30);
+    assert.equal(r.partialState.queued, 1, "drugie zlecenie nadal czeka");
+    assert.equal(r.afterAll, 150, "po dłuższej nieobecności powstaje cała kolejka");
+    assert.equal(r.crafting, false);
+    assert.equal(r.queued, 0);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
+/* Regresja: silna postać w słabej lokacji miała offline po kilkanaście zabójstw na jedno uderzenie. */
+test("offline: zabójstw nie może być więcej niż wykonanych ataków", async () => {
+    const g = await openGame({ seed: 5 });
+    const r = await g.evaluate(() => {
+        player.level = 60;
+        player.location = "forest";
+        player.hp = getDerivedStats().maxHp;
+        startFight();
+        const original = calculateOfflineCombatDamage;
+        window.calculateOfflineCombatDamage = (savedAt, now) => {
+            const base = original(savedAt, now);
+            return { ...base, attackCount: 50, damage: 10000000 };
+        };
+        const k0 = getJournalTotalLocationCounter("totalKills");
+        const t = Date.now();
+        processOfflineCombatProgress(t - 81000, t);
+        return { kills: getJournalTotalLocationCounter("totalKills") - k0 };
+    });
+    assert.ok(r.kills >= 1, "jakieś zabójstwa są");
+    assert.ok(r.kills <= 50, "zabójstw (" + r.kills + ") nie więcej niż ataków (50)");
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
+/* Regresja: offline pomijało 2-sekundową przerwę po każdym zabójstwie (wojownik miał 2x więcej niż online). */
+test("offline: przerwa po zabójstwie ogranicza tempo zabójstw nawet przy ogromnych obrażeniach", async () => {
+    const g = await openGame({ seed: 5 });
+    const r = await g.evaluate(() => {
+        player.level = 60;
+        player.location = "forest";
+        player.hp = getDerivedStats().maxHp;
+        startFight();
+        const original = calculateOfflineCombatDamage;
+        window.calculateOfflineCombatDamage = (savedAt, now) => {
+            const base = original(savedAt, now);
+            return { ...base, attackCount: 5000, damage: 1e12, combatEfficiency: 1 };
+        };
+        const k0 = getJournalTotalLocationCounter("totalKills");
+        const t = Date.now();
+        processOfflineCombatProgress(t - 100000, t);
+        return { kills: getJournalTotalLocationCounter("totalKills") - k0, pause: NEXT_FIGHT_DELAY_MS };
+    });
+    const maxKills = Math.ceil(100000 / r.pause) + 1;
+    assert.ok(r.kills >= 20, "silna postać zabija sporo (" + r.kills + ")");
+    assert.ok(r.kills <= maxKills, "zabójstw (" + r.kills + ") nie więcej niż 1 na przerwę (" + maxKills + ")");
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});

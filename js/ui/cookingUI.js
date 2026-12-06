@@ -1,3 +1,13 @@
+/* Wybrana liczba porcji przeżywa przerysowanie listy (np. po wytworzeniu przedmiotu). */
+const cookingQuantityDrafts = {};
+
+function getCookingQuantityDraft(recipeId) {
+    return Math.min(
+        9999,
+        Math.max(1, Math.floor(Number(cookingQuantityDrafts[recipeId]) || 1))
+    );
+}
+
 function formatCookingDuration(seconds) {
     const safeSeconds = Math.max(0, Number(seconds) || 0);
     const minutes = Math.floor(safeSeconds / 60);
@@ -22,6 +32,7 @@ function updateCookingQuantityPreview(recipeId) {
     if (!recipe) return;
 
     const quantity = getCookingRequestedQuantity(recipeId);
+    cookingQuantityDrafts[recipeId] = quantity;
     const input = document.getElementById("cooking-quantity-" + recipeId);
     if (input) input.value = quantity;
 
@@ -247,6 +258,7 @@ function renderCooking() {
         const unlocked = isCookingRecipeUnlocked(recipe);
         const meal = items[recipe.resultItemId];
         const maximum = getMaxCookableQuantity(recipe);
+        const draftQuantity = getCookingQuantityDraft(recipe.id);
 
         return `
             <article class="cooking-recipe-card ${unlocked ? "" : "is-locked"}">
@@ -264,12 +276,12 @@ function renderCooking() {
                 </div>
                 <div id="cooking-ingredients-${recipe.id}" class="cooking-ingredients">
                     ${recipe.ingredients.map(ingredient =>
-                        getCookingIngredientHtml(ingredient, 1)
+                        getCookingIngredientHtml(ingredient, unlocked ? draftQuantity : 1)
                     ).join("")}
                 </div>
                 ${unlocked ? `
                     <div class="cooking-batch-row">
-                        <label>
+                        <div class="cooking-quantity-field">
                             Porcje
                             <span class="cooking-quantity-control">
                                 <button
@@ -282,7 +294,7 @@ function renderCooking() {
                                     type="number"
                                     min="1"
                                     max="9999"
-                                    value="1"
+                                    value="${draftQuantity}"
                                     inputmode="numeric"
                                     oninput="updateCookingQuantityPreview('${recipe.id}')"
                                 >
@@ -292,14 +304,14 @@ function renderCooking() {
                                     onclick="changeCookingQuantity('${recipe.id}', 1)"
                                 >+</button>
                             </span>
-                        </label>
-                        <span id="cooking-exp-${recipe.id}">+${previewProfessionExp(recipe.cookingExp)} EXP</span>
+                        </div>
+                        <span id="cooking-exp-${recipe.id}">+${previewProfessionExp(recipe.cookingExp * draftQuantity)} EXP</span>
                     </div>
                     <div class="cooking-actions">
                         <button
                             id="cooking-button-${recipe.id}"
                             onclick="cookRecipe('${recipe.id}')"
-                            ${maximum < 1 ? "disabled" : ""}
+                            ${maximum < draftQuantity ? "disabled" : ""}
                         >🍳 Ugotuj</button>
                         <button
                             class="secondary"

@@ -70,13 +70,49 @@ function getLowTierCraftingExpFactor(recipe) {
   return 1 + (0.8 * (30 - craftingLevel)) / 29;
 }
 
+const CRAFTED_GEAR_TYPES = [
+  "weapon",
+  "armor",
+  "helmet",
+  "pants",
+  "boots",
+  "gloves",
+  "shield",
+  "ring",
+  "amulet",
+  "talisman",
+];
+
+// Wytworzenie sztuki ekwipunku to kamień milowy (zwykle robi się je raz),
+// więc daje wielokrotnie więcej EXP niż materiał czy półprodukt.
+// Zestawy (tier 13+) są najcenniejsze.
+function getCraftedGearExpMultiplier(recipe) {
+  const resultItem =
+    typeof items !== "undefined" ? items[recipe?.resultItemId] : null;
+
+  if (!resultItem || !CRAFTED_GEAR_TYPES.includes(resultItem.type)) {
+    return 1;
+  }
+
+  const isSetTier = Number(recipe?.tier) >= 13;
+
+  return (
+    Number(
+      isSetTier
+        ? craftingBalance.experience.setGearMultiplier
+        : craftingBalance.experience.gearMultiplier,
+    ) || 1
+  );
+}
+
 function getRecipeCraftingExp(recipe) {
   return Math.max(
     1,
     Math.floor(
       (Number(recipe?.craftingExp) ||
         craftingBalance.experience.defaultRecipeExp) *
-        getLowTierCraftingExpFactor(recipe),
+        getLowTierCraftingExpFactor(recipe) *
+        getCraftedGearExpMultiplier(recipe),
     ),
   );
 }
@@ -172,6 +208,19 @@ function ensureCraftingState() {
     player.crafting.statistics = getDefaultCraftingStatistics();
   }
 
+  /* Arcydzieła w dopracowaniu (dostarczane po 1–3 h, także gdy gra jest wyłączona). */
+  if (!Array.isArray(player.crafting.finishing)) {
+    player.crafting.finishing = [];
+  }
+
+  player.crafting.finishing = player.crafting.finishing.filter((entry) => {
+    return (
+      entry &&
+      typeof entry.itemId === "string" &&
+      Number.isFinite(Number(entry.readyAt))
+    );
+  });
+
   player.crafting.statistics.totalCrafted = Math.max(
     0,
     Math.floor(Number(player.crafting.statistics.totalCrafted) || 0),
@@ -203,7 +252,25 @@ function recordCraftingProgress(amount = 1) {
   }
 }
 
+/*
+ * Półprodukty (sztabki, osełki, skóry, płyty...) powstają natychmiast (od 0.2.15):
+ * receptury z zawodu "materials", których wynik jest materiałem przetworzonym.
+ */
+function isInstantCraftingRecipe(recipe) {
+  if (!recipe || typeof items === "undefined") {
+    return false;
+  }
+
+  const resultItem = items[recipe.resultItemId];
+
+  return recipe.category === "materials" && resultItem?.type === "processed_material";
+}
+
 function getRecipeCraftingDurationMs(recipe) {
+  if (isInstantCraftingRecipe(recipe)) {
+    return 0;
+  }
+
   const durationSeconds = Math.max(
     1,
     Number(recipe?.craftingTimeSeconds) ||
@@ -734,7 +801,58 @@ function addCraftingQueueJob(recipe, craftCount) {
   return enqueueCraftingJob(recipe, safeCraftCount);
 }
 
+function craftRecipeImmediately(recipe, craftCount) {
+  if (!canCraftRecipe(recipe, craftCount)) {
+    return null;
+  }
+
+  const job = createCraftingQueueJob(recipe, craftCount);
+
+  if (!reserveCraftingJobResources(job)) {
+    return null;
+  }
+
+  const completionResult = addCompletedCraftingResults(recipe, craftCount);
+
+  recordCraftingProgress(craftCount);
+
+  job.completedCraftCount = craftCount;
+
+  if (
+    completionResult &&
+    Array.isArray(completionResult.refundedMaterials) &&
+    completionResult.refundedMaterials.length > 0 &&
+    typeof addSystemLog === "function"
+  ) {
+    const refundedText = completionResult.refundedMaterials
+      .map((material) => (items[material.itemId]?.name || material.itemId) + " x" + material.quantity)
+      .join(", ");
+
+    addSystemLog("🔨 Młot rzemieślniczy zwrócił materiały: " + refundedText + ".", "crafting");
+  }
+
+  notifyCraftingQueueJobCompleted(recipe, job);
+
+  if (typeof saveGame === "function") {
+    saveGame();
+  }
+
+  if (typeof render === "function") {
+    render();
+  }
+
+  if (typeof refreshCraftingView === "function") {
+    refreshCraftingView();
+  }
+
+  return job;
+}
+
 function enqueueCraftingJob(recipe, safeCraftCount) {
+  if (isInstantCraftingRecipe(recipe)) {
+    return craftRecipeImmediately(recipe, safeCraftCount);
+  }
+
   const queue = getCraftingQueue();
 
   if (
@@ -2195,6 +2313,91 @@ function createMasterpieceEquipmentItem(resultItemId, statPercent) {
   return customItemId;
 }
 
+/*
+ * Arcydzieło (losowane po zakończeniu wytwarzania, więc nie da się go
+ * „przelosować” anulowaniem) nie trafia od razu do plecaka: jest dopracowywane
+ * 1–3 h (dłużej dla wyższych tierów). Nie blokuje kolejki i liczy się
+ * także, gdy gra jest wyłączona.
+ */
+function getMasterpieceFinishingSeconds(recipe) {
+  const range = craftingBalance.timing.masterpieceFinishingHours || {
+    min: 1,
+    max: 3,
+  };
+
+  const tier = Math.min(14, Math.max(1, Number(recipe?.tier) || 1));
+
+  const hours = range.min + ((range.max - range.min) * (tier - 1)) / 13;
+
+  return Math.round(hours * 3600);
+}
+
+function startMasterpieceFinishing(itemId, recipe) {
+  ensureCraftingState();
+
+  player.crafting.finishing.push({
+    itemId: itemId,
+    recipeId: recipe.id,
+    readyAt: Date.now() + getMasterpieceFinishingSeconds(recipe) * 1000,
+  });
+}
+
+function deliverFinishedMasterpieces(now = Date.now()) {
+  if (
+    !player.crafting ||
+    !Array.isArray(player.crafting.finishing) ||
+    player.crafting.finishing.length === 0
+  ) {
+    return 0;
+  }
+
+  const ready = player.crafting.finishing.filter(
+    (entry) => Number(entry.readyAt) <= now,
+  );
+
+  if (ready.length === 0) {
+    return 0;
+  }
+
+  player.crafting.finishing = player.crafting.finishing.filter(
+    (entry) => Number(entry.readyAt) > now,
+  );
+
+  ready.forEach((entry) => {
+    if (items[entry.itemId]) {
+      addItemToInventory(entry.itemId, 1);
+
+      if (typeof addSystemLog === "function") {
+        addSystemLog(
+          "✨ Arcydzieło gotowe: " + items[entry.itemId].name + ".",
+          "crafting",
+        );
+      }
+
+      if (typeof showNotification === "function") {
+        showNotification(
+          "✨ Arcydzieło gotowe: " + items[entry.itemId].name + ".",
+          "success",
+        );
+      }
+    }
+  });
+
+  if (typeof saveGame === "function") {
+    saveGame();
+  }
+
+  if (typeof renderInventory === "function") {
+    renderInventory();
+  }
+
+  if (typeof refreshCraftingView === "function") {
+    refreshCraftingView();
+  }
+
+  return ready.length;
+}
+
 function addCompletedCraftingResults(recipe, completedCraftCount) {
   const safeCompletedCraftCount = Math.max(
     0,
@@ -2215,21 +2418,14 @@ function addCompletedCraftingResults(recipe, completedCraftCount) {
   const extraResultQuantity = getAdditionalCraftingResultCount(
     safeCompletedCraftCount,
   );
+  /* Arcydzieło dotyczy wyłącznie ekwipunku – materiały i półprodukty go nie dostają. */
   const masterpieceSuccessCount =
+    !isStackableCraftingResult(recipe) &&
     typeof getCraftingMasterpieceSuccessCount === "function"
       ? getCraftingMasterpieceSuccessCount(safeCompletedCraftCount)
       : 0;
 
-  const stackableMasterpieceBonus =
-    masterpieceSuccessCount > 0 && isStackableCraftingResult(recipe)
-      ? masterpieceSuccessCount *
-        (typeof getCraftingMasterpieceStackBonusQuantity === "function"
-          ? getCraftingMasterpieceStackBonusQuantity()
-          : 0)
-      : 0;
-
-  const totalResultQuantity =
-    baseResultQuantity + extraResultQuantity + stackableMasterpieceBonus;
+  const totalResultQuantity = baseResultQuantity + extraResultQuantity;
 
   const isEquipmentUpgrade = Boolean(
     recipe.upgradeFromItemId && recipe.equipmentUpgradeRank,
@@ -2261,7 +2457,11 @@ function addCompletedCraftingResults(recipe, completedCraftCount) {
       });
 
       if (customItemId) {
-        addItemToInventory(customItemId, 1);
+        if (craftIndex < masterpieceEquipmentCount) {
+          startMasterpieceFinishing(customItemId, recipe);
+        } else {
+          addItemToInventory(customItemId, 1);
+        }
       }
     }
   } else if (masterpieceEquipmentCount > 0) {
@@ -2275,7 +2475,11 @@ function addCompletedCraftingResults(recipe, completedCraftCount) {
           : recipe.resultItemId;
 
       if (itemId) {
-        addItemToInventory(itemId, 1);
+        if (craftIndex < masterpieceEquipmentCount) {
+          startMasterpieceFinishing(itemId, recipe);
+        } else {
+          addItemToInventory(itemId, 1);
+        }
       }
     }
   } else {
@@ -2284,12 +2488,14 @@ function addCompletedCraftingResults(recipe, completedCraftCount) {
 
   if (masterpieceEquipmentCount > 0 && typeof addSystemLog === "function") {
     addSystemLog(
-      "✨ Arcydzieło: wytworzono " +
+      "✨ Arcydzieło! " +
         masterpieceEquipmentCount +
-        (masterpieceEquipmentCount === 1 ? " sztukę" : " szt.") +
-        " ze statystykami zwiększonymi o " +
+        (masterpieceEquipmentCount === 1 ? " sztuka" : " szt.") +
+        " (statystyki +" +
         masterpieceStatPercent +
-        "%.",
+        "%) trafia do dopracowania – gotowe za " +
+        formatCraftingTime(getMasterpieceFinishingSeconds(recipe)) +
+        ".",
       "crafting",
     );
   }
@@ -2354,13 +2560,6 @@ function addCompletedCraftingResults(recipe, completedCraftCount) {
     );
   }
 
-  if (stackableMasterpieceBonus > 0 && typeof addSystemLog === "function") {
-    addSystemLog(
-      "✨ Arcydzieło: dodatkowy rezultat x" + stackableMasterpieceBonus + ".",
-      "crafting",
-    );
-  }
-
   return {
     baseResultQuantity: baseResultQuantity,
 
@@ -2371,8 +2570,6 @@ function addCompletedCraftingResults(recipe, completedCraftCount) {
     fullRecoveryCount: fullRecoveryCount,
 
     masterpieceSuccessCount: masterpieceSuccessCount,
-
-    stackableMasterpieceBonus: stackableMasterpieceBonus,
 
     masterpieceEquipmentCount: masterpieceEquipmentCount,
 
@@ -2754,6 +2951,12 @@ function completeCraftingQueueCycle(
 }
 
 function updateCraftingJob() {
+  deliverFinishedMasterpieces();
+
+  if (typeof updateMasterpieceFinishingUI === "function") {
+    updateMasterpieceFinishingUI();
+  }
+
   const queueJob = getActiveCraftingQueueJob();
 
   if (queueJob) {

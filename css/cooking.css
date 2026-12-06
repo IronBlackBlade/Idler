@@ -437,7 +437,8 @@
     gap: 8px;
 }
 
-.cooking-batch-row label {
+.cooking-batch-row label,
+.cooking-batch-row .cooking-quantity-field {
     display: flex;
     align-items: center;
     gap: 8px;

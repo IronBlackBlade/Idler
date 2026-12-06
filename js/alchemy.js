@@ -1,4 +1,7 @@
 let alchemyTimeoutId = null;
+
+/* Tryb nadrabiania czasu offline: bez zapisów, odświeżeń i powiadomień przy każdej miksturze. */
+let alchemyBatchMode = false;
 let alchemyUiIntervalId = null;
 
 function startAlchemyUiUpdates() {
@@ -517,8 +520,13 @@ function scheduleAlchemyCompletion() {
         }, remainingMilliseconds);
 }
 
-function completeAlchemyCrafting() {
+function completeAlchemyCrafting(completedAtArg) {
     ensureAlchemyState();
+
+    const completedAt =
+        Number.isFinite(completedAtArg)
+            ? completedAtArg
+            : Date.now();
 
     if (!player.alchemy.isCrafting) {
         return;
@@ -600,6 +608,7 @@ function completeAlchemyCrafting() {
         items[recipe.resultItemId];
 
     if (
+        !alchemyBatchMode &&
         typeof addSystemLog ===
         "function"
     ) {
@@ -647,13 +656,17 @@ function completeAlchemyCrafting() {
         completedQuantity < totalQuantity;
 
     if (hasMoreInStack) {
-        const now = Date.now();
+        const now = completedAt;
 
         player.alchemy.craftingStartedAt =
             now;
         player.alchemy.craftingFinishesAt =
             now +
             player.alchemy.craftingDurationMs;
+
+        if (alchemyBatchMode) {
+            return;
+        }
 
         scheduleAlchemyCompletion();
         startAlchemyUiUpdates();
@@ -678,6 +691,7 @@ function completeAlchemyCrafting() {
     }
 
     if (
+        !alchemyBatchMode &&
         typeof showNotification ===
         "function"
     ) {
@@ -712,7 +726,7 @@ function completeAlchemyCrafting() {
         const durationMilliseconds =
             getAlchemyRecipeDurationMs(recipe);
 
-        const now = Date.now();
+        const now = completedAt;
 
         player.alchemy.craftingStartedAt = now;
         player.alchemy.craftingDurationMs =
@@ -724,18 +738,20 @@ function completeAlchemyCrafting() {
         startAlchemyUiUpdates();
     }
 
-    saveGame();
+    if (!alchemyBatchMode) {
+        saveGame();
 
-    if (typeof renderInventory === "function") {
-        renderInventory();
-    }
+        if (typeof renderInventory === "function") {
+            renderInventory();
+        }
 
-    if (typeof renderAlchemy === "function") {
-        renderAlchemy();
+        if (typeof renderAlchemy === "function") {
+            renderAlchemy();
+        }
     }
 
     if (stackFinished) {
-        startNextAlchemyJob();
+        startNextAlchemyJob(completedAt);
     }
 }
 
@@ -758,6 +774,91 @@ function clearAlchemyCraftingState() {
     player.alchemy.craftingFinishesAt = 0;
 }
 
+
+/*
+ * Nadrabia warzenie za czas, gdy gra była zamknięta lub uśpiona:
+ * kończy kolejno wszystkie mikstury, na które wystarczył czas,
+ * przechodząc przez kolejne zlecenia z kolejki. Każda mikstura
+ * liczy się od momentu zakończenia poprzedniej, więc nic nie przepada.
+ */
+function catchUpAlchemyCrafting() {
+    ensureAlchemyState();
+
+    const alchemyQuantityBefore = {};
+    const now = Date.now();
+    let producedCount = 0;
+    let guard = 0;
+
+    alchemyBatchMode = true;
+
+    try {
+        while (
+            player.alchemy.isCrafting &&
+            player.alchemy.craftingFinishesAt <= now &&
+            guard < 100000
+        ) {
+            guard++;
+
+            const recipe = getAlchemyRecipe(
+                player.alchemy.activeRecipeId,
+            );
+
+            if (recipe) {
+                alchemyQuantityBefore[recipe.resultItemId] ??=
+                    getInventoryItemQuantity(recipe.resultItemId);
+            }
+
+            const finishedAt = player.alchemy.craftingFinishesAt;
+
+            completeAlchemyCrafting(finishedAt);
+
+            producedCount++;
+        }
+    } finally {
+        alchemyBatchMode = false;
+    }
+
+    if (producedCount > 0) {
+        const summary = Object.keys(alchemyQuantityBefore)
+            .map((itemId) => {
+                const gained =
+                    getInventoryItemQuantity(itemId) -
+                    alchemyQuantityBefore[itemId];
+
+                return (items[itemId]?.name || itemId) + " x" + gained;
+            })
+            .join(", ");
+
+        if (typeof addSystemLog === "function") {
+            addSystemLog(
+                "🧪 Podczas nieobecności uwarzono: " + summary + ".",
+                "alchemy",
+            );
+        }
+
+        if (typeof showNotification === "function") {
+            showNotification(
+                "Podczas nieobecności uwarzono: " + summary + ".",
+                "success",
+            );
+        }
+    }
+
+    if (player.alchemy.isCrafting) {
+        scheduleAlchemyCompletion();
+        startAlchemyUiUpdates();
+    }
+
+    saveGame();
+
+    if (typeof renderInventory === "function") {
+        renderInventory();
+    }
+
+    if (typeof renderAlchemy === "function") {
+        renderAlchemy();
+    }
+}
 
 function resumeAlchemyCrafting() {
     ensureAlchemyState();
@@ -787,7 +888,7 @@ function resumeAlchemyCrafting() {
                 .craftingFinishesAt <=
             Date.now()
         ) {
-            completeAlchemyCrafting();
+            catchUpAlchemyCrafting();
             return;
         }
 
@@ -1156,7 +1257,7 @@ function createAlchemyJobId() {
     );
 }
 
-function startNextAlchemyJob() {
+function startNextAlchemyJob(startedAtArg) {
     ensureAlchemyState();
 
     if (player.alchemy.isCrafting) {
@@ -1183,7 +1284,7 @@ function startNextAlchemyJob() {
         );
 
     if (!recipe) {
-        startNextAlchemyJob();
+        startNextAlchemyJob(startedAtArg);
         return;
     }
 
@@ -1192,7 +1293,10 @@ function startNextAlchemyJob() {
             recipe
         );
 
-    const now = Date.now();
+    const now =
+        Number.isFinite(startedAtArg)
+            ? startedAtArg
+            : Date.now();
 
     player.alchemy.isCrafting = true;
 
@@ -1234,6 +1338,10 @@ function startNextAlchemyJob() {
 
     scheduleAlchemyCompletion();
     startAlchemyUiUpdates();
+
+    if (alchemyBatchMode) {
+        return;
+    }
 
     saveGame();
 
@@ -1631,3 +1739,19 @@ function removeAlchemyQueueItem(jobId) {
         renderInventory();
     }
 }
+
+/*
+ * Telefon usypia liczniki po zablokowaniu ekranu lub zmianie karty.
+ * Po powrocie nadrabiamy warzenie za cały ten czas.
+ */
+document.addEventListener("visibilitychange", () => {
+    if (
+        document.visibilityState === "visible" &&
+        typeof player !== "undefined" &&
+        player.alchemy &&
+        player.alchemy.isCrafting &&
+        player.alchemy.craftingFinishesAt <= Date.now()
+    ) {
+        catchUpAlchemyCrafting();
+    }
+});

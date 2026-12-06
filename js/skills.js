@@ -2918,26 +2918,6 @@ function getCraftingMasterpieceChance() {
     );
 }
 
-function getCraftingMasterpieceStackBonusQuantity() {
-    if (
-        !isCraftingCapstoneSelected(
-            "crafting_masterpiece_capstone"
-        )
-    ) {
-        return 0;
-    }
-
-    return Math.max(
-        0,
-        Math.floor(
-            getUnlockedSkillEffectValue(
-                "crafting_masterpiece_capstone",
-                "craftingMasterpieceStackBonusQuantity"
-            )
-        )
-    );
-}
-
 function getCraftingMasterpieceEquipmentStatPercent() {
     if (
         !isCraftingCapstoneSelected(

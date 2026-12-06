@@ -1,16 +1,32 @@
 /*
  * Ranking graczy (dane liczy serwer z zapisów sprawdzonych w idler_submit_save).
- * Zakładki: Poziom / Bossowie / Zabite potwory.
+ * Grupy: Bohater (Poziom / Bossowie / Zabite potwory) oraz Aktywności
+ * (kopalnia, zielarstwo, łowienie, gotowanie, wytwarzanie, alchemia).
  */
 (function () {
   const CONTAINER_ID = "ranking-content";
   const METRICS = [
-    { id: "level", label: "Poziom", unit: "" },
-    { id: "bosses", label: "Bossowie", unit: "" },
-    { id: "kills", label: "Zabite potwory", unit: "" },
+    { id: "level", label: "Poziom", unit: "", group: "hero" },
+    { id: "bosses", label: "Bossowie", unit: "", group: "hero" },
+    { id: "kills", label: "Zabite potwory", unit: "", group: "hero" },
+    { id: "mining", label: "⛏️ Kopalnia", unit: "poz. ", group: "activities" },
+    { id: "herbalism", label: "🌿 Zielarstwo", unit: "poz. ", group: "activities" },
+    { id: "fishing", label: "🎣 Łowienie", unit: "poz. ", group: "activities" },
+    { id: "cooking", label: "🍳 Gotowanie", unit: "poz. ", group: "activities" },
+    { id: "crafting", label: "🛠️ Wytwarzanie", unit: "poz. ", group: "activities" },
+    { id: "alchemy", label: "🧪 Alchemia", unit: "poz. ", group: "activities" },
+  ];
+
+  const GROUPS = [
+    { id: "hero", label: "⚔️ Bohater", firstMetric: "level" },
+    { id: "activities", label: "🛠️ Aktywności", firstMetric: "mining" },
   ];
 
   let metric = "level";
+
+  function getMetric() {
+    return METRICS.find((item) => item.id === metric) || METRICS[0];
+  }
   let loading = false;
   let requestId = 0;
 
@@ -56,8 +72,25 @@
     const current = ++requestId;
     container.replaceChildren();
 
-    const tabs = el("div", "ranking-tabs");
-    METRICS.forEach((item) => {
+    const currentMetric = getMetric();
+
+    const groupTabs = el("div", "ranking-tabs ranking-group-tabs");
+    GROUPS.forEach((group) => {
+      const tab = el("button", "ranking-tab", group.label);
+      tab.type = "button";
+      tab.setAttribute("aria-selected", group.id === currentMetric.group ? "true" : "false");
+      tab.addEventListener("click", () => {
+        if (group.id !== currentMetric.group) {
+          metric = group.firstMetric;
+          render();
+        }
+      });
+      groupTabs.appendChild(tab);
+    });
+    container.appendChild(groupTabs);
+
+    const tabs = el("div", "ranking-tabs ranking-metric-tabs");
+    METRICS.filter((item) => item.group === currentMetric.group).forEach((item) => {
       const tab = el("button", "ranking-tab", item.label);
       tab.type = "button";
       tab.setAttribute("aria-selected", item.id === metric ? "true" : "false");
@@ -133,6 +166,7 @@
           " z " +
           mine.total_players +
           " (" +
+          currentMetric.unit +
           formatNumber(mine.value) +
           ")";
       } else {
@@ -143,7 +177,12 @@
     }
 
     if (list.length === 0) {
-      message(container, "Ranking jest jeszcze pusty.");
+      message(
+        container,
+        currentMetric.group === "activities"
+          ? "Ranking jest jeszcze pusty. Wyniki aktywności pojawią się po synchronizacji zapisów (wymaga supabase/ranking_activities.sql)."
+          : "Ranking jest jeszcze pusty.",
+      );
     } else {
       const table = el("ol", "ranking-list");
 
@@ -159,8 +198,16 @@
         name.title = "Pokaż profil";
         name.addEventListener("click", () => openProfile(row.username));
         item.appendChild(name);
-        item.appendChild(el("span", "ranking-level", "poz. " + row.level));
-        item.appendChild(el("span", "ranking-value", formatNumber(row.value)));
+        item.appendChild(
+          el(
+            "span",
+            "ranking-level",
+            (currentMetric.group === "activities" ? "bohater " : "") + "poz. " + row.level,
+          ),
+        );
+        item.appendChild(
+          el("span", "ranking-value", currentMetric.unit + formatNumber(row.value)),
+        );
         table.appendChild(item);
       });
 

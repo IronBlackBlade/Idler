@@ -17,6 +17,10 @@ function getCraftingRarityLabel(rarity) {
 function formatCraftingTime(seconds) {
   const safeSeconds = Math.max(0, Math.ceil(Number(seconds) || 0));
 
+  if (safeSeconds <= 0) {
+    return "natychmiast";
+  }
+
   const hours = Math.floor(safeSeconds / 3600);
 
   const minutes = Math.floor((safeSeconds % 3600) / 60);
@@ -726,6 +730,12 @@ function renderCrafting() {
 
   container.appendChild(overview);
 
+  const finishingPanel = createMasterpieceFinishingPanel();
+
+  if (finishingPanel) {
+    container.appendChild(finishingPanel);
+  }
+
   const toolPanel = overview.querySelector(
     "[data-profession-tool-panel='craftingHammer']",
   );
@@ -1025,8 +1035,11 @@ function renderCrafting() {
 
         materialsHtml += `
                     <span
-    class="${hasEnough ? "material-ok" : "material-missing"} ${isUpgradeSource ? "equipment-upgrade-source-material" : ""}"
+    class="crafting-material-link ${hasEnough ? "material-ok" : "material-missing"} ${isUpgradeSource ? "equipment-upgrade-source-material" : ""}"
     data-crafting-material-id="${material.itemId}"
+    role="button"
+    tabindex="0"
+    title="Pokaż, skąd zdobyć ten składnik"
 >
                         ${hasEnough ? "✅" : "❌"}
                         ${isUpgradeSource ? "Baza — " : ""}
@@ -1216,7 +1229,7 @@ ${armorComparisonHtml}
         </span>
 
         <span class="crafting-meta-badge crafting-time-badge">
-            ⏱️ ${craftingDurationSeconds} s
+            ⏱️ ${formatCraftingTime(craftingDurationSeconds)}
         </span>
     </div>
 </div>
@@ -1463,4 +1476,174 @@ function getCraftingStatLabel(statKey) {
   };
 
   return labels[statKey] || statKey || "Brak";
+}
+
+
+/*
+ * Kliknięcie w składnik receptury prowadzi do miejsca, z którego
+ * wypada: lokacji, kopalni, zielarstwa, łowienia, receptury lub kupca.
+ * Gdy źródeł jest kilka, pokazujemy krótką listę wyboru.
+ */
+function getCraftingMaterialSourceOptions(itemId) {
+  if (typeof getJournalMaterialSources !== "function") {
+    return [];
+  }
+
+  const sources = getJournalMaterialSources(itemId);
+
+  /* Sklep i receptury to ostateczność – wcześniej zbieractwo i polowanie. */
+  const primary = sources.filter(
+    (source) => source.type !== "shop" && source.type !== "crafting",
+  );
+
+  if (primary.length > 0) {
+    return primary;
+  }
+
+  const crafted = sources.filter((source) => source.type === "crafting");
+
+  return crafted.length > 0 ? crafted : sources;
+}
+
+function closeCraftingMaterialSourcePopup() {
+  document.getElementById("crafting-material-source-popup")?.remove();
+}
+
+function openCraftingMaterialSource(itemId) {
+  closeCraftingMaterialSourcePopup();
+
+  const options = getCraftingMaterialSourceOptions(itemId);
+
+  if (options.length === 0) {
+    if (typeof showNotification === "function") {
+      showNotification("Brak znanego źródła tego składnika.", "info");
+    }
+
+    return;
+  }
+
+  if (options.length === 1) {
+    openJournalMaterialSource(options[0].type, options[0].targetId || "");
+
+    return;
+  }
+
+  const popup = document.createElement("div");
+
+  popup.id = "crafting-material-source-popup";
+  popup.className = "crafting-material-source-popup";
+
+  const box = document.createElement("div");
+
+  box.className = "crafting-material-source-box";
+
+  const title = document.createElement("strong");
+
+  title.textContent =
+    "Skąd zdobyć: " + (items[itemId]?.name || itemId);
+
+  box.appendChild(title);
+
+  options.slice(0, 12).forEach((source) => {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.textContent = source.text;
+
+    button.addEventListener("click", () => {
+      closeCraftingMaterialSourcePopup();
+      openJournalMaterialSource(source.type, source.targetId || "");
+    });
+
+    box.appendChild(button);
+  });
+
+  popup.appendChild(box);
+
+  popup.addEventListener("click", (event) => {
+    if (event.target === popup) {
+      closeCraftingMaterialSourcePopup();
+    }
+  });
+
+  document.body.appendChild(popup);
+}
+
+document.addEventListener("click", (event) => {
+  const row = event.target.closest?.("[data-crafting-material-id]");
+
+  if (row && row.closest("#screen-crafting")) {
+    openCraftingMaterialSource(row.dataset.craftingMaterialId);
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" && event.key !== " ") {
+    return;
+  }
+
+  const row = event.target.closest?.(".crafting-material-link");
+
+  if (row) {
+    event.preventDefault();
+    openCraftingMaterialSource(row.dataset.craftingMaterialId);
+  }
+});
+
+/* Arcydzieła w dopracowaniu: lista z licznikami (odświeżana co tick wytwarzania). */
+function createMasterpieceFinishingPanel() {
+  ensureCraftingState();
+
+  const entries = player.crafting.finishing;
+
+  if (!entries.length) {
+    return null;
+  }
+
+  const panel = document.createElement("section");
+
+  panel.className = "crafting-finishing-panel";
+
+  const title = document.createElement("strong");
+
+  title.textContent = "✨ Dopracowywane arcydzieła";
+
+  panel.appendChild(title);
+
+  entries
+    .slice()
+    .sort((a, b) => Number(a.readyAt) - Number(b.readyAt))
+    .forEach((entry) => {
+      const row = document.createElement("div");
+
+      row.className = "crafting-finishing-row";
+
+      const name = document.createElement("span");
+
+      name.textContent = items[entry.itemId]?.name || "Arcydzieło";
+
+      const time = document.createElement("span");
+
+      time.className = "crafting-finishing-time";
+      time.dataset.finishingReadyAt = String(entry.readyAt);
+
+      row.appendChild(name);
+      row.appendChild(time);
+      panel.appendChild(row);
+    });
+
+  updateMasterpieceFinishingUI(panel);
+
+  return panel;
+}
+
+function updateMasterpieceFinishingUI(root = document) {
+  root.querySelectorAll("[data-finishing-ready-at]").forEach((node) => {
+    const seconds = Math.max(
+      0,
+      Math.ceil((Number(node.dataset.finishingReadyAt) - Date.now()) / 1000),
+    );
+
+    node.textContent = "zostało " + formatCraftingTime(seconds);
+  });
 }

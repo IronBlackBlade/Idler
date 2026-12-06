@@ -770,6 +770,20 @@ function openJournalMaterialSource(sourceType, targetId = "") {
     hunting: "screen-hunting",
   };
 
+  if (sourceType === "hunting" && typeof showHuntingLocationsScreen === "function") {
+    showHuntingLocationsScreen();
+
+    if (targetId) {
+      const selector = '#locations-list .location-card[data-location-id="' + targetId + '"]';
+
+      document.querySelector(selector)?.classList.remove("location-collapsed");
+
+      focusJournalNavigationTarget(selector);
+    }
+
+    return;
+  }
+
   const screenId = screenIds[sourceType];
 
   if (screenId && typeof showScreen === "function") {
@@ -1124,7 +1138,7 @@ function renderJournalMaterials() {
 
   container.className = "journal-material-content";
 
-  container.innerHTML = `
+  const journalMaterialsHtml = `
         <section
             class="
                 journal-material-summary
@@ -1223,6 +1237,43 @@ function renderJournalMaterials() {
 
         ${emptyHtml}
     `;
+
+  /*
+   * Gdy użytkownik pisze w wyszukiwarce, nie odtwarzamy samego pola
+   * (na telefonie znikała i wracała klawiatura po każdej literze) –
+   * podmieniamy tylko resztę zawartości.
+   */
+  const activeSearchInput = document.getElementById(
+    "journal-material-search-input",
+  );
+
+  if (activeSearchInput && document.activeElement === activeSearchInput) {
+    const fresh = document.createElement("div");
+    fresh.innerHTML = journalMaterialsHtml;
+
+    const swapSelectors = [
+      ".journal-material-summary",
+      ".journal-material-filters",
+      ".journal-material-grid",
+      ".journal-material-empty",
+    ];
+
+    swapSelectors.forEach((selector) => {
+      const oldNode = container.querySelector(selector);
+      const newNode = fresh.querySelector(selector);
+
+      if (oldNode && newNode) {
+        oldNode.replaceWith(newNode);
+      } else if (oldNode && !newNode) {
+        oldNode.remove();
+      } else if (!oldNode && newNode) {
+        container.appendChild(newNode);
+      }
+    });
+  } else {
+    container.innerHTML = journalMaterialsHtml;
+  }
+
   if (typeof markJournalMaterialsSeen === "function") {
     markJournalMaterialsSeen();
   }

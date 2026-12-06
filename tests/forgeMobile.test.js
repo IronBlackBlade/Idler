@@ -55,3 +55,69 @@ test("kuźnia na bardzo wąskim telefonie (320 px): nic nie wystaje poza ekran",
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });
+
+/* Regresja: wyszukiwarka materiałów w dzienniku odtwarzała pole przy każdej literze (znikała klawiatura). */
+test("dziennik: wpisywanie w wyszukiwarce materiałów nie odtwarza pola ani nie gubi fokusu", async () => {
+    const g = await openGame();
+    await g.page.setViewportSize({ width: 390, height: 844 });
+    await g.evaluate(() => {
+        showScreen("screen-journal");
+        renderJournalMaterials();
+        openJournalTab("materials");
+    });
+    const input = await g.page.$("#journal-material-search-input");
+    assert.ok(input, "pole wyszukiwania istnieje");
+    await g.page.evaluate(() => {
+        const el = document.getElementById("journal-material-search-input");
+        el.__marker = "ten-sam-wezel";
+    });
+    await input.focus();
+    await g.page.keyboard.type("skora", { delay: 30 });
+    await g.page.waitForTimeout(200);
+    const r = await g.evaluate(() => {
+        const el = document.getElementById("journal-material-search-input");
+        return { marker: el.__marker, value: el.value, focused: document.activeElement === el };
+    });
+    assert.equal(r.marker, "ten-sam-wezel", "pole nie zostało odtworzone");
+    assert.equal(r.value, "skora", "wpisano cały wyraz");
+    assert.equal(r.focused, true, "pole nadal ma fokus");
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
+/* Kliknięcie w składnik receptury prowadzi do źródła (lokacja / zbieractwo / lista wyboru). */
+test("wytwarzanie: kliknięcie w składnik otwiera źródło lub listę źródeł", async () => {
+    const g = await openGame();
+    await g.page.setViewportSize({ width: 390, height: 844 });
+    const r = await g.evaluate(() => {
+        player.level = 60;
+        const out = {};
+        out.wolfClaw = getCraftingMaterialSourceOptions("wolf_claw").map(s => s.type);
+        out.ore = getCraftingMaterialSourceOptions("copper_ore").map(s => s.type);
+        out.none = getCraftingMaterialSourceOptions("___brak___").length;
+        openCraftingMaterialSource("wolf_claw");
+        out.screen = document.querySelector(".screen.active, .game-screen.active")?.id || "";
+        out.popup = !!document.getElementById("crafting-material-source-popup");
+        out.huntingVisible = !!document.querySelector("#screen-hunting.active, #screen-hunting:not([hidden])");
+        return out;
+    });
+    assert.ok(r.wolfClaw.length >= 1 && r.wolfClaw.every(t => t === "hunting"), "pazur wilka pochodzi z polowania");
+    assert.ok(r.ore.length >= 1, "ruda ma źródło");
+    assert.equal(r.none, 0);
+    assert.equal(r.popup, false, "jedno źródło otwiera się bez listy");
+    const popup = await g.evaluate(() => {
+        const multi = Object.keys(items).find(id => getCraftingMaterialSourceOptions(id).length > 1);
+        if (!multi) return { skipped: true };
+        openCraftingMaterialSource(multi);
+        const p = document.getElementById("crafting-material-source-popup");
+        const n = p ? p.querySelectorAll("button").length : 0;
+        closeCraftingMaterialSourcePopup();
+        return { n, closed: !document.getElementById("crafting-material-source-popup") };
+    });
+    if (!popup.skipped) {
+        assert.ok(popup.n > 1, "kilka źródeł → lista wyboru");
+        assert.equal(popup.closed, true);
+    }
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});

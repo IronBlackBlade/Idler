@@ -7,6 +7,10 @@ const craftingBalance = {
     // Mnożnik całej krzywej poziomów wytwarzania (0.6 = o 40% mniej EXP na poziom).
     levelCurveMultiplier: 0.6,
     defaultRecipeExp: 10,
+    // Wytworzenie sztuki ekwipunku to kamień milowy: wielokrotność EXP receptury.
+    gearMultiplier: 6,
+    // Zestawy (tier 13+) – najcenniejsze wytworzenia.
+    setGearMultiplier: 10,
   },
 
   queue: {
@@ -16,6 +20,8 @@ const craftingBalance = {
   timing: {
     defaultDurationSeconds: 10,
     minimumDurationMilliseconds: 1000,
+    // Dopracowanie Arcydzieła (ekwipunek): od tieru 1 do tieru 14, w godzinach.
+    masterpieceFinishingHours: { min: 1, max: 3 },
   },
   equipmentUpgrade: {
     statRanges: {
@@ -227,11 +233,11 @@ const craftingBalance = {
     // RUINS — LOKACJA 3
     // ======================================================
     3: {
-      blacksmith: ["spectral_essence", "guardian_emblem"],
-      bowyer: ["spectral_essence", "guardian_emblem"],
-      arcanist: ["spectral_essence", "guardian_emblem"],
+      blacksmith: ["spectral_essence", "ancient_rune_fragment"],
+      bowyer: ["spectral_essence", "ancient_rune_fragment"],
+      arcanist: ["spectral_essence", "ancient_rune_fragment"],
       armorer: ["torn_guardian_cloth", "rusted_guardian_plate"],
-      jeweler: ["guardian_emblem", "torn_guardian_cloth"],
+      jeweler: ["ancient_rune_fragment", "torn_guardian_cloth"],
       shaman: ["rusted_guardian_plate", "spectral_essence"],
     },
 
@@ -296,13 +302,17 @@ const craftingBalance = {
     },
   },
   /*
-   * Wyrównanie kosztów (0.2.8): gdy w recepturze zbroi/biżuterii jeden materiał
+   * Wyrównanie kosztów (0.2.8 zbroje i biżuteria, 0.2.16 broń): gdy w recepturze jeden materiał
    * jest wielokrotnie tańszy w zdobyciu od drugiego (np. 17 przejść lochu
    * kontra 200 zabójstw), tańszy materiał dostaje większą ilość – tyle,
    * żeby koszt się zbliżył, ale najwyżej 3x względem tabeli lokacji.
    * Klucz = id receptury, wartość = { id materiału: nowa ilość }.
    */
   materialQuantityOverrides: {
+    guardian_arcane_staff_recipe: { ancient_rune_fragment: 30 },
+    shadow_wand_recipe: { ancient_rune_fragment: 30 },
+    steel_guardian_bow_recipe: { ancient_rune_fragment: 30 },
+    steel_guardian_crossbow_recipe: { ancient_rune_fragment: 30 },
     bark_shield_recipe: { broken_shield: 30 },
     beetle_helmet_recipe: { broken_shield: 30 },
     nature_talisman_recipe: { rat_tail: 30 },
@@ -312,8 +322,6 @@ const craftingBalance = {
     wolf_gloves_recipe: { broken_shield: 30 },
     kobold_talisman_recipe: { rat_tail: 30 },
     steel_guardian_talisman_recipe: { spectral_essence: 30 },
-    elite_guardian_amulet_recipe: { guardian_emblem: 43 },
-    elite_guardian_ring_recipe: { guardian_emblem: 43 },
     commander_talisman_recipe: { frost_crown_fragment: 51 },
     dragon_talisman_recipe: { frost_crown_fragment: 65 },
     riftwoven_amulet_recipe: { memory_fragment: 39 },
@@ -338,6 +346,29 @@ const craftingBalance = {
     prismforged_pants_recipe: { spire_armor_fragment: 30 },
     prismforged_ring_recipe: { geode_heart: 30 },
     prismforged_shield_recipe: { spire_armor_fragment: 30 },
+    crystal_staff_recipe: { bone: 30 },
+    crystal_wand_recipe: { bone: 30 },
+    guardian_blade_recipe: { bat_wing: 30 },
+    guardian_dagger_recipe: { bat_wing: 30 },
+    power_club_recipe: { bat_wing: 30 },
+    voidforged_dagger_recipe: { magma_core: 36 },
+    voidforged_mace_recipe: { magma_core: 36 },
+    voidforged_staff_recipe: { magma_core: 36 },
+    voidforged_sword_recipe: { magma_core: 36 },
+    voidforged_wand_recipe: { magma_core: 36 },
+    riftwoven_dagger_recipe: { crystallized_thought: 39 },
+    riftwoven_mace_recipe: { crystallized_thought: 39 },
+    riftwoven_staff_recipe: { memory_fragment: 39 },
+    riftwoven_sword_recipe: { crystallized_thought: 39 },
+    riftwoven_wand_recipe: { memory_fragment: 39 },
+    deepcrown_dagger_recipe: { rusted_guard_medal: 30 },
+    deepcrown_mace_recipe: { rusted_guard_medal: 30 },
+    deepcrown_sword_recipe: { rusted_guard_medal: 30 },
+    prismforged_dagger_recipe: { geode_fragment: 27 },
+    prismforged_mace_recipe: { geode_fragment: 27 },
+    prismforged_staff_recipe: { song_crystal: 36 },
+    prismforged_sword_recipe: { geode_fragment: 27 },
+    prismforged_wand_recipe: { song_crystal: 36 },
   },
   locationMaterialRequirements: {
     1: [
