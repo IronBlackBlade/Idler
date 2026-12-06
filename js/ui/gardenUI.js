@@ -141,6 +141,13 @@ function getGardenPlotHtml(plot, index) {
         }
                 </span>
 
+                <span class="garden-plant-harvests">
+                    Zbiory: ${plot.harvestsRemaining}/${plot.maxHarvests}${isReady && getGardenDueHarvests(plot) > 1
+            ? " (gotowe: " + getGardenDueHarvests(plot) + ")"
+            : ""
+        }
+                </span>
+
 <button
     type="button"
     class="garden-action-button"

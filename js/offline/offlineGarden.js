@@ -30,7 +30,10 @@ function processOfflineGardenProgress(
             const finishesAt =
                 Math.max(
                     0,
-                    Number(plot.finishesAt) || 0
+                    Number(
+                        plot.nextHarvestAt ||
+                        plot.finishesAt
+                    ) || 0
                 );
 
             if (
@@ -44,6 +47,12 @@ function processOfflineGardenProgress(
                 plot.sourceItemId ||
                 items[plot.seedItemId]
                     ?.sourceItemId;
+
+            const dueHarvests =
+                getGardenDueHarvests(
+                    plot,
+                    offlineFinishedAt
+                );
 
             readyPlotCount++;
             plot.offlineNotified = true;
@@ -61,11 +70,11 @@ function processOfflineGardenProgress(
                 });
 
             if (existingItem) {
-                existingItem.quantity++;
+                existingItem.quantity += dueHarvests;
             } else {
                 readyItems.push({
                     itemId: sourceItemId,
-                    quantity: 1
+                    quantity: dueHarvests
                 });
             }
         });

@@ -30,6 +30,16 @@ const GARDEN_YIELD_RANGE_BY_GROUP = {
     }
 };
 
+/* Jedno nasiono daje kilka zbiorów: pierwszy po czasie wzrostu, kolejne po odroście. */
+const GARDEN_HARVESTS_BY_GROUP = {
+    basic: 3,
+    rare: 2,
+    exceptional: 2
+};
+
+/* Odrost trwa ułamek pełnego czasu wzrostu (po uwzględnieniu szklarni). */
+const GARDEN_REGROW_FACTOR = 0.5;
+
 const GARDEN_SEED_RECOVERY_CHANCE = 20;
 
 const GARDEN_MAX_UPGRADE_LEVEL = 5;
@@ -187,7 +197,11 @@ function getDefaultGardenState() {
                     seedItemId: null,
                     sourceItemId: null,
                     plantedAt: 0,
-                    finishesAt: 0
+                    finishesAt: 0,
+                    harvestsRemaining: 0,
+                    maxHarvests: 0,
+                    nextHarvestAt: 0,
+                    regrowMs: 0
                 };
             }
         )
@@ -357,6 +371,10 @@ function ensureGardenState() {
             sourceItemId: null,
             plantedAt: 0,
             finishesAt: 0,
+            harvestsRemaining: 0,
+            maxHarvests: 0,
+            nextHarvestAt: 0,
+            regrowMs: 0,
             offlineNotified: false
         });
     }
@@ -375,7 +393,98 @@ function ensureGardenState() {
         ) {
             plot.offlineNotified = false;
         }
+
+        normalizeGardenPlotHarvests(plot);
     });
+}
+
+/* Migracja starych zapisów: trwająca uprawa dokańcza się jak dotąd (1 zbiór). */
+function normalizeGardenPlotHarvests(plot) {
+    if (!plot.seedItemId) {
+        plot.harvestsRemaining = 0;
+        plot.maxHarvests = 0;
+        plot.nextHarvestAt = 0;
+        plot.regrowMs = 0;
+        return;
+    }
+
+    const finishesAt =
+        Math.max(0, Number(plot.finishesAt) || 0);
+
+    plot.maxHarvests =
+        Math.max(1, Math.floor(Number(plot.maxHarvests) || 1));
+
+    plot.harvestsRemaining =
+        Math.max(
+            1,
+            Math.min(
+                plot.maxHarvests,
+                Math.floor(
+                    Number(plot.harvestsRemaining) || 1
+                )
+            )
+        );
+
+    plot.nextHarvestAt =
+        Math.max(
+            0,
+            Number(plot.nextHarvestAt) || finishesAt
+        );
+
+    plot.finishesAt = plot.nextHarvestAt;
+
+    plot.regrowMs =
+        Math.max(0, Number(plot.regrowMs) || 0);
+}
+
+function getGardenMaxHarvests(seedItem) {
+    const group = seedItem?.seedGroup || "basic";
+
+    return Math.max(
+        1,
+        Math.floor(
+            Number(
+                seedItem?.harvests ??
+                GARDEN_HARVESTS_BY_GROUP[group]
+            ) || GARDEN_HARVESTS_BY_GROUP.basic
+        )
+    );
+}
+
+function getGardenRegrowSeconds(seedItem) {
+    return Math.max(
+        1,
+        Math.round(
+            getGardenGrowthSeconds(seedItem) *
+            GARDEN_REGROW_FACTOR
+        )
+    );
+}
+
+/* Ile zbiorów już dojrzało (nieodebrane odrosty kumulują się, także offline). */
+function getGardenDueHarvests(plot, at = Date.now()) {
+    if (!plot || !plot.seedItemId) {
+        return 0;
+    }
+
+    const next =
+        Number(plot.nextHarvestAt || plot.finishesAt) || 0;
+
+    if (at < next) {
+        return 0;
+    }
+
+    const remaining =
+        Math.max(1, Number(plot.harvestsRemaining) || 1);
+
+    const regrowMs = Number(plot.regrowMs) || 0;
+
+    const extra =
+        regrowMs > 0
+            ? Math.floor((at - next) / regrowMs)
+            : 0;
+
+    return Math.min(remaining, 1 + extra);
 }
 
 function getGardenSeedInventoryItems() {
@@ -631,6 +740,11 @@ function plantGardenSeed(
     plot.plantedAt = now;
     plot.finishesAt =
         now + growthSeconds * 1000;
+    plot.nextHarvestAt = plot.finishesAt;
+    plot.maxHarvests = getGardenMaxHarvests(seedItem);
+    plot.harvestsRemaining = plot.maxHarvests;
+    plot.regrowMs =
+        getGardenRegrowSeconds(seedItem) * 1000;
 
     plot.offlineNotified = false;
 
@@ -661,7 +775,7 @@ function isGardenPlotReady(plot) {
     return Boolean(
         plot &&
         plot.seedItemId &&
-        Date.now() >= plot.finishesAt
+        Date.now() >= (plot.nextHarvestAt || plot.finishesAt)
     );
 }
 
@@ -676,7 +790,7 @@ function getGardenPlotRemainingSeconds(plot) {
     return Math.max(
         0,
         Math.ceil(
-            (plot.finishesAt - Date.now()) / 1000
+            ((plot.nextHarvestAt || plot.finishesAt) - Date.now()) / 1000
         )
     );
 }
@@ -719,10 +833,22 @@ function harvestGardenPlot(plotIndex) {
         return false;
     }
 
-    const quantity =
-        getGardenYieldQuantity(seedItem);
+    const dueHarvests =
+        getGardenDueHarvests(plot);
 
+    let quantity = 0;
+
+    for (let i = 0; i < dueHarvests; i++) {
+        quantity +=
+            getGardenYieldQuantity(seedItem);
+    }
+
+    const isLastHarvest =
+        dueHarvests >= plot.harvestsRemaining;
+
+    /* Nasiono wraca tylko po ostatnim zbiorze. */
     const recoveredSeed =
+        isLastHarvest &&
         rollGardenSeedRecovery();
 
     addItemToInventory(
@@ -745,17 +871,29 @@ function harvestGardenPlot(plotIndex) {
 
     addGardenExp(gardenExp);
 
-    player.garden.statistics.totalHarvests++;
+    player.garden.statistics.totalHarvests +=
+        dueHarvests;
     player.garden.statistics.totalHarvestedItems +=
         quantity;
 
     const sourceItem =
         items[sourceItemId];
 
-    plot.seedItemId = null;
-    plot.sourceItemId = null;
-    plot.plantedAt = 0;
-    plot.finishesAt = 0;
+    if (isLastHarvest) {
+        plot.seedItemId = null;
+        plot.sourceItemId = null;
+        plot.plantedAt = 0;
+        plot.finishesAt = 0;
+        plot.harvestsRemaining = 0;
+        plot.maxHarvests = 0;
+        plot.nextHarvestAt = 0;
+        plot.regrowMs = 0;
+    } else {
+        plot.harvestsRemaining -= dueHarvests;
+        plot.nextHarvestAt +=
+            dueHarvests * plot.regrowMs;
+        plot.finishesAt = plot.nextHarvestAt;
+    }
 
     if (
         typeof showNotification ===

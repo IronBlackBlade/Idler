@@ -35,3 +35,23 @@
 .save-transfer-status.ok { color: #8fdc9a; }
 .save-transfer-status.error { color: #f08a86; }
 .save-transfer-separator { border: none; border-top: 1px solid rgba(255,255,255,.15); margin: 14px 0; }
+
+/* 0.2.29: zlecenia dzienne/tygodniowe – wygląd zwykłych zadań, zwarte */
+.daily-quests-section { margin-bottom: 14px; }
+.daily-quests-section h3 { margin: 10px 0 6px; font-size: 14px; color: #f1d98a; }
+.daily-quests-section h3 small { font-size: 12px; color: #b9aa7a; }
+.daily-quests-streak { margin: 0 0 6px; font-size: 12px; color: #c8bc8e; }
+.daily-quest-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.daily-quest-card { display: flex; flex-flow: row wrap; align-items: center; gap: 2px 8px; padding: 10px; background: #161616; border: 1px solid #4a3f25; border-radius: 12px; font-size: 13px; }
+.daily-quest-card.complete { border-color: #8a7438; }
+.daily-quest-title { flex: 1 1 auto; margin: 0; font-size: 14px; color: #f1d98a; }
+.daily-quest-desc { flex: 0 0 auto; font-size: 12px; color: #c8bc8e; }
+.daily-quest-bar { flex: 0 0 100%; height: 7px; margin-top: 4px; background: #0f0f0f; border: 1px solid #2c2618; border-radius: 999px; }
+.daily-quest-bar > div { background: linear-gradient(90deg, #6d5520, #e0b84f); }
+.daily-quest-meta { flex: 0 0 100%; margin-top: 4px; font-size: 12px; color: #b9aa7a; }
+.daily-quest-card button { flex: 1 1 40%; width: auto; margin-top: 6px; padding: 7px 9px; border-radius: 9px; font-size: 12px; }
+.daily-bonus-button { margin: 8px 0 2px; padding: 7px 9px; border-radius: 9px; font-size: 12px; }
+@media (max-width: 700px) {
+    .daily-quest-grid { grid-template-columns: 1fr; gap: 6px; }
+    .daily-quest-card { padding: 8px 10px; }
+}

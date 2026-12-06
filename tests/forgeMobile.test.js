@@ -121,3 +121,85 @@ test("wytwarzanie: kliknięcie w składnik otwiera źródło lub listę źróde�
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });
+
+/* Telefon: zwinięta receptura nie pokazuje ścieżki, porównania ani statystyk; rozwinięta ma ścieżkę w jednym rzędzie. */
+test("wytwarzanie na telefonie: zwinięta karta jest zwarta, rozwinięta ma ścieżkę w rzędzie", async () => {
+    const g = await openGame();
+    await g.page.setViewportSize({ width: 390, height: 844 });
+    await g.evaluate(() => {
+        player.level = 60;
+        showScreen("screen-crafting");
+        renderCrafting();
+        document.querySelectorAll(".crafting-tab-button")[1].click();
+    });
+    await g.advance(500);
+    const r = await g.evaluate(() => {
+        const cards = [...document.querySelectorAll("#screen-crafting .crafting-item")].filter(e => e.offsetParent);
+        const collapsed = cards.find(c => c.classList.contains("crafting-collapsed"));
+        const vis = (c, sel) => { const n = c.querySelector(sel); return n ? getComputedStyle(n).display !== "none" : false; };
+        const res = {
+            cards: cards.length,
+            collapsedPath: vis(collapsed, ".equipment-upgrade-path"),
+            collapsedStats: vis(collapsed, ".crafting-item-stats"),
+            collapsedHeight: Math.round(collapsed.getBoundingClientRect().height)
+        };
+        collapsed.querySelector(".crafting-item-header").click();
+        const opened = cards.find(c => !c.classList.contains("crafting-collapsed")) || collapsed;
+        const path = opened.querySelector(".equipment-upgrade-path");
+        res.pathColumns = path ? getComputedStyle(path).gridTemplateColumns.split(" ").length : 0;
+        return res;
+    });
+    assert.ok(r.cards > 3);
+    assert.equal(r.collapsedPath, false, "zwinięta karta nie pokazuje ścieżki");
+    assert.equal(r.collapsedStats, false, "zwinięta karta nie pokazuje statystyk");
+    assert.ok(r.collapsedHeight < 130, "zwinięta karta jest niska (" + r.collapsedHeight + " px)");
+    assert.equal(r.pathColumns, 3, "ścieżka ulepszenia w jednym rzędzie (3 kolumny)");
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
+/* Tablet: karty wytwarzania wypełniają szerokość (min. 2 kolumny), bez pustego bloku z prawej. */
+test("wytwarzanie na tablecie: siatka kart ma co najmniej 2 kolumny", async () => {
+    const g = await openGame();
+    await g.page.setViewportSize({ width: 1180, height: 820 });
+    const r = await g.evaluate(() => {
+        player.level = 60;
+        showScreen("screen-crafting");
+        renderCrafting();
+        document.querySelectorAll(".crafting-tab-button")[1].click();
+        const grid = [...document.querySelectorAll("#crafting-list .crafting-category-items")].find(e => e.offsetParent);
+        const cols = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+        const cards = [...grid.children];
+        const gridRect = grid.getBoundingClientRect();
+        const rightMost = Math.max(...cards.map(c => c.getBoundingClientRect().right));
+        return { cols, gap: Math.round(gridRect.right - rightMost) };
+    });
+    assert.ok(r.cols >= 2, "kolumn: " + r.cols);
+    assert.ok(r.gap < 60, "pusty pas z prawej: " + r.gap + " px");
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
+/* Zlecenia dzienne na telefonie: zwarte karty w stylu zwykłych zadań. */
+test("zlecenia dzienne na telefonie są zwarte i w stylu zadań", async () => {
+    const g = await openGame();
+    await g.page.setViewportSize({ width: 390, height: 844 });
+    const r = await g.evaluate(() => {
+        showScreen("screen-quests");
+        renderDailyQuests();
+        const cards = [...document.querySelectorAll(".daily-quest-card")];
+        const cs = getComputedStyle(cards[0]);
+        return {
+            n: cards.length,
+            max: Math.max(...cards.map(c => c.getBoundingClientRect().height)),
+            bg: cs.backgroundColor,
+            radius: cs.borderRadius
+        };
+    });
+    assert.ok(r.n > 0);
+    assert.ok(r.max < 130, "karta za wysoka: " + r.max);
+    assert.equal(r.bg, "rgb(22, 22, 22)");
+    assert.equal(r.radius, "12px");
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
