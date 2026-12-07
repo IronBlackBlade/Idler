@@ -384,6 +384,20 @@ function hireTavernAdventurer(
         return false;
     }
 
+    if (
+        player.tavern.lastCompletedJob &&
+        player.tavern.lastCompletedJob.claimed !== true
+    ) {
+        if (typeof showNotification === "function") {
+            showNotification(
+                "Najpierw odbierz łupy z poprzedniego kontraktu.",
+                "error"
+            );
+        }
+
+        return false;
+    }
+
     const adventurer =
         getTavernAdventurer(adventurerId);
 
@@ -1146,7 +1160,12 @@ function completeTavernJob(options = {}) {
     const rewards =
         generateTavernJobRewards(job);
 
-
+    if (
+        player.tavern.lastCompletedJob &&
+        player.tavern.lastCompletedJob.claimed !== true
+    ) {
+        claimTavernLastReturn();
+    }
 
     player.tavern.lastCompletedJob = {
         adventurerId: job.adventurerId,

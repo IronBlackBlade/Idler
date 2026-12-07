@@ -339,7 +339,6 @@ function completeTavernOrder(orderId) {
     tavern.totalGoldEarned +=
         goldResult.totalGold;
     tavern.completedOrders += 1;
-    tavern.totalGoldEarned += order.goldReward;
 
     if (
         typeof updateQuestMenuHighlight ===

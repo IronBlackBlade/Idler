@@ -190,3 +190,37 @@ test("karczma: kontrakt mistrzowski wymaga renomy 10 i daje podwójną nagrodę 
     assert.equal(r.qty, 2);
     await g.close();
 });
+
+test("karczma: nieodebrane łupy blokują nowy kontrakt, a nie przepadają", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        player.mining.level = 50;
+        player.gold = 10000;
+        addItemToInventory("mint_carp_broth", 5);
+        const area = getUnlockedTavernAreas("mining")[0].id;
+        player.tavern.lastCompletedJob = { adventurerId: "tavern_miner", activityType: "mining", areaId: area, completedAt: 1, rewards: [{ itemId: "tavern_geode", quantity: 1 }], claimed: false };
+        const blocked = hireTavernAdventurer("tavern_miner", area, "short") === false && !player.tavern.activeJob;
+        claimTavernLastReturn();
+        const geode = getInventoryItemQuantity("tavern_geode");
+        const allowed = hireTavernAdventurer("tavern_miner", area, "short");
+        return { blocked, geode, allowed };
+    });
+    assert.deepEqual(r, { blocked: true, geode: 1, allowed: true });
+    await g.close();
+});
+
+test("karczma: złoto z zamówienia liczy się raz w statystyce", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        const kitchen = getTavernKitchen();
+        const order = kitchen.activeOrders[0];
+        order.requirements.forEach(q => addItemToInventory(q.itemId, q.quantity));
+        const goldBefore = player.gold;
+        const statBefore = kitchen.totalGoldEarned;
+        completeTavernOrder(order.id);
+        return { gained: player.gold - goldBefore, stat: kitchen.totalGoldEarned - statBefore };
+    });
+    assert.ok(r.gained > 0);
+    assert.equal(r.stat, r.gained);
+    await g.close();
+});

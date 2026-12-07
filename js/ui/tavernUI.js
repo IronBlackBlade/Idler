@@ -204,7 +204,7 @@ function getTavernActiveJobCompactHtml(job) {
                 <button
                     type="button"
                     class="tavern-secondary-button"
-                    onclick="cancelTavernJob()"
+                    onclick="confirmCancelTavernJob()"
                 >
                     Anuluj
                 </button>
@@ -356,6 +356,16 @@ function getTavernAvailableAdventurersHtml() {
     `;
 }
 
+function confirmCancelTavernJob() {
+    if (
+        window.confirm(
+            "Anulować kontrakt? Anulowanie nie zwraca złota ani prowiantu, a łupy przepadają."
+        )
+    ) {
+        cancelTavernJob();
+    }
+}
+
 function getTavernAdventurerRowHtml(adventurer) {
     const unlockedAreas =
         getUnlockedTavernAreas(
@@ -365,6 +375,9 @@ function getTavernAdventurerRowHtml(adventurer) {
     const provisions = getTavernProvisionCount();
     const renown = getTavernRenownLevel();
     const busy = !!player.tavern.activeJob;
+    const unclaimed =
+        !!player.tavern.lastCompletedJob &&
+        player.tavern.lastCompletedJob.claimed !== true;
 
     const areaOptions =
         unlockedAreas
@@ -391,7 +404,9 @@ function getTavernAdventurerRowHtml(adventurer) {
     const buttonText =
         busy
             ? "Zajęte"
-            : unlockedAreas.length === 0
+            : unclaimed
+                ? "Odbierz łupy"
+                : unlockedAreas.length === 0
                 ? "Brak obszarów"
                 : provisions < firstTier.dishes
                     ? "Brak prowiantu"
@@ -401,6 +416,7 @@ function getTavernAdventurerRowHtml(adventurer) {
 
     const canHire =
         !busy &&
+        !unclaimed &&
         unlockedAreas.length > 0 &&
         provisions >= firstTier.dishes &&
         player.gold >= firstTier.goldCost;
