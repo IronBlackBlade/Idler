@@ -127,7 +127,8 @@ function renderForge() {
         const ingotOk = have >= cost.ingots;
         const canUpgrade = goldOk && ingotOk;
         const safeId = item.id.replace(/'/g, "");
-        const chancePercent = Math.round(cost.chance * 100);
+        const chancePercent = Math.round(getEffectiveUpgradeChance(cost.chance) * 100);
+        const geodes = getInventoryItemQuantity(GEODE_ITEM_ID);
         const risk = cost.chance >= 1
             ? "Sukces gwarantowany."
             : level > 0
@@ -172,7 +173,10 @@ function renderForge() {
                     [!goldOk ? "złota" : "", !ingotOk ? "materiałów" : ""].filter(Boolean).join(" i ") + ".</p>")) +
             '<label class="forge-stone"><input type="checkbox" ' +
             (isProtectionStoneEnabled() ? "checked " : "") + 'onchange="toggleProtectionStone()"> ' +
-            "💎 Używaj kamienia ochronnego <span>(masz " + stones + ")</span></label>";
+            "💎 Używaj kamienia ochronnego <span>(masz " + stones + ")</span></label>" +
+            '<label class="forge-stone"><input type="checkbox" ' +
+            (isGeodeEnabled() ? "checked " : "") + 'onchange="toggleGeode()"> ' +
+            "🔮 Używaj geody: +10 pkt proc. szansy <span>(masz " + geodes + ")</span></label>";
     }
 
     container.innerHTML =

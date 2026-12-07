@@ -52,7 +52,7 @@ function getTavernDashboardHeaderHtml() {
         player.tavern?.lastCompletedJob || null;
 
     let message =
-        "Witaj w karczmie. Wybierz śmiałka, wskaż mu odblokowany obszar i wyślij go po skromny zysk.";
+        "Realizuj zamówienia gości, zdobywaj renomę i podpisuj kontrakty ze specjalistami. Każdy kontrakt wymaga złota i ugotowanych potraw.";
 
     if (activeJob) {
         const adventurer =
@@ -145,7 +145,7 @@ function getTavernStatusPanelHtml() {
             </div>
 
             <p class="tavern-muted-text">
-                Wybierz śmiałka z listy poniżej.
+                Podpisz kontrakt ze specjalistą poniżej.
             </p>
         </section>
     `;
@@ -341,11 +341,11 @@ function getTavernAvailableAdventurersHtml() {
         <section class="tavern-dashboard-section">
             <div class="tavern-section-header">
                 <strong>
-                    🧭 Dostępni śmiałkowie
+                    🧭 Dostępne kontrakty
                 </strong>
 
                 <span>
-                    Wybierz obszar i wyślij na zlecenie
+                    Prowiant: ${getTavernProvisionCount()} 🍲 • renoma ${getTavernRenownLevel()}
                 </span>
             </div>
 
@@ -362,80 +362,48 @@ function getTavernAdventurerRowHtml(adventurer) {
             adventurer.activityType
         );
 
-    const canHire =
-        !player.tavern.activeJob &&
-        player.gold >= adventurer.hireCost &&
-        unlockedAreas.length > 0;
+    const provisions = getTavernProvisionCount();
+    const renown = getTavernRenownLevel();
+    const busy = !!player.tavern.activeJob;
 
     const areaOptions =
         unlockedAreas
             .map(area => {
-                return `
-                    <option value="${area.id}">
-                        ${area.name}
-                    </option>
-                `;
+                return `<option value="${area.id}">${area.name}</option>`;
             })
             .join("");
 
-    const selectId =
-        "tavern-area-" +
-        adventurer.id;
-
-    const durationSelectId =
-        "tavern-duration-" +
-        adventurer.id;
-
-    const durationOptions = [
-        {
-            multiplier: 1,
-            label: "1 godz."
-        },
-        {
-            multiplier: 4,
-            label: "4 godz."
-        },
-        {
-            multiplier: 8,
-            label: "8 godz."
-        },
-        {
-            multiplier: 12,
-            label: "12 godz."
-        },
-        {
-            multiplier: 24,
-            label: "24 godz."
-        }
-    ];
-
-    const durationOptionsHtml =
-        durationOptions
-            .map(option => {
-                const cost =
-                    Math.max(
-                        0,
-                        Math.floor(
-                            Number(adventurer.hireCost) || 0
-                        )
-                    ) * option.multiplier;
+    const tierOptionsHtml =
+        tavernContractTiers
+            .map(tier => {
+                const unlocked = renown >= tier.requiredRenown;
 
                 return `
-                <option value="${option.multiplier}">
-                    ${option.label} - ${cost} 💰
+                <option value="${tier.id}" ${unlocked ? "" : "disabled"}>
+                    ${tier.hours} godz. – ${tier.goldCost} 💰 + ${tier.dishes} 🍲${unlocked ? "" : " (renoma " + tier.requiredRenown + ")"}
                 </option>
             `;
             })
             .join("");
 
+    const firstTier = tavernContractTiers[0];
+
     const buttonText =
-        player.tavern.activeJob
+        busy
             ? "Zajęte"
-            : player.gold < adventurer.hireCost
-                ? "Brak złota"
-                : unlockedAreas.length === 0
-                    ? "Brak obszarów"
-                    : "Wynajmij";
+            : unlockedAreas.length === 0
+                ? "Brak obszarów"
+                : provisions < firstTier.dishes
+                    ? "Brak prowiantu"
+                    : player.gold < firstTier.goldCost
+                        ? "Brak złota"
+                        : "Podpisz kontrakt";
+
+    const canHire =
+        !busy &&
+        unlockedAreas.length > 0 &&
+        provisions >= firstTier.dishes &&
+        player.gold >= firstTier.goldCost;
 
     return `
         <div class="tavern-adventurer-row">
@@ -451,15 +419,13 @@ function getTavernAdventurerRowHtml(adventurer) {
 
                     <span>
                         ${getTavernActivityLabel(adventurer.activityType)}
-                        • ${adventurer.efficiencyPercent}%
-                        • ${adventurer.durationMinutes} min
-                        • ${adventurer.hireCost} 💰
+                        • nagroda specjalna: ${adventurer.specialLabel || "—"}
                     </span>
                 </div>
             </div>
 
 <select
-    id="${selectId}"
+    id="tavern-area-${adventurer.id}"
     class="tavern-area-select"
     ${unlockedAreas.length === 0 ? "disabled" : ""}
 >
@@ -467,11 +433,11 @@ function getTavernAdventurerRowHtml(adventurer) {
 </select>
 
 <select
-    id="${durationSelectId}"
+    id="tavern-duration-${adventurer.id}"
     class="tavern-duration-select"
-    ${unlockedAreas.length === 0 || player.tavern.activeJob ? "disabled" : ""}
+    ${unlockedAreas.length === 0 || busy ? "disabled" : ""}
 >
-    ${durationOptionsHtml}
+    ${tierOptionsHtml}
 </select>
 
 <button
@@ -485,18 +451,6 @@ function getTavernAdventurerRowHtml(adventurer) {
         </div>
     `;
 }
-
-
-
-
-
-
-
-
-
-
-
-
 
 function hireTavernAdventurerFromUI(
     adventurerId
@@ -515,15 +469,10 @@ function hireTavernAdventurerFromUI(
         return;
     }
 
-    const durationMultiplier =
-        durationSelect
-            ? durationSelect.value
-            : 1;
-
     hireTavernAdventurer(
         adventurerId,
         areaSelect.value,
-        durationMultiplier
+        durationSelect ? durationSelect.value : "short"
     );
 }
 

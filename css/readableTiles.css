@@ -148,15 +148,15 @@
 }
 
 /* ---------- Karczma (zlecenia) ---------- */
-#screen-cooking .tavern-order-card p,
-#screen-cooking .tavern-order-rewards,
-#screen-cooking .tavern-order-rewards span,
-#screen-cooking .tavern-order-rewards strong,
-#screen-cooking .tavern-order-requirement,
-#screen-cooking .tavern-order-requirement strong,
-#screen-cooking .tavern-reputation-row,
-#screen-cooking .tavern-reputation-row small,
-#screen-cooking .tavern-reputation-row span {
+#screen-tavern .tavern-order-card p,
+#screen-tavern .tavern-order-rewards,
+#screen-tavern .tavern-order-rewards span,
+#screen-tavern .tavern-order-rewards strong,
+#screen-tavern .tavern-order-requirement,
+#screen-tavern .tavern-order-requirement strong,
+#screen-tavern .tavern-reputation-row,
+#screen-tavern .tavern-reputation-row small,
+#screen-tavern .tavern-reputation-row span {
     font-size: 12px;
 }
 
@@ -197,8 +197,9 @@
 #screen-herbalism-locations .herbalism-area-info span strong,
 #screen-hunting .location-mastery-header div span,
 #screen-hunting .location-boss-header div span,
-#screen-cooking .tavern-summary div span,
+#screen-tavern .tavern-summary div span,
 #screen-cooking header div span,
+#screen-tavern header div span,
 #screen-fishing-locations .fishing-section-heading small,
 #screen-fishing-locations .fishing-inline-areas-header small,
 #screen-alchemy .alchemy-queue-header span,

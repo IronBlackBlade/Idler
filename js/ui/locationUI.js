@@ -1300,7 +1300,7 @@ function showHuntingLocationsScreen() {
             }
         },
         {
-            list: "#screen-cooking .tavern-orders-grid",
+            list: "#screen-tavern .tavern-orders-grid",
             card: ".tavern-order-card",
             header: "header",
             title: "h4",
@@ -1360,7 +1360,7 @@ function showHuntingLocationsScreen() {
 
     function init() {
         const observer = new MutationObserver(schedule);
-        ["screen-fishing-locations", "screen-cooking", "screen-journal", "screen-herbalism-locations", "screen-mining-locations", "screen-dungeons"].forEach(function (id) {
+        ["screen-fishing-locations", "screen-cooking", "screen-tavern", "screen-journal", "screen-herbalism-locations", "screen-mining-locations", "screen-dungeons"].forEach(function (id) {
             const screen = document.getElementById(id);
             if (screen) observer.observe(screen, { childList: true, subtree: true });
         });

@@ -218,17 +218,142 @@ function getTavernTimeRemainingSeconds() {
     );
 }
 
+function getTavernRenownLevel() {
+    if (typeof ensureCookingState === "function") {
+        ensureCookingState();
+    }
+
+    return Math.max(
+        1,
+        Math.floor(
+            Number(player.cooking?.tavern?.level) || 1
+        )
+    );
+}
+
+function getTavernContractTier(tierId) {
+    return (
+        tavernContractTiers.find(tier => tier.id === tierId) ||
+        null
+    );
+}
+
+function isTavernContractTierUnlocked(tier) {
+    return (
+        !!tier &&
+        getTavernRenownLevel() >= tier.requiredRenown
+    );
+}
+
+/* Potrawy w ekwipunku, od najtańszych (te idą na prowiant). */
+function getTavernProvisionEntries() {
+    return (player.inventory || [])
+        .filter(entry => {
+            return (
+                entry &&
+                entry.quantity > 0 &&
+                items[entry.itemId]?.type === "food"
+            );
+        })
+        .sort((first, second) => {
+            return (
+                (Number(items[first.itemId].value) || 0) -
+                (Number(items[second.itemId].value) || 0)
+            );
+        });
+}
+
+function getTavernProvisionCount() {
+    return getTavernProvisionEntries().reduce(
+        (total, entry) => total + entry.quantity,
+        0
+    );
+}
+
+function consumeTavernProvisions(count) {
+    let left = count;
+
+    getTavernProvisionEntries().forEach(entry => {
+        if (left <= 0) {
+            return;
+        }
+
+        const take = Math.min(left, entry.quantity);
+
+        removeItemFromInventory(entry.itemId, take);
+        left -= take;
+    });
+
+    return left <= 0;
+}
+
+function getTavernSpecialChance(tier) {
+    return Math.min(
+        90,
+        tier.specialChancePercent +
+        (
+            getTavernRenownLevel() >= TAVERN_RARE_REWARD_RENOWN
+                ? TAVERN_RARE_REWARD_BONUS_PERCENT
+                : 0
+        )
+    );
+}
+
+function rollTavernSpecialReward(activityType) {
+    if (activityType === "mining") {
+        return "tavern_geode";
+    }
+
+    if (activityType === "herbalism") {
+        const plants =
+            typeof gardenPlantDefinitions !== "undefined"
+                ? gardenPlantDefinitions
+                : [];
+
+        if (plants.length === 0) {
+            return null;
+        }
+
+        return (
+            plants[
+                Math.floor(Math.random() * plants.length)
+            ].id + "_seed"
+        );
+    }
+
+    if (activityType === "fishing") {
+        const treasures =
+            Object.values(items).filter(item => {
+                return item.type === "fishing_treasure";
+            });
+
+        if (treasures.length === 0) {
+            return null;
+        }
+
+        return treasures[
+            Math.floor(Math.random() * treasures.length)
+        ].id;
+    }
+
+    if (activityType === "hunting") {
+        return "hunter_trophy";
+    }
+
+    return null;
+}
+
 function hireTavernAdventurer(
     adventurerId,
     areaId,
-    durationMultiplier = 1
+    tierId = "short"
 ) {
     ensureTavernState();
 
     if (player.tavern.activeJob) {
         if (typeof showNotification === "function") {
             showNotification(
-                "Masz już aktywnego śmiałka z karczmy.",
+                "Masz już aktywny kontrakt z karczmy.",
                 "error"
             );
         }
@@ -241,9 +366,27 @@ function hireTavernAdventurer(
 
     if (!adventurer) {
         console.warn(
-            "Nie znaleziono śmiałka:",
+            "Nie znaleziono specjalisty:",
             adventurerId
         );
+
+        return false;
+    }
+
+    const tier = getTavernContractTier(tierId);
+
+    if (!tier) {
+        return false;
+    }
+
+    if (!isTavernContractTierUnlocked(tier)) {
+        if (typeof showNotification === "function") {
+            showNotification(
+                "Ten kontrakt wymaga renomy karczmy " +
+                tier.requiredRenown + ".",
+                "error"
+            );
+        }
 
         return false;
     }
@@ -265,26 +408,22 @@ function hireTavernAdventurer(
         return false;
     }
 
-    const safeDurationMultiplier =
-        Math.max(
-            1,
-            Math.floor(
-                Number(durationMultiplier) || 1
-            )
-        );
-
-    const hireCost =
-        Math.max(
-            0,
-            Math.floor(
-                Number(adventurer.hireCost) || 0
-            )
-        ) * safeDurationMultiplier;
-
-    if (player.gold < hireCost) {
+    if (player.gold < tier.goldCost) {
         if (typeof showNotification === "function") {
             showNotification(
-                "Brakuje złota na wynajęcie śmiałka.",
+                "Brakuje złota na kontrakt.",
+                "error"
+            );
+        }
+
+        return false;
+    }
+
+    if (getTavernProvisionCount() < tier.dishes) {
+        if (typeof showNotification === "function") {
+            showNotification(
+                "Brakuje prowiantu: potrzeba ugotowanych potraw x" +
+                tier.dishes + ".",
                 "error"
             );
         }
@@ -294,40 +433,30 @@ function hireTavernAdventurer(
 
     const now = Date.now();
 
-    player.gold -= hireCost;
+    player.gold -= tier.goldCost;
+    consumeTavernProvisions(tier.dishes);
 
     player.tavern.activeJob = {
         adventurerId: adventurer.id,
         activityType: adventurer.activityType,
         areaId: area.id,
         startedAt: now,
-        finishesAt:
-            now +
-            Math.max(
-                1,
-                Number(adventurer.durationMinutes) || 60
-            ) *
-            safeDurationMultiplier *
-            60 *
-            1000,
-        hireCost: hireCost,
-        durationMultiplier: safeDurationMultiplier,
-        efficiencyPercent:
-            Math.max(
-                1,
-                Number(adventurer.efficiencyPercent) || 10
-            )
+        finishesAt: now + tier.hours * 60 * 60 * 1000,
+        hireCost: tier.goldCost,
+        tierId: tier.id,
+        specialChancePercent: getTavernSpecialChance(tier),
+        efficiencyPercent: tier.efficiencyPercent
     };
 
     player.tavern.statistics.totalGoldSpent +=
-        hireCost;
+        tier.goldCost;
 
     if (typeof addSystemLog === "function") {
         addSystemLog(
             adventurer.icon +
-            " Wynajęto śmiałka: " +
+            " Kontrakt (" + tier.hours + " h): " +
             adventurer.name +
-            " do obszaru: " +
+            " – " +
             area.name +
             ".",
             "tavern"
@@ -336,12 +465,10 @@ function hireTavernAdventurer(
 
     if (typeof showNotification === "function") {
         showNotification(
-            "Wynajęto: " + adventurer.name + ".",
+            "Podpisano kontrakt: " + adventurer.name + ".",
             "success"
         );
     }
-
-    saveGame();
 
     saveGame();
 
@@ -428,6 +555,10 @@ function openTavernScreen() {
 
     if (typeof showScreen === "function") {
         showScreen("screen-tavern");
+    }
+
+    if (typeof renderTavern === "function") {
+        renderTavern();
     }
 
     if (
@@ -857,6 +988,25 @@ function generateTavernHuntingRewards(job, location) {
     return rewards;
 }
 
+function rollTavernSpecialRewardInto(rewards, job) {
+    const chance =
+        Math.max(
+            0,
+            Number(job.specialChancePercent) || 0
+        );
+
+    if (chance <= 0 || Math.random() * 100 >= chance) {
+        return;
+    }
+
+    const itemId =
+        rollTavernSpecialReward(job.activityType);
+
+    if (itemId && items[itemId]) {
+        addTavernRewardToList(rewards, itemId, 1);
+    }
+}
+
 function generateTavernJobRewards(job) {
     const area =
         getTavernJobAreaDefinition(job);
@@ -866,10 +1016,15 @@ function generateTavernJobRewards(job) {
     }
 
     if (job.activityType === "hunting") {
-        return generateTavernHuntingRewards(
-            job,
-            area
-        );
+        const huntingRewards =
+            generateTavernHuntingRewards(
+                job,
+                area
+            );
+
+        rollTavernSpecialRewardInto(huntingRewards, job);
+
+        return huntingRewards;
     }
 
     const cycleCount =
@@ -879,6 +1034,8 @@ function generateTavernJobRewards(job) {
         );
 
     const rewards = [];
+
+    rollTavernSpecialRewardInto(rewards, job);
 
     for (
         let index = 0;

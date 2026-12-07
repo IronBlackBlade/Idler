@@ -39,6 +39,39 @@ function toggleProtectionStone() {
         renderForge();
     }
 }
+/* Geoda z kontraktu górnika: +10 pkt proc. szansy ulepszenia (zużywana tylko, gdy szansa < 100%). */
+const GEODE_ITEM_ID = "tavern_geode";
+const GEODE_CHANCE_BONUS = 0.10;
+
+function isGeodeEnabled() {
+    return player.equipmentUpgradeSettings?.useGeode === true;
+}
+
+function toggleGeode() {
+    if (!player.equipmentUpgradeSettings) {
+        player.equipmentUpgradeSettings = {};
+    }
+    player.equipmentUpgradeSettings.useGeode = !isGeodeEnabled();
+    saveGame();
+    if (typeof renderForge === "function") {
+        renderForge();
+    }
+}
+
+function willUseGeode(baseChance) {
+    return (
+        baseChance < 1 &&
+        isGeodeEnabled() &&
+        getInventoryItemQuantity(GEODE_ITEM_ID) > 0
+    );
+}
+
+function getEffectiveUpgradeChance(baseChance) {
+    return willUseGeode(baseChance)
+        ? Math.min(1, baseChance + GEODE_CHANCE_BONUS)
+        : baseChance;
+}
+
 const EQUIPMENT_UPGRADE_SUCCESS_CHANCE = Object.freeze({
     1: 1, 2: 1, 3: 1, 4: 1, 5: 1,
     6: 0.85, 7: 0.75, 8: 0.65, 9: 0.55, 10: 0.45
@@ -134,7 +167,12 @@ function attemptItemUpgrade(itemId, silent = false) {
     if (!player.equipmentUpgrades || typeof player.equipmentUpgrades !== "object") {
         player.equipmentUpgrades = {};
     }
-    if (Math.random() < cost.chance) {
+    let attemptChance = cost.chance;
+    if (willUseGeode(cost.chance)) {
+        removeItemFromInventory(GEODE_ITEM_ID, 1);
+        attemptChance = getEffectiveUpgradeChance(cost.chance);
+    }
+    if (Math.random() < attemptChance) {
         player.equipmentUpgrades[itemId] = cost.target;
         if (typeof recordWorldStat === "function") {
             recordWorldStat("forgeSuccesses");
