@@ -746,3 +746,48 @@
     background: #071009;
 }
 .garden-plant-harvests { font-size: 12px; opacity: .8; }
+
+/* 0.2.34: ciemne, symetryczne kafelki upraw (po 3 w rzędzie) i ulepszenia w 2 kolumnach */
+#screen-garden .garden-plots {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    justify-content: stretch;
+    gap: 12px;
+}
+
+#screen-garden .garden-plot {
+    width: 100% !important;
+    min-width: 0;
+    min-height: 150px;
+    background: #1b140e !important;
+    border: 1px solid #4a3f25 !important;
+    border-radius: 12px;
+    box-shadow: none !important;
+    color: #e8d99d;
+}
+
+#screen-garden .garden-plot::before { display: none; }
+#screen-garden .garden-plot-ready { border-color: #8a7438 !important; box-shadow: 0 0 0 1px #8a7438 !important; }
+#screen-garden .garden-plot .garden-plant-main strong,
+#screen-garden .garden-plot .garden-plot-empty > strong,
+#screen-garden .garden-plot-empty > strong { color: #f1d98a !important; }
+#screen-garden .garden-plot .garden-plant-time { color: #b9aa7a !important; }
+#screen-garden .garden-plot-ready .garden-plant-time { color: #8fdc9a !important; }
+#screen-garden .garden-plant-harvests { color: #c8bc8e; opacity: 1; font-size: 12px; }
+#screen-garden .garden-plot select,
+#screen-garden .garden-plot .garden-seed-select { width: 100%; min-width: 0; text-overflow: ellipsis; }
+
+@media (max-width: 700px) {
+    #screen-garden .garden-plots { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px; }
+    #screen-garden .garden-plot { padding: 10px; min-height: 0; }
+}
+
+@media (max-width: 340px) {
+    #screen-garden .garden-plots { grid-template-columns: 1fr !important; }
+}
+
+.garden-upgrades-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
+.garden-upgrades-grid .garden-upgrade-card { margin: 0; }
+
+@media (min-width: 900px) {
+    .garden-upgrades-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

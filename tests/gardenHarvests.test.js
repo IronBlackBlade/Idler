@@ -64,3 +64,71 @@ test("ogród: stary zapis z trwającą uprawą dokańcza się jednym zbiorem", a
     assert.deepEqual(r, { max: 1, left: 1, next: true });
     await g.close();
 });
+
+test("ogród: rośliny ogrodowe mają nasiona, przepisy i dają składnik", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        const out = {};
+        out.plants = gardenPlantDefinitions.every(p => items[p.id] && items[p.id + "_seed"].sourceItemId === p.id);
+        const recipeIds = ["recipe_blossom_healing_potion", "recipe_garden_fury_elixir", "recipe_garden_guard_elixir"];
+        out.alchemy = recipeIds.every(id => {
+            const rec = alchemyRecipes.find(x => x.id === id);
+            return rec && items[rec.resultItemId] && rec.ingredients.every(i => items[i.itemId]);
+        });
+        const cook = cookingRecipes.find(x => x.id === "spiced_carp_broth_recipe");
+        out.cooking = !!cook && !!items[cook.resultItemId] && cook.ingredients.every(i => items[i.itemId]);
+        player.garden.level = 5;
+        addItemToInventory("warrior_thorn_seed", 1);
+        plantGardenSeed(0, "warrior_thorn_seed");
+        out.maxHarvests = player.garden.plots[0].maxHarvests;
+        return out;
+    });
+    assert.equal(r.plants, true);
+    assert.equal(r.alchemy, true);
+    assert.equal(r.cooking, true);
+    assert.equal(r.maxHarvests, 2);
+    await g.close();
+});
+
+test("ogród: szklarnia skraca odrost, odzysk nasiona ma limit, rzadkie nasiona wymagają poziomu", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        const seed = items.warrior_thorn_seed;
+        const base = getGardenRegrowSeconds(seed);
+        player.garden.upgrades.greenhouseLevel = 5;
+        const fast = getGardenRegrowSeconds(seed);
+        player.garden.upgrades.seedChestLevel = 5;
+        const chance = getGardenSeedRecoveryChance();
+        player.garden.level = 1;
+        addItemToInventory("warrior_thorn_seed", 1);
+        const blocked = plantGardenSeed(0, "warrior_thorn_seed") === false && !player.garden.plots[0].seedItemId;
+        player.garden.level = 5;
+        const allowed = plantGardenSeed(0, "warrior_thorn_seed");
+        return { faster: fast < base * 0.6, chance, blocked, allowed };
+    });
+    assert.equal(r.faster, true);
+    assert.ok(r.chance <= 50);
+    assert.equal(r.blocked, true);
+    assert.equal(r.allowed, true);
+    await g.close();
+});
+
+test("ogród: karta i wybór nasiona pokazują do czego służy roślina", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        player.garden.level = 5;
+        addItemToInventory("warrior_thorn_seed", 1);
+        plantGardenSeed(0, "warrior_thorn_seed");
+        addItemToInventory("healing_blossom_seed", 1);
+        renderGarden();
+        const text = document.getElementById("garden-panel").innerText;
+        return {
+            card: text.includes("Składnik: Eliksir furii ogrodu"),
+            time: text.includes("Zbiór za:"),
+            left: text.includes("Pozostało zbiorów: 2/2"),
+            option: document.getElementById("garden-panel").innerHTML.includes("Mikstura z kwiatu leczenia")
+        };
+    });
+    assert.deepEqual(r, { card: true, time: true, left: true, option: true });
+    await g.close();
+});

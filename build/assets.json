@@ -47,6 +47,7 @@
     "js/data/alchemyData.js",
     "js/data/tavernAdventurers.js",
     "js/data/cookingData.js",
+    "js/data/gardenPlantsData.js",
     "js/data/crafting/craftingBalance.js",
     "js/data/crafting/weaponRecipes.js",
     "js/data/crafting/armorRecipes.js",

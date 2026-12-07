@@ -1060,6 +1060,34 @@ function completeHerbalismCycle(
                 0;
         }
     );
+
+    /* Rzadkie nasiono rośliny ogrodowej (ogród to dodatek do ziół z lokacji). */
+    if (
+        typeof gardenPlantDefinitions !== "undefined" &&
+        Math.random() * 100 <
+        GARDEN_PLANT_SEED_DROP_CHANCE_PERCENT
+    ) {
+        const plant =
+            gardenPlantDefinitions[
+                Math.floor(
+                    Math.random() *
+                    gardenPlantDefinitions.length
+                )
+            ];
+
+        const gardenSeedId = plant.id + "_seed";
+
+        addItemToInventory(gardenSeedId, 1);
+
+        foundSeeds.push({
+            itemId: gardenSeedId,
+            quantity: 1,
+            rarityGroup: "seed",
+            herbalismExp: 0,
+            isSeed: true
+        });
+    }
+
     recordHerbalismProgress(
         foundIngredients,
         1,

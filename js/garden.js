@@ -40,6 +40,27 @@ const GARDEN_HARVESTS_BY_GROUP = {
 /* Odrost trwa ułamek pełnego czasu wzrostu (po uwzględnieniu szklarni). */
 const GARDEN_REGROW_FACTOR = 0.5;
 
+/* Szklarnia dodatkowo skraca odrost (poza czasem pierwszego wzrostu). */
+const GARDEN_GREENHOUSE_REGROW_SPEED_PER_LEVEL = 6;
+
+/* Nasiono wraca tylko po ostatnim zbiorze, nigdy częściej niż w połowie przypadków. */
+const GARDEN_SEED_RECOVERY_MAX_CHANCE = 50;
+
+/* Poziom ogrodu odblokowuje rzadsze nasiona. */
+const GARDEN_REQUIRED_LEVEL_BY_GROUP = {
+    basic: 1,
+    rare: 5,
+    exceptional: 15
+};
+
+function getGardenSeedRequiredLevel(seedItem) {
+    return (
+        GARDEN_REQUIRED_LEVEL_BY_GROUP[
+            seedItem?.seedGroup || "basic"
+        ] || 1
+    );
+}
+
 const GARDEN_SEED_RECOVERY_CHANCE = 20;
 
 const GARDEN_MAX_UPGRADE_LEVEL = 5;
@@ -452,11 +473,25 @@ function getGardenMaxHarvests(seedItem) {
 }
 
 function getGardenRegrowSeconds(seedItem) {
+    const greenhouseLevel =
+        Math.max(
+            0,
+            Number(
+                player.garden?.upgrades
+                    ?.greenhouseLevel
+            ) || 0
+        );
+
+    const extraSpeed =
+        greenhouseLevel *
+        GARDEN_GREENHOUSE_REGROW_SPEED_PER_LEVEL;
+
     return Math.max(
         1,
         Math.round(
             getGardenGrowthSeconds(seedItem) *
-            GARDEN_REGROW_FACTOR
+            GARDEN_REGROW_FACTOR *
+            (1 - extraSpeed / 100)
         )
     );
 }
@@ -602,7 +637,7 @@ function getGardenSeedRecoveryChance() {
     ensureGardenState();
 
     return Math.min(
-        100,
+        GARDEN_SEED_RECOVERY_MAX_CHANCE,
         GARDEN_SEED_RECOVERY_CHANCE +
         player.garden.upgrades.seedChestLevel *
         GARDEN_SEED_CHEST_RECOVERY_BONUS_PER_LEVEL
@@ -707,6 +742,21 @@ function plantGardenSeed(
         if (typeof showNotification === "function") {
             showNotification(
                 "Nieprawidłowe nasiono.",
+                "error"
+            );
+        }
+
+        return false;
+    }
+
+    const requiredLevel =
+        getGardenSeedRequiredLevel(seedItem);
+
+    if (player.garden.level < requiredLevel) {
+        if (typeof showNotification === "function") {
+            showNotification(
+                "Ta roślina wymaga poziomu ogrodu " +
+                requiredLevel + ".",
                 "error"
             );
         }

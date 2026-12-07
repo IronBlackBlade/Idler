@@ -54,6 +54,38 @@ function formatGardenTime(totalSeconds) {
     return seconds + " s";
 }
 
+/* Do czego służy roślina: wyniki przepisów alchemii i gotowania, w których jest składnikiem. */
+function getGardenPlantUses(plantItemId) {
+    const names = [];
+
+    [
+        typeof alchemyRecipes !== "undefined" ? alchemyRecipes : [],
+        typeof cookingRecipes !== "undefined" ? cookingRecipes : []
+    ].forEach(list => {
+        list.forEach(recipe => {
+            const used = (recipe.ingredients || []).some(i => i.itemId === plantItemId);
+            const name = items[recipe.resultItemId]?.name || recipe.name;
+
+            if (used && name && !names.includes(name)) {
+                names.push(name);
+            }
+        });
+    });
+
+    return names;
+}
+
+function getGardenPlantUsesText(plantItemId, limit = 2) {
+    const names = getGardenPlantUses(plantItemId);
+
+    if (names.length === 0) {
+        return "";
+    }
+
+    return names.slice(0, limit).join(", ") +
+        (names.length > limit ? " i inne" : "");
+}
+
 function getGardenSeedOptionsHtml() {
     const seedInventory =
         getGardenSeedInventoryItems();
@@ -79,7 +111,7 @@ function getGardenSeedOptionsHtml() {
             return `
                 <option value="${inventoryItem.itemId}">
                     ${item.name} x${inventoryItem.quantity}
-                    (${growthTime})
+                    — ${growthTime} — ${getGardenMaxHarvests(item)} zbiory${player.garden.level < getGardenSeedRequiredLevel(item) ? " — wymaga poz. ogrodu " + getGardenSeedRequiredLevel(item) : ""}${getGardenPlantUsesText(item.sourceItemId) ? " — do: " + getGardenPlantUsesText(item.sourceItemId) : ""}
                 </option>
             `;
         })
@@ -135,14 +167,16 @@ function getGardenPlotHtml(plot, index) {
                 >
                     ${isReady
             ? "Gotowe do zebrania"
-            : formatGardenTime(
+            : "Zbiór za: " + formatGardenTime(
                 remainingSeconds
             )
         }
                 </span>
 
+                ${getGardenPlantUsesText(plot.sourceItemId) ? `<span class="garden-plant-harvests">Składnik: ${getGardenPlantUsesText(plot.sourceItemId)}</span>` : ""}
+
                 <span class="garden-plant-harvests">
-                    Zbiory: ${plot.harvestsRemaining}/${plot.maxHarvests}${isReady && getGardenDueHarvests(plot) > 1
+                    Pozostało zbiorów: ${plot.harvestsRemaining}/${plot.maxHarvests}${isReady && getGardenDueHarvests(plot) > 1
             ? " (gotowe: " + getGardenDueHarvests(plot) + ")"
             : ""
         }
@@ -343,6 +377,7 @@ function renderGarden() {
             </div>
         </div>
 </div>
+<div class="garden-upgrades-grid">
 <div class="garden-upgrade-card">
     <div>
         <strong>🌾 Żyzna gleba</strong>
@@ -352,7 +387,7 @@ function renderGarden() {
         </span>
 
         <small>
-            Szansa na +1 plonu: ${soilBonus}%
+            Szansa na +1 plonu przy każdym zbiorze: ${soilBonus}%
         </small>
     </div>
 
@@ -378,7 +413,7 @@ function renderGarden() {
         </span>
 
         <small>
-            Czas wzrostu: -${greenhouseBonus}%
+            Czas wzrostu: -${greenhouseBonus}%, odrost: -${greenhouseLevel * GARDEN_GREENHOUSE_REGROW_SPEED_PER_LEVEL}% więcej
         </small>
     </div>
 
@@ -407,7 +442,7 @@ function renderGarden() {
         </span>
 
         <small>
-            Szansa odzyskania nasiona:
+            Szansa odzyskania nasiona po ostatnim zbiorze (maks. ${GARDEN_SEED_RECOVERY_MAX_CHANCE}%):
             ${seedRecoveryChance}%
         </small>
     </div>
@@ -456,7 +491,7 @@ function renderGarden() {
         }
     </button>
 </div>
-
+</div>
     `;
 }
 
@@ -510,7 +545,7 @@ function updateGardenTimers() {
             }
 
             timerElement.textContent =
-                formatGardenTime(
+                "Zbiór za: " + formatGardenTime(
                     getGardenPlotRemainingSeconds(plot)
                 );
         });
