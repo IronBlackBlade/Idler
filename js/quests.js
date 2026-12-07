@@ -800,8 +800,8 @@ function getCookingQuestProgress(
             ],
 
         tavernOrders:
-            player.cooking
-                ?.tavern
+            player.tavern
+                ?.kitchen
                 ?.completedOrders,
 
         cookingLevel:

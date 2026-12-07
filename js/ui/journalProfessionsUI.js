@@ -186,8 +186,8 @@ function getJournalProfessionMetrics(
         cooking: [
             ["🍲", "Porcje", statistics.totalMealsCooked],
             ["📖", "Poznane potrawy", Object.keys(statistics.recipesById || {}).length],
-            ["🍻", "Zamówienia", state.tavern?.completedOrders],
-            ["🏅", "Poziom karczmy", state.tavern?.level]
+            ["🍻", "Zamówienia", player.tavern?.kitchen?.completedOrders],
+            ["🏅", "Poziom karczmy", player.tavern?.kitchen?.level]
         ],
         crafting: [
             ["⚒️", "Wytworzone", statistics.totalCrafted],
@@ -677,16 +677,16 @@ function renderJournalProfessions() {
                 <section class="journal-profession-special">
                     <div>
                         <span>🍻 Karczma Pod Złotym Karpiem</span>
-                        <strong>Poziom ${formatJournalProfessionNumber(state.tavern?.level || 1)}</strong>
+                        <strong>Poziom ${formatJournalProfessionNumber(player.tavern?.kitchen?.level || 1)}</strong>
                     </div>
                     <div class="journal-profession-special-stats">
                         <span>
                             Renoma:
-                            <strong>${formatJournalProfessionNumber(state.tavern?.reputation)}/${formatJournalProfessionNumber(state.tavern?.reputationToNextLevel)}</strong>
+                            <strong>${formatJournalProfessionNumber(player.tavern?.kitchen?.reputation)}/${formatJournalProfessionNumber(player.tavern?.kitchen?.reputationToNextLevel)}</strong>
                         </span>
                         <span>
                             Zarobione złoto:
-                            <strong>${formatJournalProfessionNumber(state.tavern?.totalGoldEarned)}</strong>
+                            <strong>${formatJournalProfessionNumber(player.tavern?.kitchen?.totalGoldEarned)}</strong>
                         </span>
                     </div>
                 </section>

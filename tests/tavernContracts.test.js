@@ -20,7 +20,7 @@ test("karczma: kontrakt wymaga renomy, złota i potraw, a koszt jest pobierany",
         out.job = { hours: Math.round((player.tavern.activeJob.finishesAt - player.tavern.activeJob.startedAt) / 3600000), eff: player.tavern.activeJob.efficiencyPercent, tier: player.tavern.activeJob.tierId };
         out.second = hireTavernAdventurer("tavern_herbalist", getUnlockedTavernAreas("herbalism")[0].id, "short");
         player.tavern.activeJob = null;
-        player.cooking.tavern.level = 3;
+        player.tavern.kitchen.level = 3;
         out.medium = hireTavernAdventurer("tavern_miner", area, "medium");
         out.foodAfterMedium = getInventoryItemQuantity("mint_carp_broth");
         return out;
@@ -54,9 +54,9 @@ test("karczma: nagroda specjalna wypada według specjalisty i trafia do łupów"
         rollTavernSpecialRewardInto(none, { activityType: "mining", specialChancePercent: 15 });
         out.none = none.length;
         Math.random = realRandom;
-        player.cooking.tavern.level = 1;
+        player.tavern.kitchen.level = 1;
         out.chance1 = getTavernSpecialChance(tavernContractTiers[0]);
-        player.cooking.tavern.level = 5;
+        player.tavern.kitchen.level = 5;
         out.chance5 = getTavernSpecialChance(tavernContractTiers[0]);
         return out;
     });
@@ -118,5 +118,75 @@ test("karczma: geoda podnosi szansę ulepszenia w kuźni i jest zużywana, a tro
     assert.equal(r.guaranteed, 1);
     assert.equal(r.geodesLeft, 1);
     assert.equal(r.recipe, true);
+    await g.close();
+});
+
+test("karczma: stary zapis (player.cooking.tavern) przenosi się do player.tavern.kitchen bez utraty renomy i zamówień", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        const legacy = {
+            level: 4, reputation: 3, reputationToNextLevel: 11, completedOrders: 27,
+            totalGoldEarned: 5000, nextOrderSequence: 40,
+            activeOrders: [0, 1, 2].map(i => { const t = tavernOrderTemplates[0]; return { id: "tavern_order_" + (37 + i), templateId: t.id, name: t.name, description: t.description, icon: t.icon, requirements: t.requirements.map(q => ({ itemId: q.itemId, quantity: q.minQuantity })), goldReward: 100, reputationReward: 1, createdAt: 1 }; })
+        };
+        player.tavern = { activeJob: null, completedJobs: 2, statistics: { totalGoldSpent: 10, totalJobsCompleted: 2 } };
+        player.cooking.tavern = legacy;
+        ensureCookingState();
+        const saved = JSON.parse(JSON.stringify(player));
+        return {
+            level: player.tavern.kitchen.level,
+            completed: player.tavern.kitchen.completedOrders,
+            orders: player.tavern.kitchen.activeOrders.map(o => o.id),
+            seq: player.tavern.kitchen.nextOrderSequence,
+            legacyGone: !("tavern" in player.cooking),
+            jobs: player.tavern.completedJobs,
+            savedHasLegacy: "tavern" in (saved.cooking || {}),
+            renown: getTavernRenownLevel(),
+            journal: typeof getJournalProfessionRows === "undefined" ? null : 1
+        };
+    });
+    assert.equal(r.level, 4);
+    assert.equal(r.completed, 27);
+    assert.deepEqual(r.orders, ["tavern_order_37", "tavern_order_38", "tavern_order_39"]);
+    assert.equal(r.seq, 40);
+    assert.equal(r.legacyGone, true);
+    assert.equal(r.jobs, 2);
+    assert.equal(r.savedHasLegacy, false);
+    assert.equal(r.renown, 4);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
+test("karczma: kontrakt mistrzowski wymaga renomy 10 i daje podwójną nagrodę specjalną", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        const out = {};
+        player.mining.level = 50;
+        player.gold = 100000;
+        addItemToInventory("mint_carp_broth", 10);
+        const area = getUnlockedTavernAreas("mining")[0].id;
+        player.tavern.kitchen.level = 9;
+        out.locked = hireTavernAdventurer("tavern_miner", area, "endgame");
+        player.tavern.kitchen.level = 10;
+        out.ok = hireTavernAdventurer("tavern_miner", area, "endgame");
+        out.gold = player.gold;
+        out.food = getInventoryItemQuantity("mint_carp_broth");
+        out.hours = Math.round((player.tavern.activeJob.finishesAt - player.tavern.activeJob.startedAt) / 3600000);
+        out.chance = player.tavern.activeJob.specialChancePercent;
+        const realRandom = Math.random;
+        Math.random = () => 0;
+        const rewards = [];
+        rollTavernSpecialRewardInto(rewards, player.tavern.activeJob);
+        Math.random = realRandom;
+        out.qty = rewards[0]?.quantity;
+        return out;
+    });
+    assert.equal(r.locked, false);
+    assert.equal(r.ok, true);
+    assert.equal(r.gold, 94000);
+    assert.equal(r.food, 6);
+    assert.equal(r.hours, 24);
+    assert.equal(r.chance, 60);
+    assert.equal(r.qty, 2);
     await g.close();
 });

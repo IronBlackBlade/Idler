@@ -91,7 +91,7 @@ function renderTavern() {
 
     ensureCookingState();
 
-    const tavern = player.cooking.tavern;
+    const tavern = getTavernKitchen();
     const reputationPercent = Math.min(
         100,
         tavern.reputationToNextLevel > 0

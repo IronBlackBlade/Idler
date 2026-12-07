@@ -232,15 +232,6 @@ const player = {
             mealsByItem: {},
             recipesById: {}
         },
-        tavern: {
-            level: 1,
-            reputation: 0,
-            reputationToNextLevel: 5,
-            completedOrders: 0,
-            totalGoldEarned: 0,
-            nextOrderSequence: 1,
-            activeOrders: []
-        },
         lastResult: null
     },
 
@@ -322,6 +313,15 @@ const player = {
     },
 
     tavern: {
+        kitchen: {
+            level: 1,
+            reputation: 0,
+            reputationToNextLevel: 5,
+            completedOrders: 0,
+            totalGoldEarned: 0,
+            nextOrderSequence: 1,
+            activeOrders: []
+        },
         activeJob: null,
         completedJobs: 0,
         statistics: {
@@ -415,15 +415,6 @@ function resetPlayer() {
             totalMealsCooked: 0,
             mealsByItem: {},
             recipesById: {}
-        },
-        tavern: {
-            level: 1,
-            reputation: 0,
-            reputationToNextLevel: 5,
-            completedOrders: 0,
-            totalGoldEarned: 0,
-            nextOrderSequence: 1,
-            activeOrders: []
         },
         lastResult: null
     };

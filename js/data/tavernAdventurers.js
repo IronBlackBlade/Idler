@@ -81,6 +81,17 @@ const tavernContractTiers = [
         requiredRenown: 7,
         efficiencyPercent: 6,
         specialChancePercent: 35
+    },
+    {
+        id: "endgame",
+        label: "Wyprawa mistrzowska",
+        hours: 24,
+        goldCost: 6000,
+        dishes: 4,
+        requiredRenown: 10,
+        efficiencyPercent: 6,
+        specialChancePercent: 50,
+        specialQuantity: 2
     }
 ];
 

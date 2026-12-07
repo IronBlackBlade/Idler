@@ -40,7 +40,6 @@ function getDefaultCookingState() {
         exp: 0,
         expToNextLevel: getCookingExpToNextLevel(1),
         statistics: getDefaultCookingStatistics(),
-        tavern: getDefaultCookingTavernState(),
         lastResult: null
     };
 }
@@ -109,7 +108,7 @@ function getRandomInteger(minimum, maximum) {
 }
 
 function getAvailableTavernOrderTemplates() {
-    const tavern = player.cooking.tavern;
+    const tavern = getTavernKitchen();
 
     return tavernOrderTemplates.filter(template => {
         return (
@@ -151,7 +150,7 @@ function generateTavernOrder(excludedTemplateIds = []) {
         );
         return total + itemValue * requirement.quantity;
     }, 0);
-    const tavern = player.cooking.tavern;
+    const tavern = getTavernKitchen();
     const goldReward = scaleGoldReward(Math.max(
         50,
         Math.round(
@@ -178,15 +177,14 @@ function generateTavernOrder(excludedTemplateIds = []) {
     return order;
 }
 
-function ensureCookingTavernState() {
-    if (
-        !player.cooking.tavern ||
-        typeof player.cooking.tavern !== "object"
-    ) {
-        player.cooking.tavern = getDefaultCookingTavernState();
-    }
+/* Dane zamówień gości i renomy żyją w player.tavern.kitchen (migracja ze starego getTavernKitchen() w ensureTavernState). */
+function getTavernKitchen() {
+    ensureTavernState();
+    return player.tavern.kitchen;
+}
 
-    const tavern = player.cooking.tavern;
+function ensureCookingTavernState() {
+    const tavern = getTavernKitchen();
     tavern.level = Math.max(1, Math.floor(Number(tavern.level) || 1));
     tavern.reputation = Math.max(0, Math.floor(Number(tavern.reputation) || 0));
     tavern.reputationToNextLevel = getTavernReputationToNextLevel(
@@ -251,7 +249,7 @@ function getTavernOrderProgress(order) {
 function canCompleteTavernOrder(orderId) {
     ensureCookingState();
 
-    const order = player.cooking.tavern.activeOrders.find(activeOrder => {
+    const order = getTavernKitchen().activeOrders.find(activeOrder => {
         return activeOrder.id === orderId;
     });
 
@@ -264,7 +262,7 @@ function canCompleteTavernOrder(orderId) {
 }
 
 function addTavernReputation(amount) {
-    const tavern = player.cooking.tavern;
+    const tavern = getTavernKitchen();
     tavern.reputation += Math.max(0, Math.floor(Number(amount) || 0));
     let levelsGained = 0;
 
@@ -281,7 +279,7 @@ function addTavernReputation(amount) {
 }
 
 function rollTavernTip() {
-    const tavernLevel = player.cooking.tavern.level;
+    const tavernLevel = getTavernKitchen().level;
     const tipChance = Math.min(0.3, 0.14 + tavernLevel * 0.02);
 
     if (Math.random() >= tipChance) {
@@ -317,7 +315,7 @@ function rollTavernTip() {
 function completeTavernOrder(orderId) {
     ensureCookingState();
 
-    const tavern = player.cooking.tavern;
+    const tavern = getTavernKitchen();
     const orderIndex = tavern.activeOrders.findIndex(order => {
         return order.id === orderId;
     });

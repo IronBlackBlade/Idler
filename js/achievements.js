@@ -199,7 +199,7 @@ function getJournalProfessionAchievementData() {
         cooking.statistics || {};
 
     const tavern =
-        cooking.tavern || {};
+        player.tavern?.kitchen || {};
 
     const caughtFishIds =
         Object.keys(

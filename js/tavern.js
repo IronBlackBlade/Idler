@@ -1,5 +1,9 @@
 function getDefaultTavernState() {
     return {
+        kitchen:
+            typeof getDefaultCookingTavernState === "function"
+                ? getDefaultCookingTavernState()
+                : null,
         activeJob: null,
         lastCompletedJob: null,
         completedJobs: 0,
@@ -16,6 +20,27 @@ function ensureTavernState() {
         typeof player.tavern !== "object"
     ) {
         player.tavern = getDefaultTavernState();
+    }
+
+    /* Migracja: zamówienia i renoma przeniesione z player.cooking.tavern. */
+    if (
+        !player.tavern.kitchen ||
+        typeof player.tavern.kitchen !== "object"
+    ) {
+        const legacyKitchen = player.cooking?.tavern;
+
+        player.tavern.kitchen =
+            legacyKitchen && typeof legacyKitchen === "object"
+                ? legacyKitchen
+                : getDefaultCookingTavernState();
+    }
+
+    if (
+        player.cooking &&
+        typeof player.cooking === "object" &&
+        "tavern" in player.cooking
+    ) {
+        delete player.cooking.tavern;
     }
 
     if (
@@ -219,14 +244,12 @@ function getTavernTimeRemainingSeconds() {
 }
 
 function getTavernRenownLevel() {
-    if (typeof ensureCookingState === "function") {
-        ensureCookingState();
-    }
+    ensureTavernState();
 
     return Math.max(
         1,
         Math.floor(
-            Number(player.cooking?.tavern?.level) || 1
+            Number(player.tavern.kitchen?.level) || 1
         )
     );
 }
@@ -445,6 +468,7 @@ function hireTavernAdventurer(
         hireCost: tier.goldCost,
         tierId: tier.id,
         specialChancePercent: getTavernSpecialChance(tier),
+        specialQuantity: tier.specialQuantity || 1,
         efficiencyPercent: tier.efficiencyPercent
     };
 
@@ -1003,7 +1027,11 @@ function rollTavernSpecialRewardInto(rewards, job) {
         rollTavernSpecialReward(job.activityType);
 
     if (itemId && items[itemId]) {
-        addTavernRewardToList(rewards, itemId, 1);
+        addTavernRewardToList(
+            rewards,
+            itemId,
+            Math.max(1, Math.floor(Number(job.specialQuantity) || 1))
+        );
     }
 }
 
