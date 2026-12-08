@@ -2,6 +2,9 @@ let alchemyTimeoutId = null;
 
 /* Tryb nadrabiania czasu offline: bez zapisów, odświeżeń i powiadomień przy każdej miksturze. */
 let alchemyBatchMode = false;
+
+/* Podczas nadrabiania zbiera wyniki ukończonych warzeń (do podsumowania). */
+let alchemyBatchCollector = null;
 let alchemyUiIntervalId = null;
 
 function startAlchemyUiUpdates() {
@@ -592,6 +595,18 @@ function completeAlchemyCrafting(completedAtArg) {
 
     player.alchemy.activeCompletedQuantity++;
 
+    if (alchemyBatchCollector) {
+        alchemyBatchCollector.brews++;
+        alchemyBatchCollector.exp += gainedExp;
+        alchemyBatchCollector.lastRecipe = recipe;
+        alchemyBatchCollector.lastCompletedAt = completedAt;
+        alchemyBatchCollector.items.set(
+            recipe.resultItemId,
+            (alchemyBatchCollector.items.get(recipe.resultItemId) || 0) +
+            resultQuantity
+        );
+    }
+
     player.alchemy.lastResult = {
         time: Date.now(),
         recipeId: recipe.id,
@@ -708,14 +723,7 @@ function completeAlchemyCrafting(completedAtArg) {
         );
     }
 
-    player.alchemy.activeCompletedQuantity =
-        Math.max(
-            0,
-            Number(
-                player.alchemy.activeCompletedQuantity,
-            ) || 0,
-        ) + 1;
-
+    /* Licznik rośnie dokładnie raz na ukończoną sztukę (wyżej). */
     const stackFinished =
         player.alchemy.activeCompletedQuantity >=
         player.alchemy.craftingQuantity;
@@ -776,56 +784,138 @@ function clearAlchemyCraftingState() {
 
 
 /*
- * Nadrabia warzenie za czas, gdy gra była zamknięta lub uśpiona:
- * kończy kolejno wszystkie mikstury, na które wystarczył czas,
- * przechodząc przez kolejne zlecenia z kolejki. Każda mikstura
- * liczy się od momentu zakończenia poprzedniej, więc nic nie przepada.
+ * Wspólne nadrabianie kolejki alchemii do wskazanego czasu.
+ * Kończy każdą miksturę, na którą wystarczył czas: obsługuje serie
+ * (craftingQuantity > 1, activeCompletedQuantity) i przechodzi przez kolejne
+ * zlecenia z player.alchemy.queue. Każda mikstura liczy się od końca
+ * poprzedniej, więc częściowo ukończona seria zostaje aktywna z prawidłowym
+ * craftingFinishesAt. Nie zapisuje gry, nie renderuje i nie pokazuje powiadomień.
+ *
+ * Zwraca: { brews, exp, items: [{itemId, quantity}], lastRecipe,
+ *           lastCompletedAt, remainingPotions, levelBefore, levelAfter }
+ */
+function advanceAlchemyQueueTo(targetTime, options = {}) {
+    ensureAlchemyState();
+
+    const target = Number(targetTime) || Date.now();
+
+    const result = {
+        brews: 0,
+        exp: 0,
+        items: [],
+        lastRecipe: null,
+        lastCompletedAt: 0,
+        remainingPotions: 0,
+        levelBefore: player.alchemy.level,
+        levelAfter: player.alchemy.level
+    };
+
+    const previousBatchMode = alchemyBatchMode;
+    const previousCollector = alchemyBatchCollector;
+    const collector = {
+        brews: 0,
+        exp: 0,
+        items: new Map(),
+        lastRecipe: null,
+        lastCompletedAt: 0
+    };
+
+    alchemyBatchMode = true;
+    alchemyBatchCollector = collector;
+
+    try {
+        if (
+            !player.alchemy.isCrafting &&
+            player.alchemy.queue.length > 0
+        ) {
+            startNextAlchemyJob(
+                Number.isFinite(options.fallbackStartedAt)
+                    ? options.fallbackStartedAt
+                    : target
+            );
+        }
+
+        if (
+            player.alchemy.isCrafting &&
+            getAlchemyRecipe(player.alchemy.activeRecipeId) &&
+            !(Number(player.alchemy.craftingFinishesAt) > 0)
+        ) {
+            const startedAt =
+                Number(player.alchemy.craftingStartedAt) > 0
+                    ? Number(player.alchemy.craftingStartedAt)
+                    : Number.isFinite(options.fallbackStartedAt)
+                        ? options.fallbackStartedAt
+                        : target;
+
+            player.alchemy.craftingStartedAt = startedAt;
+            player.alchemy.craftingFinishesAt =
+                startedAt +
+                Math.max(
+                    1000,
+                    Number(player.alchemy.craftingDurationMs) ||
+                    getAlchemyRecipeDurationMs(
+                        getAlchemyRecipe(player.alchemy.activeRecipeId)
+                    )
+                );
+        }
+
+        let guard = 0;
+
+        while (
+            player.alchemy.isCrafting &&
+            player.alchemy.craftingFinishesAt <= target &&
+            guard < 200000
+        ) {
+            guard++;
+
+            completeAlchemyCrafting(player.alchemy.craftingFinishesAt);
+        }
+    } finally {
+        alchemyBatchMode = previousBatchMode;
+        alchemyBatchCollector = previousCollector;
+    }
+
+    result.brews = collector.brews;
+    result.exp = collector.exp;
+    result.lastRecipe = collector.lastRecipe;
+    result.lastCompletedAt = collector.lastCompletedAt;
+    result.items = Array.from(collector.items.entries()).map(
+        ([itemId, quantity]) => ({ itemId, quantity })
+    );
+    result.levelAfter = player.alchemy.level;
+
+    if (player.alchemy.isCrafting) {
+        result.remainingPotions += Math.max(
+            0,
+            player.alchemy.craftingQuantity -
+            player.alchemy.activeCompletedQuantity
+        );
+    }
+
+    player.alchemy.queue.forEach((job) => {
+        result.remainingPotions += Math.max(
+            0,
+            Math.floor(Number(job.quantity) || 1) -
+            Math.floor(Number(job.completedQuantity) || 0)
+        );
+    });
+
+    return result;
+}
+
+/*
+ * Nadrabia warzenie za czas, gdy karta była uśpiona (bez przeładowania strony).
+ * Korzysta ze wspólnej advanceAlchemyQueueTo.
  */
 function catchUpAlchemyCrafting() {
     ensureAlchemyState();
 
-    const alchemyQuantityBefore = {};
-    const now = Date.now();
-    let producedCount = 0;
-    let guard = 0;
+    const result = advanceAlchemyQueueTo(Date.now());
 
-    alchemyBatchMode = true;
-
-    try {
-        while (
-            player.alchemy.isCrafting &&
-            player.alchemy.craftingFinishesAt <= now &&
-            guard < 100000
-        ) {
-            guard++;
-
-            const recipe = getAlchemyRecipe(
-                player.alchemy.activeRecipeId,
-            );
-
-            if (recipe) {
-                alchemyQuantityBefore[recipe.resultItemId] ??=
-                    getInventoryItemQuantity(recipe.resultItemId);
-            }
-
-            const finishedAt = player.alchemy.craftingFinishesAt;
-
-            completeAlchemyCrafting(finishedAt);
-
-            producedCount++;
-        }
-    } finally {
-        alchemyBatchMode = false;
-    }
-
-    if (producedCount > 0) {
-        const summary = Object.keys(alchemyQuantityBefore)
-            .map((itemId) => {
-                const gained =
-                    getInventoryItemQuantity(itemId) -
-                    alchemyQuantityBefore[itemId];
-
-                return (items[itemId]?.name || itemId) + " x" + gained;
+    if (result.brews > 0) {
+        const summary = result.items
+            .map((entry) => {
+                return (items[entry.itemId]?.name || entry.itemId) + " x" + entry.quantity;
             })
             .join(", ");
 
@@ -847,6 +937,8 @@ function catchUpAlchemyCrafting() {
     if (player.alchemy.isCrafting) {
         scheduleAlchemyCompletion();
         startAlchemyUiUpdates();
+    } else {
+        stopAlchemyUiUpdates();
     }
 
     saveGame();
@@ -858,6 +950,8 @@ function catchUpAlchemyCrafting() {
     if (typeof renderAlchemy === "function") {
         renderAlchemy();
     }
+
+    return result;
 }
 
 function resumeAlchemyCrafting() {
@@ -990,6 +1084,7 @@ function addAlchemyExp(amount) {
         }
 
         if (
+            !alchemyBatchMode &&
             typeof showNotification ===
             "function"
         ) {

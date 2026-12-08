@@ -670,6 +670,118 @@ function createProfessionToolUpgradeCard(recipe) {
   return card;
 }
 
+/* ======================================================
+   PRZYPINANIE I UKRYWANIE SCHEMATÓW
+   ====================================================== */
+
+function ensureCraftingPrefs() {
+  if (!player.craftingPrefs || typeof player.craftingPrefs !== "object") {
+    player.craftingPrefs = {};
+  }
+
+  ["pinned", "hidden"].forEach((key) => {
+    if (!Array.isArray(player.craftingPrefs[key])) {
+      player.craftingPrefs[key] = [];
+    }
+  });
+
+  return player.craftingPrefs;
+}
+
+function isCraftingRecipePinned(recipeId) {
+  return ensureCraftingPrefs().pinned.includes(recipeId);
+}
+
+function isCraftingRecipeHidden(recipeId) {
+  return ensureCraftingPrefs().hidden.includes(recipeId);
+}
+
+function isShowingHiddenCraftingRecipes() {
+  return player.craftingPrefs?.showHidden === true;
+}
+
+function toggleCraftingRecipePin(recipeId) {
+  const prefs = ensureCraftingPrefs();
+
+  if (prefs.pinned.includes(recipeId)) {
+    prefs.pinned = prefs.pinned.filter((id) => id !== recipeId);
+  } else {
+    prefs.pinned.push(recipeId);
+    prefs.hidden = prefs.hidden.filter((id) => id !== recipeId);
+  }
+
+  saveGame();
+  renderCrafting();
+}
+
+function toggleCraftingRecipeHidden(recipeId) {
+  const prefs = ensureCraftingPrefs();
+
+  if (prefs.hidden.includes(recipeId)) {
+    prefs.hidden = prefs.hidden.filter((id) => id !== recipeId);
+  } else {
+    prefs.hidden.push(recipeId);
+    prefs.pinned = prefs.pinned.filter((id) => id !== recipeId);
+  }
+
+  saveGame();
+  renderCrafting();
+}
+
+function toggleShowHiddenCraftingRecipes() {
+  const prefs = ensureCraftingPrefs();
+
+  prefs.showHidden = !prefs.showHidden;
+  saveGame();
+  renderCrafting();
+}
+
+/* Dokłada przyciski i ustawia przypięte receptury na górze listy. */
+function decorateCraftingRecipeCards(recipesContainer, hiddenCount) {
+  const cards = [
+    ...recipesContainer.querySelectorAll(
+      ":scope > .crafting-item[data-crafting-recipe-id]",
+    ),
+  ];
+
+  cards.forEach((card) => {
+    const recipeId = card.dataset.craftingRecipeId;
+    const pinned = isCraftingRecipePinned(recipeId);
+    const hidden = isCraftingRecipeHidden(recipeId);
+
+    card.classList.toggle("crafting-recipe-pinned", pinned);
+    card.classList.toggle("crafting-recipe-hidden", hidden);
+
+    const bar = document.createElement("div");
+    bar.className = "crafting-recipe-pref-bar";
+    bar.innerHTML =
+      '<button type="button" class="crafting-pin-button' + (pinned ? " active" : "") +
+      '" title="' + (pinned ? "Odepnij" : "Przypnij na górze") + '" onclick="toggleCraftingRecipePin(\'' +
+      recipeId + '\')">' + (pinned ? "📌 Odepnij" : "📍 Przypnij") + "</button>" +
+      '<button type="button" class="crafting-hide-button" title="' +
+      (hidden ? "Pokaż w liście" : "Ukryj niepotrzebny schemat") + '" onclick="toggleCraftingRecipeHidden(\'' +
+      recipeId + '\')">' + (hidden ? "👁️ Pokaż" : "🙈 Ukryj") + "</button>";
+    card.prepend(bar);
+  });
+
+  cards
+    .filter((card) => isCraftingRecipePinned(card.dataset.craftingRecipeId))
+    .reverse()
+    .forEach((card) => recipesContainer.prepend(card));
+
+  if (hiddenCount > 0 || isShowingHiddenCraftingRecipes()) {
+    const toggle = document.createElement("button");
+
+    toggle.type = "button";
+    toggle.className = "crafting-show-hidden-button";
+    toggle.textContent = isShowingHiddenCraftingRecipes()
+      ? "🙈 Ukryj ukryte schematy (" + hiddenCount + ")"
+      : "👁️ Pokaż ukryte schematy (" + hiddenCount + ")";
+    toggle.onclick = toggleShowHiddenCraftingRecipes;
+    recipesContainer.prepend(toggle);
+  }
+}
+
 function renderCrafting() {
   const container = document.getElementById("crafting-list");
 
@@ -773,7 +885,11 @@ function renderCrafting() {
 
   visibleCraftingCategories.forEach((category) => {
     const recipesCount = recipes.filter((recipe) => {
-      return getCraftingCategory(recipe) === category.id;
+      return (
+        getCraftingCategory(recipe) === category.id &&
+        (isShowingHiddenCraftingRecipes() ||
+          !isCraftingRecipeHidden(recipe.id))
+      );
     }).length;
 
     const tabButton = document.createElement("button");
@@ -808,6 +924,16 @@ function renderCrafting() {
       category.id,
       categoryRecipes,
     );
+
+    const hiddenRecipeCount = categoryRecipes.filter((recipe) => {
+      return isCraftingRecipeHidden(recipe.id);
+    }).length;
+
+    if (!isShowingHiddenCraftingRecipes()) {
+      categoryRecipes = categoryRecipes.filter((recipe) => {
+        return !isCraftingRecipeHidden(recipe.id);
+      });
+    }
 
     const details = document.createElement("details");
 
@@ -1430,6 +1556,10 @@ ${
 
       recipesContainer.appendChild(div);
     });
+
+    if (category.id !== "profession_tools") {
+      decorateCraftingRecipeCards(recipesContainer, hiddenRecipeCount);
+    }
 
     details.appendChild(recipesContainer);
     container.appendChild(details);
