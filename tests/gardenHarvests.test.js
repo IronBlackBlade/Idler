@@ -132,3 +132,29 @@ test("ogród: karta i wybór nasiona pokazują do czego służy roślina", async
     assert.deepEqual(r, { card: true, time: true, left: true, option: true });
     await g.close();
 });
+
+test("zielarstwo: nasiona zwykłych ziół nie wypadają, tylko rzadkie nasiona roślin ogrodowych", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        const realRandom = Math.random;
+        Math.random = () => 0.5; // żadnych rzadkich dropów ogrodowych (4%)
+        const area = herbalismAreas[0];
+        let herbSeeds = 0;
+        for (let i = 0; i < 40; i++) {
+            completeHerbalismCycle(area);
+        }
+        player.inventory.forEach(entry => {
+            const item = items[entry.itemId];
+            if (item?.type === "seed" && !item.gardenPlantSeed) herbSeeds += entry.quantity;
+        });
+        // Dla porównania: przy losowaniu 0 wypadają nasiona ogrodowe
+        Math.random = () => 0;
+        completeHerbalismCycle(area);
+        const gardenSeeds = player.inventory.some(entry => items[entry.itemId]?.gardenPlantSeed);
+        Math.random = realRandom;
+        return { herbSeeds, gardenSeeds, noDrop: typeof rollHerbalismSeedDrop };
+    });
+    assert.equal(r.herbSeeds, 0);
+    assert.equal(r.gardenSeeds, true);
+    await g.close();
+});

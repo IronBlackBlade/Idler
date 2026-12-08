@@ -757,6 +757,13 @@ Premia sprzedaży:
 </button>
 
 <button
+    onclick="openSellQuantityDialog('${invItem.itemId}')"
+    ${sellDisabledAttribute}
+>
+    Sprzedaj ilość…
+</button>
+
+<button
     onclick="sellAllItems('${invItem.itemId}')"
     ${sellDisabledAttribute}
 >
@@ -854,6 +861,13 @@ ${foodUseButton}
         ${sellDisabledAttribute}
     >
         Sprzedaj 1
+    </button>
+
+    <button
+        onclick="openSellQuantityDialog('${invItem.itemId}')"
+        ${sellDisabledAttribute}
+    >
+        Sprzedaj ilość…
     </button>
 
     <button

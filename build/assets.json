@@ -151,6 +151,7 @@
     "js/ui/itemIcons.js",
     "js/ui/quickPotionsUI.js",
     "js/ui/inventoryUI.js",
+    "js/ui/saleUI.js",
     "js/ui/professionToolsUI.js",
     "js/ui/professionToolContextUI.js",
     "js/ui/shopItemComparisonUI.js",

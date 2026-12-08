@@ -33,9 +33,7 @@ function renderAdventurersTavern() {
 
 function getTavernDashboardHtml() {
     return `
-        <div class="game-card tavern-dashboard-card">
-            ${getTavernDashboardHeaderHtml()}
-
+        <div class="tavern-dashboard-card">
             <div class="tavern-dashboard-body">
                 ${getTavernStatusPanelHtml()}
                 ${getTavernAvailableAdventurersHtml()}
@@ -137,7 +135,7 @@ function getTavernStatusPanelHtml() {
         <section class="tavern-dashboard-section">
             <div class="tavern-section-header">
                 <strong>
-                    🍺 Status karczmy
+                    🍺 Aktywny kontrakt
                 </strong>
                 <span>
                     Brak aktywnego zlecenia

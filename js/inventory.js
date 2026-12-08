@@ -157,9 +157,11 @@ function getHotMerchandiseSaleResult(item, sellAmount, itemId = null) {
   }
 
   const bonusChance =
-    typeof getHotMerchandiseChance === "function"
-      ? getHotMerchandiseChance()
-      : 0;
+    Date.now() < (Number(player.hotMerchandiseLockedUntil) || 0)
+      ? 0
+      : typeof getHotMerchandiseChance === "function"
+        ? getHotMerchandiseChance()
+        : 0;
 
   let bonusItemCount = 0;
 
@@ -197,6 +199,103 @@ function getHotMerchandiseSaleResult(item, sellAmount, itemId = null) {
 
     triplePriceActive: sellingCapstoneActive,
   };
+}
+
+/* ======================================================
+   HISTORIA SPRZEDAŻY (cofanie ostatnich 5 transakcji)
+   ====================================================== */
+
+const SALE_HISTORY_LIMIT = 5;
+const SALE_UNDO_HOT_MERCHANDISE_LOCK_MS = 10 * 60 * 1000;
+
+function ensureSaleHistory() {
+  if (!Array.isArray(player.saleHistory)) {
+    player.saleHistory = [];
+  }
+
+  player.saleHistory = player.saleHistory
+    .filter((entry) => {
+      return (
+        entry &&
+        Array.isArray(entry.items) &&
+        entry.items.length > 0 &&
+        Number.isFinite(Number(entry.gold))
+      );
+    })
+    .slice(0, SALE_HISTORY_LIMIT);
+
+  return player.saleHistory;
+}
+
+function recordSale(soldItems, gold) {
+  ensureSaleHistory();
+
+  player.saleHistory.unshift({
+    id: Date.now() + "_" + Math.floor(Math.random() * 1e6),
+    at: Date.now(),
+    items: soldItems.map((entry) => ({
+      itemId: entry.itemId,
+      quantity: entry.quantity,
+    })),
+    gold: Math.max(0, Math.floor(Number(gold) || 0)),
+  });
+
+  player.saleHistory = player.saleHistory.slice(0, SALE_HISTORY_LIMIT);
+}
+
+/*
+ * Cofnięcie sprzedaży: oddaje przedmioty i zabiera otrzymane złoto.
+ * Po cofnięciu przez 10 minut sprzedaż nie losuje „gorącego towaru”,
+ * żeby cofanie nie służyło do powtarzania losowania.
+ */
+function undoSale(saleId) {
+  ensureSaleHistory();
+
+  const index = player.saleHistory.findIndex((entry) => entry.id === saleId);
+
+  if (index < 0) {
+    return false;
+  }
+
+  const entry = player.saleHistory[index];
+
+  if (player.gold < entry.gold) {
+    if (typeof showNotification === "function") {
+      showNotification(
+        "Nie możesz cofnąć: brakuje " + (entry.gold - Math.floor(player.gold)) + " 💰 do zwrotu.",
+        "error",
+      );
+    }
+
+    return false;
+  }
+
+  player.gold -= entry.gold;
+
+  entry.items.forEach((soldItem) => {
+    addItemToInventory(soldItem.itemId, soldItem.quantity);
+  });
+
+  player.saleHistory.splice(index, 1);
+  player.hotMerchandiseLockedUntil =
+    Date.now() + SALE_UNDO_HOT_MERCHANDISE_LOCK_MS;
+
+  if (typeof addSystemLog === "function") {
+    addSystemLog("↩️ Cofnięto sprzedaż (zwrot " + entry.gold + " złota).", "sale");
+  }
+
+  if (typeof showNotification === "function") {
+    showNotification("Cofnięto sprzedaż.", "success");
+  }
+
+  saveGame();
+  render();
+
+  if (typeof refreshHeroInventoryView === "function") {
+    refreshHeroInventoryView();
+  }
+
+  return true;
 }
 
 function sellItem(itemId, amount) {
@@ -259,6 +358,7 @@ function sellItem(itemId, amount) {
 
   player.gold += totalSellPrice;
   invItem.quantity -= sellAmount;
+  recordSale([{ itemId: itemId, quantity: sellAmount }], totalSellPrice);
 
   if (
     invItem.quantity <= 0 &&
@@ -480,6 +580,14 @@ function sellAllUnusedMonsterLoot() {
   });
 
   const goldResult = grantGoldReward(finalTotalGold);
+
+  recordSale(
+    summary.items.map((soldItem) => ({
+      itemId: soldItem.itemId,
+      quantity: soldItem.quantity,
+    })),
+    Number(goldResult?.totalGold) || finalTotalGold,
+  );
 
   if (typeof addSystemLog === "function") {
     addSystemLog(

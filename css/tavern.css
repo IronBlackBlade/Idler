@@ -368,3 +368,31 @@
         font-size: 17px;
     }
 }
+/* 0.2.42: jedna Karczma – zamówienia, aktywny kontrakt i lista kontraktów w jednej karcie */
+.tavern-unified {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid #665029;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #342315, #141210);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+
+.tavern-unified .tavern-card,
+.tavern-unified .tavern-dashboard-card {
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+}
+
+.tavern-unified #tavern-adventurers-panel {
+    padding-top: 16px;
+    border-top: 1px solid #4e4028;
+}
+
+@media (max-width: 700px) {
+    .tavern-unified { padding: 12px; gap: 12px; }
+}

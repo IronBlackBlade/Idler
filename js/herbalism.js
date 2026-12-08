@@ -1039,17 +1039,7 @@ function completeHerbalismCycle(
                 ingredientQuantity
             );
 
-            const seedDrop =
-                rollHerbalismSeedDrop(ingredient);
-
-            if (seedDrop) {
-                addItemToInventory(
-                    seedDrop.itemId,
-                    seedDrop.quantity
-                );
-
-                foundSeeds.push(seedDrop);
-            }
+            /* Nasiona zwykłych ziół już nie wypadają (0.2.43) – ogród ma własne rośliny. */
 
             /*
              * Dodatkowa sztuka nie daje

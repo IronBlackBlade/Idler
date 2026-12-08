@@ -545,3 +545,19 @@ test("Arcydzieło: ekwipunek idzie do dopracowania (1–3 h), materiały bez pre
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });
+
+/* Fragment korony mrozu wypada tylko z bossa, więc – jak korona kobolda – wystarczą 1–2 sztuki na przedmiot. */
+test("wytwarzanie: fragment korony mrozu wymaga co najwyżej 2 sztuk", async () => {
+    const g = await openGame();
+    const max = await g.evaluate(() => {
+        let highest = 0;
+        recipes.forEach(recipe => (recipe.materials || []).forEach(material => {
+            if (material.itemId === "frost_crown_fragment") {
+                highest = Math.max(highest, material.quantity);
+            }
+        }));
+        return highest;
+    });
+    assert.ok(max >= 1 && max <= 2, "maks. " + max);
+    await g.close();
+});
