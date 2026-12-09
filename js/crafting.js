@@ -1739,12 +1739,9 @@ const CRAFTING_TIME_RULES = {
   // Start nowego gracza: rangi 1–2 są krótkie, pełna skala od rangi 3.
   armsAndArmorEarlySeconds: { 1: 30, 2: 120 },
   armsAndArmorFirstFullTier: 3,
-  jewelrySeconds: { first: 5, last: 30 },
   setSecondsByTier: { 13: 1800, 14: 3600 },
   lastOrdinaryTier: 12,
 };
-
-const CRAFTING_JEWELRY_TYPES = ["ring", "amulet", "talisman"];
 
 function getEquipmentUpgradeCraftingSeconds(recipe, resultItem) {
   const tier = Number(recipe?.tier) || 0;
@@ -1759,24 +1756,23 @@ function getEquipmentUpgradeCraftingSeconds(recipe, resultItem) {
     return setSeconds;
   }
 
+  /*
+   * Biżuteria (pierścienie, amulety, talizmany) ma te same czasy co broń i pancerz
+   * tej samej rangi - wcześniej miała osobną, bardzo krótką skalę 5-30 s.
+   */
   const lastTier = CRAFTING_TIME_RULES.lastOrdinaryTier;
-  const isJewelry = CRAFTING_JEWELRY_TYPES.includes(resultItem.type);
   const earlySeconds = CRAFTING_TIME_RULES.armsAndArmorEarlySeconds[tier];
 
-  if (!isJewelry && earlySeconds) {
+  if (earlySeconds) {
     return earlySeconds;
   }
 
-  const firstTier = isJewelry
-    ? 1
-    : CRAFTING_TIME_RULES.armsAndArmorFirstFullTier;
+  const firstTier = CRAFTING_TIME_RULES.armsAndArmorFirstFullTier;
   const progress = Math.min(
     1,
     Math.max(0, (tier - firstTier) / (lastTier - firstTier)),
   );
-  const range = isJewelry
-    ? CRAFTING_TIME_RULES.jewelrySeconds
-    : CRAFTING_TIME_RULES.armsAndArmorSeconds;
+  const range = CRAFTING_TIME_RULES.armsAndArmorSeconds;
 
   return Math.round(range.first + (range.last - range.first) * progress);
 }

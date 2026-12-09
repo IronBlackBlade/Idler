@@ -293,10 +293,26 @@ function getTavernProvisionCount() {
     );
 }
 
-function consumeTavernProvisions(count) {
+/*
+ * Zużywa prowiant na kontrakt. Wybrane danie (preferredItemId) idzie w pierwszej
+ * kolejności, resztę uzupełniają najtańsze potrawy. Zwraca listę zużytych dań.
+ */
+function consumeTavernProvisions(count, preferredItemId = null) {
     let left = count;
+    const used = [];
 
-    getTavernProvisionEntries().forEach(entry => {
+    const entries = getTavernProvisionEntries();
+
+    if (preferredItemId) {
+        entries.sort((first, second) => {
+            return (
+                (second.itemId === preferredItemId ? 1 : 0) -
+                (first.itemId === preferredItemId ? 1 : 0)
+            );
+        });
+    }
+
+    entries.forEach(entry => {
         if (left <= 0) {
             return;
         }
@@ -304,10 +320,11 @@ function consumeTavernProvisions(count) {
         const take = Math.min(left, entry.quantity);
 
         removeItemFromInventory(entry.itemId, take);
+        used.push({ itemId: entry.itemId, quantity: take });
         left -= take;
     });
 
-    return left <= 0;
+    return left <= 0 ? used : null;
 }
 
 function getTavernSpecialChance(tier) {
@@ -369,7 +386,8 @@ function rollTavernSpecialReward(activityType) {
 function hireTavernAdventurer(
     adventurerId,
     areaId,
-    tierId = "short"
+    tierId = "short",
+    preferredProvisionId = null
 ) {
     ensureTavernState();
 
@@ -471,7 +489,8 @@ function hireTavernAdventurer(
     const now = Date.now();
 
     player.gold -= tier.goldCost;
-    consumeTavernProvisions(tier.dishes);
+    const usedProvisions =
+        consumeTavernProvisions(tier.dishes, preferredProvisionId) || [];
 
     player.tavern.activeJob = {
         adventurerId: adventurer.id,
@@ -503,7 +522,14 @@ function hireTavernAdventurer(
 
     if (typeof showNotification === "function") {
         showNotification(
-            "Podpisano kontrakt: " + adventurer.name + ".",
+            "Podpisano kontrakt: " + adventurer.name +
+            (
+                usedProvisions.length > 0
+                    ? " (prowiant: " + usedProvisions.map(entry => {
+                        return (items[entry.itemId]?.name || entry.itemId) + " ×" + entry.quantity;
+                    }).join(", ") + ")"
+                    : ""
+            ) + ".",
             "success"
         );
     }

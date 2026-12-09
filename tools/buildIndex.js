@@ -46,7 +46,35 @@ function replaceBlock(html, name, content) {
     return html.replace(re, "$1\n" + content + "\n    $2");
 }
 
+/*
+ * css/style.css importuje pozostałe arkusze przez @import. Gdy ich adresy się nie zmieniają,
+ * przeglądarka i service worker potrafią trzymać stary arkusz (np. nowe style kafelków
+ * przy nowym JS - dopiero Ctrl+F5 naprawiał widok). Dlatego każdy import dostaje
+ * ?v=<skrót zawartości>, a zmiana importu zmienia też skrót samego style.css.
+ */
+const styleImportsPath = path.join(root, "css", "style.css");
+
+function getStyleWithImportHashes() {
+    const text = fs.readFileSync(styleImportsPath, "utf8");
+
+    return text.replace(/@import url\("([^"?]+)(?:\?[^"]*)?"\);/g, (whole, file) => {
+        const target = path.join("css", file);
+
+        if (!fs.existsSync(path.join(root, target))) {
+            return whole;
+        }
+
+        return '@import url("' + file + "?v=" + hashOf(target) + '");';
+    });
+}
+
 function build() {
+    const styleText = getStyleWithImportHashes();
+
+    if (!process.argv.includes("--check") && styleText !== fs.readFileSync(styleImportsPath, "utf8")) {
+        fs.writeFileSync(styleImportsPath, styleText);
+    }
+
     let html = fs.readFileSync(indexPath, "utf8");
     html = replaceBlock(html, "CSS", block("css", (u) => '<link rel="stylesheet" href="' + u + '">'));
     html = replaceBlock(html, "JS", block("js", (u) => '<script src="' + u + '"></script>'));
@@ -57,6 +85,11 @@ const next = build();
 const current = fs.readFileSync(indexPath, "utf8");
 
 if (process.argv.includes("--check")) {
+    if (getStyleWithImportHashes() !== fs.readFileSync(styleImportsPath, "utf8")) {
+        console.error("css/style.css ma nieaktualne skróty @import. Uruchom: node tools/buildIndex.js");
+        process.exit(1);
+    }
+
     if (next !== current) {
         console.error("index.html jest nieaktualny względem build/assets.json lub zawartości plików. Uruchom: node tools/buildIndex.js");
         process.exit(1);

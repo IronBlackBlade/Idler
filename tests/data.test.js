@@ -295,7 +295,7 @@ test("ścieżki zbroi i biżuterii: każda ranga ulepsza poprzednią, a pierwsz�
     await g.close();
 });
 
-test("czasy wytwarzania sprzętu: broń/pancerz 30 s, 2 min, potem 5–20 min, biżuteria kilkanaście sekund, sety 30–60 min", async () => {
+test("czasy wytwarzania sprzętu: broń/pancerz 30 s, 2 min, potem 5–20 min, biżuteria jak reszta sprzętu, sety 30–60 min", async () => {
     const g = await openGame();
     const r = await g.evaluate(() => {
         const pick = (sub, tier) => recipes.find(x => x.subcategory === sub && x.tier === tier && x.equipmentUpgradeRank);
@@ -306,7 +306,9 @@ test("czasy wytwarzania sprzętu: broń/pancerz 30 s, 2 min, potem 5–20 min, b
             sword12: pick("sword", 12).craftingTimeSeconds,
             armor6: pick("armor", 6).craftingTimeSeconds,
             ring1: pick("ring", 1).craftingTimeSeconds,
+            ring2: pick("ring", 2).craftingTimeSeconds,
             ring12: pick("ring", 12).craftingTimeSeconds,
+            amulet6: pick("amulet", 6).craftingTimeSeconds,
             sword13: pick("sword", 13).craftingTimeSeconds,
             sword14: pick("sword", 14).craftingTimeSeconds,
             tool: recipes.filter(x => items[x.resultItemId] && items[x.resultItemId].toolType).every(x => x.craftingTimeSeconds <= 120),
@@ -318,8 +320,10 @@ test("czasy wytwarzania sprzętu: broń/pancerz 30 s, 2 min, potem 5–20 min, b
     assert.equal(r.sword3, 300);
     assert.equal(r.sword12, 1200);
     assert.ok(r.armor6 > 300 && r.armor6 < 1200);
-    assert.equal(r.ring1, 5);
-    assert.equal(r.ring12, 30);
+    assert.equal(r.ring1, 30);
+    assert.equal(r.ring2, 120);
+    assert.equal(r.ring12, 1200);
+    assert.equal(r.amulet6, r.armor6, "biżuteria ma ten sam czas co pancerz tej samej rangi");
     assert.equal(r.sword13, 1800);
     assert.equal(r.sword14, 3600);
     assert.equal(r.tool, true, "narzędzia zawodowe bez zmian");
@@ -560,4 +564,49 @@ test("wytwarzanie: fragment korony mrozu wymaga co najwyżej 2 sztuk", async () 
     });
     assert.ok(max >= 1 && max <= 2, "maks. " + max);
     await g.close();
+});
+
+test("crafting: pancerze tier 1 wymagają mniej Uszkodzonej tarczy niż tier 2", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        const qty = id => (Object.values(recipes).find(x => x.id === id).materials || Object.values(recipes).find(x => x.id === id).ingredients)
+            .find(m => m.itemId === "broken_shield").quantity;
+        return ["armor", "helmet", "pants", "shield", "boots", "gloves"].map(slot => {
+            const t1 = { armor: "wolf_armor", helmet: "beetle_helmet", pants: "tracker_pants", shield: "bark_shield", boots: "wolf_boots", gloves: "wolf_gloves" }[slot];
+            return { slot, tier1: qty(t1 + "_recipe"), tier2: qty("kobold_" + slot + "_recipe") };
+        });
+    });
+    r.forEach(row => assert.ok(row.tier1 < row.tier2, JSON.stringify(row)));
+    await g.close();
+});
+
+test("crafting: ten sam materiał nie wymaga więcej w niższym tierze niż w następnym ulepszeniu", async () => {
+    const g = await openGame();
+    const bad = await g.evaluate(() => {
+        const byResult = {};
+        recipes.forEach(r => { byResult[r.resultItemId] = r; });
+        const problems = [];
+        recipes.forEach(next => {
+            const prevMaterial = (next.materials || []).find(m => byResult[m.itemId] && m.itemId !== next.resultItemId);
+            if (!prevMaterial) { return; }
+            const prev = byResult[prevMaterial.itemId];
+            (prev.materials || []).forEach(m => {
+                if (m.itemId === prevMaterial.itemId) { return; }
+                const inNext = (next.materials || []).find(x => x.itemId === m.itemId);
+                if (inNext && m.quantity > inNext.quantity) {
+                    problems.push(prev.id + " → " + next.id + ": " + m.itemId + " " + m.quantity + " > " + inNext.quantity);
+                }
+            });
+        });
+        return problems;
+    });
+    assert.deepEqual(bad, []);
+    await g.close();
+});
+
+test("css/style.css: każdy @import ma skrót zawartości (inaczej stary arkusz zostaje w cache do Ctrl+F5)", () => {
+    const fs = require("node:fs");
+    const imports = fs.readFileSync(path.join(__dirname, "..", "css", "style.css"), "utf8").match(/@import url\("[^"]+"\);/g) || [];
+    assert.ok(imports.length > 20);
+    imports.forEach(line => assert.match(line, /\?v=[0-9a-f]{8}"\);/, line));
 });

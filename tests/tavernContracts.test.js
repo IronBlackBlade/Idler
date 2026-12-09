@@ -224,3 +224,53 @@ test("karczma: złoto z zamówienia liczy się raz w statystyce", async () => {
     assert.equal(r.stat, r.gained);
     await g.close();
 });
+
+test("karczma: wybrane danie idzie na kontrakt w pierwszej kolejności, bez wyboru zużywane są najtańsze", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        const foods = Object.values(items).filter(item => item.type === "food" && Number(item.value) > 0).sort((a, b) => a.value - b.value);
+        const cheap = foods[0].id;
+        const dear = foods[foods.length - 1].id;
+        player.mining.level = 50;
+        player.gold = 100000;
+        player.tavern.kitchen.level = 7;
+        const area = getUnlockedTavernAreas("mining")[0].id;
+        const q = id => getInventoryItemQuantity(id);
+
+        player.inventory = player.inventory.filter(entry => items[entry.itemId]?.type !== "food");
+        addItemToInventory(cheap, 5);
+        addItemToInventory(dear, 5);
+        const auto = hireTavernAdventurer("tavern_miner", area, "medium");
+        const afterAuto = { cheap: q(cheap), dear: q(dear) };
+        player.tavern.activeJob = null;
+
+        const chosen = hireTavernAdventurer("tavern_miner", area, "medium", dear);
+        const afterChosen = { cheap: q(cheap), dear: q(dear) };
+        player.tavern.activeJob = null;
+
+        player.inventory = player.inventory.filter(entry => items[entry.itemId]?.type !== "food");
+        addItemToInventory(cheap, 1);
+        addItemToInventory(dear, 1);
+        const mixed = hireTavernAdventurer("tavern_miner", area, "medium", dear);
+        const afterMixed = { cheap: q(cheap), dear: q(dear) };
+
+        const ui = (() => {
+            player.tavern.activeJob = null;
+            addItemToInventory(cheap, 2); addItemToInventory(dear, 2);
+            setTavernPreferredProvision(dear);
+            const html = getTavernProvisionChoiceHtml();
+            return { hasSelect: /tavern-provision-select/.test(html), selected: new RegExp('value="' + dear + '" selected').test(html), auto: /Automatycznie/.test(html) };
+        })();
+        return { auto, afterAuto, chosen, afterChosen, mixed, afterMixed, ui, same: cheap !== dear };
+    });
+    assert.equal(r.same, true);
+    assert.equal(r.auto, true);
+    assert.deepEqual(r.afterAuto, { cheap: 3, dear: 5 }, "bez wyboru: najtańsze");
+    assert.equal(r.chosen, true);
+    assert.deepEqual(r.afterChosen, { cheap: 3, dear: 3 }, "wybrane danie najpierw");
+    assert.equal(r.mixed, true);
+    assert.deepEqual(r.afterMixed, { cheap: 0, dear: 0 }, "brak wybranego wystarczająco: uzupełnia innym");
+    assert.deepEqual(r.ui, { hasSelect: true, selected: true, auto: true });
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});

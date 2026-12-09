@@ -306,6 +306,43 @@ function getTavernLastReturnCompactHtml(lastJob) {
 
 }
 
+/* Wybrane danie na prowiant (null = automatycznie najtańsze). Tylko ustawienie widoku. */
+let tavernPreferredProvisionId = null;
+
+function setTavernPreferredProvision(itemId) {
+    tavernPreferredProvisionId = itemId || null;
+}
+
+function getTavernProvisionChoiceHtml() {
+    const entries = getTavernProvisionEntries();
+
+    if (
+        tavernPreferredProvisionId &&
+        !entries.some(entry => entry.itemId === tavernPreferredProvisionId)
+    ) {
+        tavernPreferredProvisionId = null;
+    }
+
+    if (entries.length === 0) {
+        return "";
+    }
+
+    const options = entries.map(entry => {
+        const item = items[entry.itemId];
+        return `<option value="${entry.itemId}" ${entry.itemId === tavernPreferredProvisionId ? "selected" : ""}>${item.icon || "🍲"} ${item.name} ×${entry.quantity}</option>`;
+    }).join("");
+
+    return `
+        <label class="tavern-provision-choice">
+            <span>Prowiant na kontrakt:</span>
+            <select id="tavern-provision-select" onchange="setTavernPreferredProvision(this.value)">
+                <option value="" ${tavernPreferredProvisionId ? "" : "selected"}>Automatycznie (najtańsze)</option>
+                ${options}
+            </select>
+        </label>
+    `;
+}
+
 function getTavernAvailableAdventurersHtml() {
     if (
         typeof tavernAdventurers === "undefined" ||
@@ -346,6 +383,8 @@ function getTavernAvailableAdventurersHtml() {
                     Prowiant: ${getTavernProvisionCount()} 🍲 • renoma ${getTavernRenownLevel()}
                 </span>
             </div>
+
+            ${getTavernProvisionChoiceHtml()}
 
             <div class="tavern-adventurer-list">
                 ${rows}
@@ -486,7 +525,8 @@ function hireTavernAdventurerFromUI(
     hireTavernAdventurer(
         adventurerId,
         areaSelect.value,
-        durationSelect ? durationSelect.value : "short"
+        durationSelect ? durationSelect.value : "short",
+        tavernPreferredProvisionId
     );
 }
 
