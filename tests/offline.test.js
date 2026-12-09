@@ -200,3 +200,63 @@ test("offline: przerwa po zabójstwie ogranicza tempo zabójstw nawet przy ogrom
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });
+
+test("offline: bossowie pojawiają się podczas nieobecności, są liczeni w raporcie i zerują licznik", async () => {
+    const g = await openGame({ seed: 5 });
+    const r = await g.evaluate(() => {
+        player.level = 60;
+        player.location = "forest";
+        player.hp = getDerivedStats().maxHp;
+        startFight();
+        const original = calculateOfflineCombatDamage;
+        window.calculateOfflineCombatDamage = (savedAt, now) => {
+            const base = original(savedAt, now);
+            return { ...base, attackCount: 5000, damage: 1e12, combatEfficiency: 1 };
+        };
+        Math.random = () => 0; // każdy rzut na bossa trafia, gdy szansa > 0
+        const progress = getCurrentLocationProgress();
+        const bossKills0 = progress.bossKills || 0;
+        const t = Date.now();
+        const summary = processOfflineCombatProgress(t - 600000, t);
+        const rows = summary.sections[0].stats;
+        return {
+            bossKills: (progress.bossKills || 0) - bossKills0,
+            row: (rows.find(x => x.label === "Pokonani bossowie") || {}).value,
+            counter: progress.bossKillsCounter,
+            fighting: player.isBossFight
+        };
+    });
+    assert.ok(r.bossKills >= 2, "bossowie offline: " + r.bossKills);
+    assert.equal(r.row, r.bossKills);
+    assert.ok(r.counter < 30, "licznik zerowany po bossie: " + r.counter);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
+test("offline: boss, na którego nie starczyło czasu, czeka po powrocie jako przeciwnik", async () => {
+    const g = await openGame({ seed: 5 });
+    const r = await g.evaluate(() => {
+        player.level = 60;
+        player.location = "forest";
+        player.hp = getDerivedStats().maxHp;
+        startFight();
+        const progress = getCurrentLocationProgress();
+        progress.bossKillsCounter = 40;
+        const original = calculateOfflineCombatDamage;
+        const enemyHp = Number(enemy.maxHp) || 1;
+        window.calculateOfflineCombatDamage = (savedAt, now) => {
+            const base = original(savedAt, now);
+            // starcza na bieżącego przeciwnika i kilka kolejnych, ale nie na całego bossa
+            return { ...base, attackCount: 6, damage: enemyHp * 3, combatEfficiency: 1 };
+        };
+        Math.random = () => 0;
+        const t = Date.now();
+        processOfflineCombatProgress(t - 600000, t);
+        return { boss: player.isBossFight, type: enemy.encounterType, name: enemy.name, expected: locations.forest.boss.name };
+    });
+    assert.equal(r.boss, true);
+    assert.equal(r.type, "boss");
+    assert.equal(r.name, r.expected);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});

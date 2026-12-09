@@ -1,8 +1,11 @@
 /*
- * Ekran „Towarzysze”: aktywny towarzysz, jaja, kolekcja i karmienie.
- * Logika w js/companions.js i js/core/companionCore.js.
+ * Ekran „Towarzysze”: aktywny towarzysz, jaja, kolekcja, Dobry nastrój (karmienie) i talenty.
+ * Logika w js/companions.js i js/core/companionCore.js, dane talentów w js/data/companionTalents.js.
  */
 let companionFeedOpenId = null;
+let companionDetailOpenId = null;
+let companionTalentModalId = null;
+const companionTalentPrompted = new Set();
 
 function companionEl(tag, className, text) {
     const element = document.createElement(tag);
@@ -15,148 +18,86 @@ function companionEl(tag, className, text) {
     return element;
 }
 
+function notifyCompanionError(reason) {
+    if (reason && typeof showNotification === "function") {
+        showNotification(reason, "error");
+    }
+}
+
 function formatCompanionBonusValue(key, value) {
     const info = COMPANION_BONUS_INFO[key];
-    const decimals = info.decimals || (Number.isInteger(value) ? 0 : 1);
-    return "+" + value.toFixed(decimals).replace(".", ",") + (info.unit.startsWith("%") ? "" : " ") + info.unit;
+    const decimals = info.decimals || (Number.isInteger(Math.round(value * 10) / 10) ? 0 : 1);
+    const text = (Math.round(value * 100) / 100).toFixed(decimals).replace(".", ",");
+    return "+" + text + (info.unit.startsWith("%") ? "" : " ") + info.unit;
 }
 
-function buildCompanionBonusLines(def, level) {
-    const lines = [];
-    const current = getCompanionBonusValues(def.id, level);
-    Object.keys(def.bonuses).forEach(key => {
-        const info = COMPANION_BONUS_INFO[key];
-        const now = current[key] || 0;
-        const max = def.bonuses[key];
-        lines.push(
-            info.icon + " " + info.label + ": " +
-            (level > 0 ? formatCompanionBonusValue(key, now) : "—") +
-            " (maks. " + formatCompanionBonusValue(key, max) + ")"
-        );
+/* Wiersze bonusów: aktualna wartość (baza + talenty, z nastrojem) i wkład talentów. */
+function buildCompanionBonusLines(def, entry) {
+    const level = getCompanionProgress(entry).level;
+    const total = getCompanionBonusValues(def.id, level, entry);
+    const talents = getCompanionTalentBonusValues(def.id, entry);
+    const multiplier = getMoodMultiplier(entry);
+    const keys = Object.keys(def.bonuses);
+    Object.keys(talents).forEach(key => {
+        if (!keys.includes(key)) {
+            keys.push(key);
+        }
     });
-    return lines;
+    return keys.map(key => {
+        const info = COMPANION_BONUS_INFO[key];
+        let line = info.icon + " " + info.label + ": " + formatCompanionBonusValue(key, total[key] || 0);
+        if (talents[key]) {
+            line += " (talent " + formatCompanionBonusValue(key, talents[key] * multiplier) + ")";
+        }
+        return line;
+    });
 }
 
-function buildCompanionBar(label, value, max, fillClass) {
+function buildCompanionBar(label, value, max) {
     const wrap = companionEl("div", "companion-exp");
     const bar = companionEl("div", "companion-exp-bar");
-    const fill = companionEl("div", "companion-exp-fill " + fillClass);
+    const fill = companionEl("div", "companion-exp-fill");
     fill.style.width = (max > 0 ? Math.min(100, (value / max) * 100) : 100) + "%";
     bar.appendChild(fill);
     wrap.appendChild(bar);
-    wrap.appendChild(companionEl("span", "companion-exp-text", label + ": " + value + " / " + max + (value >= max ? " ✔" : "")));
+    wrap.appendChild(companionEl("span", "companion-exp-text", max > 0 ? label + ": " + value + " / " + max : label));
     return wrap;
 }
 
-function describeCompanionGrowth(remainingMs, targetLevel) {
-    return "🌱 Rośnie: poziom " + targetLevel + " za " + formatCompanionDuration(remainingMs);
+function describeCompanionMood(moodMs) {
+    return "😊 Dobry nastrój +" + COMPANION_RULES.moodBonusPercent + "% · zostało " + formatCompanionDuration(moodMs);
 }
 
-/* Co sekundę odświeża liczniki wzrostu bez przerysowywania ekranu. */
+/* Co sekundę odświeża licznik nastroju bez przerysowywania ekranu. */
 function updateCompanionTimers() {
     const state = getCompanionState();
-    document.querySelectorAll(".companion-growth[data-companion-id]").forEach(element => {
+    document.querySelectorAll(".companion-mood-timer[data-companion-id]").forEach(element => {
         const entry = state.owned[element.dataset.companionId];
-        if (entry && entry.growthRemainingMs > 0) {
-            element.textContent = describeCompanionGrowth(entry.growthRemainingMs, Number(element.dataset.targetLevel));
+        const moodMs = entry ? getCompanionProgress(entry).moodMs : 0;
+        if (moodMs > 0) {
+            element.textContent = describeCompanionMood(moodMs);
+        } else if (element.dataset.active === "1") {
+            renderCompanionsScreen();
         }
     });
-}
-
-/* Dwa paski: awans wymaga obu naraz, potem trwa wzrost. */
-function buildCompanionProgress(entry, id) {
-    const progress = getCompanionProgress(entry);
-    const wrap = companionEl("div", "companion-progress");
-    if (progress.isMax) {
-        wrap.appendChild(companionEl("span", "companion-exp-text", "Maksymalny poziom"));
-        return wrap;
-    }
-    wrap.appendChild(buildCompanionBar("EXP z aktywności", progress.exp, progress.expToNext, "is-exp"));
-    wrap.appendChild(buildCompanionBar("Nakarmienie", progress.fed, progress.fedToNext, "is-fed"));
-    if (progress.isGrowing) {
-        const growth = companionEl("p", "companion-growth");
-        growth.dataset.companionId = id;
-        growth.dataset.targetLevel = String(progress.level + 1);
-        growth.textContent = describeCompanionGrowth(progress.growthRemainingMs, progress.level + 1);
-        wrap.appendChild(growth);
-        return wrap;
-    }
-    wrap.appendChild(companionEl(
-        "span",
-        "companion-exp-text",
-        progress.exp >= progress.expToNext && progress.fed < progress.fedToNext
-            ? "Brakuje nakarmienia do awansu."
-            : progress.fed >= progress.fedToNext && progress.exp < progress.expToNext
-                ? "Brakuje EXP-a z aktywności do awansu."
-                : "Awans wymaga obu pasków naraz."
-    ));
-    return wrap;
 }
 
 function getFeedableInventoryEntries(companionId) {
     const entries = [];
     (player.inventory || []).forEach(entry => {
         const quantity = Math.floor(Number(entry.quantity) || 0);
-        const exp = quantity > 0 ? getFeedExp(companionId, items[entry.itemId]) : 0;
-        if (exp > 0) {
-            entries.push({ itemId: entry.itemId, quantity, exp });
+        const moodMs = quantity > 0 ? getFeedMoodMs(companionId, items[entry.itemId]) : 0;
+        if (moodMs > 0) {
+            entries.push({ itemId: entry.itemId, quantity, moodMs });
         }
     });
     const def = getCompanionDefinition(companionId);
     entries.sort((a, b) => {
         const favA = items[a.itemId].type === def.favorite ? 0 : 1;
         const favB = items[b.itemId].type === def.favorite ? 0 : 1;
-        return favA - favB || b.exp - a.exp;
+        return favA - favB || a.itemId.localeCompare(b.itemId);
     });
     return entries;
-}
-
-function handleCompanionFeed(companionId, itemId, quantity) {
-    const result = feedCompanion(companionId, itemId, quantity);
-    if (!result.ok && typeof showNotification === "function") {
-        showNotification(result.reason, "error");
-    }
-}
-
-function buildCompanionFeedPanel(def) {
-    const panel = companionEl("div", "companion-feed");
-    const entries = getFeedableInventoryEntries(def.id);
-
-    if (entries.length === 0) {
-        panel.appendChild(companionEl("p", "companion-empty", "Nie masz nic, czym można go nakarmić."));
-        return panel;
-    }
-
-    panel.appendChild(companionEl(
-        "p",
-        "companion-feed-hint",
-        "Ulubione: " + getCompanionFavoriteLabel(def.favorite) + " (daje 4× więcej pokarmu niż inne jedzenie)."
-    ));
-
-    entries.slice(0, 40).forEach(entry => {
-        const item = items[entry.itemId];
-        const row = companionEl("div", "companion-feed-row");
-        const favorite = item.type === def.favorite;
-        row.appendChild(companionEl(
-            "span",
-            "companion-feed-name" + (favorite ? " is-favorite" : ""),
-            (favorite ? "⭐ " : "") + item.name + " ×" + entry.quantity
-        ));
-        row.appendChild(companionEl("span", "companion-feed-exp", "+" + entry.exp + " pokarmu"));
-
-        [[1, "1"], [10, "10"], [entry.quantity, "Wszystko"]].forEach(([amount, label]) => {
-            if (amount < 1 || (label !== "1" && amount < 2)) {
-                return;
-            }
-            const button = companionEl("button", "companion-small-button", label);
-            button.type = "button";
-            button.onclick = () => handleCompanionFeed(def.id, entry.itemId, Math.min(amount, entry.quantity));
-            row.appendChild(button);
-        });
-        panel.appendChild(row);
-    });
-
-    return panel;
 }
 
 function getCompanionFavoriteLabel(type) {
@@ -168,6 +109,191 @@ function getCompanionFavoriteLabel(type) {
         crafting_material: "materiały rzemieślnicze"
     }[type] || type;
 }
+
+function describeCompanionFavorite(def) {
+    return "⭐ Ulubione: " + getCompanionFavoriteLabel(def.favorite) + " (" +
+        (COMPANION_RULES.moodFavoriteDurationMs / 3600000) + " godz. nastroju zamiast " +
+        (COMPANION_RULES.moodDurationMs / 3600000) + ")";
+}
+
+function buildCompanionFeedPanel(def) {
+    const panel = companionEl("div", "companion-feed");
+    const entries = getFeedableInventoryEntries(def.id);
+
+    panel.appendChild(companionEl(
+        "p",
+        "companion-feed-hint",
+        "Jedzenie daje Dobry nastrój (limit " + (COMPANION_RULES.moodMaxMs / 3600000) + " godz.). Opcjonalne – awans nie wymaga karmienia."
+    ));
+
+    if (entries.length === 0) {
+        panel.appendChild(companionEl("p", "companion-empty", "Nie masz nic, czym można go nakarmić."));
+        return panel;
+    }
+
+    entries.slice(0, 40).forEach(entry => {
+        const item = items[entry.itemId];
+        const row = companionEl("div", "companion-feed-row");
+        const favorite = item.type === def.favorite;
+        row.appendChild(companionEl(
+            "span",
+            "companion-feed-name" + (favorite ? " is-favorite" : ""),
+            (favorite ? "⭐ " : "") + item.name + " ×" + entry.quantity
+        ));
+        row.appendChild(companionEl("span", "companion-feed-exp", "+" + (entry.moodMs / 3600000) + " godz."));
+
+        [[1, "1"], [entry.quantity, "Wszystko"]].forEach(([amount, label]) => {
+            if (label !== "1" && amount < 2) {
+                return;
+            }
+            const button = companionEl("button", "companion-small-button", label);
+            button.type = "button";
+            button.onclick = () => notifyCompanionError(feedCompanion(def.id, entry.itemId, amount).reason);
+            row.appendChild(button);
+        });
+        panel.appendChild(row);
+    });
+
+    return panel;
+}
+
+/* ---------- Talenty ---------- */
+
+function describeTalentEffects(talent) {
+    return Object.entries(talent.effects)
+        .map(([key, value]) => COMPANION_BONUS_INFO[key].icon + " " + COMPANION_BONUS_INFO[key].label + " " + formatCompanionBonusValue(key, value))
+        .join(", ");
+}
+
+function buildCompanionTalentChips(def, entry) {
+    const row = companionEl("div", "companion-talents");
+    const progress = getCompanionProgress(entry);
+    COMPANION_TALENT_LEVELS.forEach(tierLevel => {
+        const talent = getCompanionTalentById(def.id, (entry.talents || {})[tierLevel]);
+        let text;
+        let className = "companion-talent-chip";
+        if (talent) {
+            text = tierLevel + ": " + talent.icon + " " + talent.name;
+            className += " is-chosen";
+        } else if (progress.level >= tierLevel) {
+            text = tierLevel + ": wybierz!";
+            className += " is-pending";
+        } else {
+            text = tierLevel + ": 🔒";
+            className += " is-locked";
+        }
+        row.appendChild(companionEl("span", className, text));
+    });
+    return row;
+}
+
+function closeCompanionTalentModal() {
+    companionTalentModalId = null;
+    const existing = document.getElementById("companion-talent-modal");
+    if (existing) {
+        existing.remove();
+    }
+}
+
+function renderCompanionTalentModal() {
+    const old = document.getElementById("companion-talent-modal");
+    if (old) {
+        old.remove();
+    }
+    const id = companionTalentModalId;
+    const def = id ? getCompanionDefinition(id) : null;
+    const entry = id ? getCompanionState().owned[id] : null;
+    if (!def || !entry) {
+        companionTalentModalId = null;
+        return;
+    }
+    const level = getCompanionProgress(entry).level;
+
+    const backdrop = companionEl("div", "companion-modal-backdrop");
+    backdrop.id = "companion-talent-modal";
+    backdrop.onclick = event => {
+        if (event.target === backdrop) {
+            closeCompanionTalentModal();
+        }
+    };
+    const box = companionEl("div", "companion-modal");
+    box.appendChild(companionEl("h3", "", def.icon + " " + def.name + " — talenty"));
+    box.appendChild(companionEl(
+        "p",
+        "companion-feed-hint",
+        "Na poziomach 3, 6 i 9 wybierasz jeden z dwóch talentów. Wybór trwa do resetu (reset jest darmowy, ale tylko poza walką)."
+    ));
+
+    COMPANION_TALENT_LEVELS.forEach(tierLevel => {
+        const section = companionEl("div", "companion-modal-tier");
+        const chosenId = (entry.talents || {})[tierLevel];
+        const unlocked = level >= tierLevel;
+        section.appendChild(companionEl(
+            "h4",
+            "",
+            "Poziom " + tierLevel + (chosenId ? " ✔" : unlocked ? " — wybierz talent" : " 🔒 (odblokuje się na poziomie " + tierLevel + ")")
+        ));
+        const options = companionEl("div", "companion-modal-options");
+        getCompanionTalentOptions(def.id, tierLevel).forEach(talent => {
+            const button = companionEl("button", "companion-talent-option" + (chosenId === talent.id ? " is-chosen" : ""));
+            button.type = "button";
+            button.disabled = !unlocked || Boolean(chosenId);
+            button.appendChild(companionEl("strong", "", talent.icon + " " + talent.name));
+            button.appendChild(companionEl("span", "companion-talent-desc", talent.description));
+            button.appendChild(companionEl("span", "companion-talent-effect", describeTalentEffects(talent)));
+            button.onclick = () => {
+                const result = selectCompanionTalent(def.id, tierLevel, talent.id);
+                notifyCompanionError(result.reason);
+                renderCompanionTalentModal();
+            };
+            options.appendChild(button);
+        });
+        section.appendChild(options);
+        box.appendChild(section);
+    });
+
+    const actions = companionEl("div", "companion-actions");
+    const reset = companionEl("button", "", "Resetuj talenty (za darmo)");
+    reset.type = "button";
+    reset.disabled = Object.keys(entry.talents || {}).length === 0;
+    reset.onclick = () => {
+        notifyCompanionError(resetCompanionTalentsFree(def.id).reason);
+        renderCompanionTalentModal();
+    };
+    const close = companionEl("button", "", "Zamknij");
+    close.type = "button";
+    close.onclick = closeCompanionTalentModal;
+    actions.appendChild(reset);
+    actions.appendChild(close);
+    box.appendChild(actions);
+    backdrop.appendChild(box);
+    document.body.appendChild(backdrop);
+}
+
+function openCompanionTalentModal(id) {
+    companionTalentModalId = id;
+    renderCompanionTalentModal();
+}
+
+/* Po awansie na 3/6/9 otwieramy wybór raz; potem przypomina przycisk na karcie. */
+function maybePromptCompanionTalent(state) {
+    const container = document.getElementById("companions-content");
+    if (!container || container.offsetParent === null || companionTalentModalId) {
+        return;
+    }
+    const ids = Object.keys(state.owned).sort((a, b) => (b === state.activeId) - (a === state.activeId));
+    for (const id of ids) {
+        const tierLevel = getPendingTalentLevel(state.owned[id]);
+        const key = id + ":" + tierLevel;
+        if (tierLevel && !companionTalentPrompted.has(key)) {
+            companionTalentPrompted.add(key);
+            openCompanionTalentModal(id);
+            return;
+        }
+    }
+}
+
+/* ---------- Karta ---------- */
 
 function buildCompanionCard(def, state) {
     const owned = state.owned[def.id];
@@ -182,6 +308,9 @@ function buildCompanionCard(def, state) {
     }
 
     const progress = getCompanionProgress(owned);
+    const expanded = isActive || companionDetailOpenId === def.id;
+    const pendingLevel = getPendingTalentLevel(owned);
+
     const head = companionEl("div", "companion-head");
     head.appendChild(companionEl("div", "companion-icon", def.icon));
     const title = companionEl("div", "companion-title");
@@ -192,36 +321,79 @@ function buildCompanionCard(def, state) {
     if (def.tier === "rare") {
         title.appendChild(companionEl("span", "companion-badge is-rare", "Rzadki"));
     }
+    if (pendingLevel) {
+        title.appendChild(companionEl("span", "companion-badge is-talent", "Talent do wyboru"));
+    }
     head.appendChild(title);
     card.appendChild(head);
 
-    card.appendChild(companionEl("p", "companion-desc", def.description));
-    buildCompanionBonusLines(def, progress.level).forEach(line => {
-        card.appendChild(companionEl("p", "companion-bonus", line));
-    });
-    card.appendChild(buildCompanionProgress(owned, def.id));
+    card.appendChild(buildCompanionBar(
+        progress.isMax ? "Więź: poziom maksymalny" : "Więź (EXP)",
+        progress.exp,
+        progress.isMax ? 0 : progress.expToNext
+    ));
+
+    if (expanded) {
+        card.appendChild(companionEl("p", "companion-desc", def.description));
+        buildCompanionBonusLines(def, owned).forEach(line => {
+            card.appendChild(companionEl("p", "companion-bonus", line));
+        });
+
+        if (isActive) {
+            const mood = companionEl("p", "companion-mood companion-mood-timer" + (progress.moodMs > 0 ? " is-on" : ""));
+            mood.dataset.companionId = def.id;
+            mood.dataset.active = progress.moodMs > 0 ? "1" : "0";
+            mood.textContent = progress.moodMs > 0
+                ? describeCompanionMood(progress.moodMs)
+                : "😊 Dobry nastrój: brak (nakarm, by zyskać +" + COMPANION_RULES.moodBonusPercent + "% bonusów)";
+            card.appendChild(mood);
+        }
+
+        card.appendChild(buildCompanionTalentChips(def, owned));
+        const nextTalent = getNextTalentLevel(owned);
+        card.appendChild(companionEl(
+            "p",
+            "companion-exp-text",
+            pendingLevel
+                ? "Masz niewybrany talent z poziomu " + pendingLevel + "."
+                : nextTalent
+                    ? "Następny talent: poziom " + nextTalent
+                    : "Wszystkie progi talentów osiągnięte."
+        ));
+        card.appendChild(companionEl("p", "companion-exp-text", describeCompanionFavorite(def)));
+    }
 
     const actions = companionEl("div", "companion-actions");
     const activate = companionEl("button", "", isActive ? "Zdejmij" : "Aktywuj");
     activate.type = "button";
-    activate.onclick = () => {
-        const result = activateCompanion(isActive ? null : def.id);
-        if (!result.ok && typeof showNotification === "function") {
-            showNotification(result.reason, "error");
-        }
-    };
+    activate.onclick = () => notifyCompanionError(activateCompanion(isActive ? null : def.id).reason);
     actions.appendChild(activate);
 
-    const feed = companionEl("button", "", companionFeedOpenId === def.id ? "Zwiń karmienie" : "Nakarm");
-    feed.type = "button";
-    feed.onclick = () => {
-        companionFeedOpenId = companionFeedOpenId === def.id ? null : def.id;
-        renderCompanionsScreen();
-    };
-    actions.appendChild(feed);
+    const talents = companionEl("button", pendingLevel ? "is-highlight" : "", pendingLevel ? "Wybierz talent" : "Talenty");
+    talents.type = "button";
+    talents.onclick = () => openCompanionTalentModal(def.id);
+    actions.appendChild(talents);
+
+    if (isActive) {
+        const feed = companionEl("button", "", companionFeedOpenId === def.id ? "Zwiń karmienie" : "Nakarm");
+        feed.type = "button";
+        feed.onclick = () => {
+            companionFeedOpenId = companionFeedOpenId === def.id ? null : def.id;
+            renderCompanionsScreen();
+        };
+        actions.appendChild(feed);
+    } else {
+        const details = companionEl("button", "", companionDetailOpenId === def.id ? "Zwiń" : "Szczegóły");
+        details.type = "button";
+        details.onclick = () => {
+            companionDetailOpenId = companionDetailOpenId === def.id ? null : def.id;
+            renderCompanionsScreen();
+        };
+        actions.appendChild(details);
+    }
     card.appendChild(actions);
 
-    if (companionFeedOpenId === def.id) {
+    if (isActive && companionFeedOpenId === def.id) {
         card.appendChild(buildCompanionFeedPanel(def));
     }
 
@@ -270,8 +442,9 @@ function renderCompanionsScreen() {
     container.appendChild(companionEl(
         "p",
         "companion-intro",
-        "Aby awansować, towarzysz musi jednocześnie zdobyć EXP (zabicia wrogów, praca w zawodach – tylko gdy jest aktywny) i zostać nakarmiony. Potem rośnie (od 1 godziny na poziom 2 do 7 dni na poziom 10; czas płynie podczas gry i za czas nieobecności, tak jak inne postępy offline). " +
-        "Aktywny może być tylko jeden – zmianę wykonasz poza walką."
+        "Aktywny towarzysz zdobywa EXP więzi z zabójstw i pracy w zawodach, a po progu awansuje od razu (poziomy 1–10). " +
+        "Na poziomach 3, 6 i 9 wybierasz talent. Jedzenie jest opcjonalne i daje Dobry nastrój: +" + COMPANION_RULES.moodBonusPercent + "% do bonusów na " +
+        (COMPANION_RULES.moodDurationMs / 3600000) + " godz. Aktywnego zmienisz poza walką."
     ));
 
     container.appendChild(buildCompanionEggSection(state));
@@ -279,7 +452,16 @@ function renderCompanionsScreen() {
     const section = companionEl("div", "companion-section");
     section.appendChild(companionEl("h2", "", "🐾 Kolekcja (" + Object.keys(state.owned).length + "/" + COMPANIONS.length + ")"));
     const grid = companionEl("div", "companion-grid");
-    COMPANIONS.forEach(def => grid.appendChild(buildCompanionCard(def, state)));
+    // Aktywny na początku.
+    COMPANIONS.slice()
+        .sort((a, b) => (b.id === state.activeId) - (a.id === state.activeId))
+        .forEach(def => grid.appendChild(buildCompanionCard(def, state)));
     section.appendChild(grid);
     container.appendChild(section);
+
+    if (companionTalentModalId) {
+        renderCompanionTalentModal();
+    } else {
+        maybePromptCompanionTalent(state);
+    }
 }

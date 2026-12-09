@@ -2829,3 +2829,51 @@
 .spellbook-select { min-height: 42px; }
 .spellbook-locked { font-size: .85em; opacity: .8; }
 .spell-details .spell-numbers { display: block; color: #cfe3ff; }
+
+/* ---------- Role, warstwy i podpowiedzi buildów ---------- */
+.skill-meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:4px 0 2px}
+.skill-layer-chip{padding:1px 7px;font-size:12px;border:1px solid #5b5236;border-radius:999px;color:#cdbf8f;background:#17140c;white-space:nowrap}
+.skill-layer-chip-base{border-color:#4f7a47;color:#a9d79c}
+.skill-layer-chip-specialization{border-color:#4f6e9a;color:#a8c6ee}
+.skill-layer-chip-final{border-color:#c9a24a;color:#f2d98c}
+.skill-role{padding:1px 6px;font-size:12px;border:1px solid #3f3722;border-radius:999px;color:#e2d4a6;background:#101010;white-space:nowrap}
+.skill-build-badge{padding:1px 7px;font-size:12px;border:1px solid #7fc4e0;border-radius:999px;color:#b9e4f5}
+.skill-card.skill-recommended{box-shadow:0 0 0 2px #7fc4e0aa}
+.skills-compact .skill-card:not(.skill-root-card) .skill-meta-row{justify-content:center;gap:2px;margin:0}
+.skills-compact .skill-card:not(.skill-root-card) .skill-layer-chip,
+.skills-compact .skill-card:not(.skill-root-card) .skill-role-label{display:none}
+.skills-compact .skill-card:not(.skill-root-card) .skill-role{padding:0 3px;border:0;background:transparent;font-size:13px}
+.skills-compact .skill-card:not(.skill-root-card) .skill-build-badge{font-size:12px;padding:0 4px}
+.skill-sheet-card .skill-meta-row{display:flex}
+.skill-sheet-card .skill-layer-chip,.skill-sheet-card .skill-role-label{display:inline}
+.skill-build-hints{display:flex;flex-direction:column;gap:6px;margin:0 0 8px}
+.skill-build-toggle{align-self:flex-start;margin:0;padding:5px 12px;font-size:14px}
+.skill-build-hints p{margin:0;padding:0;background:transparent;box-shadow:none}
+.skill-build-intro{font-size:14px;color:var(--text-dim,#a89b70)}
+.skill-build-list{display:flex;flex-wrap:wrap;gap:6px}
+.skill-build-chip{margin:0;padding:5px 10px;font-size:14px}
+.skill-build-chip.is-active{border-color:#7fc4e0;color:#b9e4f5}
+.skill-build-detail{display:flex;flex-direction:column;gap:4px;padding:8px 10px;border:1px solid #3f3722;border-radius:3px;background:#101010}
+.skill-build-summary{font-size:14px}
+.skill-build-roles{font-size:13px;color:#cdbf8f}
+.skill-build-steps{margin:0;padding-left:20px;font-size:14px;display:flex;flex-direction:column;gap:2px}
+.skill-build-steps li.is-done{color:#9bd08a}
+.skill-build-steps li.is-next{color:#f2d98c;font-weight:bold}
+.skill-build-steps li.is-link{cursor:pointer;text-decoration:underline dotted}
+.skill-build-next{font-size:14px;color:#f2d98c}
+
+/* ---------- Plan punktów umiejętności (zatwierdzanie jak w atrybutach) ---------- */
+.skill-plan-panel{position:sticky;bottom:6px;z-index:20;display:flex;flex-direction:column;gap:6px;margin-top:10px;padding:10px 12px;border:1px solid #c9a24a;border-radius:4px;background:#14110a;box-shadow:0 -4px 14px #000a}
+.skill-plan-title{font-size:15px;color:#f2d98c}
+.skill-plan-items{display:flex;flex-wrap:wrap;gap:4px}
+.skill-plan-item{padding:1px 8px;font-size:13px;border:1px solid #5b5236;border-radius:999px;color:#e2d4a6}
+.skill-plan-changes{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 12px;font-size:14px}
+.skill-plan-changes li.is-better{color:#9bd08a}
+.skill-plan-changes li.is-worse{color:#e58b8b}
+.skill-plan-note{margin:0;font-size:13px;color:#a89b70}
+.skill-plan-actions{display:flex;flex-wrap:wrap;gap:6px}
+.skill-plan-actions button{margin:0;padding:6px 12px;font-size:14px;min-height:38px}
+.skill-plan-confirm{border-color:#4f7a47;color:#b6e5a8}
+.skill-planned-badge{padding:1px 7px;font-size:12px;border:1px solid #c9a24a;border-radius:999px;color:#f2d98c}
+.skill-card.skill-planned{box-shadow:0 0 0 2px #c9a24acc}
+.skill-plan-changes li.is-spell{grid-column:1/-1}

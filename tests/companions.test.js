@@ -7,7 +7,7 @@ test.after(closeBrowser);
 /* Daje graczowi towarzysza na danym poziomie i robi z niego aktywnego. */
 const GIVE = (id, level) => `(() => {
     const state = getCompanionState();
-    state.owned["${id}"] = { level: ${level}, exp: 0, fed: 0, growthRemainingMs: 0 };
+    state.owned["${id}"] = { level: ${level}, exp: 0, talents: {}, moodMs: 0 };
     state.activeId = "${id}";
 })()`;
 
@@ -50,34 +50,6 @@ test("posiadany towarzysz jest widoczny, aktywny i ma pasek EXP", async () => {
     assert.match(r.text, /Aktywny/);
     assert.equal(r.locked, 7);
     assert.deepEqual(g.pageErrors, []);
-    await g.close();
-});
-
-test("zabicie wroga daje EXP aktywnemu i wykluwa jajo po komplecie zabójstw", async () => {
-    const g = await openGame();
-    const r = await g.evaluate(() => {
-        const state = getCompanionState();
-        state.owned.fox = { level: 1, exp: 0, fed: 0 };
-        state.activeId = "fox";
-        addEgg(state, "common");
-        const hatch = COMPANION_RULES.eggHatchKills;
-        for (let i = 0; i < hatch - 1; i++) { onCompanionEnemyKilled(false); }
-        const before = { owned: Object.keys(state.owned), kills: state.eggs[0].kills, exp: state.owned.fox.exp };
-        Math.random = () => 0.5; // wilk / dowolny z puli zwykłych
-        onCompanionEnemyKilled(true); // ostatnie zabójstwo, boss: +bossKillExp
-        return {
-            before, hatch, cap: getExpForNextLevel(1),
-            owned: Object.keys(state.owned).sort(),
-            eggs: state.eggs.length,
-            exp: state.owned.fox.exp
-        };
-    });
-    assert.deepEqual(r.before.owned, ["fox"]);
-    assert.equal(r.before.kills, r.hatch - 1);
-    assert.equal(r.before.exp, r.cap, "EXP zatrzymuje się na pełnym pasku");
-    assert.equal(r.eggs, 0);
-    assert.equal(r.owned.length, 2, "wykluł się nowy towarzysz");
-    assert.equal(r.exp, r.cap);
     await g.close();
 });
 
@@ -147,53 +119,6 @@ test("tryGrantDungeonKey (każdy boss) losuje jajo", async () => {
         return getCompanionState().eggs.length;
     });
     assert.equal(r, 1);
-    await g.close();
-});
-
-test("karmienie: EXP za ulubione, odmowy dla niejadalnych i braków", async () => {
-    const g = await openGame();
-    const r = await g.evaluate(code => {
-        eval(code);
-        const herbId = Object.keys(items).find(id => items[id].type === "herb");
-        const swordId = Object.keys(items).find(id => items[id].type === "weapon");
-        addItemToInventory(herbId, 5);
-        addItemToInventory(swordId, 1);
-        const unit = getFeedExp("fox", items[herbId]);
-        const noItem = feedCompanion("fox", "nie_ma", 1);
-        const inedible = feedCompanion("fox", swordId, 1);
-        const tooMany = feedCompanion("fox", herbId, 99);
-        const ok = feedCompanion("fox", herbId, 3);
-        const stranger = feedCompanion("wolf", herbId, 1);
-        return {
-            unit, noItem, inedible, tooMany, ok, stranger,
-            left: getInventoryItemQuantity(herbId),
-            exp: getCompanionState().owned.fox.exp,
-            fed: getCompanionState().owned.fox.fed
-        };
-    }, GIVE("fox", 1));
-    assert.equal(r.noItem.ok, false);
-    assert.equal(r.inedible.ok, false);
-    assert.equal(r.tooMany.ok, false);
-    assert.equal(r.stranger.ok, false);
-    assert.equal(r.ok.ok, true);
-    assert.equal(r.ok.exp, r.unit * 3);
-    assert.equal(r.left, 2);
-    assert.equal(r.fed, r.unit * 3);
-    assert.equal(r.exp, 0, "karmienie nie daje EXP-a z aktywności");
-    await g.close();
-});
-
-test("karmienie przy maksymalnym poziomie jest odrzucone i nic nie zabiera", async () => {
-    const g = await openGame();
-    const r = await g.evaluate(code => {
-        eval(code);
-        const herbId = Object.keys(items).find(id => items[id].type === "herb");
-        addItemToInventory(herbId, 2);
-        const result = feedCompanion("fox", herbId, 1);
-        return { result, left: getInventoryItemQuantity(herbId) };
-    }, GIVE("fox", 10));
-    assert.equal(r.result.ok, false);
-    assert.equal(r.left, 2);
     await g.close();
 });
 
@@ -336,24 +261,6 @@ test("bez aktywnego towarzysza offline nic się nie zmienia", async () => {
     await g.close();
 });
 
-test("zapis: towarzysze trafiają do zapisu, a zepsute dane są naprawiane", async () => {
-    const g = await openGame();
-    const r = await g.evaluate(code => {
-        eval(code);
-        getCompanionState().eggs.push({ tier: "rare", kills: 12 });
-        saveGame();
-        const saved = JSON.parse(localStorage.getItem("idler_save")).player.companions;
-        player.companions = { owned: { fox: { level: 2, exp: "7" }, wolf_nieznany: {} }, activeId: "x", eggs: "śmieci" };
-        const fixed = getCompanionState();
-        return { saved, fixed: JSON.parse(JSON.stringify(fixed)) };
-    }, GIVE("fox", 2));
-    assert.equal(r.saved.activeId, "fox");
-    assert.equal(r.saved.eggs[0].kills, 12);
-    assert.deepEqual(r.fixed, { owned: { fox: { level: 2, exp: 7, fed: 0, growthRemainingMs: 0 } }, activeId: null, eggs: [] });
-    assert.deepEqual(g.pageErrors, []);
-    await g.close();
-});
-
 test("stary zapis bez towarzyszy wczytuje się z pustym stanem", async () => {
     const g = await openGame();
     const r = await g.evaluate(() => {
@@ -361,139 +268,6 @@ test("stary zapis bez towarzyszy wczytuje się z pustym stanem", async () => {
         return JSON.parse(JSON.stringify(getCompanionState()));
     });
     assert.deepEqual(r, { owned: {}, activeId: null, eggs: [] });
-    await g.close();
-});
-
-test("oba paski pełne → wzrost; poziom rośnie po czasie gry, nie po zmianie zegara systemowego", async () => {
-    const g = await openGame();
-    const before = await g.evaluate(code => {
-        eval(code);
-        const herbId = Object.keys(items).find(id => items[id].type === "herb");
-        const unit = getFeedExp("fox", items[herbId]);
-        addItemToInventory(herbId, 500);
-
-        // najpierw sam EXP z aktywności – nic się nie dzieje
-        const needExp = getExpForNextLevel(1), needFeed = getFeedForNextLevel(1);
-        for (let i = 0; i < needExp + 10; i++) { onCompanionEnemyKilled(false); }
-        const afterExp = { ...getCompanionState().owned.fox };
-
-        // nakarmienie ponad potrzebę: zabiera tylko tyle, ile mieści się w pasku
-        const feed = feedCompanion("fox", herbId, 500);
-        const entry = { ...getCompanionState().owned.fox };
-        const refused = feedCompanion("fox", herbId, 1);
-        return { unit, needExp, needFeed, afterExp, feed, entry, refused, left: getInventoryItemQuantity(herbId) };
-    }, GIVE("fox", 1));
-    assert.deepEqual([before.afterExp.level, before.afterExp.exp, before.afterExp.growthRemainingMs], [1, before.needExp, 0]);
-    assert.equal(before.feed.ok, true);
-    assert.equal(before.feed.used, Math.ceil(before.needFeed / before.unit));
-    assert.equal(before.left, 500 - before.feed.used);
-    assert.equal(before.entry.level, 1, "poziom jeszcze się nie zmienił");
-    assert.equal(before.entry.growthRemainingMs, 3600 * 1000, "licznik wzrostu: godzina");
-    assert.equal(before.refused.ok, false);
-    assert.match(before.refused.reason, /rośnie/);
-
-    // Przestawienie zegara systemowego o rok do przodu nie skraca wzrostu.
-    await g.evaluate(() => {
-        const realNow = Date.now;
-        window.__shiftedNow = () => realNow() + 365 * 24 * 3600 * 1000;
-        Date.now = window.__shiftedNow;
-        tickCompanionGrowth();
-    });
-    await g.page.clock.runFor(2000);
-    const afterShift = await g.evaluate(() => ({ ...getCompanionState().owned.fox }));
-    assert.equal(afterShift.level, 1);
-    assert.ok(afterShift.growthRemainingMs > 3500 * 1000, "licznik zmalał tylko o czas gry: " + afterShift.growthRemainingMs);
-
-    // Licznik maleje o czas gry (tiki co sekundę, zegar monotoniczny): ustawiamy go blisko końca.
-    await g.evaluate(() => { getCompanionState().owned.fox.growthRemainingMs = 5000; });
-    await g.page.clock.runFor(3000);
-    const mid = await g.evaluate(() => ({ ...getCompanionState().owned.fox }));
-    assert.equal(mid.level, 1);
-    assert.ok(mid.growthRemainingMs > 1000 && mid.growthRemainingMs <= 3000, "licznik: " + mid.growthRemainingMs);
-    await g.page.clock.runFor(4000);
-    const after = await g.evaluate(() => ({ ...getCompanionState().owned.fox }));
-    assert.deepEqual(after, { level: 2, exp: 0, fed: 0, growthRemainingMs: 0 });
-    assert.deepEqual(g.pageErrors, []);
-    await g.close();
-});
-
-test("ekran pokazuje odliczanie wzrostu z licznika", async () => {
-    const g = await openGame();
-    const text = await g.evaluate(() => {
-        const state = getCompanionState();
-        state.owned.fox = { level: 3, exp: 450, fed: 300, growthRemainingMs: 2 * 3600 * 1000 };
-        state.activeId = "fox";
-        showScreen("screen-companions");
-        const first = document.querySelector(".companion-growth").textContent;
-        state.owned.fox.growthRemainingMs = 90 * 60 * 1000;
-        updateCompanionTimers();
-        return { first, second: document.querySelector(".companion-growth").textContent };
-    });
-    assert.match(text.first, /Rośnie: poziom 4 za 2 godz\./);
-    assert.match(text.second, /1 godz\. 30 min/);
-    await g.close();
-});
-
-test("syty/rosnący towarzysz odmawia kolejnego karmienia i nic nie zabiera", async () => {
-    const g = await openGame();
-    const r = await g.evaluate(code => {
-        eval(code);
-        const herbId = Object.keys(items).find(id => items[id].type === "herb");
-        addItemToInventory(herbId, 500);
-        feedCompanion("fox", herbId, 500); // pasek pokarmu pełny, brak EXP-a
-        const left = getInventoryItemQuantity(herbId);
-        const again = feedCompanion("fox", herbId, 1);
-        return { again, same: getInventoryItemQuantity(herbId) === left, level: getCompanionState().owned.fox.level };
-    }, GIVE("fox", 1));
-    assert.equal(r.again.ok, false);
-    assert.match(r.again.reason, /syty/);
-    assert.equal(r.same, true);
-    assert.equal(r.level, 1, "samo karmienie nie daje awansu");
-    await g.close();
-});
-
-test("offline: wzrost trwa o całą nieobecność, także bez żadnych innych nagród", async () => {
-    const g = await openGame();
-    const r = await g.evaluate(code => {
-        eval(code);
-        const state = getCompanionState();
-        state.owned.fox = { level: 3, exp: 450, fed: 300, growthRemainingMs: 5 * 3600 * 1000 };
-        state.owned.owl = { level: 1, exp: 150, fed: 100, growthRemainingMs: 3600 * 1000 };
-        simulateOfflineProgress(2 * 3600, null);
-        return JSON.parse(JSON.stringify(state.owned));
-    }, GIVE("fox", 3));
-    assert.equal(r.fox.growthRemainingMs, 3 * 3600 * 1000);
-    assert.equal(r.fox.level, 3);
-    assert.equal(r.owl.level, 2, "owl dokończyła wzrost");
-    assert.equal(r.owl.growthRemainingMs, 0);
-    await g.close();
-});
-
-test("offline: walka daje aktywnemu EXP, wykluwa jajo i pokazuje wiersze w raporcie", async () => {
-    const g = await openGame({ seed: 7 });
-    const r = await g.evaluate(code => {
-        eval(code);
-        const state = getCompanionState();
-        addEgg(state, "common");
-        state.eggs[0].kills = COMPANION_RULES.eggHatchKills - 20; // dobijają je offline-owe zabójstwa
-        player.level = 10;
-        player.hp = getDerivedStats().maxHp;
-        startFight();
-        const summary = simulateOfflineProgress(2 * 3600, "combat");
-        const section = summary && summary.sections.find(x => /Towarzysz/.test(x.title));
-        return {
-            exp: state.owned.fox.exp,
-            level: state.owned.fox.level,
-            eggs: state.eggs.length,
-            owned: Object.keys(state.owned).sort(),
-            labels: section ? section.stats.map(x => x.label) : null
-        };
-    }, GIVE("fox", 1));
-    assert.ok(r.exp > 0, "EXP z offline-owych zabójstw");
-    assert.equal(r.eggs, 0, "jajo wykluło się od offline-owych zabójstw");
-    assert.ok(r.owned.length >= 1);
-    assert.ok(r.labels && r.labels.some(x => /EXP towarzysza/.test(x)), JSON.stringify(r.labels));
-    assert.ok(r.labels.some(x => /Wykluł się/.test(x)));
     await g.close();
 });
 
@@ -538,4 +312,444 @@ test("offline: Wydra oszczędza przynęty podczas łowienia", async () => {
     assert.ok(without > 100, "bez Wydry zużywa przynęty: " + without);
     assert.ok(withOtter < without * 0.8, "z Wydrą zużywa mniej: " + withOtter + " vs " + without);
     assert.ok(withOtter > without * 0.6);
+});
+
+test("zabicie wroga daje Bond EXP aktywnemu, awansuje od razu i wykluwa jajo po komplecie zabójstw", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        const state = getCompanionState();
+        state.owned.fox = { level: 1, exp: 0, talents: {}, moodMs: 0 };
+        state.activeId = "fox";
+        addEgg(state, "common");
+        const hatch = COMPANION_RULES.eggHatchKills;
+        const need = getExpForNextLevel(1);
+        for (let i = 0; i < need - 1; i++) { onCompanionEnemyKilled(false); }
+        const justBelow = { level: state.owned.fox.level, exp: state.owned.fox.exp };
+        onCompanionEnemyKilled(false);
+        const afterLevelUp = { level: state.owned.fox.level, exp: state.owned.fox.exp };
+        for (let i = 0; i < hatch - need - 1; i++) { onCompanionEnemyKilled(false); }
+        const kills = state.eggs[0].kills;
+        Math.random = () => 0.5;
+        onCompanionEnemyKilled(true);
+        return { need, justBelow, afterLevelUp, kills, hatch, eggs: state.eggs.length, owned: Object.keys(state.owned).length };
+    });
+    assert.deepEqual(r.justBelow, { level: 1, exp: r.need - 1 });
+    assert.deepEqual(r.afterLevelUp, { level: 2, exp: 0 });
+    assert.equal(r.kills, r.hatch - 1);
+    assert.equal(r.eggs, 0);
+    assert.equal(r.owned, 2, "wykluł się nowy towarzysz");
+    await g.close();
+});
+
+test("karmienie: Dobry nastrój 12 h / ulubione 18 h, limit 24 h, odmowy i brak wpływu na EXP", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(code => {
+        eval(code);
+        const herbId = Object.keys(items).find(id => items[id].type === "herb");   // ulubione Lisa
+        const foodId = Object.keys(items).find(id => items[id].type === "food");   // zwykłe
+        const swordId = Object.keys(items).find(id => items[id].type === "weapon");
+        addItemToInventory(herbId, 5);
+        addItemToInventory(foodId, 5);
+        addItemToInventory(swordId, 1);
+        const entry = () => getCompanionState().owned.fox;
+        const noItem = feedCompanion("fox", "nie_ma", 1);
+        const inedible = feedCompanion("fox", swordId, 1);
+        const stranger = feedCompanion("wolf", herbId, 1);
+        const favorite = feedCompanion("fox", herbId, 1);
+        const afterFavorite = entry().moodMs;
+        const normal = feedCompanion("fox", foodId, 1);
+        const afterNormal = entry().moodMs;               // 18 + 12 = 30 → limit 24
+        const full = feedCompanion("fox", foodId, 1);
+        return {
+            noItem, inedible, stranger, favorite, afterFavorite, normal, afterNormal, full,
+            herbLeft: getInventoryItemQuantity(herbId), foodLeft: getInventoryItemQuantity(foodId),
+            exp: entry().exp, level: entry().level
+        };
+    }, GIVE("fox", 1));
+    const H = 3600 * 1000;
+    assert.equal(r.noItem.ok, false);
+    assert.equal(r.inedible.ok, false);
+    assert.equal(r.stranger.ok, false);
+    assert.equal(r.favorite.ok, true);
+    assert.equal(r.afterFavorite, 18 * H);
+    assert.equal(r.normal.ok, true);
+    assert.equal(r.afterNormal, 24 * H, "limit 24 h");
+    assert.equal(r.normal.addedMs, 6 * H);
+    assert.equal(r.full.ok, false);
+    assert.equal(r.herbLeft, 4);
+    assert.equal(r.foodLeft, 4, "przy pełnym limicie nic się nie zabiera");
+    assert.equal(r.exp, 0, "karmienie nie daje Bond EXP-a");
+    assert.equal(r.level, 1);
+    await g.close();
+});
+
+test("karmienie: tylko aktywny towarzysz, ilość ograniczona do limitu 24 h", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(code => {
+        eval(code);
+        const state = getCompanionState();
+        state.owned.wolf = { level: 1, exp: 0, talents: {}, moodMs: 0 };
+        const foodId = Object.keys(items).find(id => items[id].type === "food");   // ulubione Wilka
+        addItemToInventory(foodId, 10);
+        const inactive = feedCompanion("wolf", foodId, 1);
+        const ok = feedCompanion("fox", foodId, 10);                                // zwykłe dla Lisa: 12 h/szt.
+        return { inactive, ok, left: getInventoryItemQuantity(foodId), mood: state.owned.fox.moodMs, wolfMood: state.owned.wolf.moodMs };
+    }, GIVE("fox", 1));
+    assert.equal(r.inactive.ok, false);
+    assert.equal(r.ok.used, 2);
+    assert.equal(r.left, 8);
+    assert.equal(r.mood, 24 * 3600 * 1000);
+    assert.equal(r.wolfMood, 0);
+    await g.close();
+});
+
+test("Dobry nastrój: +25% dla aktywnego, czas maleje z zegarem gry (nie z datą systemową) i wygasa", async () => {
+    const g = await openGame();
+    const base = await g.evaluate(code => {
+        eval(code);
+        const entry = getCompanionState().owned.fox;
+        const without = getCompanionBonus("encounterLuck");
+        entry.moodMs = 5000;
+        const withMood = getCompanionBonus("encounterLuck");
+        state_ = getCompanionState();
+        // przestawiony zegar systemowy nie skraca nastroju
+        const realNow = Date.now;
+        Date.now = () => realNow() + 365 * 24 * 3600 * 1000;
+        tickCompanionMood();
+        return { without, withMood };
+    }, GIVE("fox", 10));
+    assert.equal(base.without, 50);
+    assert.equal(base.withMood, 62.5);
+    await g.page.clock.runFor(2000);
+    const mid = await g.evaluate(() => getCompanionState().owned.fox.moodMs);
+    assert.ok(mid > 2000 && mid <= 3500, "po ok. 2 s: " + mid);
+    await g.page.clock.runFor(6000);
+    const end = await g.evaluate(() => ({ mood: getCompanionState().owned.fox.moodMs, bonus: getCompanionBonus("encounterLuck") }));
+    assert.equal(end.mood, 0);
+    assert.equal(end.bonus, 50);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
+test("+25% działa tylko na aktywnego towarzysza (nieaktywny z nastrojem nic nie daje)", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(code => {
+        eval(code);
+        const state = getCompanionState();
+        state.owned.wolf = { level: 10, exp: 0, talents: {}, moodMs: 3600000 };
+        const wolfRegenWhileFoxActive = getCompanionBonus("hpRegen");
+        const foxLuck = getCompanionBonus("encounterLuck");
+        state.activeId = "wolf";
+        const wolfRegen = getCompanionBonus("hpRegen");
+        const foxLuckAfter = getCompanionBonus("encounterLuck");
+        return { wolfRegenWhileFoxActive, foxLuck, wolfRegen, foxLuckAfter };
+    }, GIVE("fox", 10));
+    assert.equal(r.wolfRegenWhileFoxActive, 0);
+    assert.equal(r.foxLuck, 50);
+    assert.ok(Math.abs(r.wolfRegen - 0.6 * 1.25) < 1e-9);
+    assert.equal(r.foxLuckAfter, 0);
+    await g.close();
+});
+
+test("ekran: poziom, pasek więzi, bonus, nastrój z czasem, talenty, następny próg i ulubione jedzenie", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        const state = getCompanionState();
+        state.owned.fox = { level: 4, exp: 300, talents: { 3: getCompanionTalentOptions("fox", 3)[0].id }, moodMs: 2 * 3600 * 1000 };
+        state.activeId = "fox";
+        showScreen("screen-companions");
+        const card = document.querySelector(".companion-card.is-active");
+        const first = card.textContent;
+        state.owned.fox.moodMs = 90 * 60 * 1000;
+        updateCompanionTimers();
+        return {
+            first, second: card.querySelector(".companion-mood-timer").textContent,
+            bar: !!card.querySelector(".companion-exp-bar"),
+            chips: card.querySelectorAll(".companion-talent-chip").length,
+            modal: !!document.getElementById("companion-talent-modal")
+        };
+    });
+    assert.match(r.first, /Lis — poz\. 4\/10/);
+    assert.match(r.first, /Więź \(EXP\): 300 \//);
+    assert.match(r.first, /Szczęście do rzadkich spotkań: \+/);
+    assert.match(r.first, /Dobry nastrój \+25% · zostało 2 godz\./);
+    assert.match(r.first, /Następny talent: poziom 6/);
+    assert.match(r.first, /Ulubione: zioła/);
+    assert.match(r.second, /1 godz\. 30 min/);
+    assert.equal(r.bar, true);
+    assert.equal(r.chips, 3);
+    assert.equal(r.modal, false, "bez niewybranego talentu modal się nie otwiera");
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
+test("modal talentów: otwiera się po osiągnięciu progu, wybór jest trwały, reset darmowy poza walką", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        const state = getCompanionState();
+        state.owned.fox = { level: 3, exp: 0, talents: {}, moodMs: 0 };
+        state.activeId = "fox";
+        showScreen("screen-companions");
+        const modal = document.getElementById("companion-talent-modal");
+        const opened = !!modal;
+        const options = modal ? [...modal.querySelectorAll(".companion-talent-option")] : [];
+        const enabled = options.filter(b => !b.disabled).length;
+        options[1].click();
+        const chosen = state.owned.fox.talents[3];
+        const expected = getCompanionTalentOptions("fox", 3)[1].id;
+        const afterPick = [...document.querySelectorAll("#companion-talent-modal .companion-talent-option")].filter(b => !b.disabled).length;
+        renderCompanionsScreen();
+        const persists = !!document.getElementById("companion-talent-modal");
+        isFighting = true;
+        const blocked = resetCompanionTalentsFree("fox");
+        isFighting = false;
+        const stillChosen = state.owned.fox.talents[3] === expected;
+        const reset = resetCompanionTalentsFree("fox");
+        return { opened, total: options.length, enabled, chosen, expected, afterPick, persists, blocked, stillChosen, reset, after: JSON.stringify(state.owned.fox.talents) };
+    });
+    assert.equal(r.opened, true);
+    assert.equal(r.total, 6);
+    assert.equal(r.enabled, 2, "tylko próg 3 jest dostępny");
+    assert.equal(r.chosen, r.expected);
+    assert.equal(r.afterPick, 0);
+    assert.equal(r.blocked.ok, false);
+    assert.equal(r.stillChosen, true);
+    assert.equal(r.reset.ok, true);
+    assert.equal(r.after, "{}");
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
+test("karta towarzysza na telefonie nie jest przeładowana tekstem", async () => {
+    const g = await openGame();
+    await g.page.setViewportSize({ width: 390, height: 844 });
+    const r = await g.evaluate(() => {
+        const state = getCompanionState();
+        COMPANIONS.slice(0, 4).forEach(def => { state.owned[def.id] = { level: 9, exp: 100, talents: {}, moodMs: 3600000 }; });
+        state.activeId = "fox";
+        showScreen("screen-companions");
+        const modal = document.getElementById("companion-talent-modal");
+        if (modal) { modal.remove(); }
+        const cards = [...document.querySelectorAll(".companion-card:not(.is-locked)")];
+        return {
+            inactiveHeights: cards.filter(c => !c.classList.contains("is-active")).map(c => c.getBoundingClientRect().height),
+            overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+            minFont: Math.min(...[...document.querySelectorAll(".companion-card *")].filter(e => e.textContent.trim() && !e.children.length).map(e => parseFloat(getComputedStyle(e).fontSize)))
+        };
+    });
+    r.inactiveHeights.forEach(h => assert.ok(h < 190, "zwinięta karta: " + h));
+    assert.equal(r.overflow, false);
+    assert.ok(r.minFont >= 12, "czcionka " + r.minFont);
+    await g.close();
+});
+
+test("talenty zmieniają działanie: Lis (łupy), Wilk (obrażenia vs boss), Smoczek (złoto z bossa), Niedźwiedź i Wydra", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        const state = getCompanionState();
+        const set = (id, level, talentId) => {
+            state.owned[id] = { level, exp: 0, talents: talentId ? { [level >= 9 ? 9 : 3]: talentId } : {}, moodMs: 0 };
+            state.activeId = id;
+        };
+        const opt = (id, tier, idx) => getCompanionTalentOptions(id, tier)[idx].id;
+        const out = {};
+        set("fox", 10, null); out.foxBase = getCompanionBonus("rareLoot");
+        state.owned.fox.talents = { 3: opt("fox", 3, 1) }; out.foxLoot = getCompanionBonus("rareLoot");
+        state.owned.wolf = { level: 10, exp: 0, talents: { 3: opt("wolf", 3, 1) }, moodMs: 0 }; state.activeId = "wolf";
+        out.wolfBoss = getCompanionBonus("bossDamage");
+        state.owned.dragon = { level: 10, exp: 0, talents: { 3: opt("dragon", 3, 1) }, moodMs: 0 }; state.activeId = "dragon";
+        out.dragonGold = getCompanionBonus("bossGold");
+        const gainFor = encounterType => {
+            const before = player.gold;
+            rollLoot({ gold: 1000, loot: [], encounterType });
+            return player.gold - before;
+        };
+        gainFor("dungeon_boss"); // rozgrzewka: pierwszy rzut może dać jednorazowe nagrody
+        const withTalent = gainFor("dungeon_boss");
+        state.owned.dragon.talents = {};
+        const withoutTalent = gainFor("dungeon_boss");
+        out.bossGoldGain = withTalent - withoutTalent;
+        state.owned.dragon.talents = { 3: opt("dragon", 3, 1) };
+        const normalWith = gainFor("dungeon");
+        state.owned.dragon.talents = {};
+        out.normalGoldGain = normalWith - gainFor("dungeon");
+        state.owned.bear = { level: 10, exp: 0, talents: { 3: opt("bear", 3, 1) }, moodMs: 0 }; state.activeId = "bear";
+        out.bearExtra = getCompanionBonus("gatherExtra");
+        state.owned.otter = { level: 10, exp: 0, talents: { 3: opt("otter", 3, 1) }, moodMs: 0 }; state.activeId = "otter";
+        out.treasure = getCompanionFishTreasureChance(2);
+        return out;
+    });
+    assert.equal(r.foxBase, 0, "Lis bazowo nie ma bonusu łupu – dopiero talent go specjalizuje");
+    assert.equal(r.foxLoot, 5);
+    assert.equal(r.wolfBoss, 3);
+    assert.equal(r.dragonGold, 5);
+    assert.equal(r.bossGoldGain, 50);
+    assert.equal(r.normalGoldGain, 0);
+    assert.equal(r.bearExtra, 3);
+    assert.ok(Math.abs(r.treasure - 2 * 1.15) < 1e-9);
+    await g.close();
+});
+
+test("Wilk z talentem zwiększa obrażenia tylko przeciw bossom i elitom", async () => {
+    const g = await openGame({ seed: 5 });
+    const r = await g.evaluate(code => {
+        eval(code);
+        const state = getCompanionState();
+        state.owned.fox = undefined; delete state.owned.fox;
+        state.owned.wolf = { level: 10, exp: 0, talents: { 3: getCompanionTalentOptions("wolf", 3)[1].id }, moodMs: 0 };
+        state.activeId = "wolf";
+        Math.random = () => 0.9; // bez krytyków
+        getAttack = () => 1000;
+        enemy.encounterType = "normal"; player.isBossFight = false;
+        const normal = calculatePlayerDamage().damage;
+        enemy.encounterType = "elite";
+        const elite = calculatePlayerDamage().damage;
+        player.isBossFight = true;
+        const boss = calculatePlayerDamage().damage;
+        return { normal, elite, boss };
+    }, "0");
+    assert.ok(r.elite > r.normal);
+    assert.equal(r.elite, r.boss);
+    await g.close();
+});
+
+test("zapis: towarzysze trafiają do zapisu bez pól starego systemu, a zepsute dane są naprawiane", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(code => {
+        eval(code);
+        getCompanionState().eggs.push({ tier: "rare", kills: 12 });
+        saveGame();
+        const saved = JSON.parse(localStorage.getItem("idler_save")).player.companions;
+        player.companions = { owned: { fox: { level: 2, exp: "7" }, wolf_nieznany: {} }, activeId: "x", eggs: "śmieci" };
+        const fixed = getCompanionState();
+        return { saved, fixed: JSON.parse(JSON.stringify(fixed)) };
+    }, GIVE("fox", 2));
+    assert.equal(r.saved.activeId, "fox");
+    assert.equal(r.saved.eggs[0].kills, 12);
+    assert.deepEqual(r.saved.owned.fox, { level: 2, exp: 0, talents: {}, moodMs: 0 });
+    assert.deepEqual(r.fixed, { owned: { fox: { level: 2, exp: 7, talents: {}, moodMs: 0 } }, activeId: null, eggs: [] });
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
+test("migracja przy wczytaniu: stary zapis (karmienie/wzrost) zachowuje poziomy, jaja i aktywnego, bez starych pól", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        const save = JSON.parse(localStorage.getItem("idler_save") || "null") || { saveVersion: 1, player: JSON.parse(JSON.stringify(player)) };
+        save.player.companions = {
+            owned: {
+                fox: { level: 4, exp: 120, fed: 90, growthRemainingMs: 0 },
+                wolf: { level: 3, exp: 2250, fed: 180, growthRemainingMs: 7200000 },
+                owl: { level: 7, exp: 10, fed: 0, growthEndsAt: 123 }
+            },
+            activeId: "wolf",
+            eggs: [{ tier: "rare", kills: 500 }, { tier: "common", kills: 3 }]
+        };
+        localStorage.setItem("idler_save", JSON.stringify(save));
+        loadGame();
+        const loaded = JSON.parse(JSON.stringify(player.companions));
+        saveGame();
+        const saved = JSON.parse(localStorage.getItem("idler_save")).player.companions;
+        return { loaded, saved };
+    });
+    [r.loaded, r.saved].forEach(c => {
+        assert.equal(c.owned.fox.level, 4);
+        assert.equal(c.owned.wolf.level, 4, "pełny pasek + wzrost = należny poziom");
+        assert.equal(c.owned.owl.level, 7);
+        assert.equal(c.activeId, "wolf");
+        assert.deepEqual(c.eggs, [{ tier: "rare", kills: 500 }, { tier: "common", kills: 3 }]);
+        Object.values(c.owned).forEach(e => {
+            assert.deepEqual(Object.keys(e).sort(), ["exp", "level", "moodMs", "talents"]);
+        });
+    });
+    await g.close();
+});
+
+test("offline: czas nastroju mija aktywnemu, a bonus Sowy liczy się proporcjonalnie do jego trwania", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(code => {
+        eval(code);
+        const state = getCompanionState();
+        state.owned.owl.moodMs = 3600 * 1000;          // 1 h nastroju
+        state.owned.fox = { level: 1, exp: 0, talents: {}, moodMs: 5 * 3600000 };
+        const stats = applyCompanionOfflineProgress(2 * 3600 * 1000); // nieobecność 2 h → 50% czasu z nastrojem
+        const before = { gold: player.gold, totalExperience: getOfflineTotalExperience() };
+        player.gold += 1000;
+        const section = applyCompanionOfflineBonus(before, "combat", 2 * 3600 * 1000, stats);
+        return {
+            mood: state.owned.owl.moodMs, foxMood: state.owned.fox.moodMs,
+            gold: player.gold - before.gold - 1000, labels: section.stats.map(x => x.label)
+        };
+    }, GIVE("owl", 10));
+    assert.equal(r.mood, 0);
+    assert.equal(r.foxMood, 5 * 3600000, "nieaktywny nie traci czasu");
+    // Sowa poz. 10: 10% × (1 + 0,25 × 0,5) = 11,25% z 1000 = 112
+    assert.equal(r.gold, 112);
+    assert.ok(r.labels.some(x => /Dobry nastrój/.test(x)));
+    await g.close();
+});
+
+test("offline: Sowa z talentem złota dostaje większą premię do złota niż do EXP-a", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(code => {
+        eval(code);
+        const state = getCompanionState();
+        state.owned.owl.talents = { 3: getCompanionTalentOptions("owl", 3)[0].id }; // offlineGold
+        applyCompanionOfflineProgress(0);
+        const before = { gold: player.gold, level: player.level, totalExperience: getOfflineTotalExperience() };
+        player.gold += 1000;
+        player.exp += 1000;
+        const section = applyCompanionOfflineBonus(before, "combat", 3600000, []);
+        return section.stats.map(x => ({ label: x.label, value: x.value }));
+    }, GIVE("owl", 10));
+    const gold = r.find(x => /złoto/.test(x.label)).value;
+    const exp = r.find(x => /EXP/.test(x.label)).value;
+    assert.equal(gold, 115);
+    assert.equal(exp, 100);
+    await g.close();
+});
+
+test("offline: walka daje aktywnemu Bond EXP, wykluwa jajo i pokazuje wiersze w raporcie", async () => {
+    const g = await openGame({ seed: 7 });
+    const r = await g.evaluate(code => {
+        eval(code);
+        const state = getCompanionState();
+        addEgg(state, "common");
+        state.eggs[0].kills = COMPANION_RULES.eggHatchKills - 20;
+        player.level = 10;
+        player.hp = getDerivedStats().maxHp;
+        startFight();
+        const summary = simulateOfflineProgress(2 * 3600, "combat");
+        const section = summary && summary.sections.find(x => /Towarzysz/.test(x.title));
+        const e = state.owned.fox;
+        return {
+            progress: e.exp + (e.level - 1) * 1000, level: e.level,
+            eggs: state.eggs.length, owned: Object.keys(state.owned).length,
+            labels: section ? section.stats.map(x => x.label) : null,
+            fields: Object.keys(e).sort()
+        };
+    }, GIVE("fox", 1));
+    assert.ok(r.progress > 0, "Bond EXP z offline-owych zabójstw");
+    assert.equal(r.eggs, 0, "jajo wykluło się od offline-owych zabójstw");
+    assert.ok(r.owned >= 1);
+    assert.ok(r.labels && r.labels.some(x => /EXP więzi/.test(x)), JSON.stringify(r.labels));
+    assert.ok(r.labels.some(x => /Wykluł się/.test(x)));
+    assert.deepEqual(r.fields, ["exp", "level", "moodMs", "talents"]);
+    await g.close();
+});
+
+test("offline: cykle zawodów dają Bond EXP i awans zgłaszany w raporcie", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(code => {
+        eval(code);
+        beginOfflineCompanionStats();
+        recordOfflineCompanionStats({ cycles: 200 });          // 400 EXP: poz. 1 (250) → 2
+        const stats = applyCompanionOfflineProgress(0);
+        const e = getCompanionState().owned.fox;
+        return { stats, level: e.level, exp: e.exp };
+    }, GIVE("fox", 1));
+    assert.equal(r.level, 2);
+    assert.equal(r.exp, 150);
+    assert.ok(r.stats.some(x => /awansował/.test(x.label)));
+    await g.close();
 });

@@ -128,9 +128,13 @@ function processOfflineFishingProgress(
         const treasureDropCount =
             getOfflineOccurrenceCount(
                 cycleCount,
-                area.treasureChance +
-                (bait?.treasureChanceBonus ||
-                    0)
+                typeof getCompanionFishTreasureChance === "function"
+                    ? getCompanionFishTreasureChance(
+                        area.treasureChance +
+                        (bait?.treasureChanceBonus || 0)
+                    )
+                    : area.treasureChance +
+                    (bait?.treasureChanceBonus || 0)
             );
         const sizeMultiplier =
             1 +

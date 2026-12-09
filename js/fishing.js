@@ -993,10 +993,14 @@ function completeFishingCycle(area) {
                 toolRareFishChance
             ) || 0
         );
-    const treasureChance =
+    const baseTreasureChance =
         (area.treasureChance || 0) +
         (usedBait?.treasureChanceBonus ||
             0);
+    const treasureChance =
+        typeof getCompanionFishTreasureChance === "function"
+            ? getCompanionFishTreasureChance(baseTreasureChance)
+            : baseTreasureChance;
     const sizeMultiplier =
         1 +
         (usedBait?.sizeBonus || 0) /

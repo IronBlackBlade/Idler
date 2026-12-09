@@ -118,8 +118,19 @@ function processOfflineMiningProgress(
     const rareDropCount =
         getOfflineOccurrenceCount(
             cycleProgress.completedCycles,
-            area.rareChance
+            typeof getCompanionGatherRareChance === "function"
+                ? getCompanionGatherRareChance(area.rareChance)
+                : area.rareChance
         );
+
+    /* Niedźwiedź (talent): dodatkowe zwykłe materiały, bez EXP-a (jak dodatkowy surowiec z narzędzia). */
+    const companionExtraCount =
+        typeof getCompanionBonus === "function"
+            ? getOfflineOccurrenceCount(
+                cycleProgress.completedCycles,
+                getCompanionBonus("gatherExtra")
+            )
+            : 0;
 
     const exceptionalDropCount =
         getOfflineOccurrenceCount(
@@ -133,6 +144,13 @@ function processOfflineMiningProgress(
             basicDropCount,
             "basic",
             "miningExp"
+        ),
+
+        ...distributeOfflineDrops(
+            area.basicDrops,
+            companionExtraCount,
+            "basic",
+            "noExperience"
         ),
 
         ...distributeOfflineDrops(

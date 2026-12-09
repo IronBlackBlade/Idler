@@ -695,8 +695,23 @@ function completeMiningCycle(area) {
     }
 
     if (
+        basicDrop &&
+        typeof rollCompanionExtraMaterial === "function" &&
+        rollCompanionExtraMaterial()
+    ) {
+        foundResources.push({
+            ...basicDrop,
+            rarityGroup: "basic",
+            isToolBonus: true,
+            miningExp: 0
+        });
+    }
+
+    if (
         Math.random() * 100 <
-        (area.rareChance || 0)
+        (typeof getCompanionGatherRareChance === "function"
+            ? getCompanionGatherRareChance(area.rareChance || 0)
+            : (area.rareChance || 0))
     ) {
         const rareDrop =
             chooseWeightedMiningDrop(area.rareDrops);

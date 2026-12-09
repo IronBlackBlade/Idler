@@ -5104,6 +5104,35 @@ function setOfflineCombatEnemy(
         "";
 }
 
+/* Boss lokacji jako dane przeciwnika (te same wartości co spawnBoss w enemy.js); null, gdy lokacja nie ma bossa. */
+function createOfflineBossEnemyData(location) {
+    const boss = location && location.boss;
+    if (!boss) {
+        return null;
+    }
+    const masteryBonuses =
+        typeof getLocationMasteryBonuses === "function"
+            ? getLocationMasteryBonuses(player.location)
+            : { goldBonus: 0, experienceBonus: 0, lootChanceBonus: 0 };
+    return {
+        id: boss.id,
+        name: boss.name,
+        hp: Math.max(1, Number(boss.hp) || 1),
+        attack: Number(boss.attack) || 1,
+        gold:
+            typeof getBalancedEnemyGoldReward === "function"
+                ? getBalancedEnemyGoldReward(boss.gold * (1 + masteryBonuses.goldBonus / 100), "boss")
+                : Number(boss.gold) || 0,
+        exp: Math.round(boss.exp * (1 + masteryBonuses.experienceBonus / 100)),
+        loot: Array.isArray(boss.loot) ? boss.loot : [],
+        encounterType: "boss",
+        lootChanceMultiplier: 1 + masteryBonuses.lootChanceBonus / 100,
+        eliteModifierId: null,
+        eliteModifierLabel: "",
+        eliteModifierDescription: ""
+    };
+}
+
 function processOfflineCombatProgress(
     savedAt,
     currentTime = Date.now()
@@ -5475,8 +5504,26 @@ function processOfflineCombatProgress(
         killsLimitedByTime
     );
 
+    /*
+     * Bossowie pojawiają się offline tak jak online (po progu zabójstw rośnie szansa).
+     * Każdy boss zużywa część budżetu proporcjonalnie do swojego HP.
+     */
+    const offlineBossData = createOfflineBossEnemyData(location);
+    const previousBossCounter = Math.max(
+        0,
+        Number(getCurrentLocationProgress().bossKillsCounter) || 0
+    );
+    const bossSimulation = simulateOfflineBossEncounters({
+        startCounter: currentEnemyWasBoss ? 0 : previousBossCounter + 1,
+        killBudget: additionalKills,
+        bossCost: offlineBossData ? offlineBossData.hp / averageEnemyHp : 1,
+        hasBoss: Boolean(offlineBossData)
+    });
+    const offlineBossKills = bossSimulation.bossKills;
+    const offlineNormalKills = bossSimulation.normalKills;
+
     remainingDamage -=
-        additionalKills *
+        bossSimulation.unitsUsed *
         averageEnemyHp;
 
     if (additionalKills < killsFromDamage) {
@@ -5553,7 +5600,7 @@ function processOfflineCombatProgress(
     const baseEnemyKills =
         distributeOfflineEnemyKills(
             location.enemies,
-            additionalKills
+            offlineNormalKills
         );
 
     const variantEnemyKills =
@@ -5570,6 +5617,10 @@ function processOfflineCombatProgress(
             );
         }
     );
+
+    if (offlineBossKills > 0) {
+        addEnemyKills(offlineBossData, offlineBossKills);
+    }
 
     const enemyKills =
         Array.from(
@@ -5598,7 +5649,7 @@ function processOfflineCombatProgress(
     }
 
     const totalKills =
-        1 + additionalKills;
+        1 + offlineNormalKills + offlineBossKills;
 
     const strongKills =
         enemyKills.reduce(
@@ -5731,7 +5782,7 @@ function processOfflineCombatProgress(
         null;
 
     if (
-        currentEnemyWasBoss &&
+        (currentEnemyWasBoss || offlineBossKills > 0) &&
         typeof grantFirstBossKillReward ===
         "function"
     ) {
@@ -5746,16 +5797,21 @@ function processOfflineCombatProgress(
      * pokonany aktywny boss, uruchamiamy
      * również losowanie klucza do lochu.
      */
-    if (
-        currentEnemyWasBoss &&
-        typeof tryGrantDungeonKey ===
-        "function"
-    ) {
-        dungeonKeyResult =
-            tryGrantDungeonKey(
-                currentEnemyData,
+    let dungeonKeysGranted = 0;
+    if (typeof tryGrantDungeonKey === "function") {
+        const bossesDefeated = (currentEnemyWasBoss ? 1 : 0) + offlineBossKills;
+        for (let i = 0; i < bossesDefeated; i++) {
+            const keyResult = tryGrantDungeonKey(
+                i === 0 && currentEnemyWasBoss ? currentEnemyData : offlineBossData || currentEnemyData,
                 player.location
             );
+            if (keyResult) {
+                dungeonKeyResult = keyResult;
+                if (keyResult.granted === true) {
+                    dungeonKeysGranted++;
+                }
+            }
+        }
     }
 
     const levelBefore =
@@ -5769,20 +5825,8 @@ function processOfflineCombatProgress(
     }
 
     /*
-     * Bossów nie losujemy offline.
-     * Jeżeli aktywny boss został pokonany,
-     * jego licznik zaczyna się od zera.
+     * Bossów losujemy jak online (simulateOfflineBossEncounters): zabity boss zeruje licznik.
      */
-    const normalKillCount = Math.max(
-        0,
-        totalKills -
-        (
-            currentEnemyWasBoss
-                ? 1
-                : 0
-        )
-    );
-
     const progress =
         getCurrentLocationProgress();
     progress.totalKills +=
@@ -5791,9 +5835,8 @@ function processOfflineCombatProgress(
     progress.eliteKills +=
         eliteKills;
 
-    if (currentEnemyWasBoss) {
-        progress.bossKills += 1;
-    }
+    progress.bossKills +=
+        (currentEnemyWasBoss ? 1 : 0) + offlineBossKills;
 
     progress.chestsFound +=
         chestRewards.totalChests;
@@ -5810,7 +5853,7 @@ function processOfflineCombatProgress(
     if (typeof recordOfflineCompanionStats === "function") {
         recordOfflineCompanionStats({
             kills: totalKills,
-            bossKills: currentEnemyWasBoss ? 1 : 0,
+            bossKills: (currentEnemyWasBoss ? 1 : 0) + offlineBossKills,
             chests: chestRewards.totalChests
         });
     }
@@ -5853,20 +5896,8 @@ function processOfflineCombatProgress(
                 );
             }
         );
-    const previousKillCounter =
-        currentEnemyWasBoss
-            ? 0
-            : Math.max(
-                0,
-                Number(
-                    progress
-                        .bossKillsCounter
-                ) || 0
-            );
-
     progress.bossKillsCounter =
-        previousKillCounter +
-        normalKillCount;
+        bossSimulation.finalCounter;
 
     if (
         progress.bossKillsCounter < 26
@@ -5941,6 +5972,20 @@ function processOfflineCombatProgress(
             nextEnemy,
             player.location
         );
+    }
+
+    /* Boss, na którego nie starczyło czasu, czeka po powrocie (z już zadanymi obrażeniami). */
+    if (bossSimulation.pendingBoss && offlineBossData) {
+        setOfflineCombatEnemy(
+            offlineBossData,
+            remainingDamage / offlineBossData.hp
+        );
+        enemy.encounterLabel = "👑 BOSS";
+        player.isBossFight = true;
+
+        if (typeof recordBestiaryEncounter === "function") {
+            recordBestiaryEncounter(enemy, player.location);
+        }
     }
 
     const totalLootItems =
@@ -6163,6 +6208,16 @@ function processOfflineCombatProgress(
 
             value: totalKills
         },
+        ...(
+            offlineBossKills > 0
+                ? [{ label: "Pokonani bossowie", value: offlineBossKills + (currentEnemyWasBoss ? 1 : 0) }]
+                : []
+        ),
+        ...(
+            bossSimulation.pendingBoss
+                ? [{ label: "Boss czeka na Ciebie", value: offlineBossData.name }]
+                : []
+        ),
 
         {
             label:
@@ -6356,8 +6411,7 @@ function processOfflineCombatProgress(
                     ?.[matchedDungeonId];
 
         const keyWasGranted =
-            dungeonKeyResult.granted ===
-            true;
+            dungeonKeysGranted > 0;
 
         summarySections.push({
             icon:
@@ -6428,7 +6482,7 @@ function processOfflineCombatProgress(
                                 config?.keyItemId ||
                                 "goblin_hideout_key",
 
-                            quantity: 1
+                            quantity: dungeonKeysGranted
                         }
                     ]
                     : []

@@ -1,5 +1,13 @@
 function saveGame() {
 
+    /* Niezatwierdzone punkty umiejętności nie trafiają do zapisu. */
+    if (
+        typeof isSkillPlanActive === "function" &&
+        isSkillPlanActive()
+    ) {
+        return withSkillPlanReversed(saveGame);
+    }
+
     if (
         window
             .idlerShouldReloadAfterBackground ===
@@ -98,6 +106,14 @@ function loadGame() {
 
     if (saveData.player) {
         Object.assign(player, saveData.player);
+    }
+
+    // Towarzysze: migracja starego systemu (karmienie/wzrost → Bond EXP) przy wczytaniu.
+    if (
+        player.companions &&
+        typeof normalizeCompanionState === "function"
+    ) {
+        player.companions = normalizeCompanionState(player.companions);
     }
 
     if (

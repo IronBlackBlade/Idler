@@ -595,10 +595,11 @@ function updateSkillsResetButton() {
                 "Resetuj " +
                 spentPoints +
                 " pkt — " +
-                resetCost.toLocaleString(
-                    "pl-PL"
-                ) +
-                " złota"
+                (
+                    resetCost > 0
+                        ? resetCost.toLocaleString("pl-PL") + " złota"
+                        : "za darmo"
+                )
             )
             : "Brak punktów do resetu";
 
@@ -632,7 +633,17 @@ function updateSkillsResetButton() {
         );
     }
 
+    const resetIsFree =
+        spentPoints > 0 && resetCost <= 0;
+
     button.title =
+        resetIsFree
+            ? (
+                "Do poziomu " + FREE_SKILL_RESET_MAX_LEVEL +
+                " reset jest darmowy: możesz bez kary testować buildy. " +
+                "Złoto wydane na umiejętności nie zostanie zwrócone."
+            )
+            :
         selectedCapstoneNames.length > 0
             ? (
                 "Reset usunie specjalizacje: " +
@@ -3256,6 +3267,225 @@ function createTradeSkillTreeLayout(
     return targets;
 }
 
+/* ---------- Podpowiedzi buildów (tylko do wglądu, nic się nie kupuje samo) ---------- */
+
+let skillBuildPanelOpen = false;
+let activeSkillBuildId = null;
+let activeBuildSkillOrder = [];
+
+function toggleSkillBuildPanel() {
+    skillBuildPanelOpen = !skillBuildPanelOpen;
+    renderSkills();
+}
+
+function selectSkillBuild(buildId) {
+    activeSkillBuildId = activeSkillBuildId === buildId ? null : buildId;
+    renderSkills();
+}
+
+function getSkillLevelsMap() {
+    const levels = {};
+    Object.keys(skills).forEach(skillId => {
+        levels[skillId] = getSkillLevel(skillId);
+    });
+    return levels;
+}
+
+function getTreeNameById(treeId) {
+    const tree = skillTrees.find(entry => entry.id === treeId);
+    return tree ? tree.name : treeId;
+}
+
+function renderSkillBuildHints(anchor) {
+    let container = document.getElementById("skill-build-hints");
+
+    if (!container) {
+        container = document.createElement("div");
+        container.id = "skill-build-hints";
+        container.className = "skill-build-hints";
+        anchor.insertAdjacentElement("afterend", container);
+    }
+
+    container.replaceChildren();
+
+    const builds = getSkillBuildsForClass(player.classId || null);
+    const rawActiveBuild = builds.find(build => build.id === activeSkillBuildId) || null;
+    const activeBuild = rawActiveBuild
+        ? {
+            ...rawActiveBuild,
+            steps: expandSkillBuildSteps(
+                rawActiveBuild.steps,
+                id => (typeof getSkillPrerequisites === "function" && skills[id] ? getSkillPrerequisites(skills[id]) : [])
+            )
+        }
+        : null;
+
+    if (!activeBuild) {
+        activeSkillBuildId = null;
+    }
+
+    activeBuildSkillOrder = activeBuild ? activeBuild.steps.map(item => item.skill) : [];
+
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "skill-build-toggle";
+    toggle.textContent = (skillBuildPanelOpen ? "▾ " : "▸ ") + "💡 Podpowiedzi buildów" + (activeBuild ? " · " + activeBuild.name : "");
+    toggle.onclick = toggleSkillBuildPanel;
+    container.appendChild(toggle);
+
+    if (!skillBuildPanelOpen) {
+        return;
+    }
+
+    const intro = document.createElement("p");
+    intro.className = "skill-build-intro";
+    intro.textContent = "Gotowe pomysły na rozwój postaci. Nic nie kupuje się automatycznie: wybrany build tylko podświetla umiejętności w drzewkach i pokazuje kolejność.";
+    container.appendChild(intro);
+
+    const list = document.createElement("div");
+    list.className = "skill-build-list";
+    builds.forEach(build => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "skill-build-chip" + (build.id === activeSkillBuildId ? " is-active" : "");
+        chip.textContent = build.icon + " " + build.name;
+        chip.title = build.summary;
+        chip.onclick = () => selectSkillBuild(build.id);
+        list.appendChild(chip);
+    });
+    container.appendChild(list);
+
+    if (!activeBuild) {
+        return;
+    }
+
+    const detail = document.createElement("div");
+    detail.className = "skill-build-detail";
+
+    const summary = document.createElement("p");
+    summary.className = "skill-build-summary";
+    summary.textContent = activeBuild.summary;
+    detail.appendChild(summary);
+
+    const roles = document.createElement("p");
+    roles.className = "skill-build-roles";
+    roles.textContent = activeBuild.roles
+        .map(id => SKILL_ROLES[id].icon + " " + SKILL_ROLES[id].label)
+        .join(" · ");
+    detail.appendChild(roles);
+
+    const progress = getSkillBuildProgress(activeBuild, getSkillLevelsMap());
+    const steps = document.createElement("ol");
+    steps.className = "skill-build-steps";
+    progress.steps.forEach(row => {
+        const skill = skills[row.skill];
+        if (!skill) {
+            return;
+        }
+        const item = document.createElement("li");
+        item.className = row.done ? "is-done" : (progress.nextStep === row ? "is-next" : "");
+        const layer = getSkillLayer(skill);
+        item.textContent =
+            (row.done ? "✓ " : "") + skill.name + " " + Math.min(row.current, row.level) + "/" + row.level +
+            " · " + layer.label + " · " + getTreeNameById(skill.tree) + (row.auto ? " · wymagane" : "");
+        const available = getAvailableSkillTrees().some(tree => tree.id === skill.tree);
+        if (available) {
+            item.classList.add("is-link");
+            item.onclick = () => setCurrentSkillTree(skill.tree);
+        }
+        steps.appendChild(item);
+    });
+    detail.appendChild(steps);
+
+    const next = document.createElement("p");
+    next.className = "skill-build-next";
+    next.textContent = progress.nextStep
+        ? "Następny krok: " + skills[progress.nextStep.skill].name + " do poziomu " + progress.nextStep.level + "."
+        : "Build ukończony. Możesz dobrać kolejny.";
+    detail.appendChild(next);
+
+    container.appendChild(detail);
+}
+
+function renderSkillPlanPanel(skillsContainer) {
+    const host = skillsContainer.parentElement;
+    let panel = document.getElementById("skill-plan-panel");
+
+    if (typeof isSkillPlanActive !== "function" || !isSkillPlanActive()) {
+        if (panel) {
+            panel.remove();
+        }
+        return;
+    }
+
+    if (!panel) {
+        panel = document.createElement("div");
+        panel.id = "skill-plan-panel";
+        panel.className = "skill-plan-panel";
+    }
+
+    host.appendChild(panel);
+    panel.replaceChildren();
+
+    const summary = getSkillPlanSummary();
+
+    const title = document.createElement("strong");
+    title.className = "skill-plan-title";
+    title.textContent = "Do zatwierdzenia: " + summary.points + " pkt" +
+        (summary.gold > 0 ? " · " + summary.gold.toLocaleString("pl-PL") + " złota" : "");
+    panel.appendChild(title);
+
+    const list = document.createElement("div");
+    list.className = "skill-plan-items";
+    summary.items.forEach(item => {
+        const chip = document.createElement("span");
+        chip.className = "skill-plan-item";
+        chip.textContent = item.name + " " + item.from + " → " + item.to;
+        list.appendChild(chip);
+    });
+    panel.appendChild(list);
+
+    if (summary.changes.length > 0 || summary.spells.length > 0) {
+        const changes = document.createElement("ul");
+        changes.className = "skill-plan-changes";
+        summary.changes.forEach(change => {
+            const li = document.createElement("li");
+            li.className = change.better ? "is-better" : "is-worse";
+            li.textContent = change.label + ": " + change.before + " → " + change.after;
+            changes.appendChild(li);
+        });
+        summary.spells.forEach(spell => {
+            const li = document.createElement("li");
+            li.className = "is-better is-spell";
+            li.textContent = spell.name + " (poz. " + spell.from + " → " + spell.to + "): " +
+                spell.before + " → " + spell.after;
+            changes.appendChild(li);
+        });
+        panel.appendChild(changes);
+    } else {
+        const note = document.createElement("p");
+        note.className = "skill-plan-note";
+        note.textContent = "Te umiejętności nie zmieniają statystyk postaci bezpośrednio (np. czary i umiejętności aktywne).";
+        panel.appendChild(note);
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "skill-plan-actions";
+    [
+        ["skill-plan-confirm", "✔ Zatwierdź", confirmSkillPlan],
+        ["skill-plan-undo", "↶ Cofnij ostatni", undoLastSkillPlanStep],
+        ["skill-plan-cancel", "✖ Wyczyść plan", () => cancelSkillPlan()]
+    ].forEach(([cls, text, handler]) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = cls;
+        button.textContent = text;
+        button.onclick = handler;
+        actions.appendChild(button);
+    });
+    panel.appendChild(actions);
+}
+
 function renderSkills() {
     const tabsContainer =
         document.getElementById(
@@ -3352,6 +3582,15 @@ function renderSkills() {
             <span>${selectedTree.description}</span>
         `;
     }
+
+    const skillPlannedLevels =
+        typeof getSkillPlannedLevels === "function"
+            ? getSkillPlannedLevels()
+            : {};
+
+    renderSkillBuildHints(descriptionContainer);
+
+    renderSkillPlanPanel(skillsContainer);
 
     renderMagicCategoryTabs(
         magicCategoryContainer
@@ -3937,6 +4176,41 @@ function renderSkills() {
             `;
         }
 
+        const layer = getSkillLayer(skill);
+        const layerNote =
+            layer.id === "final"
+                ? (
+                    isCombatCapstone ||
+                    isCraftingCapstone ||
+                    isTradeCapstone
+                        ? " · trwały wybór"
+                        : (
+                            isWarriorCapstone ||
+                            isHunterCapstone ||
+                            isMageCapstone ||
+                            isGuardianCapstone ||
+                            isRogueCapstone
+                                ? " · zmiana poza walką"
+                                : ""
+                        )
+                )
+                : "";
+        div.classList.add("skill-layer-" + layer.id);
+
+        const buildStepIndex =
+            activeBuildSkillOrder.indexOf(skill.id);
+
+        if (buildStepIndex >= 0) {
+            div.classList.add("skill-recommended");
+        }
+
+        const rolesHtml =
+            getSkillRoles(skill)
+                .map(role => {
+                    return `<span class="skill-role skill-role-${role.id}" title="${role.label}: ${role.hint}">${role.icon}<span class="skill-role-label"> ${role.label}</span></span>`;
+                })
+                .join("");
+
         div.innerHTML = `
             <div class="skill-card-header">
                 <div>
@@ -3954,6 +4228,19 @@ function renderSkills() {
                 <div class="skill-level">
                     ${currentLevel}/${skill.maxLevel}
                 </div>
+            </div>
+
+            <div class="skill-meta-row">
+                <span class="skill-layer-chip skill-layer-chip-${layer.id}" title="${layer.hint}">${layer.label}${layerNote}</span>
+                ${rolesHtml}
+                ${buildStepIndex >= 0
+                ? `<span class="skill-build-badge">Build: krok ${buildStepIndex + 1}</span>`
+                : ""
+            }
+                ${(skillPlannedLevels[skill.id] || 0) > 0
+                ? `<span class="skill-planned-badge">+${skillPlannedLevels[skill.id]} do zatwierdzenia</span>`
+                : ""
+            }
             </div>
 
             <p class="skill-description">
@@ -3990,7 +4277,7 @@ function renderSkills() {
 
             <button
                 class="skill-upgrade-button"
-                onclick="upgradeSkill('${skill.id}')"
+                onclick="planSkillUpgrade('${skill.id}')"
                 ${upgradeAvailable
                 ? ""
                 : "disabled"
@@ -4017,7 +4304,14 @@ function renderSkills() {
             div.classList.add("skill-can-upgrade");
         }
 
-        div.title = skill.name + " — " + (skill.description || "");
+        if ((skillPlannedLevels[skill.id] || 0) > 0) {
+            div.classList.add("skill-planned");
+        }
+
+        div.title =
+            skill.name +
+            " [" + layer.label + (formatSkillRoles(skill) ? " · " + formatSkillRoles(skill) : "") + "]" +
+            " — " + (skill.description || "");
 
         const targetContainer =
             skillTargets?.[

@@ -195,7 +195,70 @@
         return level;
     }
 
+    /* Szansa na bossa po `counter` zabójstwach z rzędu (te same progi co w walce na żywo). */
+    const BOSS_START_AFTER_KILLS = 26;
+    const BOSS_CHANCE_PER_KILL = 0.25;
+    const BOSS_MAX_CHANCE = 20;
+
+    function getOfflineBossChance(counter) {
+        const kills = Math.max(0, Math.floor(Number(counter) || 0));
+        return kills < BOSS_START_AFTER_KILLS
+            ? 0
+            : Math.min(BOSS_MAX_CHANCE, (kills - BOSS_START_AFTER_KILLS + 1) * BOSS_CHANCE_PER_KILL);
+    }
+
+    /*
+     * Symulacja pojawiania się bossów offline tak jak online: po każdym zabójstwie rośnie licznik,
+     * a po progu przed kolejnym przeciwnikiem losuje się boss. Boss kosztuje `bossCost` „zabójstw”
+     * z budżetu (HP bossa / średnie HP potwora). Boss, na którego nie starcza budżetu, zostaje
+     * przeciwnikiem po powrocie (pendingBoss). Zwraca liczby zabójstw i końcowy licznik.
+     */
+    function simulateOfflineBossEncounters({ startCounter = 0, killBudget = 0, bossCost = 1, hasBoss = true, random = Math.random } = {}) {
+        let counter = Math.max(0, Math.floor(Number(startCounter) || 0));
+        let budget = Math.max(0, Math.floor(Number(killBudget) || 0));
+        const cost = Math.max(1, Number(bossCost) || 1);
+        let normalKills = 0;
+        let bossKills = 0;
+        let pendingBoss = false;
+        let guard = 0;
+
+        const rollsBoss = () => {
+            const chance = getOfflineBossChance(counter);
+            return hasBoss && chance > 0 && random() * 100 <= chance;
+        };
+
+        while (budget > 0 && guard++ < 500000) {
+            if (rollsBoss()) {
+                if (budget < cost) {
+                    pendingBoss = true;
+                    break;
+                }
+                budget -= cost;
+                bossKills++;
+                counter = 0;
+                continue;
+            }
+            budget -= 1;
+            normalKills++;
+            counter++;
+        }
+
+        if (!pendingBoss && budget <= 0 && rollsBoss()) {
+            pendingBoss = true;
+        }
+
+        return {
+            normalKills,
+            bossKills,
+            pendingBoss,
+            finalCounter: counter,
+            unitsUsed: normalKills + bossKills * cost
+        };
+    }
+
     const api = {
+        getOfflineBossChance,
+        simulateOfflineBossEncounters,
         MINIMUM_OFFLINE_SUMMARY_DURATION_MS,
         calculateOfflineCycleProgress,
         getOfflineOccurrenceCount,

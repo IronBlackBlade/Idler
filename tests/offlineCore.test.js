@@ -110,3 +110,53 @@ test("łączny EXP i poziom z łącznego EXP są wzajemnie spójne", () => {
     }
     assert.equal(o.calculateLevelFromTotalExperience(500, null, 7), 7);
 });
+
+test("bossowie offline: szansa jak online (od 26. zabójstwa +0,25% na kill, max 20%)", () => {
+    assert.equal(o.getOfflineBossChance(0), 0);
+    assert.equal(o.getOfflineBossChance(25), 0);
+    assert.equal(o.getOfflineBossChance(26), 0.25);
+    assert.equal(o.getOfflineBossChance(30), 1.25);
+    assert.equal(o.getOfflineBossChance(1000), 20);
+});
+
+test("bossowie offline: bez progu zabójstw boss się nie pojawia, po progu pojawia się i zeruje licznik", () => {
+    const never = o.simulateOfflineBossEncounters({ startCounter: 0, killBudget: 25, random: () => 0 });
+    assert.equal(never.bossKills, 0);
+    assert.equal(never.normalKills, 25);
+    assert.equal(never.pendingBoss, false);
+
+    // random = 0 trafia zawsze, gdy szansa > 0: 26 zabójstw → boss → licznik od zera
+    const r = o.simulateOfflineBossEncounters({ startCounter: 0, killBudget: 100, bossCost: 5, random: () => 0 });
+    assert.ok(r.bossKills >= 2, "kilka bossów: " + r.bossKills);
+    assert.equal(r.unitsUsed, r.normalKills + r.bossKills * 5);
+    assert.ok(r.unitsUsed <= 100);
+});
+
+test("bossowie offline: boss kosztuje budżet, a gdy nie starcza, czeka po powrocie", () => {
+    const r = o.simulateOfflineBossEncounters({ startCounter: 30, killBudget: 3, bossCost: 10, random: () => 0 });
+    assert.equal(r.bossKills, 0);
+    assert.equal(r.pendingBoss, true);
+    assert.equal(r.normalKills, 0);
+
+    const afford = o.simulateOfflineBossEncounters({ startCounter: 30, killBudget: 10, bossCost: 10, random: () => 0 });
+    assert.equal(afford.bossKills, 1);
+    assert.equal(afford.finalCounter, 0);
+});
+
+test("bossowie offline: lokacja bez bossa i zerowy budżet nic nie zmieniają", () => {
+    const none = o.simulateOfflineBossEncounters({ startCounter: 100, killBudget: 50, hasBoss: false, random: () => 0 });
+    assert.equal(none.bossKills, 0);
+    assert.equal(none.normalKills, 50);
+    assert.equal(none.finalCounter, 150);
+    const zero = o.simulateOfflineBossEncounters({ startCounter: 5, killBudget: 0 });
+    assert.deepEqual([zero.normalKills, zero.bossKills, zero.finalCounter], [0, 0, 5]);
+});
+
+test("bossowie offline: średnio rzadko jak online (liczba bossów rośnie z liczbą zabójstw)", () => {
+    let seed = 1;
+    const random = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    const small = o.simulateOfflineBossEncounters({ startCounter: 0, killBudget: 200, random });
+    const big = o.simulateOfflineBossEncounters({ startCounter: 0, killBudget: 2000, random });
+    assert.ok(big.bossKills > small.bossKills);
+    assert.ok(big.bossKills >= 5);
+});

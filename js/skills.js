@@ -1418,6 +1418,11 @@ function upgradeSkill(
         return;
     }
 
+    const planCapstonesBefore =
+        typeof getSkillPlanCapstoneSnapshot === "function"
+            ? getSkillPlanCapstoneSnapshot()
+            : null;
+
     player.skillPoints -= skill.costPerLevel;
 
     player.gold =
@@ -1486,6 +1491,24 @@ function upgradeSkill(
     ) {
         player.selectedRogueCapstone =
             skillId;
+    }
+
+    /*
+     * Planowanie (jak punkty atrybutów): krok trafia do planu i czeka na
+     * "Zatwierdź". Bez logów i zapisu - zapis gry pomija niezatwierdzone kroki.
+     */
+    if (
+        typeof skillPlan !== "undefined" &&
+        skillPlan.staging === true
+    ) {
+        recordSkillPlanStep(
+            skillId,
+            skill.costPerLevel,
+            goldCost,
+            planCapstonesBefore
+        );
+
+        return;
     }
 
     if (typeof addSystemLog === "function") {
@@ -3339,6 +3362,17 @@ function getSkillResetCost() {
         return 0;
     }
 
+    /*
+     * Na początku gry (do poz. FREE_SKILL_RESET_MAX_LEVEL) reset jest darmowy,
+     * żeby nowy gracz mógł bez kary testować buildy.
+     */
+    if (
+        typeof isSkillResetFree === "function" &&
+        isSkillResetFree(player.level)
+    ) {
+        return 0;
+    }
+
     const resetCount =
         Math.max(
             0,
@@ -3377,6 +3411,10 @@ function getSkillResetCost() {
 }
 
 function resetAllSkills() {
+    if (typeof cancelSkillPlan === "function") {
+        cancelSkillPlan(false);
+    }
+
     const spentPoints =
         getSpentSkillPoints();
 
@@ -3482,10 +3520,14 @@ function resetAllSkills() {
             " pkt umiejętności.\n" +
 
             "Koszt resetu: " +
-            resetCost.toLocaleString(
-                "pl-PL"
+            (
+                resetCost > 0
+                    ? resetCost.toLocaleString("pl-PL") + " złota."
+                    : "za darmo (do poz. " +
+                    FREE_SKILL_RESET_MAX_LEVEL +
+                    ")."
             ) +
-            " złota.\n\n" +
+            "\n\n" +
 
             "Złoto wydane wcześniej na rozwijanie umiejętności nie zostanie zwrócone." +
 
@@ -3597,19 +3639,21 @@ function applyAllSkillsReset(
     }
 
     /*
-     * Zwiększamy licznik dopiero po
-     * rzeczywistym wykonaniu resetu.
+     * Zwiększamy licznik dopiero po rzeczywistym wykonaniu płatnego resetu.
+     * Darmowe resety z początku gry nie podnoszą kosztu późniejszych.
      */
-    player.skillResetCount =
-        Math.max(
-            0,
-            Math.floor(
-                Number(
-                    player.skillResetCount
-                ) || 0
-            )
-        ) +
-        1;
+    if (resetCost > 0) {
+        player.skillResetCount =
+            Math.max(
+                0,
+                Math.floor(
+                    Number(
+                        player.skillResetCount
+                    ) || 0
+                )
+            ) +
+            1;
+    }
 
     /*
      * Resetujemy tymczasowe stany walki.
@@ -3696,10 +3740,11 @@ function applyAllSkillsReset(
             "Zresetowano umiejętności. Odzyskano " +
             spentPoints +
             " pkt. Koszt: " +
-            resetCost.toLocaleString(
-                "pl-PL"
-            ) +
-            " złota.",
+            (
+                resetCost > 0
+                    ? resetCost.toLocaleString("pl-PL") + " złota."
+                    : "za darmo."
+            ),
             "success"
         );
     }

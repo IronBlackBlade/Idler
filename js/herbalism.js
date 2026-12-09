@@ -975,8 +975,23 @@ function completeHerbalismCycle(
     }
 
     if (
+        basicDrop &&
+        typeof rollCompanionExtraMaterial === "function" &&
+        rollCompanionExtraMaterial()
+    ) {
+        foundIngredients.push({
+            ...basicDrop,
+            rarityGroup: "basic",
+            isToolBonus: true,
+            herbalismExp: 0
+        });
+    }
+
+    if (
         Math.random() * 100 <
-        (area.rareChance || 0)
+        (typeof getCompanionGatherRareChance === "function"
+            ? getCompanionGatherRareChance(area.rareChance || 0)
+            : (area.rareChance || 0))
     ) {
         const rareDrop =
             chooseWeightedHerbalismDrop(

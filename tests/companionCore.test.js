@@ -1,14 +1,22 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const core = require("../js/core/companionCore");
+const talentData = require("../js/data/companionTalents");
 
 const {
-    COMPANIONS, COMPANION_RULES, COMPANION_MAX_LEVEL, createCompanionState, normalizeCompanionState,
-    getCompanionProgress, getGrowthDurationMs, advanceCompanionGrowth, getExpForNextLevel, getFeedForNextLevel, addCompanionFeed, getUsefulFeedCount, getCompanionBonusValues, getActiveCompanionBonuses,
-    addCompanionExp, getFeedExp, rollEggDrop, addEgg, advanceEggs, setActiveCompanion
+    COMPANIONS, COMPANION_RULES, COMPANION_MAX_LEVEL, COMPANION_BONUS_INFO, COMPANION_TALENT_LEVELS,
+    createCompanionState, createOwnedEntry, normalizeCompanionState, getCompanionProgress, getExpForNextLevel,
+    getCompanionBaseBonusValues, getCompanionBonusValues, getActiveCompanionBonuses,
+    addCompanionExp, getFeedMoodMs, getUsefulFeedCount, addCompanionMood, advanceCompanionMood,
+    getCompanionTalentOptions, getPendingTalentLevel, getNextTalentLevel, chooseCompanionTalent,
+    resetCompanionTalents, rollEggDrop, addEgg, advanceEggs, setActiveCompanion
 } = core;
 
 const constant = value => () => value;
+const entry = (level, exp = 0, extra = {}) => Object.assign({ level, exp, talents: {}, moodMs: 0 }, extra);
+const HOUR = 3600 * 1000;
+const HATCH = COMPANION_RULES.eggHatchKills;
+const stateWith = (id, e) => ({ owned: { [id]: e }, activeId: id, eggs: [] });
 
 test("jest 8 towarzyszy z unikalnymi ID, 6 zwykłych i 2 rzadkich", () => {
     assert.equal(COMPANIONS.length, 8);
@@ -18,160 +26,200 @@ test("jest 8 towarzyszy z unikalnymi ID, 6 zwykłych i 2 rzadkich", () => {
     COMPANIONS.forEach(c => assert.ok(Object.keys(c.bonuses).length >= 1, c.id));
 });
 
-const entry = (level, exp = 0, fed = 0, growthRemainingMs = 0) => ({ level, exp, fed, growthRemainingMs });
-const HOUR = 3600 * 1000;
-const DAY = 24 * HOUR;
-// Progi bierzemy z reguł, żeby strojenie balansu nie psuło testów.
-const EXP1 = getExpForNextLevel(1);
-const FEED1 = getFeedForNextLevel(1);
-const HATCH = COMPANION_RULES.eggHatchKills;
-
-test("postęp: progi EXP i nakarmienia rosną z poziomem, maksimum to 10", () => {
-    assert.deepEqual(getCompanionProgress(entry(1)), { level: 1, exp: 0, expToNext: EXP1, fed: 0, fedToNext: FEED1, isMax: false, growthRemainingMs: 0, isGrowing: false });
-    for (let level = 2; level < COMPANION_MAX_LEVEL; level++) {
-        assert.ok(getExpForNextLevel(level) > getExpForNextLevel(level - 1), "EXP rośnie: " + level);
-        assert.ok(getFeedForNextLevel(level) > getFeedForNextLevel(level - 1), "pokarm rośnie: " + level);
-    }
-    assert.equal(getExpForNextLevel(3), COMPANION_RULES.expPerLevelStep * 9, "EXP rośnie z kwadratem poziomu");
-    assert.equal(getFeedForNextLevel(3), COMPANION_RULES.feedPerLevelStep * 3);
-    assert.deepEqual(getCompanionProgress(entry(10, 5, 5)), { level: 10, exp: 0, expToNext: 0, fed: 0, fedToNext: 0, isMax: true, growthRemainingMs: 0, isGrowing: false });
-    assert.equal(getCompanionProgress(null).level, 1);
-    assert.equal(getCompanionProgress(entry(99)).level, COMPANION_MAX_LEVEL);
-});
-
-test("czas wzrostu: 1 godzina na poziom 2, 7 dni na poziom 10, rośnie z poziomem", () => {
-    assert.equal(getGrowthDurationMs(2), HOUR);
-    assert.equal(getGrowthDurationMs(10), 7 * DAY);
-    for (let level = 3; level <= COMPANION_MAX_LEVEL; level++) {
-        assert.ok(getGrowthDurationMs(level) > getGrowthDurationMs(level - 1), "poziom " + level);
-    }
-});
-
-test("oba paski pełne zaczynają wzrost (licznik), a poziom zmienia się dopiero po jego upływie", () => {
-    const state = createCompanionState();
-    state.owned.fox = entry(1);
-
-    // sam EXP (ponad próg) nie zaczyna wzrostu
-    assert.equal(addCompanionExp(state, "fox", 999999).growthStarted, false);
-    assert.deepEqual(state.owned.fox, entry(1, EXP1, 0));
-
-    // nakarmienie domyka paski → licznik na godzinę, poziom jeszcze 1
-    assert.equal(addCompanionFeed(state, "fox", FEED1 - 40).growthStarted, false);
-    const last = addCompanionFeed(state, "fox", 5000);
-    assert.equal(last.added, 40);
-    assert.equal(last.growthStarted, true);
-    assert.deepEqual(state.owned.fox, entry(1, EXP1, FEED1, HOUR));
-    assert.equal(getCompanionProgress(state.owned.fox).isGrowing, true);
-
-    // w trakcie wzrostu nic się nie dokłada ani nie restartuje
-    assert.equal(addCompanionExp(state, "fox", 10).added, 0);
-    assert.equal(addCompanionFeed(state, "fox", 10).growthStarted, false);
-
-    // licznik maleje o upływający czas gry
-    assert.deepEqual(advanceCompanionGrowth(state, HOUR - 1000), []);
-    assert.equal(state.owned.fox.growthRemainingMs, 1000);
+test("Bond EXP: jeden pasek, awans od razu po progu, poziomy 1–10", () => {
+    assert.equal(COMPANION_MAX_LEVEL, 10);
+    const state = stateWith("fox", createOwnedEntry());
+    const need1 = getExpForNextLevel(1);
+    let r = addCompanionExp(state, "fox", need1 - 1);
+    assert.equal(r.levelsGained, 0);
     assert.equal(state.owned.fox.level, 1);
-    assert.deepEqual(advanceCompanionGrowth(state, 0), []);
-    assert.deepEqual(advanceCompanionGrowth(state, -5000), [], "ujemny czas nic nie zmienia");
-    assert.equal(state.owned.fox.growthRemainingMs, 1000);
+    r = addCompanionExp(state, "fox", 1);
+    assert.equal(r.levelsGained, 1);
+    assert.equal(state.owned.fox.level, 2);
+    assert.equal(state.owned.fox.exp, 0);
 
-    // po upływie: poziom 2, paski i licznik wyzerowane
-    assert.deepEqual(advanceCompanionGrowth(state, 1000), [{ id: "fox", level: 2 }]);
-    assert.deepEqual(state.owned.fox, entry(2));
-    assert.deepEqual(advanceCompanionGrowth(state, 10 * HOUR), []);
+    // progi rosną, a nadwyżka przechodzi na kolejny poziom
+    assert.ok(getExpForNextLevel(9) > getExpForNextLevel(2));
+    addCompanionExp(state, "fox", getExpForNextLevel(2) + 5);
+    assert.equal(state.owned.fox.level, 3);
+    assert.equal(state.owned.fox.exp, 5);
+
+    // wiele poziomów naraz aż do maksimum
+    let total = 0;
+    for (let l = 3; l < 10; l++) { total += getExpForNextLevel(l); }
+    r = addCompanionExp(state, "fox", total + 99999);
+    assert.equal(state.owned.fox.level, 10);
+    assert.equal(state.owned.fox.exp, 0);
+    assert.equal(addCompanionExp(state, "fox", 100).added, 0, "na 10 nic już nie rośnie");
+    assert.equal(getCompanionProgress(state.owned.fox).isMax, true);
 });
 
-test("kolejny poziom rośnie dłużej, kilku towarzyszy rośnie niezależnie", () => {
-    const state = createCompanionState();
-    state.owned.fox = entry(2, getExpForNextLevel(2), getFeedForNextLevel(2) - 1);
-    state.owned.owl = entry(1, EXP1, FEED1 - 1);
-    addCompanionFeed(state, "fox", 1);
-    addCompanionFeed(state, "owl", 1);
-    assert.equal(state.owned.fox.growthRemainingMs, 3 * HOUR);
-    assert.equal(state.owned.owl.growthRemainingMs, HOUR);
-    assert.deepEqual(advanceCompanionGrowth(state, HOUR), [{ id: "owl", level: 2 }]);
-    assert.equal(state.owned.fox.growthRemainingMs, 2 * HOUR);
-    assert.deepEqual(advanceCompanionGrowth(state, 5 * HOUR), [{ id: "fox", level: 3 }]);
+test("Bond EXP nie wymaga karmienia ani czasu: sam EXP wystarcza", () => {
+    const state = stateWith("wolf", createOwnedEntry());
+    addCompanionExp(state, "wolf", getExpForNextLevel(1));
+    assert.equal(state.owned.wolf.level, 2);
+    assert.equal(state.owned.wolf.moodMs, 0);
+    assert.deepEqual(Object.keys(state.owned.wolf).sort(), ["exp", "level", "moodMs", "talents"]);
 });
 
-test("wzrost nie zależy od daty: ten sam czas gry daje ten sam wynik w dowolnym momencie", () => {
-    const realNow = Date.now;
-    const run = () => {
-        const state = createCompanionState();
-        state.owned.fox = entry(1, EXP1, FEED1 - 1);
-        addCompanionFeed(state, "fox", 1);
-        advanceCompanionGrowth(state, 30 * 60 * 1000);
-        return state.owned.fox.growthRemainingMs;
-    };
-    const normal = run();
-    try {
-        Date.now = () => realNow() + 400 * DAY;
-        assert.equal(run(), normal);
-        Date.now = () => 0;
-        assert.equal(run(), normal);
-    } finally {
-        Date.now = realNow;
-    }
-    assert.equal(normal, 30 * 60 * 1000);
+test("bonus bazowy rośnie liniowo do maksimum na poziomie 10", () => {
+    COMPANIONS.forEach(def => {
+        Object.entries(def.bonuses).forEach(([key, max]) => {
+            for (let level = 1; level <= 10; level++) {
+                const value = getCompanionBaseBonusValues(def.id, level)[key];
+                assert.ok(Math.abs(value - max * level / 10) < 1e-9, def.id + key + level);
+            }
+        });
+    });
+    assert.deepEqual(getCompanionBaseBonusValues("fox", 0), {});
 });
 
-test("nadmiar ponad pełny pasek nie jest przechowywany, a w trakcie wzrostu karmienie jest niepotrzebne", () => {
-    const state = createCompanionState();
-    state.owned.fox = entry(1, EXP1, 0);
-    addCompanionExp(state, "fox", EXP1 * 10);
-    assert.equal(state.owned.fox.exp, EXP1);
-    assert.equal(getUsefulFeedCount(state, "fox", 25), Math.ceil(FEED1 / 25));
-    assert.equal(getUsefulFeedCount(state, "fox", FEED1 * 100), 1);
-    assert.equal(getUsefulFeedCount(state, "nieznany", 5), 0);
-    addCompanionFeed(state, "fox", FEED1);
-    assert.equal(getUsefulFeedCount(state, "fox", 5), 0, "rośnie");
+test("Dobry nastrój: 12 h, ulubione 18 h, limit 24 h", () => {
+    const fox = { type: "herb" };
+    const other = { type: "food" };
+    assert.equal(getFeedMoodMs("fox", fox), 18 * HOUR);
+    assert.equal(getFeedMoodMs("fox", other), 12 * HOUR);
+    assert.equal(getFeedMoodMs("fox", { type: "weapon" }), 0);
+    assert.equal(getFeedMoodMs("fox", null), 0);
+
+    const state = stateWith("fox", createOwnedEntry());
+    assert.equal(addCompanionMood(state, "fox", 12 * HOUR).moodMs, 12 * HOUR);
+    assert.equal(addCompanionMood(state, "fox", 12 * HOUR).moodMs, 24 * HOUR);
+    const over = addCompanionMood(state, "fox", 12 * HOUR);
+    assert.equal(over.added, 0, "limit 24 h");
+    assert.equal(state.owned.fox.moodMs, 24 * HOUR);
+    assert.equal(getUsefulFeedCount(state, "fox", 12 * HOUR), 0);
+
+    state.owned.fox.moodMs = 10 * HOUR;
+    assert.equal(getUsefulFeedCount(state, "fox", 12 * HOUR), 2, "2 × 12 h domyka limit");
+    assert.equal(getUsefulFeedCount(state, "fox", 18 * HOUR), 1);
 });
 
-test("na poziomie 10 nic już nie rośnie", () => {
-    const state = createCompanionState();
-    state.owned.fox = entry(10);
-    assert.equal(addCompanionExp(state, "fox", 500).added, 0);
-    assert.equal(addCompanionFeed(state, "fox", 500).added, 0);
-    assert.equal(getUsefulFeedCount(state, "fox", 5), 0);
+test("czas nastroju mija tylko aktywnemu towarzyszowi", () => {
+    const state = { owned: { fox: entry(1, 0, { moodMs: 5 * HOUR }), wolf: entry(1, 0, { moodMs: 5 * HOUR }) }, activeId: "fox", eggs: [] };
+    advanceCompanionMood(state, 2 * HOUR);
+    assert.equal(state.owned.fox.moodMs, 3 * HOUR);
+    assert.equal(state.owned.wolf.moodMs, 5 * HOUR);
+    advanceCompanionMood(state, 10 * HOUR);
+    assert.equal(state.owned.fox.moodMs, 0);
+    state.activeId = null;
+    assert.equal(advanceCompanionMood(state, HOUR), 0);
 });
 
-test("bonusy rosną liniowo do wartości maksymalnej na poziomie 10", () => {
-    assert.equal(getCompanionBonusValues("fox", 10).encounterLuck, 50);
-    assert.equal(getCompanionBonusValues("fox", 5).encounterLuck, 25);
-    assert.ok(getCompanionBonusValues("fox", 1).encounterLuck > 0);
-    assert.equal(getCompanionBonusValues("fox", 99).encounterLuck, 50);
-    assert.deepEqual(getCompanionBonusValues("fox", 0), {});
-    assert.deepEqual(getCompanionBonusValues("nieznany", 5), {});
-    const phoenix = getCompanionBonusValues("phoenix", 10);
-    assert.equal(phoenix.hpRegen, 0.3);
-    assert.equal(phoenix.offlineReward, 5);
+test("Dobry nastrój daje +25% do aktualnych bonusów, tylko aktywnemu", () => {
+    const state = { owned: { fox: entry(10, 0, { moodMs: HOUR }), wolf: entry(10, 0, { moodMs: HOUR }) }, activeId: "fox", eggs: [] };
+    const withMood = getActiveCompanionBonuses(state);
+    assert.equal(withMood.encounterLuck, 50 * 1.25);
+    assert.equal(withMood.hpRegen, 0, "bonusów nieaktywnego Wilka nie ma");
+
+    state.owned.fox.moodMs = 0;
+    assert.equal(getActiveCompanionBonuses(state).encounterLuck, 50);
+    assert.equal(getActiveCompanionBonuses(state, { ignoreMood: true }).encounterLuck, 50);
+
+    state.owned.fox.moodMs = HOUR;
+    assert.equal(getActiveCompanionBonuses(state, { ignoreMood: true }).encounterLuck, 50);
+
+    state.activeId = null;
+    Object.values(getActiveCompanionBonuses(state)).forEach(v => assert.equal(v, 0));
 });
 
-test("bonusy aktywnego: bez aktywnego wszystko 0, z aktywnym zależy od EXP", () => {
-    const state = createCompanionState();
-    assert.ok(Object.values(getActiveCompanionBonuses(state)).every(v => v === 0));
-
-    state.owned.owl = entry(1);
-    assert.equal(getActiveCompanionBonuses(state).offlineReward, 0);
-    setActiveCompanion(state, "owl");
-    assert.equal(getActiveCompanionBonuses(state).offlineReward, 1);
-    state.owned.owl = entry(5);
-    assert.equal(getActiveCompanionBonuses(state).offlineReward, 5);
-    assert.equal(getActiveCompanionBonuses(state).hpRegen, 0);
+test("nastrój mnoży też talenty (wszystkie aktualne bonusy)", () => {
+    const talent = getCompanionTalentOptions("fox", 3)[0];
+    const e = entry(3, 0, { talents: { 3: talent.id }, moodMs: HOUR });
+    const base = getCompanionBaseBonusValues("fox", 3).encounterLuck + talent.effects.encounterLuck;
+    assert.ok(Math.abs(getCompanionBonusValues("fox", 3, e).encounterLuck - base * 1.25) < 1e-9);
 });
 
-test("karmienie: ulubiona kategoria daje więcej, nieznane przedmioty 0", () => {
-    const fav = COMPANION_RULES.favoriteFeedFactor, other = COMPANION_RULES.otherFeedFactor;
-    assert.equal(getFeedExp("otter", { type: "fish", value: 100 }), Math.floor(10 * fav));
-    assert.equal(getFeedExp("otter", { type: "herb", value: 100 }), Math.floor(10 * other));
-    assert.ok(getFeedExp("otter", { type: "fish", value: 100 }) > getFeedExp("otter", { type: "herb", value: 100 }));
-    assert.equal(getFeedExp("otter", { type: "herb", value: 1 }), 1);
-    // pierwiastek: przedmiot 100× droższy daje tylko 10× więcej pokarmu
-    assert.equal(getFeedExp("otter", { type: "fish", value: 10000 }), Math.floor(100 * fav));
-    assert.equal(getFeedExp("otter", { type: "weapon", value: 500 }), 0);
-    assert.equal(getFeedExp("otter", { type: "potion", value: 60 }), 0);
-    assert.equal(getFeedExp("nieznany", { type: "fish", value: 10 }), 0);
-    assert.equal(getFeedExp("otter", null), 0);
+test("talenty: każdy towarzysz ma po 2 unikalne talenty na progach 3, 6 i 9", () => {
+    assert.deepEqual(COMPANION_TALENT_LEVELS, [3, 6, 9]);
+    const allIds = new Set();
+    COMPANIONS.forEach(def => {
+        const names = new Set();
+        const signatures = new Set();
+        COMPANION_TALENT_LEVELS.forEach(level => {
+            const options = getCompanionTalentOptions(def.id, level);
+            assert.equal(options.length, 2, def.id + " poz. " + level);
+            options.forEach(t => {
+                assert.ok(!allIds.has(t.id), "id globalnie unikalne: " + t.id);
+                allIds.add(t.id);
+                assert.ok(!names.has(t.name), "nazwa unikalna w obrębie towarzysza: " + t.name);
+                names.add(t.name);
+                const sig = JSON.stringify(t.effects) + level;
+                assert.ok(!signatures.has(sig), "efekt unikalny: " + t.id);
+                signatures.add(sig);
+                assert.ok(t.description.length > 0);
+                Object.keys(t.effects).forEach(key => assert.ok(COMPANION_BONUS_INFO[key], "klucz bonusu: " + key));
+            });
+            // dwie różne ścieżki do wyboru
+            assert.notDeepEqual(Object.keys(options[0].effects), Object.keys(options[1].effects));
+        });
+    });
+    assert.equal(allIds.size, 8 * 6);
+    assert.ok(talentData.COMPANION_TALENTS.fox);
+});
+
+test("talenty specjalizują, a nie podwajają siły: suma ścieżki ≤ 65% bonusu bazowego, brak bonusów uniwersalnych", () => {
+    COMPANIONS.forEach(def => {
+        const sums = {};
+        COMPANION_TALENT_LEVELS.forEach(level => {
+            getCompanionTalentOptions(def.id, level).forEach(t => {
+                Object.entries(t.effects).forEach(([key, value]) => { sums[key] = (sums[key] || 0) + value; });
+            });
+        });
+        Object.entries(sums).forEach(([key, sum]) => {
+            const pathSum = sum / 2; // jedna ścieżka = 3 talenty z 6 w sumie dla klucza
+            if (def.bonuses[key]) {
+                assert.ok(pathSum <= def.bonuses[key] * 0.65, def.id + " " + key + ": " + pathSum);
+            }
+        });
+        assert.ok(Object.keys(def.bonuses).length <= 2, "brak bonusów typu +X% do wszystkiego");
+    });
+});
+
+test("wybór talentu: tylko osiągnięty próg, raz, trwały do resetu", () => {
+    const state = stateWith("fox", entry(2));
+    const [a3, b3] = getCompanionTalentOptions("fox", 3);
+    assert.equal(chooseCompanionTalent(state, "fox", 3, a3.id).ok, false, "poziom za niski");
+    assert.equal(getPendingTalentLevel(state.owned.fox), null);
+    assert.equal(getNextTalentLevel(state.owned.fox), 3);
+
+    addCompanionExp(state, "fox", getExpForNextLevel(2));
+    assert.equal(state.owned.fox.level, 3);
+    assert.equal(getPendingTalentLevel(state.owned.fox), 3);
+    assert.equal(getNextTalentLevel(state.owned.fox), 6);
+
+    assert.equal(chooseCompanionTalent(state, "fox", 3, "nie_ma").ok, false);
+    assert.equal(chooseCompanionTalent(state, "fox", 3, getCompanionTalentOptions("fox", 6)[0].id).ok, false, "talent z innego progu");
+    assert.equal(chooseCompanionTalent(state, "wolf", 3, a3.id).ok, false, "nie ten towarzysz");
+    assert.equal(chooseCompanionTalent(state, "fox", 4, a3.id).ok, false);
+    assert.equal(chooseCompanionTalent(state, "fox", 3, a3.id).ok, true);
+    assert.equal(chooseCompanionTalent(state, "fox", 3, b3.id).ok, false, "wybór jest trwały");
+    assert.equal(state.owned.fox.talents[3], a3.id);
+    assert.equal(getPendingTalentLevel(state.owned.fox), null);
+
+    // trwałość: awanse i normalizacja zapisu nie ruszają wyboru
+    addCompanionExp(state, "fox", 100000);
+    const reloaded = normalizeCompanionState(JSON.parse(JSON.stringify(state)));
+    assert.equal(reloaded.owned.fox.talents[3], a3.id);
+    assert.equal(getPendingTalentLevel(reloaded.owned.fox), 6);
+
+    const bonus = getCompanionBonusValues("fox", 3, entry(3, 0, { talents: { 3: a3.id } })).encounterLuck;
+    assert.ok(bonus > getCompanionBaseBonusValues("fox", 3).encounterLuck);
+
+    const reset = resetCompanionTalents(state, "fox");
+    assert.equal(reset.ok, true);
+    assert.equal(reset.cleared, 1);
+    assert.deepEqual(state.owned.fox.talents, {});
+    assert.equal(chooseCompanionTalent(state, "fox", 3, b3.id).ok, true, "po resecie można wybrać inaczej");
+    assert.equal(resetCompanionTalents(state, "nie_ma").ok, false);
+});
+
+test("talent poziomu 3 specjalizuje bonus towarzysza w wybraną stronę", () => {
+    const [luck, loot] = getCompanionTalentOptions("fox", 3);
+    const withLuck = getCompanionBonusValues("fox", 3, entry(3, 0, { talents: { 3: luck.id } }));
+    const withLoot = getCompanionBonusValues("fox", 3, entry(3, 0, { talents: { 3: loot.id } }));
+    assert.ok(withLuck.encounterLuck > (withLoot.encounterLuck || 0));
+    assert.ok(withLoot.rareLoot > (withLuck.rareLoot || 0));
 });
 
 test("jaja: szansa zależy od źródła, rzadkie jaja są rzadsze", () => {
@@ -181,7 +229,6 @@ test("jaja: szansa zależy od źródła, rzadkie jaja są rzadsze", () => {
     assert.equal(rollEggDrop("boss", constant(0)), "rare");
     const rolls = [bossEggChance / 100 * 0.5, 0.9];
     assert.equal(rollEggDrop("boss", () => rolls.shift()), "common");
-    // tuż pod szansą skrzyni trafia, tuż nad nią nie
     assert.equal(rollEggDrop("chest", constant(chestEggChance / 100 * 1.5)), null);
     assert.equal(rollEggDrop("chest", constant(chestEggChance / 100 * 0.5)), "rare");
 });
@@ -208,6 +255,7 @@ test("wykluwanie: zabicia wykluwają pierwsze jajo, nadwyżka idzie do następne
     assert.equal(first[0].isNew, true);
     assert.equal(first[0].id, "fox");
     assert.equal(state.activeId, "fox", "pierwszy towarzysz zostaje aktywny");
+    assert.deepEqual(state.owned.fox, createOwnedEntry());
     assert.equal(state.eggs.length, 1);
     assert.equal(state.eggs[0].kills, 30);
 
@@ -218,76 +266,99 @@ test("wykluwanie: zabicia wykluwają pierwsze jajo, nadwyżka idzie do następne
     assert.deepEqual(advanceEggs(state, 500, constant(0)), []);
 });
 
-test("duplikat daje EXP zamiast nowego towarzysza", () => {
+test("duplikat daje Bond EXP zamiast nowego towarzysza i może dać awans", () => {
     const state = createCompanionState();
     state.owned.fox = entry(3);
     addEgg(state, "common");
     const [result] = advanceEggs(state, HATCH, constant(0));
     assert.equal(result.isNew, false);
-    assert.equal(state.owned.fox.exp, Math.min(COMPANION_RULES.duplicateExp, getExpForNextLevel(3)));
-    assert.equal(state.owned.fox.level, 3, "sam EXP nie awansuje bez nakarmienia");
+    assert.equal(result.duplicateExp, COMPANION_RULES.duplicateExp);
+    // poziom 3 wymaga 2250, więc 1000 EXP-a zostaje na pasku
+    assert.equal(state.owned.fox.level, 3);
+    assert.equal(state.owned.fox.exp, COMPANION_RULES.duplicateExp);
+
+    state.owned.owl = entry(1, 0);
+    addEgg(state, "common");
+    const [dup] = advanceEggs(state, HATCH, constant(0.4)); // owl (3. z 6 zwykłych)
+    assert.equal(dup.id, "owl");
+    assert.equal(state.owned.owl.level, 2, "1000 EXP: poz. 1 wymaga 250, poz. 2 aż 1000");
+    assert.equal(state.owned.owl.exp, 750);
+    assert.equal(dup.levelsGained, 1);
 });
 
 test("normalizeCompanionState naprawia śmieci z zapisu", () => {
     assert.deepEqual(normalizeCompanionState(undefined), createCompanionState());
-    assert.deepEqual(normalizeCompanionState("x"), createCompanionState());
+    assert.deepEqual(normalizeCompanionState("zepsute"), createCompanionState());
 
-    const fixed = normalizeCompanionState({
-        owned: { fox: { level: 3, exp: "70.9", fed: 99999 }, smok_nieznany: { exp: 5 }, wolf: null },
-        activeId: "smok_nieznany",
-        eggs: [{ tier: "xx", kills: 9999 }, null, { tier: "rare", kills: -3 }]
+    const state = normalizeCompanionState({
+        owned: {
+            fox: { level: 99, exp: "5" },
+            wolf: { level: 2, exp: -3, moodMs: 99 * HOUR, talents: { 3: "x", 6: "fox_rareLoot_6" } },
+            niemamnie: { level: 5 },
+            owl: { level: 5, exp: "śmieci" }
+        },
+        activeId: "niemamnie",
+        eggs: [{ tier: "rare", kills: 99999 }, { tier: "x", kills: -4 }, ...Array(10).fill({})]
     });
-    assert.deepEqual(Object.keys(fixed.owned).sort(), ["fox", "wolf"]);
-    assert.deepEqual(fixed.owned.fox, entry(3, 70, getFeedForNextLevel(3)), "fed obcięte do progu poziomu, wzrost zdjęty bez pełnych pasków");
-    assert.deepEqual(fixed.owned.wolf, entry(1));
-    assert.equal(fixed.activeId, null);
-    assert.equal(fixed.eggs.length, 3);
-    assert.equal(fixed.eggs[0].tier, "common");
-    assert.equal(fixed.eggs[0].kills, COMPANION_RULES.eggHatchKills - 1);
-    assert.equal(fixed.eggs[2].kills, 0);
-
-    const kept = normalizeCompanionState({ owned: { owl: { level: 2 } }, activeId: "owl" });
-    assert.equal(kept.activeId, "owl");
+    assert.equal(state.owned.fox.level, 10);
+    assert.equal(state.owned.fox.exp, 0);
+    assert.equal(state.owned.wolf.exp, 0);
+    assert.equal(state.owned.wolf.moodMs, COMPANION_RULES.moodMaxMs);
+    assert.deepEqual(state.owned.wolf.talents, {}, "nieprawidłowe talenty i talenty z progu powyżej poziomu znikają");
+    assert.equal(state.owned.niemamnie, undefined);
+    assert.equal(state.owned.owl.exp, 0);
+    assert.equal(state.activeId, null);
+    assert.equal(state.eggs.length, COMPANION_RULES.maxEggs);
+    assert.equal(state.eggs[0].kills, HATCH - 1);
+    assert.equal(state.eggs[1].tier, "common");
 });
 
-test("normalizacja wzrostu: pełne paski zawsze mają licznik, licznik nie przekracza limitu poziomu", () => {
-    const full = { level: 1, exp: EXP1, fed: FEED1 };
-    assert.equal(normalizeCompanionState({ owned: { fox: { ...full, growthRemainingMs: 1000 } } }).owned.fox.growthRemainingMs, 1000);
-    assert.equal(normalizeCompanionState({ owned: { fox: { ...full, growthRemainingMs: 99 * DAY } } }).owned.fox.growthRemainingMs, HOUR);
-    assert.equal(normalizeCompanionState({ owned: { fox: full } }).owned.fox.growthRemainingMs, HOUR, "pełne paski bez licznika → start wzrostu");
-    assert.equal(normalizeCompanionState({ owned: { fox: { level: 1, exp: 10, fed: 0, growthRemainingMs: 5 } } }).owned.fox.growthRemainingMs, 0);
+test("migracja: stary zapis (fed, growth) nie traci poziomów, a pełny pasek daje awans", () => {
+    const old = {
+        owned: {
+            fox: { level: 4, exp: 120, fed: 90, growthRemainingMs: 0 },
+            wolf: { level: 3, exp: getExpForNextLevel(3), fed: 180, growthRemainingMs: 2 * HOUR }, // w trakcie wzrostu
+            owl: { level: 2, exp: getExpForNextLevel(2), fed: 40, growthRemainingMs: 0 },           // czekał na nakarmienie
+            dragon: { level: 5, exp: 0, fed: 0, growthEndsAt: Date.now() - 1000 },                    // wzrost ukończony (data)
+            otter: { level: 10, exp: 0, fed: 0, growthRemainingMs: 0 }
+        },
+        activeId: "wolf",
+        eggs: [{ tier: "common", kills: 700 }]
+    };
+    const migrated = normalizeCompanionState(old);
+    assert.equal(migrated.owned.fox.level, 4);
+    assert.equal(migrated.owned.fox.exp, 120, "zdobyty EXP zostaje jako Bond EXP");
+    assert.equal(migrated.owned.wolf.level, 4, "pełny pasek + wzrost → należny poziom");
+    assert.equal(migrated.owned.owl.level, 3);
+    assert.equal(migrated.owned.dragon.level, 5, "poziom nigdy nie maleje");
+    assert.equal(migrated.owned.otter.level, 10);
+    assert.equal(migrated.activeId, "wolf");
+    assert.deepEqual(migrated.eggs, [{ tier: "common", kills: 700 }]);
+
+    Object.values(migrated.owned).forEach(e => {
+        ["fed", "growthRemainingMs", "growthEndsAt"].forEach(field => assert.ok(!(field in e), field));
+        assert.deepEqual(Object.keys(e).sort(), ["exp", "level", "moodMs", "talents"]);
+    });
+    // idempotentność
+    assert.deepEqual(normalizeCompanionState(JSON.parse(JSON.stringify(migrated))), migrated);
+
+    // poziom nigdy nie spada, nawet przy dziwnych danych
+    for (let level = 1; level <= 10; level++) {
+        const m = normalizeCompanionState({ owned: { fox: { level, exp: 0, fed: 9999, growthRemainingMs: 5 } } });
+        assert.ok(m.owned.fox.level >= level);
+    }
 });
 
-test("zapis z wersji 0.1.52 (growthEndsAt z daty) zamienia się na pozostały czas", () => {
-    const now = 5_000_000_000_000;
-    const state = normalizeCompanionState(
-        { owned: { fox: { level: 4, exp: getExpForNextLevel(4), fed: getFeedForNextLevel(4), growthEndsAt: now + 2 * HOUR } } },
-        now
-    );
-    assert.equal(state.owned.fox.growthRemainingMs, 2 * HOUR);
-    const past = normalizeCompanionState(
-        { owned: { fox: { level: 4, exp: getExpForNextLevel(4), fed: getFeedForNextLevel(4), growthEndsAt: now - 5 * HOUR } } },
-        now
-    );
-    assert.equal(past.owned.fox.growthRemainingMs, 1, "minięty termin kończy się przy najbliższym tiku");
-    const absurd = normalizeCompanionState(
-        { owned: { fox: { level: 1, exp: EXP1, fed: FEED1, growthEndsAt: now + 400 * DAY } } },
-        now
-    );
-    assert.equal(absurd.owned.fox.growthRemainingMs, HOUR);
-});
-
-test("stary format zapisu (łączny EXP z wersji 0.1.50 wstępnej) zamienia się na poziom bez straty", () => {
-    // dawna krzywa: 150 (1→2) + 300 (2→3) + 25 reszty = poziom 3, 25 EXP, pokarm 0
+test("stary format zapisu (łączny EXP z wersji 0.1.50) zamienia się na poziom bez straty", () => {
     const migrated = normalizeCompanionState({ owned: { fox: { exp: 475 } }, activeId: "fox" });
-    assert.deepEqual(migrated.owned.fox, entry(3, 25, 0));
-    assert.deepEqual(normalizeCompanionState({ owned: { fox: { exp: 999999 } } }).owned.fox, entry(10));
+    assert.equal(migrated.owned.fox.level, 3);
+    assert.equal(migrated.owned.fox.exp, 25);
 });
 
 test("setActiveCompanion: tylko posiadany, null zdejmuje", () => {
     const state = createCompanionState();
-    assert.equal(setActiveCompanion(state, "fox"), false);
     state.owned.fox = entry(1);
+    assert.equal(setActiveCompanion(state, "wolf"), false);
     assert.equal(setActiveCompanion(state, "fox"), true);
     assert.equal(state.activeId, "fox");
     assert.equal(setActiveCompanion(state, null), true);
