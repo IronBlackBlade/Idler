@@ -2863,7 +2863,8 @@
 .skill-build-next{font-size:14px;color:#f2d98c}
 
 /* ---------- Plan punktów umiejętności (zatwierdzanie jak w atrybutach) ---------- */
-.skill-plan-panel{position:sticky;bottom:6px;z-index:20;display:flex;flex-direction:column;gap:6px;margin-top:10px;padding:10px 12px;border:1px solid #c9a24a;border-radius:4px;background:#14110a;box-shadow:0 -4px 14px #000a}
+.skill-plan-panel{position:fixed;right:12px;bottom:52px;z-index:9001;width:min(720px,calc(100vw - 24px));max-height:42vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px;box-sizing:border-box;padding:10px 12px;border:1px solid #c9a24a;border-radius:4px;background:#14110a;box-shadow:0 -4px 14px #000a}
+.skill-plan-panel[hidden]{display:none}
 .skill-plan-title{font-size:15px;color:#f2d98c}
 .skill-plan-items{display:flex;flex-wrap:wrap;gap:4px}
 .skill-plan-item{padding:1px 8px;font-size:13px;border:1px solid #5b5236;border-radius:999px;color:#e2d4a6}
@@ -2877,3 +2878,17 @@
 .skill-planned-badge{padding:1px 7px;font-size:12px;border:1px solid #c9a24a;border-radius:999px;color:#f2d98c}
 .skill-card.skill-planned{box-shadow:0 0 0 2px #c9a24acc}
 .skill-plan-changes li.is-spell{grid-column:1/-1}
+.skill-role-filter{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.skill-role-filter-button{margin:0;padding:4px 10px;font-size:13px;min-height:32px}
+.skill-role-filter-button.is-active{border-color:#c9a24a;color:#f2d98c}
+.skills-list[data-role-filter="boss"] .skill-card:not([data-roles~="boss"]),
+.skills-list[data-role-filter="farming"] .skill-card:not([data-roles~="farming"]),
+.skills-list[data-role-filter="offline"] .skill-card:not([data-roles~="offline"]),
+.skills-list[data-role-filter="crafting"] .skill-card:not([data-roles~="crafting"]),
+.skills-list[data-role-filter="trade"] .skill-card:not([data-roles~="trade"]),
+.skills-list[data-role-filter="survival"] .skill-card:not([data-roles~="survival"]){display:none}
+.skill-plan-toggle{display:none;margin:0;padding:4px 10px;font-size:13px;min-height:32px}
+@media (max-width:650px){
+.skill-plan-toggle{display:block}
+.skill-plan-panel.is-collapsed .skill-plan-items,.skill-plan-panel.is-collapsed .skill-plan-changes,.skill-plan-panel.is-collapsed .skill-plan-note{display:none}
+}

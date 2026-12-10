@@ -327,6 +327,50 @@ function ensureDungeonKeyProgress(dungeonId) {
   return progress;
 }
 
+/* Maksymalna liczba kluczy do jednego lochu w plecaku (0.2.69). */
+const DUNGEON_KEY_INVENTORY_LIMIT = 5;
+
+/*
+ * Gdy plecak ma już komplet kluczy, zamiast klucza dajemy losowy łup z tej lokacji
+ * (losowanie ważone szansami z tabel łupów zwykłych wrogów i bossa).
+ */
+function grantDungeonKeyCapReplacementLoot(locationId) {
+  const location =
+    typeof locations !== "undefined" ? locations[locationId] : null;
+
+  if (!location) {
+    return null;
+  }
+
+  const entries = [];
+
+  [...(location.enemies || []), location.boss].forEach((enemy) => {
+    (enemy?.loot || []).forEach((drop) => {
+      if (drop?.item && items[drop.item] && Number(drop.chance) > 0) {
+        entries.push({ itemId: drop.item, weight: Number(drop.chance) });
+      }
+    });
+  });
+
+  if (entries.length === 0) {
+    return null;
+  }
+
+  let roll = Math.random() * entries.reduce((sum, entry) => sum + entry.weight, 0);
+  let chosen = entries[entries.length - 1];
+
+  for (const entry of entries) {
+    roll -= entry.weight;
+
+    if (roll <= 0) {
+      chosen = entry;
+      break;
+    }
+  }
+
+  return addItemToInventory(chosen.itemId, 1) ? chosen.itemId : null;
+}
+
 function tryGrantDungeonKey(defeatedEnemy, locationId = player.location) {
   const matchedEntry = Object.entries(dungeonKeyDropConfigs).find(
     ([dungeonId, config]) => {
@@ -375,6 +419,44 @@ function tryGrantDungeonKey(defeatedEnemy, locationId = player.location) {
         dungeonId,
       };
     }
+  }
+
+  if (
+    typeof getInventoryItemQuantity === "function" &&
+    getInventoryItemQuantity(config.keyItemId) >= DUNGEON_KEY_INVENTORY_LIMIT
+  ) {
+    const lootItemId = grantDungeonKeyCapReplacementLoot(locationId);
+
+    progress.firstKeyGranted = true;
+    progress.bossKillsSinceKey = 0;
+
+    const lootName = lootItemId ? items[lootItemId].name : null;
+    const capMessage =
+      config.icon +
+      " Masz już " +
+      DUNGEON_KEY_INVENTORY_LIMIT +
+      " klucze (max) – zamiast klucza: " +
+      (lootName ? lootName : "brak łupu") +
+      ".";
+
+    addCombatLog(capMessage);
+
+    if (typeof addSystemLog === "function") {
+      addSystemLog(capMessage, "dungeon");
+    }
+
+    if (lootName && typeof showNotification === "function") {
+      showNotification("Limit kluczy: zamiast klucza zdobyto " + lootName + ".", "success");
+    }
+
+    return {
+      granted: false,
+      capped: true,
+      replacementItemId: lootItemId,
+      guaranteed,
+      chance,
+      dungeonId,
+    };
   }
 
   if (!addItemToInventory(config.keyItemId, 1)) {

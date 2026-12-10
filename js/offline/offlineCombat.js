@@ -5798,6 +5798,7 @@ function processOfflineCombatProgress(
      * również losowanie klucza do lochu.
      */
     let dungeonKeysGranted = 0;
+    const dungeonKeyCapLoot = [];
     if (typeof tryGrantDungeonKey === "function") {
         const bossesDefeated = (currentEnemyWasBoss ? 1 : 0) + offlineBossKills;
         for (let i = 0; i < bossesDefeated; i++) {
@@ -5809,6 +5810,9 @@ function processOfflineCombatProgress(
                 dungeonKeyResult = keyResult;
                 if (keyResult.granted === true) {
                     dungeonKeysGranted++;
+                }
+                if (keyResult.capped && keyResult.replacementItemId) {
+                    dungeonKeyCapLoot.push({ itemId: keyResult.replacementItemId, quantity: 1 });
                 }
             }
         }
@@ -6448,7 +6452,9 @@ function processOfflineCombatProgress(
                             label: "Wynik",
 
                             value:
-                                "Klucz nie wypadł"
+                                dungeonKeyResult.capped
+                                    ? "Limit kluczy — łup zamiast klucza"
+                                    : "Klucz nie wypadł"
                         },
                         {
                             label:
@@ -6485,7 +6491,7 @@ function processOfflineCombatProgress(
                             quantity: dungeonKeysGranted
                         }
                     ]
-                    : []
+                    : dungeonKeyCapLoot
         });
     }
     if (

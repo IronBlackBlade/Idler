@@ -1660,6 +1660,45 @@ function applyRecipeMaterialQuantityOverrides() {
   });
 }
 
+/*
+ * Różne ilości materiałów dla poszczególnych elementów pancerza (zbroja, spodnie,
+ * tarcza, hełm, buty, rękawice) - patrz craftingBalance.slotQuantityMultipliers.
+ */
+function applyRecipeSlotQuantityMultipliers() {
+  const multipliers = craftingBalance.slotQuantityMultipliers;
+  const minimum = craftingBalance.slotQuantityMinimum || 5;
+
+  if (typeof recipes === "undefined" || !multipliers) {
+    return;
+  }
+
+  const resultIds = new Set(recipes.map((recipe) => recipe?.resultItemId));
+
+  recipes.forEach((recipe) => {
+    const multiplier = multipliers[recipe?.subcategory];
+
+    if (
+      !multiplier ||
+      multiplier === 1 ||
+      !Array.isArray(recipe.materials)
+    ) {
+      return;
+    }
+
+    recipe.materials.forEach((material) => {
+      if (
+        material.itemId === recipe.upgradeFromItemId ||
+        resultIds.has(material.itemId) ||
+        !(Number(material.quantity) >= minimum)
+      ) {
+        return;
+      }
+
+      material.quantity = Math.max(1, Math.round(material.quantity * multiplier));
+    });
+  });
+}
+
 function initializeEquipmentUpgradeData() {
   if (typeof recipes === "undefined" || typeof items === "undefined") {
     return;
@@ -3086,5 +3125,6 @@ startCraftingTimer();
 initializeCraftingLocationMaterials();
 mergeDuplicateRecipeMaterials();
 applyRecipeMaterialQuantityOverrides();
+applyRecipeSlotQuantityMultipliers();
 initializeEquipmentUpgradeData();
 initializeEquipmentCraftingTimes();

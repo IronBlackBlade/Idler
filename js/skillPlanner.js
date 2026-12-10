@@ -267,6 +267,9 @@ function refreshSkillPlanView() {
     if (typeof refreshSkillsView === "function") {
         refreshSkillsView();
     }
+    if (typeof syncSkillPlanPanelVisibility === "function") {
+        syncSkillPlanPanelVisibility();
+    }
 }
 
 /* Dodaje jeden poziom do planu (nic nie jest jeszcze zapisane). */

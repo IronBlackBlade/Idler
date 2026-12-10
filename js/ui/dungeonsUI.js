@@ -136,7 +136,7 @@ function renderDungeonCard(dungeonId, index) {
 
                 <div class="dng-stat">
                     <span>Klucze w plecaku</span>
-                    <strong class="${unlocked && keyQuantity <= 0 ? "dng-missing" : ""}">${keyQuantity}</strong>
+                    <strong class="${unlocked && keyQuantity <= 0 ? "dng-missing" : ""}">${keyQuantity}${typeof DUNGEON_KEY_INVENTORY_LIMIT !== "undefined" ? " / " + DUNGEON_KEY_INVENTORY_LIMIT : ""}</strong>
                 </div>
             </div>
 

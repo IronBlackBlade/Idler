@@ -2235,7 +2235,33 @@ span:last-child:nth-of-type(odd) {
 .crafting-recipe-hidden { opacity: .55; }
 .crafting-show-hidden-button { grid-column: 1 / -1; padding: 7px 10px; font-size: 12px; border-radius: 9px; }
 
-/* Na telefonie zwinięta karta zostaje niska: przyciski przypinania pojawiają się po rozwinięciu. */
+/* Telefon: Przypnij/Ukryj to małe ikony po prawej stronie nazwy (bez osobnej linijki nad kartą). */
 @media (max-width: 700px) {
-    #crafting-list .crafting-item.crafting-collapsed .crafting-recipe-pref-bar { display: none !important; }
+    #crafting-list .crafting-item[data-crafting-recipe-id] {
+        position: relative;
+    }
+
+    #crafting-list .crafting-item .crafting-recipe-pref-bar {
+        position: absolute;
+        top: 8px;
+        right: 34px;
+        z-index: 2;
+        gap: 4px;
+        margin: 0;
+    }
+
+    #crafting-list .crafting-item .crafting-recipe-pref-bar button {
+        min-width: 36px;
+        min-height: 36px;
+        padding: 0 6px;
+        font-size: 16px;
+    }
+
+    #crafting-list .crafting-item .crafting-pref-label {
+        display: none;
+    }
+
+    #crafting-list .crafting-item[data-crafting-recipe-id] .crafting-item-title-row {
+        padding-right: 88px;
+    }
 }

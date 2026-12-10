@@ -757,10 +757,10 @@ function decorateCraftingRecipeCards(recipesContainer, hiddenCount) {
     bar.innerHTML =
       '<button type="button" class="crafting-pin-button' + (pinned ? " active" : "") +
       '" title="' + (pinned ? "Odepnij" : "Przypnij na górze") + '" onclick="toggleCraftingRecipePin(\'' +
-      recipeId + '\')">' + (pinned ? "📌 Odepnij" : "📍 Przypnij") + "</button>" +
+      recipeId + '\')">' + (pinned ? "📌" : "📍") + '<span class="crafting-pref-label"> ' + (pinned ? "Odepnij" : "Przypnij") + "</span>" + "</button>" +
       '<button type="button" class="crafting-hide-button" title="' +
       (hidden ? "Pokaż w liście" : "Ukryj niepotrzebny schemat") + '" onclick="toggleCraftingRecipeHidden(\'' +
-      recipeId + '\')">' + (hidden ? "👁️ Pokaż" : "🙈 Ukryj") + "</button>";
+      recipeId + '\')">' + (hidden ? "👁️" : "🙈") + '<span class="crafting-pref-label"> ' + (hidden ? "Pokaż" : "Ukryj") + "</span>" + "</button>";
     card.prepend(bar);
   });
 

@@ -1,6 +1,6 @@
 {
   "name": "idler",
-  "version": "0.2.55",
+  "version": "0.2.71",
   "private": true,
   "description": "Idler - przeglądarkowa gra idle RPG. Testy automatyczne uruchamiają prawdziwą grę w Chromium.",
   "scripts": {

@@ -217,3 +217,254 @@
 #screen-garden .garden-header span {
     font-size: 12px;
 }
+
+/* ---------- Wyposażenie na telefonie: kompaktowa lista zamiast rozciągniętych kafelków ---------- */
+@media (max-width: 650px) {
+    #screen-hero .equipment-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        align-items: start;
+        gap: 6px !important;
+    }
+
+    #screen-hero .equipment-slot {
+        min-height: 0 !important;
+        justify-content: flex-start !important;
+        gap: 4px !important;
+        padding: 8px 10px !important;
+    }
+
+    #screen-hero .equipment-slot.empty-slot {
+        padding: 6px 10px !important;
+    }
+
+    #screen-hero .equipment-item-content {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: flex-start !important;
+        gap: 8px !important;
+    }
+
+    #screen-hero .equipment-item-content > div {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+    }
+
+    #screen-hero .equipment-slot .equipment-unequip-btn {
+        flex: 0 0 auto;
+        width: auto !important;
+        min-width: 72px;
+        min-height: 34px;
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+
+    #screen-hero .equipment-item-name {
+        font-size: 14px;
+    }
+
+    #screen-hero .equipment-item-tags {
+        gap: 4px;
+        margin-top: 4px;
+    }
+
+    #screen-hero .equipment-item-tags span {
+        padding: 1px 7px;
+        font-size: 12px;
+    }
+}
+
+/* ---------- Ekran bohatera na telefonie: węższe marginesy, więcej miejsca na treść ---------- */
+@media (max-width: 650px) {
+    section#screen-hero.screen {
+        padding-left: 4px !important;
+        padding-right: 4px !important;
+    }
+
+    #screen-hero .hero-tab-panel > .game-card {
+        padding-left: 6px !important;
+        padding-right: 6px !important;
+    }
+
+    #screen-hero .equipment-equipped-section,
+    #screen-hero .equipment-backpack-section {
+        padding-left: 6px !important;
+        padding-right: 6px !important;
+    }
+}
+
+/* 0.2.63: panel aktywności na telefonie zajmował ~250 px (sticky) - kompaktowy układ */
+@media (max-width: 650px) {
+    .activity-hud {
+        gap: 4px !important;
+        margin-bottom: 8px !important;
+        padding: 6px 8px !important;
+    }
+
+    .activity-hud-label,
+    .activity-hud-background-empty,
+    .timed-effects-empty,
+    .next-goal-detail {
+        display: none !important;
+    }
+
+    .next-goal {
+        padding: 4px 8px !important;
+    }
+
+    .next-goal .next-goal-label {
+        font-size: 10px !important;
+    }
+}
+
+@media (max-width: 650px) {
+    .activity-hud-main { padding: 4px 6px !important; }
+    .activity-hud-background { margin: 0 !important; }
+}
+
+@media (max-width: 650px) {
+    .traveling-merchant .card-header small {
+        display: block;
+        font-family: inherit;
+        font-size: 12px !important;
+        font-weight: 400;
+        line-height: 1.3;
+    }
+}
+
+/* 0.2.66: kolejka wytwarzania na telefonie - dwuliniowe wiersze, nic nie ucina się w poziomie */
+@media (max-width: 650px) {
+    .crafting-queue {
+        padding: 8px !important;
+    }
+
+    .crafting-queue-list {
+        max-height: 55vh !important;
+        padding-right: 0 !important;
+        overflow-x: hidden !important;
+    }
+
+    .crafting-queue-item {
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 6px 8px !important;
+        padding: 8px !important;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .crafting-queue-item .crafting-queue-number {
+        flex: 0 0 auto;
+        font-size: 18px !important;
+        line-height: 1;
+    }
+
+    .crafting-queue-item .crafting-queue-drag-handle {
+        order: -1;
+        flex: 0 0 34px !important;
+        width: 34px !important;
+        height: 34px !important;
+    }
+
+    .crafting-queue-item .crafting-queue-item-info {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+    }
+
+    .crafting-queue-item .crafting-queue-item-info strong {
+        font-size: 15px !important;
+        white-space: normal !important;
+        overflow: visible !important;
+    }
+
+    .crafting-queue-item .crafting-queue-item-info span {
+        font-size: 12px !important;
+    }
+
+    .crafting-queue-item .crafting-queue-side-status {
+        flex: 1 0 100% !important;
+        order: 10;
+        padding: 0 !important;
+        background: transparent !important;
+        font-size: 13px !important;
+        color: #c9b98a;
+    }
+
+    .crafting-queue-item .crafting-queue-priority,
+    .crafting-queue-item .crafting-queue-cancel {
+        order: 11;
+        flex: 1 1 0 !important;
+        min-height: 36px;
+        padding: 6px 8px !important;
+        font-size: 13px !important;
+        white-space: nowrap;
+    }
+
+    .crafting-queue-item.is-active .crafting-queue-side-status {
+        flex-basis: auto !important;
+    }
+}
+
+/* 0.2.70: nieodkryci towarzysze na telefonie - niski wiersz zamiast wysokiej karty */
+@media (max-width: 650px) {
+    .companion-card.is-locked {
+        display: grid !important;
+        grid-template-columns: 40px minmax(0, 1fr);
+        column-gap: 10px;
+        row-gap: 0;
+        align-items: center;
+        padding: 8px 10px !important;
+    }
+
+    .companion-card.is-locked .companion-icon {
+        grid-row: 1 / span 2;
+        font-size: 26px !important;
+        text-align: center;
+    }
+
+    .companion-card.is-locked h3 {
+        font-size: 15px !important;
+    }
+
+    .companion-card.is-locked .companion-desc {
+        font-size: 12px !important;
+    }
+}
+
+/* 0.2.71: kolejka alchemii na telefonie - czytelne wiersze, przyciski obok nazwy */
+@media (max-width: 650px) {
+    .alchemy-queue-list {
+        max-height: 55vh !important;
+        padding-right: 0 !important;
+    }
+
+    .alchemy-queue-item.alchemy-queue-waiting {
+        grid-template-columns: 34px 24px minmax(0, 1fr) auto !important;
+        grid-template-areas:
+            "handle number info remove"
+            ". . time time";
+        gap: 4px 8px !important;
+        padding: 8px !important;
+    }
+
+    .alchemy-queue-item.alchemy-queue-active {
+        grid-template-columns: 28px minmax(0, 1fr) auto !important;
+        grid-template-areas:
+            "number info remove"
+            ". status status";
+        gap: 4px 8px !important;
+        padding: 8px !important;
+    }
+
+    .alchemy-queue-waiting .alchemy-queue-drag-handle { grid-area: handle; width: 34px; height: 34px; }
+    .alchemy-queue-item .alchemy-queue-number { grid-area: number; font-size: 18px !important; }
+    .alchemy-queue-item .alchemy-queue-info { grid-area: info; min-width: 0; }
+    .alchemy-queue-item .alchemy-queue-remove-button { grid-area: remove; min-height: 34px; min-width: 64px; font-size: 13px !important; }
+    .alchemy-queue-waiting .alchemy-queue-duration { grid-area: time; display: block !important; }
+    .alchemy-queue-active .alchemy-queue-status { grid-area: status; }
+
+    .alchemy-queue-item .alchemy-queue-info span { font-size: 12px !important; }
+    .alchemy-queue-item .alchemy-queue-info strong { font-size: 15px !important; white-space: normal !important; }
+    .alchemy-queue-item .alchemy-queue-duration,
+    .alchemy-queue-item .alchemy-queue-status { font-size: 13px !important; color: #c9b98a; }
+}

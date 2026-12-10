@@ -641,7 +641,7 @@ function updateSkillsResetButton() {
             ? (
                 "Do poziomu " + FREE_SKILL_RESET_MAX_LEVEL +
                 " reset jest darmowy: możesz bez kary testować buildy. " +
-                "Złoto wydane na umiejętności nie zostanie zwrócone."
+                "Złoto wydane na umiejętności zostanie zwrócone."
             )
             :
         selectedCapstoneNames.length > 0
@@ -3407,8 +3407,26 @@ function renderSkillBuildHints(anchor) {
     container.appendChild(detail);
 }
 
+/* Panel planu jest widoczny tylko, gdy otwarta jest zakładka umiejętności bohatera. */
+function syncSkillPlanPanelVisibility() {
+    const panel = document.getElementById("skill-plan-panel");
+
+    if (!panel) {
+        return;
+    }
+
+    if (typeof isSkillPlanActive === "function" && !isSkillPlanActive()) {
+        panel.remove();
+        return;
+    }
+
+    const skillsPanel = document.querySelector('[data-hero-panel="skills"]');
+    panel.hidden = !(skillsPanel && skillsPanel.offsetParent !== null);
+}
+
+setInterval(syncSkillPlanPanelVisibility, 400);
+
 function renderSkillPlanPanel(skillsContainer) {
-    const host = skillsContainer.parentElement;
     let panel = document.getElementById("skill-plan-panel");
 
     if (typeof isSkillPlanActive !== "function" || !isSkillPlanActive()) {
@@ -3424,8 +3442,10 @@ function renderSkillPlanPanel(skillsContainer) {
         panel.className = "skill-plan-panel";
     }
 
-    host.appendChild(panel);
+    /* Panel stoi na stałe nad dolnym paskiem gry (Czat/Log), więc nic go nie zasłania. */
+    document.body.appendChild(panel);
     panel.replaceChildren();
+    syncSkillPlanPanelVisibility();
 
     const summary = getSkillPlanSummary();
 
@@ -3434,6 +3454,32 @@ function renderSkillPlanPanel(skillsContainer) {
     title.textContent = "Do zatwierdzenia: " + summary.points + " pkt" +
         (summary.gold > 0 ? " · " + summary.gold.toLocaleString("pl-PL") + " złota" : "");
     panel.appendChild(title);
+
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "skill-plan-toggle";
+    toggle.textContent = panel.classList.contains("is-collapsed") ? "▲ Pokaż szczegóły" : "▼ Zwiń szczegóły";
+    toggle.onclick = () => {
+        panel.classList.toggle("is-collapsed");
+        toggle.textContent = panel.classList.contains("is-collapsed") ? "▲ Pokaż szczegóły" : "▼ Zwiń szczegóły";
+    };
+    panel.appendChild(toggle);
+
+    const actions = document.createElement("div");
+    actions.className = "skill-plan-actions";
+    [
+        ["skill-plan-confirm", "✔ Zatwierdź", confirmSkillPlan],
+        ["skill-plan-undo", "↶ Cofnij ostatni", undoLastSkillPlanStep],
+        ["skill-plan-cancel", "✖ Wyczyść plan", () => cancelSkillPlan()]
+    ].forEach(([cls, text, handler]) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = cls;
+        button.textContent = text;
+        button.onclick = handler;
+        actions.appendChild(button);
+    });
+    panel.appendChild(actions);
 
     const list = document.createElement("div");
     list.className = "skill-plan-items";
@@ -3469,21 +3515,34 @@ function renderSkillPlanPanel(skillsContainer) {
         panel.appendChild(note);
     }
 
-    const actions = document.createElement("div");
-    actions.className = "skill-plan-actions";
-    [
-        ["skill-plan-confirm", "✔ Zatwierdź", confirmSkillPlan],
-        ["skill-plan-undo", "↶ Cofnij ostatni", undoLastSkillPlanStep],
-        ["skill-plan-cancel", "✖ Wyczyść plan", () => cancelSkillPlan()]
-    ].forEach(([cls, text, handler]) => {
+}
+
+let skillRoleFilter = "all";
+
+function renderSkillRoleFilter(skillsContainer) {
+    let bar = document.getElementById("skill-role-filter");
+
+    if (!bar) {
+        bar = document.createElement("div");
+        bar.id = "skill-role-filter";
+        bar.className = "skill-role-filter";
+        skillsContainer.parentElement.insertBefore(bar, skillsContainer);
+    }
+
+    const roles = Object.values(SKILL_ROLES);
+    bar.replaceChildren();
+    [{ id: "all", icon: "", label: "Wszystkie" }, ...roles].forEach(role => {
         const button = document.createElement("button");
         button.type = "button";
-        button.className = cls;
-        button.textContent = text;
-        button.onclick = handler;
-        actions.appendChild(button);
+        button.className = "skill-role-filter-button" + (skillRoleFilter === role.id ? " is-active" : "");
+        button.textContent = (role.icon ? role.icon + " " : "") + role.label;
+        button.onclick = () => {
+            skillRoleFilter = role.id;
+            renderSkillRoleFilter(skillsContainer);
+        };
+        bar.appendChild(button);
     });
-    panel.appendChild(actions);
+    skillsContainer.dataset.roleFilter = skillRoleFilter;
 }
 
 function renderSkills() {
@@ -3530,6 +3589,7 @@ function renderSkills() {
 
     tabsContainer.innerHTML = "";
     skillsContainer.innerHTML = "";
+    renderSkillRoleFilter(skillsContainer);
     skillsContainer.classList.remove(
         "warrior-tree-mode"
     );
@@ -4211,6 +4271,7 @@ function renderSkills() {
                 })
                 .join("");
 
+        div.dataset.roles = getSkillRoles(skill).map(role => role.id).join(" ");
         div.innerHTML = `
             <div class="skill-card-header">
                 <div>

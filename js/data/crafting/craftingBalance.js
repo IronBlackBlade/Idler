@@ -302,6 +302,22 @@ const craftingBalance = {
     },
   },
   /*
+   * Mnożniki ilości materiałów zależne od elementu pancerza (0.2.60): zbroja kosztuje
+   * więcej niż buty czy rękawice, a średnia z kompletu zostaje ok. 1,0. Stały mnożnik
+   * w całym łańcuchu ulepszeń elementu, więc niższy tier nigdy nie kosztuje więcej
+   * niż wyższy. Pomijane: poprzedni przedmiot, półprodukty z receptur (sztabki, płyty)
+   * oraz pozycje poniżej minimum (części bossów po 1-4 sztuki).
+   */
+  slotQuantityMultipliers: {
+    armor: 1.2,
+    pants: 1.1,
+    shield: 1.0,
+    helmet: 0.9,
+    boots: 0.8,
+    gloves: 0.8,
+  },
+  slotQuantityMinimum: 5,
+  /*
    * Wyrównanie kosztów (0.2.8 zbroje i biżuteria, 0.2.16 broń): gdy w recepturze jeden materiał
    * jest wielokrotnie tańszy w zdobyciu od drugiego (np. 17 przejść lochu
    * kontra 200 zabójstw), tańszy materiał dostaje większą ilość – tyle,
@@ -309,6 +325,18 @@ const craftingBalance = {
    * Klucz = id receptury, wartość = { id materiału: nowa ilość }.
    */
   materialQuantityOverrides: {
+    // 0.2.61: tier 2 nie może wymagać więcej tego samego materiału niż tier 1 / koszt zbliżony do sąsiadów.
+    kobold_armor_recipe: { broken_shield: 11 },
+    kobold_helmet_recipe: { broken_shield: 11 },
+    kobold_pants_recipe: { broken_shield: 11 },
+    kobold_shield_recipe: { broken_shield: 11 },
+    kobold_boots_recipe: { broken_shield: 11 },
+    kobold_gloves_recipe: { broken_shield: 11 },
+    crystal_staff_recipe: { small_spike: 10 },
+    crystal_wand_recipe: { small_spike: 10 },
+    riftwoven_sword_recipe: { herald_blade: 10 },
+    riftwoven_amulet_recipe: { focus_ring: 10 },
+    riftwoven_ring_recipe: { focus_ring: 10 },
     nature_talisman_recipe: { rat_tail: 30 },
     kobold_talisman_recipe: { rat_tail: 30 },
     // Fragment korony mrozu wypada tylko z bossa (jak korona kobolda): 1–2 sztuki na przedmiot.
@@ -331,12 +359,12 @@ const craftingBalance = {
     riftwoven_amulet_recipe: { memory_fragment: 39 },
     riftwoven_ring_recipe: { memory_fragment: 39 },
     riftwoven_talisman_recipe: { astral_pupil: 39 },
-    tidecaller_armor_recipe: { spatial_gland: 38, sunken_cult_relic: 10 },
-    tidecaller_boots_recipe: { spatial_gland: 38, sunken_cult_relic: 10 },
-    tidecaller_gloves_recipe: { spatial_gland: 38, sunken_cult_relic: 10 },
-    tidecaller_helmet_recipe: { spatial_gland: 38, sunken_cult_relic: 10 },
-    tidecaller_pants_recipe: { spatial_gland: 38, sunken_cult_relic: 10 },
-    tidecaller_shield_recipe: { spatial_gland: 38, sunken_cult_relic: 10 },
+    tidecaller_armor_recipe: { spatial_gland: 26, sunken_cult_relic: 10 },
+    tidecaller_boots_recipe: { spatial_gland: 26, sunken_cult_relic: 10 },
+    tidecaller_gloves_recipe: { spatial_gland: 26, sunken_cult_relic: 10 },
+    tidecaller_helmet_recipe: { spatial_gland: 26, sunken_cult_relic: 10 },
+    tidecaller_pants_recipe: { spatial_gland: 26, sunken_cult_relic: 10 },
+    tidecaller_shield_recipe: { spatial_gland: 26, sunken_cult_relic: 10 },
     tidecaller_talisman_recipe: { living_coral_shard: 10 },
     deepcrown_amulet_recipe: { song_crystal: 30 },
     deepcrown_ring_recipe: { song_crystal: 30 },
@@ -355,12 +383,12 @@ const craftingBalance = {
     voidforged_wand_recipe: { magma_core: 36 },
     deepcrown_dagger_recipe: { rusted_guard_medal: 30 },
     deepcrown_mace_recipe: { rusted_guard_medal: 30 },
-    deepcrown_sword_recipe: { rusted_guard_medal: 30 },
+    deepcrown_sword_recipe: { rusted_guard_medal: 15 },
     prismforged_dagger_recipe: { geode_fragment: 27, dragonsteel_ingot: 4 },
     prismforged_mace_recipe: { geode_fragment: 27, dragonsteel_ingot: 4 },
-    prismforged_staff_recipe: { song_crystal: 36, dragonsteel_ingot: 4 },
+    prismforged_staff_recipe: { song_crystal: 24, dragonsteel_ingot: 4 },
     prismforged_sword_recipe: { geode_fragment: 27, dragonsteel_ingot: 4 },
-    prismforged_wand_recipe: { song_crystal: 36, dragonsteel_ingot: 4 },
+    prismforged_wand_recipe: { song_crystal: 24, dragonsteel_ingot: 4 },
     frost_giant_staff_recipe: { gold_ingot: 2 },
     elite_guardian_wand_recipe: { gold_ingot: 2 },
     tidecaller_bow_recipe: { living_coral_shard: 10 },

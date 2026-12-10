@@ -298,7 +298,7 @@ test("ścieżki zbroi i biżuterii: każda ranga ulepsza poprzednią, a pierwsz�
 test("czasy wytwarzania sprzętu: broń/pancerz 30 s, 2 min, potem 5–20 min, biżuteria jak reszta sprzętu, sety 30–60 min", async () => {
     const g = await openGame();
     const r = await g.evaluate(() => {
-        const pick = (sub, tier) => recipes.find(x => x.subcategory === sub && x.tier === tier && x.equipmentUpgradeRank);
+        const pick = (sub, tier) => recipes.find(x => x.subcategory === sub && x.tier === tier);
         return {
             sword1: pick("sword", 1).craftingTimeSeconds,
             sword2: pick("sword", 2).craftingTimeSeconds,
@@ -355,7 +355,7 @@ test("wyrównanie kosztów: tańszy materiał zbroi/biżuterii ma podniesioną i
         const ids = Object.keys(craftingBalance.materialQuantityOverrides);
         return {
             count: ids.length,
-            allApplied: ids.every(id => Object.entries(craftingBalance.materialQuantityOverrides[id]).every(([item, q]) => get(id, item) === q)),
+            allApplied: ids.every(id => Object.entries(craftingBalance.materialQuantityOverrides[id]).every(([item, q]) => { const rec = recipes.find(x => x.id === id); const mult = craftingBalance.slotQuantityMultipliers[rec.subcategory] || 1; const expected = q >= craftingBalance.slotQuantityMinimum && mult !== 1 ? Math.round(q * mult) : q; return get(id, item) === expected; })),
             sample: get(ids[0], Object.keys(craftingBalance.materialQuantityOverrides[ids[0]])[0])
         };
     });
@@ -609,4 +609,56 @@ test("css/style.css: każdy @import ma skrót zawartości (inaczej stary arkusz 
     const imports = fs.readFileSync(path.join(__dirname, "..", "css", "style.css"), "utf8").match(/@import url\("[^"]+"\);/g) || [];
     assert.ok(imports.length > 20);
     imports.forEach(line => assert.match(line, /\?v=[0-9a-f]{8}"\);/, line));
+});
+
+test("mnożniki elementów pancerza: zbroja kosztuje więcej niż buty i rękawice", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        const mats = (sub, tier) => recipes.find(x => x.subcategory === sub && x.tier === tier).materials.map(m => m.quantity);
+        return { armor: mats("armor", 1), boots: mats("boots", 1), gloves: mats("gloves", 1), shield: mats("shield", 1) };
+    });
+    assert.ok(Math.max(...r.armor) > Math.max(...r.shield), JSON.stringify(r));
+    assert.ok(Math.max(...r.shield) > Math.max(...r.boots), JSON.stringify(r));
+    assert.deepEqual(r.boots, r.gloves);
+    await g.close();
+});
+
+test("ogród: nasiona z zielarstwa na poz. 1 ogrodu są tylko takie, które da się posadzić", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        ensureGardenState();
+        player.garden.level = 1;
+        const seedIds = gardenPlantDefinitions.map(p => p.id + "_seed");
+                for (let i = 0; i < 4000; i++) { completeHerbalismCycle(herbalismAreas[0]); }
+        const count = id => getInventoryItemQuantity(id);
+        return Object.fromEntries(seedIds.map(id => [id, count(id)]));
+    });
+    assert.equal(r.warrior_thorn_seed, 0, JSON.stringify(r));
+    assert.equal(r.guard_herb_seed, 0, JSON.stringify(r));
+    assert.ok(r.healing_blossom_seed + r.garden_spice_seed > 0, JSON.stringify(r));
+    await g.close();
+});
+
+test("klucze lochów: przy 5 kluczach w plecaku zamiast klucza wypada łup z lokacji", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        const [dungeonId, config] = Object.entries(dungeonKeyDropConfigs)[0];
+        const boss = { id: config.bossId };
+        const progress = ensureDungeonKeyProgress(dungeonId);
+        progress.firstKeyGranted = true;
+        const realRandom = Math.random;
+        Math.random = () => 0;
+        let results = [];
+        const keysBefore = () => getInventoryItemQuantity(config.keyItemId);
+        for (let i = 0; i < 5; i++) { results.push(tryGrantDungeonKey(boss, config.locationId)); }
+        const afterFive = keysBefore();
+        const capped = tryGrantDungeonKey(boss, config.locationId);
+        Math.random = realRandom;
+        return { afterFive, keysAfter: keysBefore(), capped, granted: results.map(x => x && x.granted) };
+    });
+    assert.equal(r.afterFive, 5, JSON.stringify(r));
+    assert.equal(r.keysAfter, 5, JSON.stringify(r));
+    assert.equal(r.capped.capped, true, JSON.stringify(r));
+    assert.ok(r.capped.replacementItemId, JSON.stringify(r));
+    await g.close();
 });

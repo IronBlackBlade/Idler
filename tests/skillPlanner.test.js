@@ -128,3 +128,89 @@ test("planowanie: czar pokazuje liczby przed → po (obrażenia i krwawienie)", 
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });
+
+test("planowanie: panel z przyciskami jest zawsze nad dolnym paskiem (Czat / Log), także w niskim oknie", async () => {
+    const g = await openGame();
+    await g.page.setViewportSize({ width: 1280, height: 520 });
+    await setup(g);
+    const r = await g.evaluate(async () => {
+        ["keen_eye", "keen_eye"].forEach(planSkillUpgrade);
+        const panel = document.getElementById("skill-plan-panel");
+        const positions = [];
+        for (const y of [0, 400, 1e6]) {
+            window.scrollTo(0, y);
+            await new Promise(resolve => setTimeout(resolve, 100));
+            const bar = document.getElementById("bottom-bar").getBoundingClientRect();
+            const confirm = panel.querySelector(".skill-plan-confirm").getBoundingClientRect();
+            const rect = panel.getBoundingClientRect();
+            positions.push({ y, barTop: bar.top, confirmTop: confirm.top, confirmBottom: confirm.bottom, panelBottom: rect.bottom });
+        }
+        openHeroTab("equipment");
+        await new Promise(resolve => setTimeout(resolve, 600));
+        const hiddenElsewhere = panel.hidden;
+        cancelSkillPlan();
+        return { positions, hiddenElsewhere, removed: !document.getElementById("skill-plan-panel") };
+    });
+    r.positions.forEach(p => {
+        assert.ok(p.confirmTop >= 0, JSON.stringify(p));
+        assert.ok(p.confirmBottom <= p.barTop + 1, "Zatwierdź nad paskiem: " + JSON.stringify(p));
+        assert.ok(p.panelBottom <= p.barTop + 1, "panel nad paskiem: " + JSON.stringify(p));
+    });
+    assert.equal(r.hiddenElsewhere, true, "poza zakładką umiejętności panel jest ukryty");
+    assert.equal(r.removed, true, "po wyczyszczeniu planu panelu nie ma");
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
+test("umiejętności: filtr ról ukrywa karty bez wybranej roli, a panel planu da się zwinąć na telefonie", async () => {
+    const g = await openGame();
+    await g.page.setViewportSize({ width: 390, height: 844 });
+    await setup(g);
+    const r = await g.evaluate(async () => {
+        const treeBtn = [...document.querySelectorAll(".skill-tree-tabs button")].find(b => /Eksploracja/.test(b.textContent));
+        if (treeBtn) { treeBtn.click(); }
+        await new Promise(resolve => setTimeout(resolve, 150));
+        const visible = () => [...document.querySelectorAll("#skills-list .skill-card")].filter(c => getComputedStyle(c).display !== "none");
+        const all = visible().length;
+        const button = [...document.querySelectorAll(".skill-role-filter-button")].find(b => /Farmienie/.test(b.textContent));
+        button.click();
+        const filtered = visible();
+        const onlyFarming = filtered.every(c => (c.dataset.roles || "").split(" ").includes("farming"));
+        planSkillUpgrade("keen_eye");
+        await new Promise(resolve => setTimeout(resolve, 100));
+        const panel = document.getElementById("skill-plan-panel");
+        const full = panel.getBoundingClientRect().height;
+        panel.querySelector(".skill-plan-toggle").click();
+        const collapsed = panel.getBoundingClientRect().height;
+        return { all, filtered: filtered.length, onlyFarming, full, collapsed, buttons: document.querySelectorAll(".skill-role-filter-button").length };
+    });
+    assert.equal(r.buttons, 7);
+    assert.ok(r.filtered < r.all && r.filtered > 0, JSON.stringify(r));
+    assert.equal(r.onlyFarming, true);
+    assert.ok(r.collapsed < r.full, JSON.stringify(r));
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
+test("darmowy reset umiejętności zwraca wydane na nie złoto, płatny nie", async () => {
+    const g = await openGame();
+    await setup(g);
+    const r = await g.evaluate(() => {
+        player.level = 10;
+        player.skills = { keen_eye: 2 };
+        player.skillGoldSpent = 500;
+        player.gold = 1000;
+        const free = getFreeSkillResetGoldRefund();
+        applyAllSkillsReset(getSpentSkillPoints(), 0, 1000);
+        const after = { gold: player.gold, spent: player.skillGoldSpent };
+        player.level = 60;
+        player.skillGoldSpent = 500;
+        return { free, after, paid: getFreeSkillResetGoldRefund() };
+    });
+    assert.equal(r.free, 500);
+    assert.equal(r.after.gold, 1500);
+    assert.equal(r.after.spent, 0);
+    assert.equal(r.paid, 0);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});

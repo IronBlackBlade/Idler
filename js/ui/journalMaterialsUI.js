@@ -616,6 +616,15 @@ function setJournalMaterialSearch(searchValue, caretPosition = null) {
       return;
     }
 
+    /*
+     * Pole nie było odtwarzane i nadal ma fokus - kursor jest już we właściwym
+     * miejscu. Przywracanie starej pozycji z opóźnionej klatki przestawiało
+     * kursor przy szybkim pisaniu (litery lądowały w złej kolejności).
+     */
+    if (document.activeElement === searchInput) {
+      return;
+    }
+
     searchInput.focus();
 
     const safeCaretPosition = Math.max(

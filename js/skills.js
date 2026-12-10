@@ -3529,7 +3529,12 @@ function resetAllSkills() {
             ) +
             "\n\n" +
 
-            "Złoto wydane wcześniej na rozwijanie umiejętności nie zostanie zwrócone." +
+            (
+                getFreeSkillResetGoldRefund() > 0
+                    ? "Zwrócimy " + getFreeSkillResetGoldRefund().toLocaleString("pl-PL") +
+                    " złota wydanego na umiejętności (darmowy reset)."
+                    : "Złoto wydane wcześniej na rozwijanie umiejętności nie zostanie zwrócone."
+            ) +
 
             specializationText,
         { title: "Reset umiejętności", confirmText: "Resetuję" }
@@ -3544,6 +3549,14 @@ function resetAllSkills() {
     });
 }
 
+function getFreeSkillResetGoldRefund() {
+    if (typeof isSkillResetFree !== "function" || !isSkillResetFree(player.level)) {
+        return 0;
+    }
+
+    return Math.max(0, Math.floor(Number(player.skillGoldSpent) || 0));
+}
+
 function applyAllSkillsReset(
     spentPoints,
     resetCost,
@@ -3551,11 +3564,19 @@ function applyAllSkillsReset(
 ) {
 
     /*
-     * Pobieramy opłatę za reset.
+     * Pobieramy opłatę za reset. W darmowym oknie (do poz. FREE_SKILL_RESET_MAX_LEVEL)
+     * oddajemy też całe złoto wydane na rozwój umiejętności.
      */
+    const goldRefund = getFreeSkillResetGoldRefund();
+
     player.gold =
         currentGold -
-        resetCost;
+        resetCost +
+        goldRefund;
+
+    if (goldRefund > 0 && typeof showNotification === "function") {
+        showNotification("Zwrócono " + goldRefund.toLocaleString("pl-PL") + " złota z umiejętności.");
+    }
 
     /*
      * Zwracamy wszystkie wydane punkty.

@@ -1,0 +1,124 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { openGame, closeBrowser } = require("./helpers");
+
+test.after(closeBrowser);
+
+test("telefon: wyposażenie to jedna kolumna kompaktowych wierszy, bez pustych dziur i rozciągania", async () => {
+    const g = await openGame();
+    await g.page.setViewportSize({ width: 390, height: 844 });
+    const r = await g.evaluate(async () => {
+        document.querySelectorAll(".game-dialog-overlay,.account-dialog").forEach(e => e.remove());
+        player.level = 65;
+        const firstOfType = {};
+        Object.values(items).forEach(item => {
+            if (["weapon", "helmet", "armor", "amulet", "talisman", "shield", "pants", "boots", "gloves", "ring"].includes(item.type) && !firstOfType[item.type]) {
+                firstOfType[item.type] = item.id;
+            }
+        });
+        Object.values(firstOfType).forEach(id => { addItemToInventory(id, 1); equipItem(id); });
+        openHeroTab("equipment");
+        await new Promise(resolve => setTimeout(resolve, 400));
+        const grid = document.querySelector(".equipment-grid");
+        const columns = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+        const slots = [...document.querySelectorAll(".equipment-slot:not(.empty-slot)")].map(slot => {
+            const label = slot.querySelector(":scope > span").getBoundingClientRect();
+            const name = slot.querySelector(".equipment-item-name").getBoundingClientRect();
+            const rect = slot.getBoundingClientRect();
+            const tags = slot.querySelector(".equipment-item-tags").getBoundingClientRect();
+            return { height: rect.height, gapAboveName: name.top - label.bottom, spaceBelowTags: rect.bottom - tags.bottom };
+        });
+        return { columns, gridWidth: grid.getBoundingClientRect().width, slots, overflow: document.documentElement.scrollWidth > innerWidth };
+    });
+    assert.equal(r.columns, 1);
+    assert.ok(r.gridWidth >= 300, "siatka wykorzystuje szerokość ekranu: " + r.gridWidth);
+    assert.ok(r.slots.length >= 8, "założono sprzęt: " + r.slots.length);
+    r.slots.forEach(slot => {
+        assert.ok(slot.gapAboveName < 20, "brak pustej dziury nad nazwą: " + JSON.stringify(slot));
+        assert.ok(slot.spaceBelowTags < 30, "brak pustej dziury pod tagami: " + JSON.stringify(slot));
+        assert.ok(slot.height < 260, JSON.stringify(slot));
+    });
+    assert.equal(r.overflow, false, "brak poziomego przewijania");
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
+test("telefon: panel aktywności w spoczynku zajmuje najwyżej 140 px", async () => {
+    const g = await openGame();
+    await g.page.setViewportSize({ width: 390, height: 844 });
+    const h = await g.evaluate(async () => {
+        document.querySelectorAll(".game-dialog-overlay,.account-dialog").forEach(e => e.remove());
+        showScreen("screen-combat");
+        await new Promise(resolve => setTimeout(resolve, 400));
+        return document.getElementById("activity-hud").getBoundingClientRect().height;
+    });
+    assert.ok(h <= 140, "wysokość panelu: " + h);
+    await g.close();
+});
+
+test("telefon: kolejka wytwarzania nie ucina treści w poziomie, a wiersze są czytelne", async () => {
+    const g = await openGame();
+    await g.page.setViewportSize({ width: 390, height: 844 });
+    const r = await g.evaluate(async () => {
+        document.querySelectorAll(".game-dialog-overlay,.account-dialog").forEach(e => e.remove());
+        player.level = 50;
+        const recs = recipes.filter(x => x.tier === 1).slice(0, 4);
+        ensureCraftingState();
+        recs.forEach(rec => { getCraftingQueue().push(createCraftingQueueJob(rec, 1)); });
+        showScreen("screen-crafting");
+        if (typeof renderCrafting === "function") renderCrafting();
+        await new Promise(resolve => setTimeout(resolve, 500));
+        const list = document.querySelector(".crafting-queue-list");
+        if (!list) return { none: true };
+        const rows = [...list.querySelectorAll(".crafting-queue-item")];
+        const bad = rows.filter(row => [...row.children].some(c => c.getBoundingClientRect().right > row.getBoundingClientRect().right + 1));
+        const side = [...list.querySelectorAll(".crafting-queue-side-status")].map(e => parseFloat(getComputedStyle(e).fontSize));
+        return { rows: rows.length, bad: bad.length, listOverflow: list.scrollWidth - list.clientWidth, maxSide: Math.max(...side) };
+    });
+    assert.ok(!r.none && r.rows >= 2, JSON.stringify(r));
+    assert.equal(r.bad, 0, JSON.stringify(r));
+    assert.ok(r.listOverflow <= 1, JSON.stringify(r));
+    assert.ok(r.maxSide <= 14, JSON.stringify(r));
+    await g.close();
+});
+
+test("telefon: nieodkryci towarzysze to niskie wiersze", async () => {
+    const g = await openGame();
+    await g.page.setViewportSize({ width: 390, height: 844 });
+    const h = await g.evaluate(async () => {
+        document.querySelectorAll(".game-dialog-overlay,.account-dialog").forEach(e => e.remove());
+        showScreen("screen-companions");
+        await new Promise(resolve => setTimeout(resolve, 400));
+        const cards = [...document.querySelectorAll(".companion-card.is-locked")];
+        return { count: cards.length, max: Math.max(...cards.map(c => c.getBoundingClientRect().height)) };
+    });
+    assert.ok(h.count > 0, JSON.stringify(h));
+    assert.ok(h.max <= 80, JSON.stringify(h));
+    await g.close();
+});
+
+test("telefon: kolejka alchemii ma przyciski obok nazwy i czytelne czcionki", async () => {
+    const g = await openGame();
+    await g.page.setViewportSize({ width: 390, height: 844 });
+    const r = await g.evaluate(async () => {
+        document.querySelectorAll(".game-dialog-overlay,.account-dialog").forEach(e => e.remove());
+        player.level = 70; player.gold = 1e7; ensureAlchemyState(); player.alchemy.level = 60;
+        Object.values(items).forEach(i => { try { addItemToInventory(i.id, 50); } catch (e) { /* brak */ } });
+        alchemyRecipes.slice(0, 4).forEach(rec => startAlchemyCrafting(rec.id, 3));
+        showScreen("screen-alchemy");
+        renderAlchemy();
+        await new Promise(resolve => setTimeout(resolve, 500));
+        const rows = [...document.querySelectorAll(".alchemy-queue-item")];
+        const sameLine = rows.every(row => {
+            const info = row.querySelector(".alchemy-queue-info").getBoundingClientRect();
+            const button = row.querySelector(".alchemy-queue-remove-button").getBoundingClientRect();
+            return Math.abs((info.top + info.bottom) / 2 - (button.top + button.bottom) / 2) < 30;
+        });
+        const minFont = Math.min(...rows.map(row => parseFloat(getComputedStyle(row.querySelector(".alchemy-queue-info span")).fontSize)));
+        return { rows: rows.length, sameLine, minFont };
+    });
+    assert.ok(r.rows >= 3, JSON.stringify(r));
+    assert.equal(r.sameLine, true, JSON.stringify(r));
+    assert.ok(r.minFont >= 12, JSON.stringify(r));
+    await g.close();
+});
