@@ -468,3 +468,72 @@
     .alchemy-queue-item .alchemy-queue-duration,
     .alchemy-queue-item .alchemy-queue-status { font-size: 13px !important; color: #c9b98a; }
 }
+
+/* 0.2.73: karty lochów i opcje kuźni na telefonie - zwarty układ */
+@media (max-width: 650px) {
+    .dng-card {
+        padding: 10px !important;
+        gap: 8px !important;
+    }
+
+    .dng-card.discovered .dng-desc {
+        display: none;
+    }
+
+    .dng-card .dng-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+    }
+
+    .dng-card .dng-stat {
+        padding: 6px 8px !important;
+    }
+
+    .dng-card .dng-stat strong {
+        font-size: 15px !important;
+    }
+
+    .dng-card .dng-boss {
+        margin: 0 !important;
+        font-size: 13px !important;
+    }
+
+    .dng-card.locked .dng-stats,
+    .dng-card.locked .dng-progress {
+        display: none;
+    }
+
+    .forge-stone {
+        display: flex !important;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .forge-stone span {
+        margin-left: auto;
+        white-space: nowrap;
+    }
+}
+
+/* 0.2.75: karmienie towarzyszy na telefonie - nazwa w osobnej linii, pod nią czas i przyciski */
+@media (max-width: 650px) {
+    .companion-feed-row {
+        display: flex !important;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 8px !important;
+    }
+
+    .companion-feed-row .companion-feed-name {
+        flex: 1 0 100%;
+        font-size: 15px !important;
+    }
+
+    .companion-feed-row .companion-feed-exp {
+        margin-right: auto;
+    }
+
+    .companion-feed-row .companion-small-button {
+        min-height: 34px;
+    }
+}

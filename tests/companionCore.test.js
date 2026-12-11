@@ -75,10 +75,12 @@ test("bonus bazowy rośnie liniowo do maksimum na poziomie 10", () => {
 });
 
 test("Dobry nastrój: 12 h, ulubione 18 h, limit 24 h", () => {
-    const fox = { type: "herb" };
-    const other = { type: "food" };
+    const fox = { type: "companion_food", companionFood: "herb" };
+    const other = { type: "companion_food", companionFood: "food" };
     assert.equal(getFeedMoodMs("fox", fox), 18 * HOUR);
     assert.equal(getFeedMoodMs("fox", other), 12 * HOUR);
+    assert.equal(getFeedMoodMs("fox", { type: "herb" }), 0, "zwykłe zioło to już nie jedzenie");
+    assert.equal(getFeedMoodMs("fox", { type: "food" }), 0, "zwykła potrawa to nie karma");
     assert.equal(getFeedMoodMs("fox", { type: "weapon" }), 0);
     assert.equal(getFeedMoodMs("fox", null), 0);
 

@@ -93,8 +93,8 @@ function getFeedableInventoryEntries(companionId) {
     });
     const def = getCompanionDefinition(companionId);
     entries.sort((a, b) => {
-        const favA = items[a.itemId].type === def.favorite ? 0 : 1;
-        const favB = items[b.itemId].type === def.favorite ? 0 : 1;
+        const favA = items[a.itemId].companionFood === def.favorite ? 0 : 1;
+        const favB = items[b.itemId].companionFood === def.favorite ? 0 : 1;
         return favA - favB || a.itemId.localeCompare(b.itemId);
     });
     return entries;
@@ -102,16 +102,16 @@ function getFeedableInventoryEntries(companionId) {
 
 function getCompanionFavoriteLabel(type) {
     return {
-        herb: "zioła",
-        food: "potrawy",
-        fish: "ryby",
-        processed_material: "wytopione materiały",
-        crafting_material: "materiały rzemieślnicze"
+        herb: "karma ziołowa",
+        food: "karma pełnoporcjowa",
+        fish: "karma rybna",
+        processed_material: "karma mineralna",
+        crafting_material: "karma rzemieślnicza"
     }[type] || type;
 }
 
 function describeCompanionFavorite(def) {
-    return "⭐ Ulubione: " + getCompanionFavoriteLabel(def.favorite) + " (" +
+    return "⭐ Ulubiona: " + getCompanionFavoriteLabel(def.favorite) + " (" +
         (COMPANION_RULES.moodFavoriteDurationMs / 3600000) + " godz. nastroju zamiast " +
         (COMPANION_RULES.moodDurationMs / 3600000) + ")";
 }
@@ -123,18 +123,18 @@ function buildCompanionFeedPanel(def) {
     panel.appendChild(companionEl(
         "p",
         "companion-feed-hint",
-        "Jedzenie daje Dobry nastrój (limit " + (COMPANION_RULES.moodMaxMs / 3600000) + " godz.). Opcjonalne – awans nie wymaga karmienia."
+        "Karma z Gotowania daje Dobry nastrój (limit " + (COMPANION_RULES.moodMaxMs / 3600000) + " godz.). Opcjonalne – awans nie wymaga karmienia."
     ));
 
     if (entries.length === 0) {
-        panel.appendChild(companionEl("p", "companion-empty", "Nie masz nic, czym można go nakarmić."));
+        panel.appendChild(companionEl("p", "companion-empty", "Nie masz karmy. Przygotuj ją w Gotowaniu."));
         return panel;
     }
 
     entries.slice(0, 40).forEach(entry => {
         const item = items[entry.itemId];
         const row = companionEl("div", "companion-feed-row");
-        const favorite = item.type === def.favorite;
+        const favorite = item.companionFood === def.favorite;
         row.appendChild(companionEl(
             "span",
             "companion-feed-name" + (favorite ? " is-favorite" : ""),

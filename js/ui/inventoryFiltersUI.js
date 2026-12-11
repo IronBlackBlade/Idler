@@ -277,7 +277,7 @@ function getInventoryItemCategory(item, itemId) {
     return "potion";
   }
 
-  if (item.type === "food") {
+  if (item.type === "food" || item.type === "companion_food") {
     return "food";
   }
 

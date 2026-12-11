@@ -345,8 +345,8 @@ test("karmienie: Dobry nastrój 12 h / ulubione 18 h, limit 24 h, odmowy i brak 
     const g = await openGame();
     const r = await g.evaluate(code => {
         eval(code);
-        const herbId = Object.keys(items).find(id => items[id].type === "herb");   // ulubione Lisa
-        const foodId = Object.keys(items).find(id => items[id].type === "food");   // zwykłe
+        const herbId = "companion_feed_herb";   // ulubiona karma Lisa
+        const foodId = "companion_feed_food";  // zwykła karma dla Lisa
         const swordId = Object.keys(items).find(id => items[id].type === "weapon");
         addItemToInventory(herbId, 5);
         addItemToInventory(foodId, 5);
@@ -389,7 +389,7 @@ test("karmienie: tylko aktywny towarzysz, ilość ograniczona do limitu 24 h", a
         eval(code);
         const state = getCompanionState();
         state.owned.wolf = { level: 1, exp: 0, talents: {}, moodMs: 0 };
-        const foodId = Object.keys(items).find(id => items[id].type === "food");   // ulubione Wilka
+        const foodId = "companion_feed_food";   // ulubiona karma Wilka
         addItemToInventory(foodId, 10);
         const inactive = feedCompanion("wolf", foodId, 1);
         const ok = feedCompanion("fox", foodId, 10);                                // zwykłe dla Lisa: 12 h/szt.
@@ -474,7 +474,7 @@ test("ekran: poziom, pasek więzi, bonus, nastrój z czasem, talenty, następny 
     assert.match(r.first, /Szczęście do rzadkich spotkań: \+/);
     assert.match(r.first, /Dobry nastrój \+25% · zostało 2 godz\./);
     assert.match(r.first, /Następny talent: poziom 6/);
-    assert.match(r.first, /Ulubione: zioła/);
+    assert.match(r.first, /Ulubiona: karma ziołowa/);
     assert.match(r.second, /1 godz\. 30 min/);
     assert.equal(r.bar, true);
     assert.equal(r.chips, 3);
@@ -751,5 +751,54 @@ test("offline: cykle zawodów dają Bond EXP i awans zgłaszany w raporcie", asy
     assert.equal(r.level, 2);
     assert.equal(r.exp, 150);
     assert.ok(r.stats.some(x => /awansował/.test(x.label)));
+    await g.close();
+});
+
+test("karmienie: zwykłe jedzenie nie karmi, a karma z Gotowania ma receptury", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(code => {
+        eval(code);
+        const plainHerb = Object.keys(items).find(id => items[id].type === "herb");
+        const plainFood = Object.keys(items).find(id => items[id].type === "food");
+        addItemToInventory(plainHerb, 3);
+        addItemToInventory(plainFood, 3);
+        const herb = feedCompanion("fox", plainHerb, 1);
+        const food = feedCompanion("fox", plainFood, 1);
+        const feeds = Object.values(items).filter(i => i.type === "companion_food");
+        const recipesOk = feeds.every(i => {
+            const recipe = cookingRecipes.find(x => x.resultItemId === i.id);
+            return recipe && recipe.ingredients.every(m => items[m.itemId]);
+        });
+        const groups = new Set(feeds.map(i => i.companionFood));
+        return { herb: herb.ok, food: food.ok, feeds: feeds.length, recipesOk, groups: [...groups].sort() };
+    }, GIVE("fox", 1));
+    assert.equal(r.herb, false);
+    assert.equal(r.food, false);
+    assert.equal(r.feeds, 5);
+    assert.equal(r.recipesOk, true);
+    assert.deepEqual(r.groups, ["crafting_material", "fish", "food", "herb", "processed_material"]);
+    await g.close();
+});
+
+test("karma dla towarzyszy: kategoria Jedzenie, opis przeznaczenia, da się sprzedać, brak w zamówieniach tawerny", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        const item = items.companion_feed_herb;
+        addItemToInventory("companion_feed_herb", 2);
+        const goldBefore = player.gold;
+        sellItem("companion_feed_herb", 1);
+        return {
+            category: getInventoryItemCategory(item, "companion_feed_herb"),
+            price: getFinalSellPrice(item, "companion_feed_herb"),
+            goldGain: player.gold - goldBefore,
+            left: getInventoryItemQuantity("companion_feed_herb"),
+            inTavern: JSON.stringify(tavernOrderTemplates).includes("companion_feed")
+        };
+    });
+    assert.equal(r.category, "food");
+    assert.ok(r.price > 0, JSON.stringify(r));
+    assert.ok(r.goldGain > 0, JSON.stringify(r));
+    assert.equal(r.left, 1);
+    assert.equal(r.inTavern, false);
     await g.close();
 });

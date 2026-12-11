@@ -122,3 +122,71 @@ test("telefon: kolejka alchemii ma przyciski obok nazwy i czytelne czcionki", as
     assert.ok(r.minFont >= 12, JSON.stringify(r));
     await g.close();
 });
+
+test("bestiariusz: nieodkryci wrogowie to jedna zbiorcza karta na lokację", async () => {
+    const g = await openGame();
+    await g.page.setViewportSize({ width: 390, height: 844 });
+    const r = await g.evaluate(async () => {
+        document.querySelectorAll(".game-dialog-overlay,.account-dialog").forEach(e => e.remove());
+        showScreen("screen-journal");
+        openJournalTab("bestiary");
+        await new Promise(resolve => setTimeout(resolve, 500));
+        const locations = [...document.querySelectorAll(".journal-bestiary-location")];
+        const summaries = document.querySelectorAll(".journal-bestiary-locked-summary").length;
+        const lockedCards = document.querySelectorAll(".journal-bestiary-card.locked").length;
+        return { locations: locations.length, summaries, lockedCards, firstText: document.querySelector(".journal-bestiary-locked-summary")?.textContent.replace(/\s+/g, " ").trim() };
+    });
+    assert.ok(r.locations > 0, JSON.stringify(r));
+    assert.equal(r.lockedCards, r.summaries, JSON.stringify(r));
+    assert.ok(r.summaries <= r.locations, JSON.stringify(r));
+    assert.match(r.firstText, /Nieodkryci przeciwnicy: \d+/, JSON.stringify(r));
+    await g.close();
+});
+
+test("telefon: karty lochów są zwarte (bez opisu odblokowanych, zablokowane bez statystyk)", async () => {
+    const g = await openGame();
+    await g.page.setViewportSize({ width: 390, height: 844 });
+    const r = await g.evaluate(async () => {
+        document.querySelectorAll(".game-dialog-overlay,.account-dialog").forEach(e => e.remove());
+        showScreen("screen-dungeons");
+        renderDungeons();
+        await new Promise(resolve => setTimeout(resolve, 400));
+        const cards = [...document.querySelectorAll(".dng-card")];
+        const unlocked = cards.filter(c => c.classList.contains("discovered"));
+        const locked = cards.filter(c => c.classList.contains("locked"));
+        const maxH = list => Math.max(0, ...list.map(c => c.getBoundingClientRect().height));
+        return {
+            unlocked: unlocked.length, locked: locked.length,
+            unlockedMax: maxH(unlocked), lockedMax: maxH(locked),
+            descHidden: unlocked.every(c => getComputedStyle(c.querySelector(".dng-desc")).display === "none")
+        };
+    });
+    assert.ok(r.unlocked + r.locked > 0, JSON.stringify(r));
+    assert.equal(r.descHidden, true, JSON.stringify(r));
+    assert.ok(r.unlockedMax <= 420, JSON.stringify(r));
+    assert.ok(r.lockedMax <= 280, JSON.stringify(r));
+    await g.close();
+});
+
+test("telefon: wiersz karmienia towarzysza ma przyciski w jednej linii pod nazwą", async () => {
+    const g = await openGame();
+    await g.page.setViewportSize({ width: 390, height: 844 });
+    const r = await g.evaluate(async () => {
+        document.querySelectorAll(".game-dialog-overlay,.account-dialog").forEach(e => e.remove());
+        const state = getCompanionState();
+        state.owned.fox = { level: 2, exp: 0, talents: {}, moodMs: 0 };
+        state.activeId = "fox";
+        addItemToInventory("companion_feed_herb", 4);
+        showScreen("screen-companions");
+        renderCompanionsScreen();
+        await new Promise(resolve => setTimeout(resolve, 300));
+        [...document.querySelectorAll("#screen-companions button")].find(b => b.textContent === "Nakarm").click();
+        await new Promise(resolve => setTimeout(resolve, 300));
+        const row = document.querySelector(".companion-feed-row");
+        const buttons = [...row.querySelectorAll("button")].map(b => Math.round(b.getBoundingClientRect().top));
+        return { rowHeight: row.getBoundingClientRect().height, sameLine: new Set(buttons).size === 1 };
+    });
+    assert.equal(r.sameLine, true, JSON.stringify(r));
+    assert.ok(r.rowHeight <= 90, JSON.stringify(r));
+    await g.close();
+});

@@ -507,7 +507,10 @@ function renderInventory() {
     }
 
     if (itemCategory === "food") {
-      purposeLabel = "Potrawa — aktywuje jeden efekt posiłku";
+      purposeLabel =
+        item.type === "companion_food"
+          ? "Karma — nakarm nią towarzysza (ekran Towarzysze)"
+          : "Potrawa — aktywuje jeden efekt posiłku";
     }
     if (item.type === "profession_tool") {
       purposeLabel = "Narzędzie profesji";

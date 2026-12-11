@@ -423,15 +423,19 @@
 
     /* ---------- Dobry nastrój (jedzenie) ---------- */
 
-    const FEEDABLE_TYPES = new Set(["herb", "food", "fish", "processed_material", "crafting_material", "seed"]);
+    /*
+     * Towarzysze jedzą tylko specjalną karmę (przedmioty typu "companion_food" z Gotowania).
+     * item.companionFood to grupa karmy; pasująca do ulubionej grupy towarzysza daje dłuższy nastrój.
+     */
+    const COMPANION_FOOD_TYPE = "companion_food";
 
-    /* Ile ms Dobrego nastroju daje jeden przedmiot (item: { type }); 0 = niejadalny. */
+    /* Ile ms Dobrego nastroju daje jeden przedmiot; 0 = to nie jest karma. */
     function getFeedMoodMs(id, item) {
         const def = byId[id];
-        if (!def || !item || !FEEDABLE_TYPES.has(item.type)) {
+        if (!def || !item || item.type !== COMPANION_FOOD_TYPE) {
             return 0;
         }
-        return item.type === def.favorite ? COMPANION_RULES.moodFavoriteDurationMs : COMPANION_RULES.moodDurationMs;
+        return item.companionFood === def.favorite ? COMPANION_RULES.moodFavoriteDurationMs : COMPANION_RULES.moodDurationMs;
     }
 
     /* Ile sztuk jedzenia o czasie `unitMs` jeszcze się przyda (limit 24 h, bez marnowania). */

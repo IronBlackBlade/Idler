@@ -72,6 +72,16 @@ function renderBestiary() {
                         }
                     );
 
+                const lockedCount =
+                    enemies.filter(data => {
+                        return data.entry?.encountered !== true;
+                    }).length;
+
+                const lockedSummaryHtml =
+                    lockedCount > 0
+                        ? `<article class="journal-bestiary-card locked journal-bestiary-locked-summary">🔒 Nieodkryci przeciwnicy: <strong>${lockedCount}</strong> — napotkaj ich podczas polowania.</article>`
+                        : "";
+
                 const enemiesHtml =
                     enemies
                         .map(data => {
@@ -85,43 +95,8 @@ function renderBestiary() {
                                 true;
 
                             if (!discovered) {
-                                return `
-                                    <article
-                                        class="
-                                            journal-bestiary-card
-                                            locked
-                                        "
-                                    >
-                                        <div
-                                            class="
-                                                journal-bestiary-card-header
-                                            "
-                                        >
-                                            <span
-                                                class="
-                                                    journal-bestiary-icon
-                                                "
-                                            >
-                                                🔒
-                                            </span>
-
-                                            <div>
-                                                <strong>
-                                                    ???
-                                                </strong>
-
-                                                <span>
-                                                    Nieodkryty przeciwnik
-                                                </span>
-                                            </div>
-                                        </div>
-
-                                        <p>
-                                            Napotkaj tego przeciwnika
-                                            podczas polowania.
-                                        </p>
-                                    </article>
-                                `;
+                                /* Nieodkryci wrogowie trafiają do jednej zbiorczej karty (niżej). */
+                                return "";
                             }
 
                             const total =
@@ -346,6 +321,7 @@ ${getEnemyIcon(
                             "
                         >
                             ${enemiesHtml}
+                            ${lockedSummaryHtml}
                         </div>
                     </section>
                 `;

@@ -662,3 +662,13 @@ test("klucze lochów: przy 5 kluczach w plecaku zamiast klucza wypada łup z lok
     assert.ok(r.capped.replacementItemId, JSON.stringify(r));
     await g.close();
 });
+
+test("craftingBalance: klucze materialQuantityOverrides nie powtarzają się (ostatni po cichu nadpisuje pierwszy)", () => {
+    const fs = require("node:fs");
+    const text = fs.readFileSync(require("node:path").join(__dirname, "..", "js", "data", "crafting", "craftingBalance.js"), "utf8");
+    const start = text.indexOf("materialQuantityOverrides: {");
+    const end = text.indexOf("locationMaterialRequirements");
+    const keys = [...text.slice(start, end).matchAll(/^\s{4}(\w+_recipe):/gm)].map(m => m[1]);
+    const duplicates = keys.filter((key, index) => keys.indexOf(key) !== index);
+    assert.deepEqual(duplicates, []);
+});
