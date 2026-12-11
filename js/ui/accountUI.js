@@ -238,7 +238,7 @@
       "h2",
       "game-dialog-title",
       required && (mode === "login" || mode === "register")
-        ? "Witaj w Idlerze"
+        ? "Witaj w Velmorze"
         : titles[mode],
     );
     title.id = "account-dialog-title";

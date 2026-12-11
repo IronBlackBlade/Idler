@@ -324,6 +324,9 @@ function updateActiveMenuButton(
         "screen-companions":
             "companions",
 
+        "screen-codex":
+            "codex",
+
         "screen-settings":
             "settings"
     };
@@ -516,6 +519,13 @@ function showScreen(screenId) {
         "function"
     ) {
         renderJournal();
+    }
+
+    if (
+        screenId === "screen-codex" &&
+        typeof renderCodex === "function"
+    ) {
+        renderCodex();
     }
 
 }

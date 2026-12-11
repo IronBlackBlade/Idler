@@ -784,6 +784,13 @@ function checkLevelUp() {
 
     if (
         didLevelUp &&
+        typeof refreshCodexProgress === "function"
+    ) {
+        refreshCodexProgress();
+    }
+
+    if (
+        didLevelUp &&
         typeof refreshSkillsView ===
         "function"
     ) {

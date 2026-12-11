@@ -121,7 +121,7 @@ test.after(async () => {
 
 test("manifest i ikony: poprawne pola, istniejące pliki PNG we właściwych rozmiarach", () => {
     const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "manifest.webmanifest"), "utf8"));
-    assert.equal(manifest.name, "Idler");
+    assert.equal(manifest.name, "Velmora");
     assert.equal(manifest.display, "standalone");
     assert.ok(manifest.start_url.startsWith("."), "adresy względne działają na GitHub Pages w podkatalogu");
     assert.ok(manifest.icons.some(icon => icon.purpose === "maskable"));
@@ -191,7 +191,7 @@ test("bez sieci, tuż po instalacji (bez drugiego wejścia), gra otwiera się ze
     });
     assert.match(r.version, /^\d+\.\d+\.\d+$/);
     assert.equal(r.controlled, true);
-    assert.equal(r.title, "Idler");
+    assert.equal(r.title, "Velmora");
     assert.ok(r.imports > 20);
     assert.equal(r.importsLoaded, r.imports, "wszystkie arkusze z @import załadowane bez sieci");
     // Zapytanie o czas serwera (Supabase) bez sieci zawodzi z założenia – gra wraca do zegara systemowego.

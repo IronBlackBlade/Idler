@@ -19,6 +19,7 @@
     "css/mobileCompact.css",
     "css/nextGoal.css",
     "css/dungeons.css",
+    "css/codex.css",
     "css/readableTiles.css"
   ],
   "js": [
@@ -49,6 +50,7 @@
     "js/data/cookingData.js",
     "js/data/gardenPlantsData.js",
     "js/data/companionFoodData.js",
+    "js/data/loreData.js",
     "js/data/crafting/craftingBalance.js",
     "js/data/crafting/weaponRecipes.js",
     "js/data/crafting/armorRecipes.js",
@@ -212,6 +214,8 @@
     "js/ui/questsUI.js",
     "js/ui/forgeUI.js",
     "js/ui/dungeonsUI.js",
+    "js/codex.js",
+    "js/ui/codexUI.js",
     "js/ui/ui.js",
     "js/core/saveCore.js",
     "js/core/goalCore.js",

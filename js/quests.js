@@ -1235,6 +1235,8 @@ const goldResult =
 
     quest.claimed = true;
 
+    if (typeof refreshCodexProgress === "function") refreshCodexProgress();
+
     updateQuestMenuHighlight();
 
     checkLevelUp();
@@ -1532,6 +1534,8 @@ function claimAllQuestRewards() {
 
         quest.claimed = true;
     });
+
+    if (typeof refreshCodexProgress === "function") refreshCodexProgress();
 
     updateQuestMenuHighlight();
 

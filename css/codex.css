@@ -1,0 +1,37 @@
+/* Kodeks Velmory */
+#menu .menu-quick-tiles .menu-quick-tile[hidden] { display: none; }
+#menu .menu-quick-tiles #menu-codex-button { grid-column: 1 / -1; }
+
+.codex-screen { flex-direction: column; gap: 10px; }
+#codex-content { display: flex; flex-direction: column; gap: 10px; }
+.codex-list { display: flex; flex-direction: column; gap: 8px; }
+
+.codex-card {
+    border: 1px solid #5a4a2a;
+    border-radius: 8px;
+    background: rgba(30, 24, 14, 0.7);
+}
+
+.codex-card-locked { opacity: 0.7; }
+
+.codex-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.codex-card-icon { font-size: 20px; }
+.codex-card-body { padding: 0 12px 12px; line-height: 1.45; }
+.codex-card-body p { margin: 6px 0; }
+.codex-hint { color: #c9b98a; font-style: italic; }
+.codex-region-name { color: #c9b98a; font-size: 13px; }
+.codex-atmosphere { font-style: italic; color: #d9c999; }
+.codex-sub { margin-top: 8px; padding-left: 8px; border-left: 2px solid #5a4a2a; }
+
+@media (max-width: 650px) {
+    .codex-tabs { flex-wrap: wrap; }
+    .codex-card-title { padding: 9px 10px; }
+}

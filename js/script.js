@@ -1,6 +1,14 @@
 function startIdlerGame() {
     loadGame();
 
+    if (typeof ensureCodexState === "function") {
+        ensureCodexState();
+    }
+
+    if (typeof updateCodexMenuVisibility === "function") {
+        updateCodexMenuVisibility();
+    }
+
     if (
         typeof initializeMenuCategories ===
         "function"

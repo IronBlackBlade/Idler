@@ -10,9 +10,9 @@
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Idler">
+    <meta name="apple-mobile-web-app-title" content="Velmora">
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
-    <title>Idler</title>
+    <title>Velmora</title>
     <!-- ASSETS:CSS:BEGIN -->
     <link rel="stylesheet" href="css/style.css?v=3fb5c7e2">
     <link rel="stylesheet" href="css/tablet.css?v=de3c04b8">
@@ -32,6 +32,7 @@
     <link rel="stylesheet" href="css/mobileCompact.css?v=46eb41f5">
     <link rel="stylesheet" href="css/nextGoal.css?v=578bb2fd">
     <link rel="stylesheet" href="css/dungeons.css?v=3241b873">
+    <link rel="stylesheet" href="css/codex.css?v=d1febdaa">
     <link rel="stylesheet" href="css/readableTiles.css?v=ebc78ac2">
     <!-- ASSETS:CSS:END -->
 </head>
@@ -161,6 +162,11 @@
                     onclick="openJournal()">
                     <span class="menu-quick-tile-icon">📖</span>
                     <span>Dziennik</span>
+                </button>
+                <button id="menu-codex-button" class="menu-quick-tile" type="button" data-menu-section="codex"
+                    onclick="showScreen('screen-codex')" hidden>
+                    <span class="menu-quick-tile-icon">📚</span>
+                    <span>Kodeks</span>
                 </button>
             </div>
 
@@ -1486,6 +1492,15 @@
                     </div>
                 </div>
             </section>
+            <section id="screen-codex" class="screen codex-screen">
+                <div class="screen-header">
+                    <div>
+                        <h2>📚 Kodeks Velmory</h2>
+                        <p>Świat, który pamięta więcej, niż zdradza.</p>
+                    </div>
+                </div>
+                <div id="codex-content"></div>
+            </section>
             <section id="screen-journal" class="screen journal-screen">
                 <div class="screen-header">
                     <div>
@@ -1769,7 +1784,7 @@
     <!-- ASSETS:JS:BEGIN -->
     <script src="js/online/testConfig.js?v=02c866a5"></script>
     <script src="js/online/onlineEnvironment.js?v=e029f035"></script>
-    <script src="js/version.js?v=fe4d2ee3"></script>
+    <script src="js/version.js?v=f24e6140"></script>
     <script src="js/data/locations/forest.js?v=333041cd"></script>
     <script src="js/data/locations/cave.js?v=2ef00e10"></script>
     <script src="js/data/locations/ruins.js?v=e04087d3"></script>
@@ -1781,7 +1796,7 @@
     <script src="js/data/locations/forgottenDepths.js?v=be785f14"></script>
     <script src="js/data/locations/stormySkies.js?v=d2a6980a"></script>
     <script src="js/data/professionTools.js?v=6fdf601e"></script>
-    <script src="js/data/items.js?v=3bc5a1cc"></script>
+    <script src="js/data/items.js?v=654ebaed"></script>
     <script src="js/data/shop/merchantItems.js?v=bc48cffa"></script>
     <script src="js/data/combatBalance.js?v=88ff6b65"></script>
     <script src="js/data/equipmentSets.js?v=f31f7aef"></script>
@@ -1794,6 +1809,7 @@
     <script src="js/data/cookingData.js?v=8d10ece4"></script>
     <script src="js/data/gardenPlantsData.js?v=83505aee"></script>
     <script src="js/data/companionFoodData.js?v=3eb917e8"></script>
+    <script src="js/data/loreData.js?v=e668c090"></script>
     <script src="js/data/crafting/craftingBalance.js?v=3753fcf4"></script>
     <script src="js/data/crafting/weaponRecipes.js?v=d2b916f8"></script>
     <script src="js/data/crafting/armorRecipes.js?v=6a362e7e"></script>
@@ -1830,7 +1846,7 @@
     <script src="js/data/economy/materialPrices.js?v=1e3338e0"></script>
     <script src="js/data/economy/processedMaterialPrices.js?v=c49ab4af"></script>
     <script src="js/core/progressionCore.js?v=398b87a3"></script>
-    <script src="js/player.js?v=98c21df8"></script>
+    <script src="js/player.js?v=452b1340"></script>
     <script src="js/characterClasses.js?v=ac90a972"></script>
     <script src="js/core/combatCore.js?v=bcdef9b5"></script>
     <script src="js/core/signatureCore.js?v=6fa553de"></script>
@@ -1842,7 +1858,7 @@
     <script src="js/classAbilities.js?v=ad51286a"></script>
     <script src="js/equipmentSetCombat.js?v=bf017a4e"></script>
     <script src="js/enemy.js?v=6fe1657a"></script>
-    <script src="js/quests.js?v=76c3d4f8"></script>
+    <script src="js/quests.js?v=6a1ce046"></script>
     <script src="js/locationPenalty.js?v=6655b267"></script>
     <script src="js/bestiaryRewards.js?v=c0e77228"></script>
     <script src="js/dailyQuests.js?v=d5ae2f35"></script>
@@ -1901,7 +1917,7 @@
     <script src="js/ui/inventoryUI.js?v=f6e95e0e"></script>
     <script src="js/ui/saleUI.js?v=17b6c2f7"></script>
     <script src="js/ui/professionToolsUI.js?v=c8423086"></script>
-    <script src="js/ui/professionToolContextUI.js?v=cba07bbb"></script>
+    <script src="js/ui/professionToolContextUI.js?v=407a7c3d"></script>
     <script src="js/ui/shopItemComparisonUI.js?v=26aa3ef0"></script>
     <script src="js/ui/shopUI.js?v=6dd08e7e"></script>
     <script src="js/ui/craftingFiltersUI.js?v=78433568"></script>
@@ -1923,16 +1939,16 @@
     <script src="js/ui/journalAchievementsUI.js?v=3c60ccb4"></script>
     <script src="js/titles.js?v=47830aa5"></script>
     <script src="js/avatars.js?v=2f953ad9"></script>
-    <script src="js/tutorial.js?v=f0689760"></script>
+    <script src="js/tutorial.js?v=dc2710eb"></script>
     <script src="js/ui/attributeCompact.js?v=11afa989"></script>
-    <script src="js/saveTransfer.js?v=f0ae2f91"></script>
+    <script src="js/saveTransfer.js?v=76d38680"></script>
     <script src="js/core/backupReminderCore.js?v=3816b5e6"></script>
     <script src="js/backupReminder.js?v=ae450917"></script>
     <script src="js/vendor/supabase-js-2.45.4.js?v=34035ac7"></script>
     <script src="js/online/onlineConfig.js?v=965c72c3"></script>
     <script src="js/online/onlineEnvironmentApply.js?v=bc4b72fb"></script>
     <script src="js/online/accounts.js?v=b7afb75d"></script>
-    <script src="js/ui/accountUI.js?v=e5018aa9"></script>
+    <script src="js/ui/accountUI.js?v=a73f0be6"></script>
     <script src="js/online/cloudSave.js?v=5c8e6dd7"></script>
     <script src="js/ui/cloudSaveUI.js?v=304bbed4"></script>
     <script src="js/ui/rankingUI.js?v=20fce56b"></script>
@@ -1957,15 +1973,17 @@
     <script src="js/ui/questsUI.js?v=92025bee"></script>
     <script src="js/ui/forgeUI.js?v=ee21b68c"></script>
     <script src="js/ui/dungeonsUI.js?v=b31539fe"></script>
-    <script src="js/ui/ui.js?v=efbd19ce"></script>
+    <script src="js/codex.js?v=a124f1da"></script>
+    <script src="js/ui/codexUI.js?v=a52059cf"></script>
+    <script src="js/ui/ui.js?v=554ed072"></script>
     <script src="js/core/saveCore.js?v=7a848456"></script>
     <script src="js/core/goalCore.js?v=e4e601d8"></script>
     <script src="js/saveState.js?v=f9982b19"></script>
-    <script src="js/save.js?v=9102d3f9"></script>
+    <script src="js/save.js?v=dbf1935a"></script>
     <script src="js/pageLifecycle.js?v=9f1ccfe5"></script>
     <script src="js/core/gameTimeCore.js?v=1d64a21e"></script>
     <script src="js/gameTime.js?v=919e7173"></script>
-    <script src="js/script.js?v=80271321"></script>
+    <script src="js/script.js?v=987706f7"></script>
     <script src="js/pwa.js?v=c4ed2a94"></script>
     <!-- ASSETS:JS:END -->
 

@@ -96,7 +96,7 @@ function parseImportedSave(text) {
         // Surowy zapis (sam obiekt idler_save).
         raw = JSON.stringify(parsed);
     } else {
-        throw new Error("To nie jest plik zapisu gry Idler.");
+        throw new Error("To nie jest plik zapisu gry Velmora.");
     }
     let save;
     try {

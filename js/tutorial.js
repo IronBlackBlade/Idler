@@ -9,7 +9,7 @@
 const TUTORIAL_STEPS = Object.freeze([
     {
         icon: "👋",
-        title: "Witaj w Idlerze!",
+        title: "Witaj w Velmorze!",
         text: [
             "Bohater walczy i rozwija się sam, także gdy nie patrzysz. Ty decydujesz, gdzie walczy, czym się wyposaża i jak rozdaje punkty.",
             "Gdy zamkniesz kartę, postęp biegnie dalej, a po powrocie zobaczysz podsumowanie nieobecności."
