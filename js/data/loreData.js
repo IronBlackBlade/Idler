@@ -317,13 +317,13 @@ const REGION_LORE = {
     forgottenDepths: {
         loreName: "Głębie Zapomnianych Kuźni",
         worldText:
-            "Podziemne miasto pradawnych krasnoludów, rozświetlone łuną dawno zapomnianych " +
+            "Podziemne miasto dawnych mieszkańców Głębin, rozświetlone łuną dawno zapomnianych " +
             "palenisk. Ulice wciąż prowadzą do warsztatów, które pracują bez rzemieślników.",
         history:
-            "Krasnoludzcy mistrzowie ukryli tu swoje największe dzieła, chroniąc je przed światem " +
+            "Dawni mieszkańcy Głębin ukryli tu swoje największe dzieła, chroniąc je przed światem " +
             "powyżej. Z czasem miasto zeszło tak głęboko, że zapomniano o drodze powrotnej.",
         riftConnection:
-            "Nikt nie wie, czy krasnoludy ukryły się przed Rozdarciem, czy może coś, co " +
+            "Nikt nie wie, czy dawni mieszkańcy Głębin ukryli się przed Rozdarciem, czy może coś, co " +
             "się wydarzyło, zaczęło się właśnie w ich kuźniach.",
         atmosphere:
             "Młot uderza w kowadło, równo i cierpliwie, choć nigdzie nie widać ani rąk, ani " +

@@ -1067,6 +1067,14 @@ if (changingLocation) {
     startLocationChangeCooldown();
 }
 
+    if (
+        typeof discoverCodexRegion === "function" &&
+        discoverCodexRegion(locationId) &&
+        typeof saveGame === "function"
+    ) {
+        saveGame();
+    }
+
     player.isBossFight =
         false;
 

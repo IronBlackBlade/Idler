@@ -88,7 +88,7 @@ function renderCodexAtlas(root) {
                 body.appendChild(codexEl(
                     "p",
                     "codex-hint",
-                    "Dotrzesz tu na poziomie " + getRegionUnlockLevel(locationId) + "."
+                    "Ten region odkryjesz, gdy po raz pierwszy tam wejdziesz."
                 ));
             }, { locked: true, entryId }));
             return;

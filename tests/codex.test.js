@@ -39,7 +39,8 @@ test("nazwa gry to Velmora, a Kodeks jest ukryty na starcie", async () => {
     assert.equal(r.title, "Velmora");
     assert.equal(r.hidden, true);
     assert.equal(r.unlocked, false);
-    assert.deepEqual(r.state, { unlocked: false, discovered: {}, seen: {} });
+    assert.equal(r.state.unlocked, false);
+    assert.deepEqual(r.state.discovered, { region_forest: true });
     await g.close();
 });
 
@@ -77,7 +78,7 @@ test("Kodeks odblokowuje się po odebraniu nagrody za pierwsze zadanie i zapisuj
     assert.equal(r.afterClaim.forest, true);
     assert.equal(r.afterClaim.ice, false);
     assert.equal(r.afterLevel.rift, true);
-    assert.equal(r.afterLevel.ice, true);
+    assert.equal(r.afterLevel.ice, false, "poziom sam nie odkrywa regionu");
     assert.equal(r.afterLevel.volcano, false);
     assert.equal(r.saved.unlocked, true);
     assert.equal(r.saved.discovered.chronicle_rift, true);
@@ -89,7 +90,7 @@ test("ekran Kodeksu: Kroniki i Atlas, zablokowane wpisy jako ❓, brak pustych d
     const g = await openGame();
     const r = await g.evaluate(() => {
         player.codex = { unlocked: true, discovered: {}, seen: {} };
-        syncCodexDiscoveries();
+        ensureCodexState();
         showScreen("screen-codex");
         const root = document.getElementById("codex-content");
         const tabs = [...root.querySelectorAll("[data-codex-tab]")].map(b => b.dataset.codexTab);
@@ -112,9 +113,12 @@ test("ekran Kodeksu: Kroniki i Atlas, zablokowane wpisy jako ❓, brak pustych d
     await g.close();
 });
 
-test("stary zapis bez player.codex dostaje bezpieczne wartości, a gracz po zadaniu ma Kodeks", async () => {
+test("stary zapis bez player.codex: Kodeks zachowany po cichu, bez powiadomienia, bez zgadywania regionów po poziomie", async () => {
     const g = await openGame();
     const r = await g.evaluate(() => {
+        window.__notes = [];
+        const original = showNotification;
+        showNotification = (text, type) => { window.__notes.push(text); return original(text, type); };
         quests[0].completed = true;
         quests[0].claimed = true;
         saveGame();
@@ -123,20 +127,126 @@ test("stary zapis bez player.codex dostaje bezpieczne wartości, a gracz po zada
         save.player.level = 25;
         localStorage.setItem("idler_save", JSON.stringify(save));
         loadGame();
+        loadGame();
         return {
             unlocked: player.codex.unlocked,
             level: player.level,
-            rift: isCodexEntryDiscovered("chronicle_rift"),
+            notes: window.__notes.filter(t => /Kodeks/.test(t)).length,
             ruins: isCodexEntryDiscovered("region_ruins"),
-            volcano: isCodexEntryDiscovered("region_volcano")
+            forest: isCodexEntryDiscovered("region_forest"),
+            rift: isCodexEntryDiscovered("chronicle_rift")
         };
     });
     assert.equal(r.unlocked, true);
     assert.equal(r.level, 25);
+    assert.equal(r.notes, 0);
+    assert.equal(r.ruins, false);
+    assert.equal(r.forest, true);
     assert.equal(r.rift, true);
-    assert.equal(r.ruins, true);
-    assert.equal(r.volcano, false);
     assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
+test("stary zapis: regiony z Bestiariusza są odtwarzane, istniejące odkrycia zostają", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        player.codex = { unlocked: true, discovered: { chronicle_rift: true, region_ice: true }, seen: {} };
+        const enemyData = locations.cave.enemies[0];
+        recordBestiaryEncounter(enemyData, "cave");
+        saveGame();
+        loadGame();
+        return {
+            cave: isCodexEntryDiscovered("region_cave"),
+            ice: isCodexEntryDiscovered("region_ice"),
+            rift: isCodexEntryDiscovered("chronicle_rift"),
+            volcano: isCodexEntryDiscovered("region_volcano")
+        };
+    });
+    assert.equal(r.cave, true);
+    assert.equal(r.ice, true);
+    assert.equal(r.rift, true);
+    assert.equal(r.volcano, false);
+    await g.close();
+});
+
+test("pierwsze odebranie zadania daje dokładnie jedno powiadomienie, ponowne wczytanie żadnego", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        window.__notes = [];
+        const original = showNotification;
+        showNotification = (text, type) => { window.__notes.push(text); return original(text, type); };
+        const count = () => window.__notes.filter(t => /Odblokowano Kodeks Velmory/.test(t)).length;
+        const q = quests[0];
+        q.completed = true;
+        q.claimed = false;
+        claimQuestReward(q.id);
+        const afterClaim = count();
+        refreshCodexProgress();
+        loadGame();
+        refreshCodexProgress();
+        return { afterClaim, total: count(), hidden: document.getElementById("menu-codex-button").hidden };
+    });
+    assert.equal(r.afterClaim, 1);
+    assert.equal(r.total, 1);
+    assert.equal(r.hidden, false);
+    await g.close();
+});
+
+test("wejście do regionu odkrywa go raz, zapis go zachowuje, a poziom sam niczego nie odkrywa", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        player.level = 200;
+        player.codex = { unlocked: true, discovered: {}, seen: {} };
+        ensureCodexState();
+        const afterLevel = Object.keys(player.codex.discovered).filter(k => k.startsWith("region_"));
+        const first = discoverCodexRegion("cave");
+        const second = discoverCodexRegion("cave");
+        saveGame();
+        const savedKeys = Object.keys(JSON.parse(localStorage.getItem("idler_save")).player.codex.discovered)
+            .filter(k => k === "region_cave");
+        loadGame();
+        return { afterLevel, first, second, savedKeys, after: isCodexEntryDiscovered("region_cave") };
+    });
+    assert.deepEqual(r.afterLevel, ["region_forest"]);
+    assert.equal(r.first, true);
+    assert.equal(r.second, false);
+    assert.deepEqual(r.savedKeys, ["region_cave"]);
+    assert.equal(r.after, true);
+    await g.close();
+});
+
+test("enterLocation prawdziwie odkrywa region, a wszystkie dziesięć regionów można odkryć", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        player.level = 200;
+        player.codex = { unlocked: true, discovered: {}, seen: {} };
+        const ids = Object.keys(locations);
+        const viaScreen = [];
+        const fn = ["enterLocation"].find(n => typeof window[n] === "function");
+        if (fn) {
+            window[fn]("cave");
+            viaScreen.push(isCodexEntryDiscovered("region_cave"));
+        }
+        ids.forEach(id => discoverCodexRegion(id));
+        return {
+            fn: fn || null,
+            viaScreen,
+            count: ids.length,
+            all: ids.every(id => isCodexEntryDiscovered("region_" + id))
+        };
+    });
+    assert.equal(r.count, 10);
+    assert.equal(r.all, true);
+    assert.equal(r.fn, "enterLocation");
+    assert.deepEqual(r.viaScreen, [true]);
+    await g.close();
+});
+
+test("opisy lore nie przesądzają o krasnoludach", async () => {
+    const g = await openGame();
+    const text = await g.evaluate(() => JSON.stringify([WORLD_LORE, REGION_LORE]));
+    assert.doesNotMatch(text, /krasnolud/i);
+    assert.match(text, /dawnych mieszkańców Głębin/);
     await g.close();
 });
 
@@ -147,7 +257,7 @@ test("uszkodzone dane player.codex są naprawiane", async () => {
         ensureCodexState();
         return player.codex;
     });
-    assert.deepEqual(r, { unlocked: false, discovered: {}, seen: {} });
+    assert.deepEqual(r, { unlocked: false, discovered: { region_forest: true }, seen: {} });
     await g.close();
 });
 

@@ -291,8 +291,8 @@ function loadGame() {
         ensureCraftingState();
     }
 
-    if (typeof ensureCodexState === "function") {
-        ensureCodexState();
+    if (typeof migrateCodexFromLegacySave === "function") {
+        migrateCodexFromLegacySave();
     }
 
     if (
