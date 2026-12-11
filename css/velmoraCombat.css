@@ -1,0 +1,452 @@
+/* =====================================================================
+   VELMORA REFRESH – etap 2: ekran walki
+   Wyłącznie warstwa prezentacji. Bez zmian w logice walki i identyfikatorach.
+   ===================================================================== */
+
+#screen-combat {
+  padding: clamp(12px, 1.8vw, 22px);
+  border: 1px solid rgba(176, 151, 105, .38);
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(28, 39, 45, .97), rgba(17, 24, 29, .98));
+  box-shadow: 0 16px 38px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.04);
+}
+
+#current-location-name {
+  margin: 0 0 14px;
+  color: #e2c68d;
+  font-family: var(--font-head, Georgia, serif);
+  font-size: clamp(23px, 2.2vw, 31px);
+  font-weight: 500;
+  letter-spacing: .035em;
+  text-align: center;
+  text-shadow: 0 2px 12px rgba(0,0,0,.48);
+}
+
+#screen-combat .enemy-card,
+#screen-combat .combat-log-card {
+  min-width: 0;
+  padding: clamp(12px, 1.5vw, 18px);
+  border: 1px solid rgba(190,160,105,.38);
+  border-radius: 11px;
+  background: linear-gradient(145deg, rgba(34,47,53,.98), rgba(17,26,31,.99));
+  box-shadow: 0 9px 22px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.045);
+}
+
+#screen-combat .enemy-card-top {
+  gap: 14px;
+  padding: 5px 2px 13px;
+  border-bottom: 1px solid rgba(190,160,105,.2);
+}
+
+#screen-combat .enemy-icon {
+  width: clamp(66px, 7vw, 88px);
+  height: clamp(66px, 7vw, 88px);
+  min-width: clamp(66px, 7vw, 88px);
+  border: 1px solid rgba(196,163,106,.62);
+  border-radius: 18px;
+  background: radial-gradient(circle at 48% 32%, rgba(75,155,145,.32), rgba(10,17,21,.96) 72%);
+  color: #eee4d0;
+  font-size: clamp(34px, 4vw, 48px);
+  box-shadow: inset 0 0 22px rgba(75,155,145,.1), 0 0 0 4px rgba(10,17,21,.35);
+}
+
+#screen-combat .boss-label {
+  color: #d7b56e;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+#screen-combat .enemy-card-top h3 {
+  color: #e2c68d;
+  font-family: var(--font-head, Georgia, serif);
+  font-size: clamp(21px, 2vw, 27px);
+  line-height: 1.15;
+}
+
+#screen-combat .enemy-hp-section { margin: 14px 0; }
+#screen-combat .enemy-hp-label { color: #b6c1bc; }
+#screen-combat .enemy-hp-label strong { color: #f0dfbd; font-variant-numeric: tabular-nums; }
+#screen-combat .enemy-hp-bar {
+  height: 13px;
+  border: 1px solid rgba(196,163,106,.32);
+  background: #0b1115;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.7);
+}
+#screen-combat .enemy-hp-fill {
+  background: linear-gradient(90deg, #7d302e, #c65348 72%, #e17a60);
+  box-shadow: 0 0 10px rgba(198,83,72,.25);
+}
+
+#screen-combat .enemy-stats-row { gap: 8px; margin-bottom: 12px; }
+#screen-combat .enemy-stat-box {
+  min-width: 0;
+  padding: 9px 7px;
+  border: 1px solid rgba(151,166,161,.18);
+  border-radius: 8px;
+  background: rgba(10,17,21,.58);
+}
+#screen-combat .enemy-stat-box span { color: #91aaa2; }
+#screen-combat .enemy-stat-box strong { color: #e2c68d; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+#screen-combat .boss-chance-panel {
+  padding: 10px 11px;
+  border: 1px solid rgba(196,163,106,.3);
+  border-radius: 9px;
+  background: linear-gradient(120deg, rgba(91,70,37,.2), rgba(10,17,21,.68));
+}
+#screen-combat .boss-chance-header span { color: #b5a77e; }
+#screen-combat .boss-chance-header strong { color: #e2c68d; }
+#screen-combat .boss-chance-track { border-color: rgba(196,163,106,.25); background: #0b1115; }
+#screen-combat .boss-chance-fill { background: linear-gradient(90deg, #39766f, #c4a36a); box-shadow: 0 0 9px rgba(75,155,145,.2); }
+#screen-combat .boss-chance-message { color: #91a29c; }
+
+#screen-combat .combat-controls { gap: 10px; margin-top: 14px; }
+#screen-combat .spellbook-open-button {
+  min-height: 40px;
+  border: 1px solid rgba(196,163,106,.4);
+  border-radius: 8px;
+  background: linear-gradient(145deg, #34484d, #202f34);
+  color: #e8dfcc;
+}
+#screen-combat .combat-spell-slots { gap: 9px; }
+#screen-combat .combat-spell-slot {
+  padding: 10px;
+  gap: 8px;
+  border: 1px solid rgba(151,166,161,.2);
+  border-radius: 9px;
+  background: linear-gradient(145deg, rgba(15,24,29,.92), rgba(10,17,21,.96));
+}
+#screen-combat .combat-spell-slot-header { gap: 9px; }
+#screen-combat .combat-spell-icon {
+  border: 1px solid rgba(196,163,106,.25);
+  background: rgba(42,59,63,.7);
+}
+#screen-combat .combat-spell-type { color: #8eb9b0; letter-spacing: .07em; }
+#screen-combat .combat-spell-slot strong { color: #e2c68d; }
+#screen-combat .combat-spell-select {
+  border-color: rgba(196,163,106,.3);
+  border-radius: 7px;
+  background: #121b20;
+  color: #e8dfcc;
+}
+#screen-combat .combat-spell-select:focus-visible,
+#screen-combat .spellbook-open-button:focus-visible,
+#screen-combat .combat-action-buttons button:focus-visible {
+  outline: 2px solid #78b9ad;
+  outline-offset: 2px;
+}
+#screen-combat .combat-spell-status { color: #91a29c; }
+#screen-combat .offensive-spell-slot { border-left-color: #a95749; }
+#screen-combat .defensive-spell-slot { border-left-color: #4b8aa3; }
+#screen-combat .combat-food-active-effect {
+  border-color: rgba(104,177,164,.22);
+  border-radius: 7px;
+  background: rgba(48,91,81,.16);
+}
+
+#screen-combat .combat-action-buttons { gap: 9px; }
+#screen-combat .combat-action-buttons button {
+  min-height: 44px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+#screen-combat .combat-fight-button {
+  border: 1px solid rgba(222,194,139,.65);
+  background: linear-gradient(180deg, #477f77, #28564f);
+  color: #f2ead8;
+  box-shadow: 0 3px 0 #142e2b, inset 0 1px 0 rgba(255,255,255,.14);
+}
+#screen-combat .combat-fight-button:hover:not(:disabled) {
+  background: linear-gradient(180deg, #57988e, #326b61);
+}
+#screen-combat .combat-fight-button.fight-active {
+  border-color: rgba(202,105,91,.7);
+  background: linear-gradient(180deg, #713b38, #432322);
+  color: #ffe4d8;
+  box-shadow: 0 3px 0 #291514, inset 0 1px 0 rgba(255,255,255,.1);
+}
+#screen-combat .combat-location-button {
+  border: 1px solid rgba(196,163,106,.32);
+  background: linear-gradient(145deg, #34464b, #202f34);
+  color: #e8dfcc;
+  box-shadow: none;
+}
+
+#screen-combat .combat-log-card { display: flex; flex-direction: column; }
+#screen-combat .combat-log-header {
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(190,160,105,.2);
+  color: #e2c68d;
+}
+#screen-combat .combat-log-header button {
+  border: 1px solid rgba(196,163,106,.3);
+  border-radius: 7px;
+  background: rgba(43,58,62,.75);
+  color: #d8c8a8;
+}
+#screen-combat .combat-log {
+  border-color: rgba(151,166,161,.18);
+  border-radius: 8px;
+  background: rgba(8,14,18,.82);
+  scrollbar-color: #547d75 #10191d;
+}
+#screen-combat .combat-log-entry {
+  border-radius: 7px;
+  background: rgba(29,42,46,.65);
+}
+#screen-combat .respawn-timer { color: #e2c68d; }
+
+/* Rzadkość przeciwnika pozostaje czytelna, ale pasuje do nowej palety. */
+#screen-combat .enemy-card.strong-card { border-color: rgba(91,151,190,.72); }
+#screen-combat .enemy-card.elite-card { border-color: rgba(153,111,190,.75); }
+#screen-combat .enemy-card.boss-card { border-color: rgba(196,163,106,.9); }
+
+/* ETAP 2B – uporządkowanie kompozycji walki.
+   Jawnie definiujemy siatkę, żeby karty nie pozostawały przy swoich
+   szerokościach minimalnych z dużą pustą przestrzenią pomiędzy nimi. */
+#screen-combat #current-location-name {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto 16px;
+  padding: 8px 18px;
+  border: 1px solid rgba(196,163,106,.32);
+  border-left: 3px solid #4b9b91;
+  border-radius: 8px;
+  background: linear-gradient(100deg, rgba(48,91,84,.34), rgba(20,30,35,.18));
+  color: #e2c68d;
+  clip-path: none;
+  text-align: center;
+}
+
+#screen-combat .combat-layout {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, .85fr) !important;
+  align-items: start;
+  justify-content: stretch;
+  justify-items: stretch;
+  gap: clamp(14px, 1.4vw, 22px);
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+#screen-combat .combat-layout > .enemy-card,
+#screen-combat .combat-layout > .combat-log-card {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  align-self: start;
+  box-sizing: border-box;
+}
+
+#screen-combat .enemy-card {
+  min-height: 0;
+}
+
+#screen-combat .combat-log-card {
+  min-height: 0;
+  max-height: 620px;
+  padding: clamp(12px, 1.3vw, 18px);
+}
+
+#screen-combat .combat-log-card .combat-log {
+  width: 100%;
+  height: clamp(280px, 48vh, 480px);
+  min-height: 220px;
+  max-height: 480px;
+  flex: 0 1 auto;
+  box-sizing: border-box;
+}
+
+/* Szeroki tablet w poziomie: dwie kolumny, ale bez ściskania panelu walki. */
+@media (min-width: 1000px) and (max-width: 1199px) and (orientation: landscape) {
+  #screen-combat { padding: 13px; }
+  #screen-combat .combat-layout {
+    grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr) !important;
+    gap: 12px;
+  }
+  #screen-combat .combat-log-card .combat-log {
+    height: 320px;
+    min-height: 220px;
+    max-height: 320px;
+  }
+}
+
+/* Tablet w pionie oraz węższe okna: log pod kartą przeciwnika. */
+@media (min-width: 700px) and (max-width: 999px),
+       (min-width: 1000px) and (max-width: 1199px) and (orientation: portrait) {
+  #screen-combat { padding: 13px; }
+  #screen-combat .combat-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px;
+  }
+  #screen-combat .combat-log-card {
+    width: 100%;
+    max-width: none;
+  }
+  #screen-combat .combat-log-card .combat-log {
+    height: 260px;
+    min-height: 180px;
+    max-height: 260px;
+  }
+}
+
+@media (max-width: 699px) {
+  #screen-combat { padding: 10px; border-radius: 9px; }
+  #screen-combat #current-location-name {
+    display: flex;
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 7px 10px;
+    font-size: 20px;
+  }
+  #screen-combat .combat-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px;
+  }
+  #screen-combat .enemy-card,
+  #screen-combat .combat-log-card { padding: 10px; border-radius: 9px; }
+  #screen-combat .enemy-card-top { gap: 10px; margin-bottom: 10px; padding-bottom: 10px; }
+  #screen-combat .enemy-icon { width: 58px; height: 58px; min-width: 58px; border-radius: 13px; font-size: 31px; }
+  #screen-combat .enemy-stats-row { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 5px; }
+  #screen-combat .enemy-stat-box { padding: 7px 4px; }
+  #screen-combat .enemy-stat-box span { font-size: 9px; }
+  #screen-combat .enemy-stat-box strong { font-size: 12px; }
+  #screen-combat .combat-spell-slots { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7px; }
+  #screen-combat .combat-spell-slot { padding: 8px; gap: 6px; }
+  #screen-combat .combat-spell-slot-header { align-items: flex-start; }
+  #screen-combat .combat-spell-type { font-size: 9px; }
+  #screen-combat .combat-spell-slot strong { font-size: 11px; }
+  #screen-combat .combat-spell-status { flex-wrap: wrap; font-size: 9px; }
+  #screen-combat .combat-action-buttons { grid-template-columns: minmax(0,1fr); }
+  #screen-combat .combat-action-buttons button { min-height: 44px; }
+  #screen-combat .combat-log-card .combat-log {
+    height: 190px !important;
+    min-height: 150px;
+    max-height: 190px;
+  }
+}
+
+@media (max-width: 380px) {
+  #screen-combat .combat-spell-slots { grid-template-columns: minmax(0,1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #screen-combat *, #screen-combat *::before, #screen-combat *::after { transition-duration: .01ms !important; }
+}
+
+
+/* =====================================================================
+   VELMORA REFRESH – etap 2C: kompaktowe oczekiwanie i czytelniejsze
+   sterowanie na telefonach. Bez zmian w logice gry.
+   ===================================================================== */
+
+/* W czasie szukania przeciwnika ukryte sekcje nie powinny rezerwować
+   miejsca. Wcześniejsze opacity: 0 pozostawiało ich pełną wysokość. */
+#screen-combat .enemy-card.enemy-searching > .enemy-hp-section,
+#screen-combat .enemy-card.enemy-searching > .enemy-stats-row {
+  display: none !important;
+}
+
+/* Szansa na bossa pozostaje widoczna także pomiędzy przeciwnikami. */
+#screen-combat .enemy-card.enemy-searching > .boss-chance-panel {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  margin-top: 8px;
+}
+
+#screen-combat .enemy-card.enemy-searching > .enemy-card-top {
+  min-height: 58px;
+  margin-bottom: 4px;
+  padding-bottom: 8px;
+}
+
+#screen-combat .enemy-card.enemy-searching > .combat-controls {
+  margin-top: 8px;
+}
+
+/* Karty sterowania nie mogą wypychać zawartości poza swoją kolumnę. */
+#screen-combat .combat-spell-slot {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#screen-combat .combat-spell-slot select,
+#screen-combat .combat-spell-slot button {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+#screen-combat .combat-spell-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 10px;
+  min-width: 0;
+}
+
+#screen-combat .combat-spell-status > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Na telefonie priorytetem jest czytelność paneli, nie oszczędzanie
+   kilku centymetrów przez ściskanie czterech kart w dwóch kolumnach. */
+@media (max-width: 699px) {
+  #screen-combat .combat-spell-slots {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 9px;
+  }
+
+  #screen-combat .combat-spell-slot {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  #screen-combat .combat-spell-slot-header {
+    align-items: center;
+  }
+
+  #screen-combat .combat-spell-type {
+    font-size: 10px;
+  }
+
+  #screen-combat .combat-spell-slot strong {
+    font-size: 12px;
+    line-height: 1.25;
+  }
+
+  #screen-combat .combat-spell-status {
+    font-size: 10px;
+  }
+
+  #screen-combat .combat-food-active-effect {
+    padding: 8px 9px;
+  }
+
+  #screen-combat .combat-action-buttons {
+    gap: 8px;
+  }
+}
+
+/* Bardzo wąskie telefony: ograniczamy poziome odstępy i wielkość ikon. */
+@media (max-width: 380px) {
+  #screen-combat .combat-spell-slot-header {
+    gap: 7px;
+  }
+
+  #screen-combat .combat-spell-icon {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+  }
+}

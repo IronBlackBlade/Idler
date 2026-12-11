@@ -22,7 +22,7 @@ test("dane lore: motto, 3 siły, 5 epok i opisy wszystkich lokacji", async () =>
     assert.equal(r.current, "Era Odbudowy");
     assert.deepEqual(r.missing, []);
     assert.deepEqual(r.noName, []);
-    assert.deepEqual(r.ready, ["chronicles", "atlas"]);
+    assert.deepEqual(r.ready, ["chronicles", "atlas", "bestiary"]);
     assert.equal(r.total, 7);
     assert.deepEqual(g.pageErrors, []);
     await g.close();
@@ -101,7 +101,7 @@ test("ekran Kodeksu: Kroniki i Atlas, zablokowane wpisy jako ❓, brak pustych d
         const atlasLocked = document.querySelectorAll("#codex-content .codex-card-locked").length;
         return { tabs, chronicles, lockedChronicles, atlas, atlasLocked };
     });
-    assert.deepEqual(r.tabs, ["chronicles", "atlas"]);
+    assert.deepEqual(r.tabs, ["chronicles", "atlas", "bestiary"]);
     assert.match(r.chronicles, /O świecie Velmory/);
     assert.match(r.chronicles, /Materia/);
     assert.match(r.chronicles, /Era Odbudowy/);
@@ -257,7 +257,7 @@ test("uszkodzone dane player.codex są naprawiane", async () => {
         ensureCodexState();
         return player.codex;
     });
-    assert.deepEqual(r, { unlocked: false, discovered: { region_forest: true }, seen: {} });
+    assert.deepEqual(r, { unlocked: false, discovered: { region_forest: true }, seen: {}, bestiary: {} });
     await g.close();
 });
 

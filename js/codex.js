@@ -5,6 +5,8 @@
      unlocked   - czy Kodeks został odblokowany (po odebraniu nagrody
                   za pierwsze zadanie),
      discovered - odkryte wpisy: { "chronicle_rift": true, "region_ice": true }
+     bestiary   - Bestiariusz: { "<id przeciwnika>": { status: "encountered" | "defeated",
+                  encounters: liczba spotkań, firstEncounterAt, firstDefeatAt } }
      seen       - zarezerwowane na przyszłość (np. oznaczenie "nowe")
    Teksty świata są w js/data/loreData.js, ekran w js/ui/codexUI.js.
    ====================================================== */
@@ -26,6 +28,10 @@ function ensureCodexState() {
         if (!codex.seen || typeof codex.seen !== "object" || Array.isArray(codex.seen)) {
             codex.seen = {};
         }
+    }
+
+    if (!player.codex.bestiary || typeof player.codex.bestiary !== "object" || Array.isArray(player.codex.bestiary)) {
+        player.codex.bestiary = {};
     }
 
     /* Region, w którym bohater aktualnie jest, jest na pewno odwiedzony. */
@@ -69,6 +75,7 @@ function migrateCodexFromLegacySave() {
     }
 
     syncCodexDiscoveries();
+    syncCodexBestiaryFromJournal();
     updateCodexMenuVisibility();
 }
 
@@ -167,4 +174,119 @@ function refreshCodexProgress() {
 
     if (syncCodexDiscoveries() && typeof renderCodex === "function") renderCodex();
     updateCodexMenuVisibility();
+}
+
+
+/* ======================================================
+   BESTIARIUSZ - odkrywanie w dwóch stopniach (wersja 0.4.0)
+   spotkanie  -> status "encountered" (podstawowy opis),
+   pokonanie  -> status "defeated" (pełna historia).
+   Wywoływane z js/journal.js (recordBestiaryEncounter / recordBestiaryKills),
+   więc działa tak samo w walce ręcznej, offline i w lochach.
+   ====================================================== */
+
+const CODEX_BESTIARY_NOTIFICATIONS = {
+    encounter: "🐾 Nowe odkrycie w Bestiariuszu!",
+    encounterBoss: "👑 Nowy wpis bossa!",
+    defeat: "🔍 Stworzenie zbadane!",
+    defeatBoss: "📖 Historia przeciwnika została uzupełniona!"
+};
+
+function getCodexBestiaryRecord(enemyId) {
+    return player && player.codex && player.codex.bestiary ? player.codex.bestiary[enemyId] || null : null;
+}
+
+function getCodexBestiaryStatus(enemyId) {
+    const record = getCodexBestiaryRecord(enemyId);
+    return record ? record.status : "unknown";
+}
+
+function notifyCodexBestiary(text) {
+    if (isCodexUnlocked() && typeof showNotification === "function") {
+        showNotification(text);
+    }
+}
+
+function refreshCodexBestiaryScreen() {
+    const screen = document.getElementById("screen-codex");
+
+    if (screen && screen.style.display !== "none" && typeof renderCodex === "function") {
+        renderCodex();
+    }
+}
+
+function codexBestiaryOnEncounter(enemyData) {
+    if (typeof player === "undefined" || !player || !enemyData || !BESTIARY_LORE[enemyData.id]) return false;
+
+    ensureCodexState();
+
+    const lore = BESTIARY_LORE[enemyData.id];
+    const known = player.codex.bestiary[enemyData.id];
+
+    if (known) {
+        known.encounters = (Number(known.encounters) || 0) + 1;
+        return false;
+    }
+
+    player.codex.bestiary[enemyData.id] = {
+        status: "encountered",
+        encounters: 1,
+        firstEncounterAt: Date.now(),
+        firstDefeatAt: null
+    };
+
+    notifyCodexBestiary(lore.isBoss ? CODEX_BESTIARY_NOTIFICATIONS.encounterBoss : CODEX_BESTIARY_NOTIFICATIONS.encounter);
+    refreshCodexBestiaryScreen();
+    return true;
+}
+
+function codexBestiaryOnDefeat(enemyData) {
+    if (typeof player === "undefined" || !player || !enemyData || !BESTIARY_LORE[enemyData.id]) return false;
+
+    ensureCodexState();
+
+    const lore = BESTIARY_LORE[enemyData.id];
+    let record = player.codex.bestiary[enemyData.id];
+
+    /* Pokonanie przed spotkaniem: najpierw zapisz spotkanie (bez osobnego powiadomienia). */
+    if (!record) {
+        record = player.codex.bestiary[enemyData.id] = {
+            status: "encountered",
+            encounters: 1,
+            firstEncounterAt: Date.now(),
+            firstDefeatAt: null
+        };
+    }
+
+    if (record.status === "defeated") return false;
+
+    record.status = "defeated";
+    record.firstDefeatAt = Date.now();
+
+    notifyCodexBestiary(lore.isBoss ? CODEX_BESTIARY_NOTIFICATIONS.defeatBoss : CODEX_BESTIARY_NOTIFICATIONS.defeat);
+    refreshCodexBestiaryScreen();
+    return true;
+}
+
+/* Stare zapisy: Dziennik już pamięta spotkania i pokonania - przenosimy je po cichu. */
+function syncCodexBestiaryFromJournal() {
+    const journalBestiary = player && player.journal && player.journal.bestiary;
+
+    if (!journalBestiary || typeof journalBestiary !== "object" || typeof BESTIARY_LORE === "undefined") return;
+
+    Object.keys(BESTIARY_LORE).forEach(enemyId => {
+        const entry = journalBestiary[enemyId];
+        if (!entry || !entry.encountered) return;
+
+        const record = player.codex.bestiary[enemyId] || (player.codex.bestiary[enemyId] = {
+            status: "encountered",
+            encounters: 1,
+            firstEncounterAt: null,
+            firstDefeatAt: null
+        });
+
+        if (record.status !== "defeated" && (Number(entry.kills) || 0) > 0) {
+            record.status = "defeated";
+        }
+    });
 }

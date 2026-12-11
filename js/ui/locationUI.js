@@ -475,7 +475,7 @@ function renderLocations() {
             );
 
         div.className =
-            "location-card";
+            "location-card location-card-" + location.id;
 
         div.dataset.locationId =
             location.id;
@@ -489,6 +489,7 @@ function renderLocations() {
         }
 
         div.innerHTML = `
+            <div class="location-art" aria-hidden="true"></div>
             <div class="location-card-top">
                 <div>
                     <div class="location-status">

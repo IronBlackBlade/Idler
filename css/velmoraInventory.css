@@ -1,0 +1,489 @@
+/* ==========================================================================
+   VELMORA – ETAP 5: PLECAK
+   Warstwa wizualna. Zachowuje istniejące filtry, sortowanie, akcje i logikę.
+   Paleta: ciemny kamień, turkusowa patyna, stare złoto.
+   ========================================================================== */
+
+.inventory-panel {
+  --inv-bg: #142126;
+  --inv-surface: #1b2a30;
+  --inv-surface-raised: #22363c;
+  --inv-surface-deep: #101a1f;
+  --inv-line: rgba(117, 170, 154, .30);
+  --inv-line-strong: rgba(117, 170, 154, .52);
+  --inv-gold: #dfc58e;
+  --inv-muted: #aab8b2;
+  --inv-text: #e8e3d5;
+  background: linear-gradient(145deg, #202f35, #141f24) !important;
+  border: 1px solid rgba(117, 153, 147, .38) !important;
+  border-radius: 14px !important;
+  color: var(--inv-text);
+  padding: clamp(10px, 1.4vw, 18px) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 12px 28px rgba(0,0,0,.16);
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.inventory-panel > .inventory-panel-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 4px 2px 12px !important;
+  margin-bottom: 12px !important;
+  border-bottom: 1px solid var(--inv-line) !important;
+  color: var(--inv-gold) !important;
+  font-size: clamp(19px, 1.8vw, 25px) !important;
+  background: transparent !important;
+}
+
+.inventory-panel-header > span {
+  margin-right: auto;
+}
+
+.inventory-panel-header .inventory-sell-all-button {
+  min-height: 36px;
+  width: auto;
+  padding: 7px 11px !important;
+  border: 1px solid rgba(177,138,80,.48) !important;
+  border-radius: 8px !important;
+  color: var(--inv-gold) !important;
+  background: linear-gradient(145deg, #29423f, #1b302f) !important;
+  box-shadow: none !important;
+  font-size: 12px;
+}
+.inventory-panel-header .inventory-sell-all-button:hover:not(:disabled) {
+  background: linear-gradient(145deg, #34554d, #223b38) !important;
+  border-color: rgba(177,138,80,.78) !important;
+}
+.inventory-panel-header .inventory-sell-all-button:disabled {
+  opacity: .48;
+  cursor: not-allowed;
+}
+
+/* Główne filtry kategorii */
+.inventory-panel .inventory-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 10px !important;
+  padding: 0 0 11px !important;
+  border-bottom: 1px solid var(--inv-line) !important;
+}
+.inventory-panel .inventory-filters button {
+  width: auto;
+  min-width: 0;
+  min-height: 34px;
+  padding: 7px 11px !important;
+  border: 1px solid var(--inv-line) !important;
+  border-radius: 8px !important;
+  color: #c4d0ca !important;
+  background: linear-gradient(145deg, #1c2b31, #142126) !important;
+  box-shadow: none !important;
+  font-size: 12px;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.inventory-panel .inventory-filters button:hover {
+  color: var(--inv-text) !important;
+  border-color: var(--inv-line-strong) !important;
+  background: #263d40 !important;
+}
+.inventory-panel .inventory-filters button.active {
+  color: var(--inv-gold) !important;
+  border-color: rgba(177,138,80,.68) !important;
+  background: linear-gradient(145deg, #31534c, #203a39) !important;
+}
+
+/* Podkategorie */
+.inventory-panel .inventory-subfilters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 10px;
+  margin: 0 0 12px;
+  border: 1px solid var(--inv-line);
+  border-radius: 9px;
+  background: rgba(15, 25, 30, .56) !important;
+}
+.inventory-panel .inventory-subfilters-label {
+  color: var(--inv-muted);
+  font-size: 12px;
+  margin-right: 3px;
+}
+.inventory-panel .inventory-subfilters button {
+  width: auto;
+  min-width: 0;
+  padding: 6px 9px;
+  border: 1px solid var(--inv-line);
+  border-radius: 7px;
+  color: #c4d0ca;
+  background: #1b2a30;
+  font-size: 11px;
+}
+.inventory-panel .inventory-subfilters button.active {
+  color: var(--inv-gold);
+  border-color: rgba(177,138,80,.65);
+  background: #29433e;
+}
+
+/* Wyszukiwanie i sortowanie */
+.inventory-panel .inventory-toolbar {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(155px, 230px);
+  gap: 9px;
+  margin: 0 0 13px;
+}
+.inventory-panel .inventory-search,
+.inventory-panel .inventory-sort {
+  width: 100%;
+  min-width: 0;
+  min-height: 39px;
+  box-sizing: border-box;
+  padding: 8px 11px !important;
+  border: 1px solid var(--inv-line-strong) !important;
+  border-radius: 8px !important;
+  color: var(--inv-text) !important;
+  background: #111d22 !important;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.22) !important;
+  font-size: 13px;
+}
+.inventory-panel .inventory-search::placeholder {
+  color: #81938d;
+}
+.inventory-panel .inventory-search:focus,
+.inventory-panel .inventory-sort:focus {
+  outline: 2px solid rgba(117,170,154,.25);
+  border-color: #75aa9a !important;
+}
+
+/* Kafelki przedmiotów */
+.inventory-panel .inventory-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 235px), 1fr));
+  align-items: stretch;
+  gap: 11px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.inventory-panel .inventory-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 12px !important;
+  border: 1px solid var(--inv-line) !important;
+  border-radius: 11px !important;
+  color: var(--inv-text);
+  background: linear-gradient(150deg, #22343a, #17252b) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025), 0 4px 12px rgba(0,0,0,.10);
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.inventory-panel .inventory-item:hover {
+  border-color: rgba(117,190,154,.68) !important;
+  background: linear-gradient(150deg, #22343a, #17252b) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025), 0 4px 12px rgba(0,0,0,.10) !important;
+  transform: none !important;
+}
+.inventory-panel .inventory-item-header,
+.inventory-panel .inventory-item-header > * {
+  background: transparent !important;
+}
+.inventory-panel .inventory-item-compact {
+  min-height: 118px;
+}
+.inventory-panel .inventory-item-header {
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+.inventory-panel .inventory-item-header strong {
+  min-width: 0;
+  color: var(--inv-gold) !important;
+  font-size: 14px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.inventory-panel .inventory-quantity {
+  flex: 0 0 auto;
+  padding: 4px 8px !important;
+  border: 1px solid rgba(177,138,80,.38) !important;
+  border-radius: 999px !important;
+  color: var(--inv-gold) !important;
+  background: #111d22 !important;
+  font-size: 11px;
+}
+.inventory-panel .inventory-item-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 8px !important;
+}
+.inventory-panel .inventory-item-tags span,
+.inventory-panel .inventory-item-tags .inventory-rarity-tag,
+.inventory-panel .inventory-item-tags .inventory-purpose-tag,
+.inventory-panel .inventory-item-tags .inventory-value-tag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 4px 7px !important;
+  border: 1px solid rgba(117,153,147,.24) !important;
+  border-radius: 999px !important;
+  color: #c6d0c8 !important;
+  background: #142126 !important;
+  font-size: 10px;
+  line-height: 1.25;
+}
+.inventory-panel .inventory-item-tags .inventory-rarity-tag {
+  color: var(--inv-gold) !important;
+  border-color: rgba(177,138,80,.36) !important;
+}
+.inventory-panel .inventory-item-tags .inventory-value-tag {
+  color: #d7c99c !important;
+}
+.inventory-panel .inventory-item-tags .inventory-trade-bonus-tag {
+  color: #a9d8b7 !important;
+  border-color: rgba(104,180,133,.35) !important;
+  background: rgba(43,91,72,.20) !important;
+}
+.inventory-panel .inventory-item-stats {
+  gap: 4px;
+  margin: 7px 0 9px !important;
+}
+.inventory-panel .inventory-item-stats span {
+  display: block;
+  padding: 4px 7px;
+  border: 1px solid rgba(117,153,147,.16);
+  border-radius: 5px;
+  color: #bdc9c2 !important;
+  background: rgba(14,24,29,.48);
+  font-size: 11px;
+  line-height: 1.3;
+}
+.inventory-panel .inventory-item-locked {
+  opacity: .72;
+  filter: saturate(.72);
+}
+
+/* Porównanie statystyk w kartach wyposażenia */
+.inventory-panel .equipment-quick-comparison {
+  margin: 8px 0 2px;
+  padding: 9px;
+  border: 1px solid var(--inv-line);
+  border-radius: 8px;
+  background: rgba(14,24,29,.54);
+}
+.inventory-panel .equipment-quick-comparison header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 5px 8px;
+  margin-bottom: 7px;
+  color: var(--inv-muted);
+  font-size: 10px;
+}
+.inventory-panel .equipment-quick-comparison header strong {
+  color: var(--inv-gold);
+}
+.inventory-panel .equipment-quick-comparison-rows {
+  display: grid;
+  gap: 5px;
+}
+.inventory-panel .equipment-quick-comparison-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 7px;
+  align-items: center;
+  padding: 5px 7px;
+  border: 1px solid rgba(117,153,147,.18);
+  border-radius: 6px;
+  background: #19282d;
+  font-size: 10px;
+}
+.inventory-panel .equipment-quick-comparison-row span { color: var(--inv-muted); }
+.inventory-panel .equipment-quick-comparison-row strong { color: var(--inv-text); }
+.inventory-panel .equipment-quick-comparison-row em {
+  color: #a9d8b7;
+  font-style: normal;
+}
+.inventory-panel .equipment-quick-comparison-row.negative em { color: #e0a1a1; }
+
+/* Mikstury i potrawy: ta sama kamienna powierzchnia co reszta plecaka.
+   Rzadkość nadal jest oznaczana kolorem obramowania karty. */
+.inventory-panel .inventory-item-potion,
+.inventory-panel .inventory-item-food {
+  background: linear-gradient(150deg, #22343a, #17252b) !important;
+}
+.inventory-panel .inventory-item-potion:hover,
+.inventory-panel .inventory-item-food:hover {
+  background: linear-gradient(150deg, #22343a, #17252b) !important;
+}
+.inventory-panel .inventory-potion-description {
+  color: #c3d0ca !important;
+  background: transparent !important;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.inventory-panel .inventory-potion-effect {
+  padding: 8px;
+  margin: 5px 0;
+  border: 1px solid rgba(117,153,147,.28) !important;
+  border-radius: 7px;
+  color: #dce5df !important;
+  background: linear-gradient(145deg, #1b2c32, #142228) !important;
+  font-size: 11px;
+}
+.inventory-panel .inventory-potion-duration-tag {
+  color: #c6d0c8 !important;
+  border-color: rgba(117,153,147,.30) !important;
+  background: #142126 !important;
+}
+.inventory-panel .inventory-item-food .inventory-item-stats span {
+  color: #bdc9c2 !important;
+  background: linear-gradient(145deg, #1b2c32, #142228) !important;
+  border-color: rgba(117,153,147,.22) !important;
+}
+
+/* Przyciski akcji – jedna rodzina wizualna, bez zmiany działania */
+.inventory-panel .inventory-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto !important;
+  padding-top: 10px;
+}
+.inventory-panel .inventory-actions button {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  min-height: 32px;
+  padding: 7px 9px !important;
+  border: 1px solid var(--inv-line-strong) !important;
+  border-radius: 7px !important;
+  color: #dce5df !important;
+  background: linear-gradient(145deg, #29443f, #1b302f) !important;
+  box-shadow: none !important;
+  font-size: 11px;
+  line-height: 1.2;
+}
+.inventory-panel .inventory-actions button:hover:not(:disabled) {
+  border-color: #75aa9a !important;
+  background: linear-gradient(145deg, #36594f, #24413c) !important;
+}
+.inventory-panel .inventory-actions button:disabled {
+  opacity: .42;
+  cursor: not-allowed;
+}
+.inventory-panel .inventory-actions .inventory-equipment-equip-button,
+.inventory-panel .inventory-actions .inventory-use-food-button,
+.inventory-panel .inventory-actions .inventory-use-potion-button {
+  color: var(--inv-gold) !important;
+  border-color: rgba(177,138,80,.52) !important;
+  background: linear-gradient(145deg, #31534c, #203a39) !important;
+}
+.inventory-panel .inventory-empty {
+  padding: 24px 14px;
+  border: 1px dashed var(--inv-line-strong);
+  border-radius: 10px;
+  color: var(--inv-muted) !important;
+  background: rgba(15,25,30,.48);
+  text-align: center;
+}
+
+/* Rzadkość przedmiotów – pozostają czytelne kolorowe krawędzie */
+.inventory-panel .inventory-item.rarity-common { border-color: rgba(117,153,147,.30) !important; }
+.inventory-panel .inventory-item.rarity-uncommon { border-color: #548d69 !important; }
+.inventory-panel .inventory-item.rarity-rare { border-color: #547fca !important; }
+.inventory-panel .inventory-item.rarity-epic { border-color: #9870c4 !important; }
+.inventory-panel .inventory-item.rarity-legendary { border-color: #c69a50 !important; }
+
+/* Węższe ekrany */
+@media (max-width: 760px) {
+  .inventory-panel {
+    padding: 9px !important;
+    border-radius: 11px !important;
+  }
+  .inventory-panel > .inventory-panel-header {
+    align-items: stretch;
+    gap: 7px;
+  }
+  .inventory-panel-header > span {
+    flex: 1 0 100%;
+  }
+  .inventory-panel-header .inventory-sell-all-button {
+    flex: 1 1 145px;
+    min-width: 0;
+  }
+  .inventory-panel .inventory-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .inventory-panel .inventory-filters button {
+    width: 100%;
+    min-height: 38px;
+    padding: 7px 6px !important;
+    white-space: normal;
+    line-height: 1.2;
+  }
+  .inventory-panel .inventory-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .inventory-panel .inventory-items-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .inventory-panel .inventory-item {
+    padding: 10px !important;
+  }
+  .inventory-panel .inventory-actions button {
+    min-height: 36px;
+  }
+}
+@media (max-width: 380px) {
+  .inventory-panel .inventory-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .inventory-panel-header .inventory-sell-all-button {
+    flex-basis: 100%;
+  }
+}
+
+/* ETAP 5B – wyposażenie: nadpisanie pozostałości starego brązowego motywu.
+   Stare reguły #screen-hero z theme.css miały wyższą specyficzność
+   i przywracały brązowe tła wewnątrz kart ekwipunku. */
+#screen-hero .inventory-panel .inventory-item-equipment .inventory-item-stats span {
+  color: #bdc9c2 !important;
+  background: linear-gradient(145deg, #203238, #17262c) !important;
+  border-color: rgba(117, 153, 147, .24) !important;
+}
+#screen-hero .inventory-panel .inventory-item-equipment .equipment-quick-comparison {
+  background: linear-gradient(145deg, #1b2b31, #142228) !important;
+  border-color: rgba(117, 170, 154, .34) !important;
+}
+#screen-hero .inventory-panel .inventory-item-equipment .equipment-quick-comparison header {
+  color: #aab8b2 !important;
+  background: transparent !important;
+}
+#screen-hero .inventory-panel .inventory-item-equipment .equipment-quick-comparison header strong {
+  color: #dfc58e !important;
+  background: transparent !important;
+}
+#screen-hero .inventory-panel .inventory-item-equipment .equipment-quick-comparison-row {
+  color: #bdc9c2 !important;
+  background: #1b2c32 !important;
+  border-color: rgba(117, 153, 147, .24) !important;
+}
+#screen-hero .inventory-panel .inventory-item-equipment .equipment-quick-comparison-row span {
+  color: #aab8b2 !important;
+  background: transparent !important;
+}
+#screen-hero .inventory-panel .inventory-item-equipment .equipment-quick-comparison-row strong,
+#screen-hero .inventory-panel .inventory-item-equipment .equipment-quick-comparison-row em {
+  background: transparent !important;
+}

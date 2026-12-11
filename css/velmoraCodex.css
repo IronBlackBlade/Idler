@@ -1,0 +1,342 @@
+/* =====================================================================
+   VELMORA – ETAP 6A: KODEKS
+   Warstwa wizualna i usprawnienia prezentacji. Bez zmian mechaniki,
+   danych bestiariusza, zasad odkrywania ani formatu zapisu.
+   ===================================================================== */
+
+#screen-codex {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(14px, 2vw, 24px);
+  overflow: hidden;
+  border: 1px solid rgba(117, 153, 147, .34);
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(57, 125, 155, .12), transparent 34%),
+    linear-gradient(145deg, #202a30, #151d22 74%);
+  box-shadow: 0 15px 34px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255,255,255,.035);
+}
+
+#screen-codex > .screen-header {
+  margin: 0;
+  padding: 2px 2px 12px;
+  border-bottom: 1px solid rgba(117, 153, 147, .24);
+  text-align: left;
+}
+
+#screen-codex > .screen-header h2 {
+  display: block;
+  width: auto;
+  margin: 0 0 5px;
+  padding: 0;
+  background: none;
+  color: #e2c68d;
+  clip-path: none;
+  filter: none;
+  font-family: var(--font-head, Georgia, serif);
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 500;
+  letter-spacing: .025em;
+  text-shadow: 0 2px 12px rgba(0,0,0,.4);
+}
+
+#screen-codex > .screen-header p {
+  margin: 0;
+  color: #aebbb7;
+  font-size: 13px;
+}
+
+#codex-content {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 0;
+}
+
+.codex-overview {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid rgba(75, 155, 145, .33);
+  border-radius: 11px;
+  background: linear-gradient(105deg, rgba(42, 91, 87, .24), rgba(20, 31, 36, .72));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
+}
+
+.codex-overview-seal {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(196, 163, 106, .58);
+  border-radius: 50%;
+  background: rgba(15, 24, 29, .72);
+  color: #e2c68d;
+  font-size: 25px;
+  box-shadow: 0 0 18px rgba(57, 125, 155, .12);
+}
+
+.codex-overview-copy { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+.codex-overview-copy .codex-eyebrow {
+  color: #80b8ae;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .19em;
+}
+.codex-overview-copy strong {
+  color: #e9dfcb;
+  font-family: var(--font-head, Georgia, serif);
+  font-size: 17px;
+  font-weight: 500;
+}
+.codex-overview-copy p { margin: 0; color: #aab4b0; font-size: 12px; line-height: 1.4; }
+
+#codex-content .codex-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 7px;
+  width: 100%;
+  margin: 0;
+  padding: 6px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border: 1px solid rgba(117, 153, 147, .28);
+  border-radius: 10px;
+  background: rgba(13, 21, 26, .72);
+  scrollbar-width: thin;
+  scrollbar-color: #527d70 #152027;
+}
+
+#codex-content .codex-tabs button {
+  position: relative;
+  flex: 1 0 auto;
+  width: auto;
+  min-width: max-content;
+  min-height: 39px;
+  padding: 8px 13px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #aebbb7;
+  font-size: 12px;
+  font-weight: 650;
+  box-shadow: none;
+  transition: background .16s ease, color .16s ease, border-color .16s ease;
+}
+
+#codex-content .codex-tabs button:hover {
+  border-color: rgba(117, 153, 147, .32);
+  background: rgba(75, 155, 145, .11);
+  color: #e7e1d3;
+}
+
+#codex-content .codex-tabs button.active {
+  border-color: rgba(196, 163, 106, .55);
+  background: linear-gradient(145deg, rgba(62, 92, 83, .68), rgba(34, 58, 57, .76));
+  color: #f0d7a1;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 3px 10px rgba(0,0,0,.15);
+}
+
+.codex-list { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.codex-atlas-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 11px; }
+.codex-chronicles-list { max-width: 1000px; }
+
+#codex-content .codex-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(117, 153, 147, .3);
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgba(36, 49, 55, .96), rgba(20, 29, 34, .98));
+  box-shadow: 0 5px 15px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.025);
+  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+
+#codex-content .codex-card:hover { border-color: rgba(148, 181, 166, .58); box-shadow: 0 8px 20px rgba(0,0,0,.22); }
+#codex-content .codex-card[open] { border-color: rgba(196, 163, 106, .46); }
+#codex-content .codex-card-locked { border-style: dashed; opacity: .76; }
+
+#codex-content .codex-card-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  padding: 13px 15px;
+  list-style: none;
+  cursor: pointer;
+  color: #e4dccb;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+#codex-content .codex-card-title::-webkit-details-marker { display: none; }
+#codex-content .codex-card-title::after {
+  content: "+";
+  display: grid;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  margin-left: auto;
+  place-items: center;
+  border: 1px solid rgba(117, 153, 147, .35);
+  border-radius: 50%;
+  color: #8fbab0;
+  font-size: 17px;
+  font-weight: 400;
+}
+#codex-content .codex-card[open] > .codex-card-title::after { content: "−"; color: #e2c68d; border-color: rgba(196,163,106,.55); }
+#codex-content .codex-card-icon {
+  display: grid;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid rgba(196, 163, 106, .36);
+  border-radius: 8px;
+  background: rgba(12, 21, 26, .72);
+  color: #e2c68d;
+  font-size: 20px;
+}
+
+#codex-content .codex-card-body {
+  padding: 0 15px 15px;
+  border-top: 1px solid rgba(117, 153, 147, .18);
+  color: #c4cbc4;
+  font-size: 13px;
+  line-height: 1.62;
+}
+#codex-content .codex-card-body p { margin: 9px 0; }
+#codex-content .codex-card-body strong { color: #e2c68d; }
+#codex-content .codex-hint { color: #9eaaa5; font-style: italic; }
+#codex-content .codex-region-name { color: #82b8ae; font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+#codex-content .codex-atmosphere { margin-top: 13px !important; padding: 10px 12px; border-left: 2px solid #527d70; border-radius: 0 7px 7px 0; background: rgba(75,155,145,.08); color: #c6d3c8; font-family: var(--font-head, Georgia, serif); font-size: 14px; font-style: italic; }
+#codex-content .codex-sub { margin-top: 10px; padding: 9px 12px; border-left: 2px solid rgba(82,125,112,.7); border-radius: 0 7px 7px 0; background: rgba(15,25,30,.46); }
+
+/* Atlas: odkryte regiony dostają średniej wielkości panoramę. */
+#codex-content .codex-region-entry > .codex-card-title {
+  position: relative;
+  min-height: 104px;
+  align-items: flex-end;
+  padding: 15px;
+  overflow: hidden;
+  isolation: isolate;
+  background-position: center;
+  background-size: cover;
+  color: #f2eadc;
+  text-shadow: 0 2px 7px rgba(0,0,0,.8);
+}
+#codex-content .codex-region-entry > .codex-card-title::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8,15,19,.05) 5%, rgba(8,15,19,.82) 100%);
+}
+#codex-content .codex-region-entry > .codex-card-title::after { color: #fff0cf; border-color: rgba(255,240,207,.45); }
+#codex-content .codex-region-entry .codex-card-icon { background: rgba(10,18,22,.64); border-color: rgba(226,198,141,.62); }
+#codex-content .codex-region-forest > .codex-card-title { background-image: url("../assets/locations/forest.webp"); }
+#codex-content .codex-region-cave > .codex-card-title { background-image: url("../assets/locations/cave.webp"); }
+#codex-content .codex-region-ruins > .codex-card-title { background-image: url("../assets/locations/ruins.webp"); }
+#codex-content .codex-region-ice > .codex-card-title { background-image: url("../assets/locations/ice.webp"); }
+#codex-content .codex-region-volcano > .codex-card-title { background-image: url("../assets/locations/volcano.webp"); }
+#codex-content .codex-region-abyss > .codex-card-title { background-image: url("../assets/locations/abyss.webp"); }
+#codex-content .codex-region-sunkenKingdom > .codex-card-title { background-image: radial-gradient(ellipse at 65% 45%, #42b6bd 0, transparent 22%), linear-gradient(125deg,#102c39,#1c6270 50%,#10202c); }
+#codex-content .codex-region-crystalPeaks > .codex-card-title { background-image: radial-gradient(ellipse at 70% 40%, #4cb5c7 0, transparent 24%), linear-gradient(125deg,#142d39,#345e69 48%,#17232d); }
+#codex-content .codex-region-forgottenDepths > .codex-card-title { background-image: radial-gradient(ellipse at 50% 65%, #d17a39 0, transparent 20%), linear-gradient(125deg,#171c20,#514033 52%,#15191d); }
+#codex-content .codex-region-stormySkies > .codex-card-title { background-image: radial-gradient(ellipse at 70% 20%, #d5d9db 0, transparent 17%), linear-gradient(125deg,#253b4c,#6c7d8b 48%,#1a2631); }
+
+/* Bestiariusz: postęp, filtry i karty wpisów. */
+.codex-progress-panel {
+  padding: 13px 15px;
+  border: 1px solid rgba(75, 155, 145, .34);
+  border-radius: 10px;
+  background: linear-gradient(110deg, rgba(35, 75, 73, .3), rgba(18, 29, 34, .9));
+}
+.codex-progress-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.codex-progress-top strong { color: #e2c68d; font-family: var(--font-head, Georgia, serif); font-size: 16px; font-weight: 500; }
+.codex-progress-label { color: #8dc2b5; font-size: 11px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.codex-progress-track { height: 8px; overflow: hidden; border: 1px solid rgba(117,153,147,.28); border-radius: 999px; background: #10191e; box-shadow: inset 0 1px 3px rgba(0,0,0,.6); }
+.codex-progress-fill { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #397d9b, #5ca994); box-shadow: 0 0 12px rgba(57,125,155,.32); transition: width .25s ease; }
+.codex-bestiary-summary { margin: 7px 0 0; color: #9eaaa5; font-size: 11px; }
+
+.codex-filters {
+  display: grid;
+  grid-template-columns: minmax(230px, 1.6fr) repeat(3, minmax(145px, 1fr));
+  gap: 9px;
+  padding: 11px;
+  border: 1px solid rgba(117,153,147,.26);
+  border-radius: 10px;
+  background: rgba(13,21,26,.58);
+}
+.codex-filter, .codex-search-wrap { display: flex; flex-direction: column; gap: 5px; min-width: 0; color: #9db1aa; font-size: 10px; font-weight: 700; }
+.codex-filter select, .codex-search {
+  width: 100%;
+  min-width: 0;
+  min-height: 39px;
+  padding: 8px 10px;
+  border: 1px solid rgba(117,153,147,.36);
+  border-radius: 7px;
+  outline: none;
+  background: #172329;
+  color: #e3e5dc;
+  font-size: 12px;
+  box-sizing: border-box;
+}
+.codex-filter select:focus, .codex-search:focus { border-color: #75b3a5; box-shadow: 0 0 0 2px rgba(75,155,145,.16); }
+.codex-search::placeholder { color: #758781; }
+
+.codex-bestiary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 10px; }
+#codex-content .codex-bestiary-card { border-left: 3px solid #527d70; }
+#codex-content .codex-kind-flow { border-left-color: #397d9b; }
+#codex-content .codex-kind-construct { border-left-color: #b18a50; }
+#codex-content .codex-kind-anomaly { border-left-color: #74518c; }
+#codex-content .codex-bestiary-boss { border-color: rgba(145,63,56,.62); border-left-color: #913f38; }
+#codex-content .codex-bestiary-card > .codex-card-title { min-height: 54px; padding: 10px 12px; font-size: 13px; }
+#codex-content .codex-bestiary-card .codex-card-icon { flex-basis: 33px; width: 33px; height: 33px; font-size: 18px; }
+#codex-content .codex-bestiary-card .codex-card-body { padding: 0 12px 12px; }
+.codex-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 !important; }
+.codex-badge { display: inline-flex; align-items: center; padding: 3px 8px; border: 1px solid rgba(117,153,147,.35); border-radius: 999px; background: rgba(75,155,145,.08); color: #b9c9c1; font-size: 10px; line-height: 1.3; }
+.codex-badge-done { border-color: rgba(95,164,119,.62); background: rgba(69,135,94,.12); color: #a8d7b4; }
+.codex-badge-boss { border-color: rgba(177,138,80,.72); background: rgba(145,63,56,.13); color: #e5c28a; }
+.codex-fact { margin: 7px 0 !important; color: #c0c9c2; font-size: 12px; line-height: 1.5; }
+.codex-fact strong { color: #83b9ad !important; }
+.codex-section-title { display: block; margin-top: 13px; padding-top: 10px; border-top: 1px solid rgba(117,153,147,.2); color: #e2c68d !important; font-family: var(--font-head, Georgia, serif); font-size: 15px; font-weight: 500; }
+#codex-content .codex-bestiary-card .codex-hint { padding: 8px 10px; border-radius: 7px; background: rgba(116,81,140,.12); color: #c2a8d2; font-size: 11px; }
+
+@media (max-width: 900px) {
+  .codex-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .codex-search-wrap { grid-column: 1 / -1; }
+}
+
+@media (max-width: 650px) {
+  #screen-codex { gap: 12px; padding: 12px; border-radius: 11px; }
+  #screen-codex > .screen-header { padding-bottom: 10px; }
+  #screen-codex > .screen-header h2 { font-size: 23px; }
+  #screen-codex > .screen-header p { font-size: 11px; }
+  .codex-overview { gap: 10px; padding: 10px; }
+  .codex-overview-seal { flex-basis: 36px; width: 36px; height: 36px; font-size: 21px; }
+  .codex-overview-copy strong { font-size: 14px; }
+  .codex-overview-copy p { font-size: 10px; }
+  #codex-content .codex-tabs { gap: 5px; padding: 5px; }
+  #codex-content .codex-tabs button { min-height: 37px; padding: 7px 10px; font-size: 11px; }
+  .codex-atlas-grid, .codex-bestiary-grid { grid-template-columns: minmax(0, 1fr); }
+  .codex-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; padding: 9px; }
+  .codex-search-wrap { grid-column: 1 / -1; }
+  #codex-content .codex-region-entry > .codex-card-title { min-height: 94px; }
+  #codex-content .codex-card-body { padding: 0 12px 12px; font-size: 12px; }
+}
+
+@media (max-width: 380px) {
+  .codex-filters { grid-template-columns: minmax(0, 1fr); }
+  .codex-search-wrap { grid-column: auto; }
+  .codex-progress-top strong { font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #codex-content .codex-card,
+  #codex-content .codex-tabs button,
+  .codex-progress-fill { transition: none; }
+}

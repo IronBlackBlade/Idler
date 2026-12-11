@@ -354,7 +354,7 @@ const CODEX_SECTIONS = [
     { id: "chronicles", icon: "📜", name: "Kroniki", ready: true },
     { id: "atlas", icon: "🗺️", name: "Atlas", ready: true },
     { id: "races", icon: "🧝", name: "Rasy i ludy", ready: false },
-    { id: "bestiary", icon: "🐾", name: "Bestiariusz", ready: false },
+    { id: "bestiary", icon: "🐾", name: "Bestiariusz", ready: true },
     { id: "artifacts", icon: "🔮", name: "Artefakty i magia", ready: false },
     { id: "factions", icon: "⚜️", name: "Religie i organizacje", ready: false },
     { id: "secrets", icon: "🗝️", name: "Tajemnice", ready: false }

@@ -1,0 +1,311 @@
+/* Bestiariusz: Las, Jaskinia, Zapomniane Ruiny, Lodowa Kraina, Wulkaniczne Pustkowie. */
+
+/* ---------- LAS (forest) ---------- */
+defineBestiaryCreature("beetle", "nature", ["forest"], "passive", {
+    look: "Pękaty chrząszcz o lśniącym, brązowym pancerzu, wielkości dłoni.",
+    trait: "Pospolity mieszkaniec leśnej ściółki.",
+    origin: "Zwyczajny owad leśny. Nic w nim nie wskazuje na magię, jest po prostu większy, bo w Szmaragdowym Lesie jedzenia nie brakuje.",
+    habitat: "Zbutwiałe pnie, stosy liści i wilgotna ściółka.",
+    behavior: "Unika spotkań. Atakuje, dopiero gdy ktoś nadepnie mu na kryjówkę.",
+    food: "Rozkładające się drewno i opadłe owoce.",
+    trivia: "Leśnicy twierdzą, że ich pancerzyki dzwonią cicho przed deszczem."
+});
+defineBestiaryCreature("sheep", "nature", ["forest"], "passive", {
+    look: "Kudłata owca o brudnej wełnie, zbłąkana z dawnego stada.",
+    trait: "Oswojone zwierzę, które zdziczało.",
+    origin: "Potomkini owiec pasanych na polach, które las pochłonął po odejściu ludzi. Dziś żyje samopas.",
+    habitat: "Polany i skraje dawnych pól.",
+    behavior: "Płochliwa. Bodzie tylko wtedy, gdy nie ma gdzie uciec.",
+    food: "Trawa i młode pędy.",
+    trivia: "Niektóre noszą jeszcze resztki dawnych kolczyków hodowlanych, wrośniętych w ucho."
+});
+defineBestiaryCreature("rat", "nature", ["forest"], "territorial", {
+    look: "Szczur wielkości kota, z długim, łysym ogonem i bystrymi oczami.",
+    trait: "Sprytny padlinożerca, który nie boi się ludzi.",
+    origin: "Naturalny gatunek, który rozrósł się w zaroślach opuszczonych osad. Brak drapieżników pozwolił mu osiągnąć taki rozmiar.",
+    habitat: "Nory pod korzeniami, ruiny stodół i stare piwnice.",
+    behavior: "Broni nory i zapasów. W grupie bywa zuchwały.",
+    food: "Wszystko, co jadalne, od ziaren po resztki z obozów.",
+    trivia: "Znają stare ścieżki lepiej niż wielu przewodników."
+});
+defineBestiaryCreature("wolf", "nature", ["forest"], "aggressive", {
+    look: "Szczupły, młody wilk o szarym futrze i jasnych oczach.",
+    trait: "Młody drapieżnik, jeszcze uczący się polować.",
+    origin: "Zwyczajny wilk. Młode osobniki zostają często same, gdy stado wędruje dalej za zwierzyną.",
+    habitat: "Skraje lasu i wąwozy.",
+    behavior: "Ciekawski i zuchwały, atakuje wszystko, co wygląda na łatwy łup.",
+    food: "Zające, owce i padlina.",
+    trivia: "Myśliwi mówią, że wycie młodych wilków zawsze brzmi jak pytanie."
+});
+defineBestiaryCreature("goblin", "nature", ["forest"], "territorial", {
+    look: "Niski, zielonoskóry humanoid z krzywymi zębami i łatanym odzieniem.",
+    trait: "Członek plemienia, które obozuje w głębi lasu.",
+    origin: "Goblini są ludem żyjącym w Velmorze od dawna. Czy to osobna rasa, czy lud spokrewniony z innymi, tego kroniki nie rozstrzygają.",
+    habitat: "Prymitywne obozy z namiotów i palisad w gęstych zaroślach.",
+    behavior: "Podejrzliwy wobec obcych, ale bardziej chciwy niż okrutny. Broni obozu i zdobyczy.",
+    food: "Zbieractwo, drobna zwierzyna i to, co uda się zabrać podróżnym.",
+    trivia: "Zbierają błyskotki, których wartości nie rozumieją, bo liczy się dla nich blask."
+});
+defineBestiaryBoss("goblin_chief", "nature", ["forest"], {
+    story: "Największy i najsprytniejszy z goblinów, który zgromadził wokół siebie wiele obozów.",
+    place: "Jego obóz stoi w sercu lasu, otoczony palisadą z kości i drewna.",
+    meaning: "Dopóki rządzi, plemię jest zjednoczone i zuchwałe wobec podróżnych.",
+    origin: "Herszt wyrósł z zwykłego plemienia. Opowieści mówią, że zawdzięcza władzę temu, że jako jedyny pamiętał, gdzie dawni mieszkańcy lasu chowali skarby.",
+    role: "Przewodzi sąsiednim obozom i decyduje, kiedy plemię wychodzi na szlaki.",
+    reason: "Zagradza drogę przez środek lasu. Jego łupieżcze wyprawy nie pozwalają nikomu spokojnie wędrować.",
+    ancient: "Goblini zajęli ruiny po dawnych osadnikach lasu i budują własne domy z ich kamieni.",
+    flowEcho: "Brak potwierdzonych związków z Przepływem lub Echem.",
+    placeHistory: "Obóz stoi na dawnym placu targowym, o czym świadczy kilka kamiennych słupków z wytartymi znakami.",
+    trueNature: "Zwykły goblin, tyle że bardzo bystry. Jego siła to opowieści, nie magia.",
+    secret: "W jego namiocie leży mapa z zaznaczonymi miejscami, których nikt z goblinów nie umie przeczytać.",
+    outcome: "Po jego upadku plemię rozpada się na małe obozy, a las staje się spokojniejszy."
+});
+
+/* ---------- JASKINIA (cave) ---------- */
+defineBestiaryCreature("bat", "nature", ["cave"], "territorial", {
+    look: "Ciemny nietoperz o błoniastych skrzydłach i drobnych, szklistych oczach.",
+    trait: "Zwinny lotnik, który wisi pod sklepieniami.",
+    origin: "Zwyczajny gatunek jaskiniowy. Kolonia rozrosła się, bo jaskinie są ciche i bezpieczne.",
+    habitat: "Sklepienia sal i wąskie szczeliny.",
+    behavior: "Płoszy się od światła. Rzuca się tylko na tych, którzy wejdą w sam środek kolonii.",
+    food: "Owady i ćmy wlatujące do jaskini.",
+    trivia: "Kiedyś górnicy karmili je okruchami chleba, żeby ostrzegały przed złym powietrzem."
+});
+defineBestiaryCreature("cave_spider", "nature", ["cave"], "aggressive", {
+    look: "Blady pająk o długich odnóżach i oczach rozmieszczonych jak koraliki.",
+    trait: "Cichy łowca, który tka sieci w ciemnych korytarzach.",
+    origin: "Gatunek przystosowany do życia bez słońca, nie magiczny. Jego sieci przypominają jednak delikatną koronkę.",
+    habitat: "Wąskie przejścia i zakamarki jaskiń.",
+    behavior: "Czeka bez ruchu, aż coś zaplącze się w sieć.",
+    food: "Nietoperze, owady i drobne gady.",
+    trivia: "Górnicy rozciągali kiedyś jego nici jako struny prostych instrumentów."
+});
+defineBestiaryCreature("skeleton", "anomaly", ["cave"], "aggressive", {
+    look: "Szkielet w resztkach górniczego odzienia, ze starym narzędziem w dłoni.",
+    trait: "Szczątki, które nadal chodzą po dawnych szybach.",
+    origin: "Nie wiadomo, skąd się bierze. Niektórzy mówią, że to ślady dawnych górników. Inni uważają, że Echo odtwarza ostatnie czynności zmarłych.",
+    habitat: "Opuszczone sztolnie i skrzyżowania tuneli.",
+    behavior: "Powtarza ostatnie ruchy z życia i atakuje to, co staje mu na drodze.",
+    flow: "Niepotwierdzone podejrzenia mówią o resztkach Przepływu w kościach.",
+    echo: "Według teorii to ślad Echa, które nie pozwala zapomnieć o dawnej pracy.",
+    trivia: "Idzie zawsze tą samą trasą. Jeśli ją przerwać, szuka drogi od początku."
+});
+defineBestiaryCreature("kobold", "nature", ["cave"], "territorial", {
+    look: "Niski humanoid o szarej skórze i zakrzywionym pysku, w skórzanym kapturze.",
+    trait: "Mieszkaniec tuneli, który kopie i chroni swój teren.",
+    origin: "Kobold jest ludem podziemi. Nie ustalono jeszcze, czy to osobna rasa Velmory.",
+    habitat: "Sieci tuneli i wąskie komnaty pod wzgórzami.",
+    behavior: "Ostrożny i terytorialny, zastawia pułapki i broni kopalnianych wejść.",
+    food: "Grzyby, korzenie i owady z jaskiń.",
+    trivia: "Koboldzie zabawki z kamyków są tak gładkie, jakby polerowano je latami."
+});
+defineBestiaryCreature("stone_golem", "construct", ["cave"], "territorial", {
+    look: "Bryłowaty humanoid z surowych głazów, ze szczeliną zamiast twarzy.",
+    trait: "Stróż, który stoi nieruchomo, dopóki ktoś się nie zbliży.",
+    origin: "Stworzony w czasach, gdy dawne królestwa kopały tu rudę. Zbudowano go do pilnowania szybów, ale nikt nie zapisał, przez kogo.",
+    habitat: "Główne sale dawnych kopalń.",
+    behavior: "Wypełnia ostatni rozkaz, nawet jeśli nikt go nie pamięta.",
+    flow: "Przepływ nadal go porusza, słabo i wolno.",
+    trivia: "W pękniętym głazie na jego piersi widać wyryty znak dawnego cechu górniczego."
+});
+defineBestiaryBoss("kobold_king", "nature", ["cave"], {
+    story: "Władca tuneli, który zebrał koboldy w jedno królestwo pod wzgórzami.",
+    place: "Jego sala jest największą komnatą jaskiń, ozdobioną rzeźbionymi kolumnami.",
+    meaning: "Rządzi sieciami tuneli i decyduje, kto może je przekraczać.",
+    origin: "Wywodzi się z rodu koboldów, który najgłębiej zszedł w skałę. Tytuł króla przyjął, gdy znalazł w dawnej sztolni złotą koronę.",
+    role: "Zarządza wydobyciem i obroną tuneli.",
+    reason: "Blokuje drogę w głąb jaskiń i żąda opłat od każdego, kto chce przejść.",
+    ancient: "Korona i tron pochodzą z dawnych kopalń, ale koboldy nie wiedzą, kto je stworzył.",
+    flowEcho: "Nie potwierdzono związku z Przepływem ani Echem.",
+    placeHistory: "Sala była kiedyś centralnym magazynem rudy. Koboldy przekształciły ją w siedzibę.",
+    trueNature: "Zwyczajny kobold, którego władza opiera się na legendzie korony.",
+    secret: "Korona jest podróbką z mosiądzu. Prawdziwa leży gdzie indziej, ale król nie wie o tym.",
+    outcome: "Jego upadek otwiera dalsze tunele i uspokaja koboldy, choć ich plemię przetrwa."
+});
+
+/* ---------- ZAPOMNIANE RUINY (ruins) ---------- */
+defineBestiaryCreature("ruins_scarab", "nature", ["ruins"], "territorial", {
+    look: "Szeroki skarabeusz o pancerzu z piaskowymi żyłkami.",
+    trait: "Chrząszcz, który mieszka w szczelinach murów.",
+    origin: "Gatunek, który osiadł w ruinach, bo mury trzymają ciepło. Nie ma w nim nic magicznego.",
+    habitat: "Szczeliny w kamieniach i podłoga dawnych sal.",
+    behavior: "Broni swojej szczeliny, poza tym obojętny.",
+    food: "Okruchy roślin i drobne owady.",
+    trivia: "Zbieracze chętnie noszą jego pancerzyki jako amulety, mimo że nic nie robią."
+});
+defineBestiaryCreature("ruin_scavenger", "nature", ["ruins"], "territorial", {
+    look: "Wychudzony wędrowiec w łachmanach, z workiem przy pasie.",
+    trait: "Ktoś, kto żyje z przeszukiwania ruin.",
+    origin: "Zbieracz to zwykły człowiek lub inna istota, która przyszła szukać skarbów. Tutaj wielu zostało na stałe.",
+    habitat: "Wejścia do ruin i rozwalone piwnice.",
+    behavior: "Broni swojego znaleziska. Rzadko atakuje pierwszy.",
+    food: "Zapasy ze skrzynek i resztki z poprzednich wypraw.",
+    trivia: "Zbieracze rysują na ścianach znaki, że miejsce zostało już przeszukane."
+});
+defineBestiaryCreature("animated_armor", "construct", ["ruins"], "territorial", {
+    look: "Pusta zbroja płytowa, która porusza się bez właściciela.",
+    trait: "Strażnik, który pamięta swój posterunek.",
+    origin: "Wykuta przez dawnych rzemieślników jako stróż twierdzy. Nie wiadomo, kto ją ożywił.",
+    habitat: "Korytarze i sale dawnej warowni.",
+    behavior: "Patroluje wyznaczoną trasę i atakuje każdego, kogo nie rozpoznaje.",
+    flow: "Ożywia ją resztka Przepływu zapisana w metalu.",
+    trivia: "Pod napierśnikiem nie ma niczego, a mimo to czasem słychać w niej echo kroków."
+});
+defineBestiaryCreature("ruin_sentinel", "construct", ["ruins"], "territorial", {
+    look: "Kamienna postać z tarczą i włócznią, pokryta mchem.",
+    trait: "Stróż bram, który stoi tam od wieków.",
+    origin: "Powstał, by strzec wejścia do twierdzy. Nie ustalono, czy jest dziełem tej samej cywilizacji co inne ruiny.",
+    habitat: "Bramy i dziedzińce.",
+    behavior: "Nie ściga uciekających. Pilnuje wyłącznie swojego miejsca.",
+    flow: "Poruszany słabnącym Przepływem.",
+    trivia: "Jego twarz jest wytarta, ale oczy wciąż mają wyraźny wyraz skupienia."
+});
+defineBestiaryCreature("spectral_knight", "anomaly", ["ruins"], "aggressive", {
+    look: "Półprzezroczysty rycerz w zbroi, który pojawia się w mgle.",
+    trait: "Widmo z czasów, gdy twierdza jeszcze stała.",
+    origin: "Według opowieści to ślad załogi, która zginęła w noc upadku. Inni uważają, że to Echo odtwarza ich ostatnią walkę.",
+    habitat: "Mury i dziedziniec twierdzy.",
+    behavior: "Walczy tak, jakby nieustannie bronił bramy, i nie rozpoznaje żyjących.",
+    echo: "Jedno z miejsc, gdzie ślady Wielkiego Rozdarcia są najwyraźniejsze. Przeszłość nie chce tu zniknąć.",
+    trivia: "Jego miecz zawsze skierowany jest w stronę, z której kiedyś nadszedł wróg."
+});
+defineBestiaryBoss("ancient_guardian", "construct", ["ruins"], {
+    aggression: "territorial",
+    story: "Ogromny strażnik, który stoi w sercu ruin od czasów, których nikt nie pamięta.",
+    place: "Jego sala leży za najstarszymi bramami twierdzy.",
+    meaning: "Bez jego pokonania nie da się zajrzeć w głąb tajemnic ruin.",
+    origin: "Zbudowano go jako ostatnią linię obrony twierdzy. Zapis o jego twórcach spłonął razem z archiwum.",
+    role: "Pilnuje przejścia do wewnętrznych komnat.",
+    reason: "Nie przepuści nikogo, kto nie ma dawnego pozwolenia, a nikt takiego nie ma.",
+    ancient: "Powstał w czasach Wysokich Królestw. Nie ustalono, który lud go stworzył.",
+    flowEcho: "Zasila go Przepływ, a jego rozkazy pochodzą z Echa dawnych strażników.",
+    placeHistory: "Twierdza strzegła przełęczy i upadła w jedną noc. Strażnik jako jedyny nie opuścił posterunku.",
+    trueNature: "Konstrukt, który nie wie, że świat poszedł naprzód. Nie jest zły, tylko wierny.",
+    secret: "Na jego plecach jest gniazdo na rozkaz, którego nikt nie włożył. Jaki to rozkaz, nie wiadomo.",
+    outcome: "Pokonanie go otwiera drogę do głębszych sekretów twierdzy i pokazuje, że dawne dziedzictwo można w końcu odpuścić."
+});
+
+/* ---------- LODOWA KRAINA (ice) ---------- */
+defineBestiaryCreature("frost_wisp", "flow", ["ice"], "passive", {
+    look: "Mały, błękitny płomyk, który unosi się tuż nad śniegiem.",
+    trait: "Zimne światło, które sprawia wrażenie ciekawskiego.",
+    origin: "Skupisko Przepływu zakrzepłe w mroźnym powietrzu. Nie jest żywym zwierzęciem w zwykłym sensie.",
+    habitat: "Zamarznięte jeziora i dolinki.",
+    behavior: "Podąża za ruchem i ciepłem, rzadko atakuje.",
+    flow: "To czysty Przepływ przyjmujący zimną postać.",
+    trivia: "Podróżni mówią, że ognik zawsze wskazuje najkrótszą drogę, ale nie zawsze najbezpieczniejszą."
+});
+defineBestiaryCreature("ice_wolf", "nature", ["ice"], "aggressive", {
+    look: "Biały wilk o gęstym, szronowym futrze.",
+    trait: "Drapieżnik północnych równin.",
+    origin: "Naturalny gatunek przystosowany do mrozu. Nie jest zmieniony magią.",
+    habitat: "Zaśnieżone równiny i zbocza.",
+    behavior: "Poluje w stadzie, cierpliwie okrążając ofiarę.",
+    food: "Renifery i zające śnieżne.",
+    trivia: "Ich wycie niesie się po lodzie na wiele mil."
+});
+defineBestiaryCreature("frozen_warrior", "anomaly", ["ice"], "aggressive", {
+    look: "Wojownik wmarznięty w lód, który porusza się z trzaskiem.",
+    trait: "Pozostałość dawnej załogi, którą mróz zatrzymał w czasie.",
+    origin: "Legenda mówi, że to strażnicy lodowych świątyń. Inni twierdzą, że lód zatrzymał ich wspomnienia.",
+    habitat: "Opuszczone lodowe świątynie i wieże.",
+    behavior: "Reaguje na ruch, nie na głos.",
+    echo: "Podania mówią, że lód zatrzymał część Echa, które teraz podtrzymuje ruch ciała.",
+    trivia: "W jego oczach widać odbicie sceny, której tu nigdy nie było."
+});
+defineBestiaryCreature("frost_giant", "nature", ["ice"], "territorial", {
+    look: "Wielki humanoid o skórze jak szron i szerokich barkach.",
+    trait: "Samotny olbrzym mieszkający wśród lodowych wzgórz.",
+    origin: "Olbrzymy żyły w górach, zanim ludzie przyszli na północ. Jest to prastary lud, a nie wytwór magii.",
+    habitat: "Jaskinie w lodowych zboczach.",
+    behavior: "Broni swojego terytorium, lecz rzadko szuka walki.",
+    food: "Duże ryby z podlodowych jezior i upolowane renifery.",
+    trivia: "Opowiada się, że olbrzymy pamiętają imiona gór, które dawno zapomniano."
+});
+defineBestiaryCreature("ice_elemental", "flow", ["ice"], "territorial", {
+    look: "Skłębiona bryła lodu o krystalicznym, gładkim wnętrzu.",
+    trait: "Bryła mroźnej energii w kształcie postaci.",
+    origin: "Powstała tam, gdzie Przepływ długo gromadził się w lodzie. Nie jest zwierzęciem ani konstruktem.",
+    habitat: "Zamarznięte kaniony.",
+    behavior: "Chroni miejsca, gdzie Przepływ jest najsilniejszy.",
+    flow: "Jej ciało to Przepływ w zimnej formie.",
+    trivia: "Wewnątrz widać punkt światła, który wygląda jak zamrożona gwiazda."
+});
+defineBestiaryBoss("frost_queen", "flow", ["ice"], {
+    story: "Pani lodowych krain, o której opowiadają plemiona północy.",
+    place: "Jej pałac z lodu stoi na szczycie zamarzniętego jeziora.",
+    meaning: "To ona określa, jak daleko mróz może sięgnąć.",
+    origin: "Najstarsze podania nazywają ją pierwszą strażniczką lodowych świątyń, ale nie ma na to dowodów.",
+    role: "Włada lodem i kontroluje zamrożone wspomnienia krainy.",
+    reason: "Broni dostępu do głębi lodu, gdzie spoczywa przeszłość.",
+    ancient: "Lodowe świątynie, które chroni, wybudowano w czasach Wysokich Królestw.",
+    flowEcho: "Według legend lód zatrzymał część Echa i to ona nim zarządza.",
+    placeHistory: "Pałac wyrósł na dawnym obserwatorium, które dawne ludy zbudowały dla gwiazd.",
+    trueNature: "Nie ustalono, czy była kiedyś śmiertelniczką, czy zawsze była tym, czym jest.",
+    secret: "W jej koronie tkwi odłamek lodu, w którym widać scenę z czasów przed Rozdarciem.",
+    outcome: "Jej upadek osłabia mróz i otwiera dostęp do zamrożonych wspomnień."
+});
+
+/* ---------- WULKANICZNE PUSTKOWIE (volcano) ---------- */
+defineBestiaryCreature("ash_scorpion", "flow", ["volcano"], "aggressive", {
+    look: "Skorpion o szarym, popielatym pancerzu i rozżarzonym ogonie.",
+    trait: "Mieszkaniec spalonych równin.",
+    origin: "Naturalny gatunek zmieniony przez żar ziemi i Przepływ. Pancerz stał się odporny na ogień.",
+    habitat: "Popielne pola i skalne szczeliny.",
+    behavior: "Zakopuje się w popiele i atakuje z zasadzki.",
+    food: "Owady i ogniotrwałe gady.",
+    flow: "Żar ziemi wpłynął na jego organizm i jad.",
+    trivia: "Zostawia ślady przypominające wyryte runy."
+});
+defineBestiaryCreature("lava_hound", "flow", ["volcano"], "aggressive", {
+    look: "Czworonożny ogar o skórze jak zastygła lawa i żarzącym się pysku.",
+    trait: "Drapieżnik, który poluje wzdłuż rzek lawy.",
+    origin: "Wywodzi się od dzikich psów, które zamieszkały pustkowie. Żar ziemi przekształcił je w obecną formę.",
+    habitat: "Brzegi lawy i gorące skały.",
+    behavior: "Poluje w stadzie i goni ofiarę do wyczerpania.",
+    food: "Stworzenia pustkowia i padlina.",
+    flow: "Żar i Przepływ zmieniły jego skórę.",
+    trivia: "Jego ślady zostają na skale jako wypalone odciski łap."
+});
+defineBestiaryCreature("charred_skeleton", "anomaly", ["volcano"], "aggressive", {
+    look: "Zwęglony szkielet z osmalonymi kośćmi.",
+    trait: "Ślad dawnych mieszkańców pustkowia.",
+    origin: "Nikt nie wie, czyje to kości. Niektórzy łączą je z dawnymi kowalami z kuźni.",
+    habitat: "Zgliszcza dawnych kuźni.",
+    behavior: "Krąży po dawnych szlakach, jakby szedł do pracy.",
+    echo: "Teorie mówią o Echu, które podtrzymuje pamięć ciężkiej pracy w żarze.",
+    trivia: "Kości są gorące nawet po zimnej nocy."
+});
+defineBestiaryCreature("magma_golem", "flow", ["volcano"], "territorial", {
+    look: "Bryła skały przetykana żyłami świecącej magmy.",
+    trait: "Ogromny stwór ziemi i ognia.",
+    origin: "Według teorii to forma, którą ziemia przyjęła tam, gdzie Przepływ zbiegł się z żarem. Nie jest konstruktem, nikt go nie stworzył.",
+    habitat: "Wnętrza kraterów i pola lawy.",
+    behavior: "Broni miejsc, gdzie ziemia jest najgorętsza.",
+    flow: "Jest jego bezpośrednim skutkiem.",
+    trivia: "Po upadku zostaje po nim ciepła kupka czarnych kamieni."
+});
+defineBestiaryCreature("fire_elemental", "flow", ["volcano"], "territorial", {
+    look: "Wirujący płomień w kształcie humanoidalnej postaci.",
+    trait: "Żywy ogień, który chroni gorące miejsca.",
+    origin: "Powstaje tam, gdzie Przepływ i ogień łączą się na tyle długo, by zyskać kształt.",
+    habitat: "Szyby wulkaniczne.",
+    behavior: "Pilnuje źródeł ciepła i unika wody.",
+    flow: "Jego ciało jest skupioną energią.",
+    trivia: "W miejscach, gdzie się zatrzymuje, ziemia pozostaje ciepła przez wiele dni."
+});
+defineBestiaryBoss("volcanic_dragon", "flow", ["volcano"], {
+    aggression: "territorial",
+    story: "Olbrzymi smok, który mieszka w głębi wulkanu od tak dawna, że jego imię zniknęło z kronik.",
+    place: "Jego legowisko leży w najgłębszej komorze, pełnej żaru i gruzu dawnych kuźni.",
+    meaning: "Pustkowie należy do niego, a jego sen decyduje o spokoju ziemi.",
+    origin: "Według legend narodził się z pierwszego żaru świata. Inni mówią, że to zwierzę zmienione Przepływem.",
+    role: "Strażnik pustkowia i jego największy drapieżnik.",
+    reason: "Bez jego pokonania nie dostaniesz się do głębi, gdzie dawni kowale zostawili swoje dzieła.",
+    ancient: "Zamieszkał w ruinach kuźni po tym, jak kowale odeszli. Nie ustalono, czy ich widział.",
+    flowEcho: "Według teorii Rozdarcie przerwało powłokę ziemi właśnie pod jego legowiskiem, ale to nie jest potwierdzone.",
+    placeHistory: "Dawni kowale uważali to miejsce za najlepsze palenisko świata.",
+    trueNature: "Być może ostatni z gatunku, który zniknął z Velmory. To tylko przypuszczenie.",
+    secret: "W jego skarbcu są przedmioty, których nikt nie umie nazwać. Nie wiadomo, czy zebrał je sam.",
+    outcome: "Po jego upadku wulkan słabnie, a pustkowie przestaje się trząść, choć żar wciąż pozostaje."
+});

@@ -1,11 +1,12 @@
 /* ======================================================
-   KODEKS VELMORY - ekran (wersja 0.3.0)
+   KODEKS VELMORY - ekran (wersja 0.4.0+)
    Działy Kroniki i Atlas. Pozostałe działy (CODEX_SECTIONS z ready:false)
    nie są pokazywane, dopóki nie dostaną własnego interfejsu.
    Tekst wstawiany jest przez textContent (bez innerHTML).
    ====================================================== */
 
 let codexActiveSection = "chronicles";
+const codexBestiaryFilters = { category: "all", region: "all", kind: "all", search: "" };
 
 function codexEl(tag, className, text) {
     const node = document.createElement(tag);
@@ -95,9 +96,21 @@ function renderCodexAtlas(root) {
         }
 
         const lore = REGION_LORE[locationId];
-        const icon = String(location.name || "").split(" ")[0] || "🗺️";
+        const regionIcons = {
+            forest: "🌲",
+            cave: "⛰️",
+            ruins: "🏛️",
+            ice: "❄️",
+            volcano: "🌋",
+            abyss: "🌀",
+            sunkenKingdom: "🌊",
+            crystalPeaks: "💎",
+            forgottenDepths: "⚒️",
+            stormySkies: "🌩️"
+        };
+        const icon = regionIcons[locationId] || "🗺️";
 
-        root.appendChild(codexCard(icon, lore.loreName, body => {
+        const card = codexCard(icon, lore.loreName, body => {
             body.appendChild(codexEl("p", "codex-region-name", "W grze: " + location.name));
             body.appendChild(codexEl("p", "", lore.worldText));
             body.appendChild(codexEl("strong", "", "Historia"));
@@ -115,7 +128,9 @@ function renderCodexAtlas(root) {
             }
 
             body.appendChild(codexEl("p", "codex-atmosphere", "„" + lore.atmosphere + "”"));
-        }, { entryId }));
+        }, { entryId });
+        card.classList.add("codex-region-entry", "codex-region-" + locationId);
+        root.appendChild(card);
     });
 }
 
@@ -140,19 +155,46 @@ function renderCodex() {
         codexActiveSection = readySections[0].id;
     }
 
+    const overview = codexEl("div", "codex-overview");
+    const seal = codexEl("div", "codex-overview-seal", "✧");
+    seal.setAttribute("aria-hidden", "true");
+    const overviewText = codexEl("div", "codex-overview-copy");
+    overviewText.appendChild(codexEl("span", "codex-eyebrow", "ARCHIWUM WIEDZY"));
+    overviewText.appendChild(codexEl("strong", "", "Ślady pozostawione w Velmorze"));
+    overviewText.appendChild(codexEl("p", "", "Kroniki, regiony i istoty, które udało Ci się poznać podczas wędrówki."));
+    overview.appendChild(seal);
+    overview.appendChild(overviewText);
+    root.appendChild(overview);
+
     const tabs = codexEl("div", "journal-tabs codex-tabs");
+    tabs.setAttribute("role", "tablist");
+    tabs.setAttribute("aria-label", "Działy Kodeksu Velmory");
     readySections.forEach(section => {
-        const button = codexEl("button", section.id === codexActiveSection ? "active" : "", section.icon + " " + section.name);
+        const active = section.id === codexActiveSection;
+        const button = codexEl("button", active ? "active" : "", section.icon + " " + section.name);
         button.type = "button";
         button.dataset.codexTab = section.id;
+        button.setAttribute("role", "tab");
+        button.setAttribute("aria-selected", active ? "true" : "false");
+        button.setAttribute("aria-pressed", active ? "true" : "false");
         button.addEventListener("click", () => openCodexSection(section.id));
         tabs.appendChild(button);
     });
     root.appendChild(tabs);
 
+    if (codexActiveSection === "bestiary") {
+        renderCodexBestiary(root);
+        return;
+    }
+
     const list = codexEl("div", "codex-list");
-    if (codexActiveSection === "atlas") renderCodexAtlas(list);
-    else renderCodexChronicles(list);
+    if (codexActiveSection === "atlas") {
+        list.classList.add("codex-atlas-grid");
+        renderCodexAtlas(list);
+    } else {
+        list.classList.add("codex-chronicles-list");
+        renderCodexChronicles(list);
+    }
     root.appendChild(list);
 }
 
@@ -166,3 +208,256 @@ function openCodex() {
 }
 
 if (typeof updateCodexMenuVisibility === "function") updateCodexMenuVisibility();
+
+
+/* ======================================================
+   BESTIARIUSZ w Kodeksie (wersja 0.4.0)
+   Dane fabularne: js/data/bestiaryLoreData.js + js/data/bestiaryLore/*.js
+   Postęp gracza: player.codex.bestiary (js/codex.js)
+   ====================================================== */
+
+let codexBestiaryNameCache = null;
+
+/* Nazwa i kolejność z danych gry (nie kopiujemy ich do lore). */
+function getCodexBestiaryIndex() {
+    if (codexBestiaryNameCache) return codexBestiaryNameCache;
+
+    const names = {};
+    const order = [];
+    const locationIds = Object.keys(locations).sort(
+        (a, b) => (Number(locations[a].requiredLevel) || 1) - (Number(locations[b].requiredLevel) || 1)
+    );
+
+    locationIds.forEach(locationId => {
+        const location = locations[locationId];
+        (location.enemies || []).forEach(enemyData => {
+            names[enemyData.id] = enemyData.name;
+            order.push(enemyData.id);
+        });
+        if (location.boss) {
+            names[location.boss.id] = location.boss.name;
+            order.push(location.boss.id);
+        }
+
+        Object.keys(BESTIARY_DUNGEON_REGIONS)
+            .filter(dungeonId => BESTIARY_DUNGEON_REGIONS[dungeonId] === locationId && dungeons[dungeonId])
+            .forEach(dungeonId => {
+                dungeons[dungeonId].rooms.forEach(room => {
+                    names[room.id] = room.name;
+                    order.push(room.id);
+                });
+            });
+    });
+
+    codexBestiaryNameCache = { names, order: order.filter(id => BESTIARY_LORE[id]) };
+    return codexBestiaryNameCache;
+}
+
+function codexBestiaryRegionLabel(lore) {
+    const parts = lore.regions.map(id => (locations[id] ? locations[id].name : id));
+    if (lore.dungeonId && dungeons[lore.dungeonId]) {
+        parts.push("loch: " + dungeons[lore.dungeonId].name);
+    }
+    return parts.join(", ");
+}
+
+function codexBestiaryFact(body, label, text) {
+    if (!text) return;
+    const row = codexEl("p", "codex-fact");
+    row.appendChild(codexEl("strong", "", label + ": "));
+    row.appendChild(document.createTextNode(text));
+    body.appendChild(row);
+}
+
+function codexBestiaryCard(id, lore, status, name) {
+    const category = BESTIARY_CATEGORIES.find(item => item.id === lore.type);
+    const defeated = status === "defeated";
+    const title = (lore.isBoss ? "👑 " : "") + name;
+
+    const card = codexCard(category ? category.icon : "❓", title, body => {
+        const badges = codexEl("p", "codex-badges");
+        badges.appendChild(codexEl("span", "codex-badge" + (defeated ? " codex-badge-done" : ""), defeated ? "Zbadany" : "Spotkany"));
+        if (lore.isBoss) badges.appendChild(codexEl("span", "codex-badge codex-badge-boss", "Boss"));
+        if (category) badges.appendChild(codexEl("span", "codex-badge", category.name));
+        body.appendChild(badges);
+
+        codexBestiaryFact(body, "Występowanie", codexBestiaryRegionLabel(lore));
+
+        if (lore.isBoss) {
+            codexBestiaryFact(body, "Opowieść", lore.encounter.story);
+            codexBestiaryFact(body, "Miejsce", lore.encounter.place);
+            codexBestiaryFact(body, "Znaczenie", lore.encounter.meaning);
+        } else {
+            codexBestiaryFact(body, "Wygląd", lore.encounter.look);
+            codexBestiaryFact(body, "Charakterystyka", lore.encounter.trait);
+        }
+
+        if (!defeated) {
+            body.appendChild(codexEl("p", "codex-hint", "🔒 Pełną historię odkryjesz po pierwszym pokonaniu."));
+            return;
+        }
+
+        const d = lore.defeat;
+        body.appendChild(codexEl("strong", "codex-section-title", "Pełna historia"));
+        codexBestiaryFact(body, "Usposobienie", BESTIARY_AGGRESSION_LABELS[lore.aggression]);
+
+        if (lore.isBoss) {
+            codexBestiaryFact(body, "Pochodzenie", d.origin);
+            codexBestiaryFact(body, "Rola w regionie", d.role);
+            codexBestiaryFact(body, "Dlaczego musisz go pokonać", d.reason);
+            codexBestiaryFact(body, "Dawne cywilizacje", d.ancient);
+            codexBestiaryFact(body, "Przepływ i Echo", d.flowEcho);
+            codexBestiaryFact(body, "Historia miejsca", d.placeHistory);
+            codexBestiaryFact(body, "Prawdziwa natura", d.trueNature);
+            codexBestiaryFact(body, "Tajemnica", d.secret);
+            codexBestiaryFact(body, "Znaczenie pokonania", d.outcome);
+        } else {
+            codexBestiaryFact(body, "Pochodzenie", d.origin);
+            codexBestiaryFact(body, "Środowisko", d.habitat);
+            codexBestiaryFact(body, "Zachowanie", d.behavior);
+            codexBestiaryFact(body, "Pożywienie", d.food);
+            codexBestiaryFact(body, "Przepływ", d.flow);
+            codexBestiaryFact(body, "Echo i Rozdarcie", d.echo);
+            codexBestiaryFact(body, "Ciekawostka", d.trivia);
+        }
+    }, { entryId: "bestiary_" + id });
+
+    card.classList.add("codex-bestiary-card", "codex-kind-" + lore.type);
+    if (lore.isBoss) card.classList.add("codex-bestiary-boss");
+    return card;
+}
+
+function codexBestiarySelect(label, key, options, onChange) {
+    const wrap = codexEl("label", "codex-filter");
+    wrap.appendChild(codexEl("span", "", label));
+    const select = document.createElement("select");
+    select.dataset.codexFilter = key;
+    options.forEach(([value, text]) => {
+        const option = codexEl("option", "", text);
+        option.value = value;
+        if (codexBestiaryFilters[key] === value) option.selected = true;
+        select.appendChild(option);
+    });
+    select.addEventListener("change", () => {
+        codexBestiaryFilters[key] = select.value;
+        onChange();
+    });
+    wrap.appendChild(select);
+    return wrap;
+}
+
+function renderCodexBestiaryList(list, summary, progressFill, progressLabel) {
+    list.replaceChildren();
+
+    const { names, order } = getCodexBestiaryIndex();
+    const filters = codexBestiaryFilters;
+    let discovered = 0;
+    let defeatedCount = 0;
+    let hiddenUnknown = 0;
+    let shown = 0;
+
+    order.forEach(id => {
+        const lore = BESTIARY_LORE[id];
+        const category = BESTIARY_CATEGORIES.find(item => item.id === lore.type);
+        const status = getCodexBestiaryStatus(id);
+        if (status !== "unknown") discovered += 1;
+        if (status === "defeated") defeatedCount += 1;
+
+        if (filters.kind === "boss" && !lore.isBoss) return;
+        if (filters.kind === "normal" && lore.isBoss) return;
+        if (filters.region !== "all" && !lore.regions.includes(filters.region)) return;
+
+        if (status === "unknown") {
+            /* Nieznanych nie pokazujemy pojedynczo (ujawniłoby nazwę i kategorię). */
+            if (filters.category === "all") hiddenUnknown += 1;
+            return;
+        }
+
+        if (filters.category !== "all" && lore.type !== filters.category) return;
+
+        const name = names[id] || id;
+        const searchTerm = String(filters.search || "").trim().toLocaleLowerCase("pl-PL");
+        if (searchTerm) {
+            const searchable = [
+                name,
+                codexBestiaryRegionLabel(lore),
+                category ? category.name : "",
+                lore.encounter.look || "",
+                lore.encounter.trait || "",
+                lore.encounter.story || ""
+            ].join(" ").toLocaleLowerCase("pl-PL");
+            if (!searchable.includes(searchTerm)) return;
+        }
+
+        list.appendChild(codexBestiaryCard(id, lore, status, name));
+        shown += 1;
+    });
+
+    if (hiddenUnknown > 0 && !String(filters.search || "").trim()) {
+        list.appendChild(codexCard("❓", "Nieznane stworzenia: " + hiddenUnknown, body => {
+            body.appendChild(codexEl(
+                "p",
+                "codex-hint",
+                "Spotkaj te stworzenia w walce, aby poznać ich wygląd. Pokonaj je, aby poznać historię."
+            ));
+        }, { locked: true, entryId: "bestiary_unknown" }));
+    } else if (shown === 0) {
+        list.appendChild(codexEl("p", "codex-hint", "Brak wpisów dla wybranych filtrów."));
+    }
+
+    summary.textContent =
+        "Odkryto " + discovered + " z " + order.length + ", zbadano " + defeatedCount + ".";
+
+    const percent = order.length ? Math.round((discovered / order.length) * 100) : 0;
+    if (progressFill) progressFill.style.width = percent + "%";
+    if (progressLabel) progressLabel.textContent = percent + "% odkryć";
+}
+
+function renderCodexBestiary(root) {
+    const progressPanel = codexEl("div", "codex-progress-panel");
+    const summary = codexEl("p", "codex-bestiary-summary");
+    const progressTop = codexEl("div", "codex-progress-top");
+    progressTop.appendChild(codexEl("strong", "", "Postęp badań"));
+    const progressLabel = codexEl("span", "codex-progress-label", "0% odkryć");
+    progressTop.appendChild(progressLabel);
+    const progressTrack = codexEl("div", "codex-progress-track");
+    const progressFill = codexEl("div", "codex-progress-fill");
+    progressTrack.appendChild(progressFill);
+    progressPanel.appendChild(progressTop);
+    progressPanel.appendChild(progressTrack);
+    progressPanel.appendChild(summary);
+
+    const list = codexEl("div", "codex-list codex-bestiary-grid");
+    const refresh = () => renderCodexBestiaryList(list, summary, progressFill, progressLabel);
+
+    const bar = codexEl("div", "codex-filters");
+    const searchWrap = codexEl("label", "codex-search-wrap");
+    searchWrap.appendChild(codexEl("span", "", "Szukaj odkrytego wpisu"));
+    const search = document.createElement("input");
+    search.type = "search";
+    search.className = "codex-search";
+    search.placeholder = "Nazwa stworzenia lub region...";
+    search.setAttribute("aria-label", "Szukaj odkrytego wpisu Bestiariusza");
+    search.value = codexBestiaryFilters.search || "";
+    search.addEventListener("input", () => {
+        codexBestiaryFilters.search = search.value;
+        refresh();
+    });
+    searchWrap.appendChild(search);
+    bar.appendChild(searchWrap);
+    bar.appendChild(codexBestiarySelect("Kategoria", "category",
+        [["all", "Wszystkie"]].concat(BESTIARY_CATEGORIES.map(c => [c.id, c.icon + " " + c.name])), refresh));
+    const regionOptions = [["all", "Wszystkie regiony"]].concat(
+        Object.keys(locations)
+            .sort((a, b) => (Number(locations[a].requiredLevel) || 1) - (Number(locations[b].requiredLevel) || 1))
+            .map(id => [id, locations[id].name])
+    );
+    bar.appendChild(codexBestiarySelect("Region", "region", regionOptions, refresh));
+    bar.appendChild(codexBestiarySelect("Rodzaj", "kind",
+        [["all", "Wszystkie"], ["normal", "Zwykłe stworzenia"], ["boss", "Bossowie"]], refresh));
+
+    root.appendChild(progressPanel);
+    root.appendChild(bar);
+    root.appendChild(list);
+    refresh();
+}

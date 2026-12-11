@@ -1,0 +1,528 @@
+/* Bestiariusz: przeciwnicy i bossowie lochów.
+   Ostatni argument to ID lochu (np. "goblinHideout"), region bierzemy z BESTIARY_DUNGEON_REGIONS. */
+
+/* ---------- Kryjówka Goblinów (goblinHideout) ---------- */
+defineBestiaryCreature("goblin_watcher", "nature", ["forest"], "territorial", {
+    look: "Chudy goblin z lunetą z rogu i lekkim łukiem.",
+    trait: "Obserwator pilnujący podejść do kryjówki.",
+    origin: "Goblin z plemienia Herszta, wybrany do wart ze względu na dobry wzrok.",
+    habitat: "Wartownie i wąskie wejścia do kryjówki.",
+    behavior: "Podnosi alarm, zanim zaatakuje.",
+    food: "Zapasy plemienia.",
+    trivia: "Zna każde pęknięcie w skale wokół kryjówki."
+}, "goblinHideout");
+defineBestiaryCreature("goblin_guard", "nature", ["forest"], "territorial", {
+    look: "Zwalisty goblin w łatanej zbroi i z tarczą z desek.",
+    trait: "Strażnik wewnętrznych korytarzy.",
+    origin: "Goblin przeszkolony do ochrony kryjówki. Ich zbroje są składane z odzysku.",
+    habitat: "Korytarze i bramy kryjówki.",
+    behavior: "Trzyma się swojego posterunku i nie ściga uciekających.",
+    food: "Chleb, suszone mięso i łup z karawan.",
+    trivia: "Na tarczach malują znaki, które dla nich oznaczają szczęście."
+}, "goblinHideout");
+defineBestiaryCreature("goblin_shaman", "nature", ["forest"], "territorial", {
+    look: "Goblin w pióropuszu, z laską obwieszoną kośćmi.",
+    trait: "Szaman plemienia, który zna dawne opowieści.",
+    origin: "Przekazuje wiedzę plemienia, obrzędy i pieśni. Czy potrafi używać Przepływu, jest niepewne.",
+    habitat: "Komnaty obrzędowe.",
+    behavior: "Odprawia obrzędy i broni ich.",
+    flow: "Plemię mówi, że jego rytuały przyciągają szczęście. Nie potwierdzono żadnego związku z Przepływem.",
+    trivia: "Jego laska zawiera kości z kilku różnych gatunków."
+}, "goblinHideout");
+defineBestiaryCreature("goblin_brute", "nature", ["forest"], "aggressive", {
+    look: "Wielki, zwalisty goblin z maczugą z pnia.",
+    trait: "Najsilniejszy wojownik kryjówki.",
+    origin: "Goblin, który urósł większy od innych. Takie osobniki trafiają do straży przybocznej.",
+    habitat: "Sale dowodzenia kryjówki.",
+    behavior: "Atakuje bez namysłu i walczy do końca.",
+    food: "Podwójne racje od plemienia.",
+    trivia: "Wielu goblinów uważa go za szczęście kryjówki."
+}, "goblinHideout");
+defineBestiaryBoss("goblin_king", "nature", ["forest"], {
+    story: "Władca kryjówki, który podaje się za króla wszystkich goblinów.",
+    place: "Kryjówka to sieć jaskiń i palisad ukryta głęboko w lesie.",
+    meaning: "Rządzi najgłębszą częścią plemienia i zbiera jego łupy.",
+    origin: "Wyrósł jako następca Herszta, a według plotek jest jego krewnym. Tytuł króla przyjął sam.",
+    role: "Główny zarządca skarbca plemienia.",
+    reason: "Trzyma największy skarbiec goblinów i nie odda go bez walki.",
+    ancient: "Skarbiec zbudowano w dawnej piwnicy po osadzie sprzed lasu.",
+    flowEcho: "Nie potwierdzono związku z Przepływem ani Echem.",
+    placeHistory: "Kryjówka rozrosła się wokół dawnej piwnicy, która była magazynem osady.",
+    trueNature: "Zwykły goblin z nadmiarem ambicji i łupów.",
+    secret: "W skarbcu leży kilka przedmiotów, których goblini nie umieją użyć, ale boją się wyrzucić.",
+    outcome: "Po jego upadku skarbiec jest otwarty, a plemię traci wspólny cel."
+}, "goblinHideout");
+
+/* ---------- Tunele Koboldów (koboldTunnels) ---------- */
+defineBestiaryCreature("kobold_scout", "nature", ["cave"], "territorial", {
+    look: "Zwinny kobold w czapce z zająca i z pochodnią.",
+    trait: "Zwiadowca, który zna tunele na pamięć.",
+    origin: "Kobold wyznaczony do obserwacji nowych przejść.",
+    habitat: "Wąskie boczne tunele.",
+    behavior: "Odwraca uwagę intruzów i prowadzi ich w pułapki.",
+    food: "Grzyby i robaki z jaskiń.",
+    trivia: "Zna tyle skrótów, że sam czasem się w nich gubi."
+}, "koboldTunnels");
+defineBestiaryCreature("kobold_sapper", "nature", ["cave"], "territorial", {
+    look: "Kobold z kilofem i workiem prochu.",
+    trait: "Górnik, który drąży nowe sztolnie.",
+    origin: "Specjalizuje się w kopaniu i podpieraniu stropów. Nazwa „miner” w grze jest nazwą techniczną.",
+    habitat: "Nowo wykopane tunele.",
+    behavior: "Pracuje w skupieniu i atakuje, gdy ktoś przeszkadza.",
+    food: "Skromne racje górnicze.",
+    trivia: "Stuka w ściany, aby sprawdzić, czy skała nie pęknie."
+}, "koboldTunnels");
+defineBestiaryCreature("kobold_shaman", "nature", ["cave"], "territorial", {
+    look: "Kobold w płaszczu ze znakami wyrytymi runami.",
+    trait: "Przewodnik duchowy kolonii.",
+    origin: "Zajmuje się obrzędami kolonii. Runy na jego płaszczu pochodzą ze ścian tunelów.",
+    habitat: "Komnaty z runami.",
+    behavior: "Odprawia obrzędy ochronne i broni ich.",
+    flow: "Runy, których używa, mogą być związane z Przepływem. To jednak tylko przypuszczenie.",
+    trivia: "Nie umie czytać swoich run, uczył się ich na pamięć."
+}, "koboldTunnels");
+defineBestiaryCreature("kobold_champion", "nature", ["cave"], "aggressive", {
+    look: "Zwalisty kobold w płytowym napierśniku.",
+    trait: "Najlepszy wojownik kolonii.",
+    origin: "Wybierany w turniejach plemienia.",
+    habitat: "Sale ćwiczeń.",
+    behavior: "Walczy z honorem i nie ściga uciekających.",
+    food: "Wzmocnione racje, w tym mięso z jaskiń.",
+    trivia: "Zdobywa kolejne blizny jako dowód zwycięstw."
+}, "koboldTunnels");
+defineBestiaryBoss("kobold_tunnel_king", "nature", ["cave"], {
+    story: "Władca tuneli, który rządzi najgłębszą kolonią koboldów.",
+    place: "Jego komnata leży w najgłębszym punkcie tuneli.",
+    meaning: "Kontroluje dostęp do najgłębszych tuneli.",
+    origin: "Jest kimś w rodzaju następcy Króla Koboldów, choć nikt tego nie potwierdził.",
+    role: "Zarządza koloniami podziemi.",
+    reason: "Trzyma klucz do dalszych sztolni.",
+    ancient: "Jego komnata to dawny szyb transportowy z czasów górników.",
+    flowEcho: "Brak potwierdzonych związków.",
+    placeHistory: "Dawne tunele górnicze rozrosły się, gdy koboldy kopały dalej.",
+    trueNature: "Kobold o niezwykłej cierpliwości i pamięci do tuneli.",
+    secret: "Tunele układają się w kształt, który przypomina plan miasta.",
+    outcome: "Po jego upadku zostają otwarte nowe przejścia."
+}, "koboldTunnels");
+
+/* ---------- Sanktuarium Strażnika (guardianSanctum) ---------- */
+defineBestiaryCreature("runic_sentinel", "construct", ["ruins"], "territorial", {
+    look: "Kamienna postać pokryta jarzącymi się runami.",
+    trait: "Wartownik sanktuarium.",
+    origin: "Zbudowany, by chronić wejścia. Runy mogą być kluczem do jego rozkazów.",
+    habitat: "Wejścia do sanktuarium.",
+    behavior: "Reaguje na ruch i znaki.",
+    flow: "Runy świecą dzięki Przepływowi.",
+    trivia: "Runy układają się w kolejność, której nie potrafi odczytać nikt z żyjących."
+}, "guardianSanctum");
+defineBestiaryCreature("guardian_phantom", "anomaly", ["ruins"], "aggressive", {
+    look: "Półprzezroczysta postać w zbroi, która unosi się nad ziemią.",
+    trait: "Widmo strażnika sprzed wieków.",
+    origin: "Według podań to ślad dawnej załogi. Dokładna natura jest niejasna.",
+    habitat: "Sale wewnętrzne sanktuarium.",
+    behavior: "Powtarza ostatnie zadanie i atakuje nieproszonych gości.",
+    echo: "Prawdopodobnie związane z Echem, które zachowuje pamięć strażników.",
+    trivia: "Jego kroki nie wydają dźwięku."
+}, "guardianSanctum");
+defineBestiaryCreature("ancient_arbiter", "construct", ["ruins"], "territorial", {
+    look: "Wysoka konstrukcja z szalami w dłoniach.",
+    trait: "Sędzia, który ocenia przybyszów.",
+    origin: "Zbudowany, aby decydować, kto może wejść. Kryteria jego decyzji są nieznane.",
+    habitat: "Sala sądu.",
+    behavior: "Waży przybyszów i atakuje tych, którzy zostaną uznani za niegodnych.",
+    flow: "Szale poruszają się dzięki Przepływowi.",
+    trivia: "Jedna z jego szal jest zawsze lżejsza."
+}, "guardianSanctum");
+defineBestiaryCreature("sanctum_colossus", "construct", ["ruins"], "territorial", {
+    look: "Olbrzymia, kamienna istota z twarzą wykutą w piersi.",
+    trait: "Ostatnia zapora przed Wiecznym Strażnikiem.",
+    origin: "Zbudowany jako ostatnia linia obrony sanktuarium.",
+    habitat: "Główna hala.",
+    behavior: "Stoi nieruchomo, dopóki ktoś się nie zbliży.",
+    flow: "Jest zasilany Przepływem, który gromadzi się w podłodze.",
+    trivia: "Jego twarz zdaje się zmieniać wyraz, gdy ktoś na niego patrzy."
+}, "guardianSanctum");
+defineBestiaryBoss("eternal_guardian", "construct", ["ruins"], {
+    story: "Strażnik sanktuarium, który nigdy nie opuścił swojego miejsca.",
+    place: "Sanktuarium to najgłębsza część ruin, miejsce ciszy i rozkazów.",
+    meaning: "Chroni coś, co nie zostało nazwane w żadnych kronikach.",
+    origin: "Według legend został stworzony jako partner Pradawnego Strażnika. Nie jest to potwierdzone.",
+    role: "Ostatni wartownik sanktuarium.",
+    reason: "Zagradza drogę do wewnętrznej komnaty.",
+    ancient: "Zbudowany w czasach Wysokich Królestw, jego twórcy nie są znani.",
+    flowEcho: "Zasila go Przepływ, a jego rozkazy pochodzą z Echa.",
+    placeHistory: "Sanktuarium powstało jako schronienie, a stało się więzieniem dla tego, co w nim spoczywało.",
+    trueNature: "Konstrukt, który zachował wierność, choć nikt nie pamięta komu.",
+    secret: "Strzeże pustej komnaty, ale nie wie, że jest pusta.",
+    outcome: "Po jego upadku sanktuarium milknie, a ruiny przestają się powtarzać."
+}, "guardianSanctum");
+
+/* ---------- Twierdza Szronu (frostCitadel) ---------- */
+defineBestiaryCreature("frostbound_knight", "anomaly", ["ice"], "aggressive", {
+    look: "Rycerz w zbroi pokrytej szronem, z mieczem z lodu.",
+    trait: "Strażnik wmarznięty w twierdzę.",
+    origin: "Według legend to załoga twierdzy, którą mróz zatrzymał w czasie.",
+    habitat: "Korytarze twierdzy.",
+    behavior: "Patroluje i atakuje obcych.",
+    echo: "Prawdopodobnie lód zatrzymał jego Echo.",
+    trivia: "Jego oddech tworzy w powietrzu delikatny szron."
+}, "frostCitadel");
+defineBestiaryCreature("glacial_hunter", "nature", ["ice"], "aggressive", {
+    look: "Szczupły łowca w białym futrze z łukiem z kości.",
+    trait: "Myśliwy z północy.",
+    origin: "Człowiek lub inna istota, która żyje w lodowych krainach. Dlaczego broni twierdzy, nie wiadomo.",
+    habitat: "Zbocza wokół twierdzy.",
+    behavior: "Poluje cierpliwie i trzyma się cienia.",
+    food: "Renifery i ryby spod lodu.",
+    trivia: "Jego strzały są ostrzone z lodowych odłamków."
+}, "frostCitadel");
+defineBestiaryCreature("winter_oracle", "flow", ["ice"], "territorial", {
+    look: "Postać w bladych szatach, z oczami jak szron.",
+    trait: "Wyrocznia, która przepowiada śnieżne zamiecie.",
+    origin: "Według legend jest strażnikiem wiedzy zamrożonej w lodzie.",
+    habitat: "Zimowe świątynie.",
+    behavior: "Mówi zagadkami i atakuje tych, którzy zakłócają ciszę.",
+    flow: "Jej przepowiednie opierają się na Przepływie zimowych wiatrów.",
+    echo: "Przepowiednie mogą być odbiciem dawnych wydarzeń.",
+    trivia: "Jej przepowiednie zawsze zaczynają się od słowa „zima”."
+}, "frostCitadel");
+defineBestiaryCreature("icebound_colossus", "construct", ["ice"], "territorial", {
+    look: "Olbrzymi lodowy posąg z wyrytymi znakami.",
+    trait: "Strażnik wejścia do sali tronowej.",
+    origin: "Zbudowany z lodu i kamienia przez dawne ludy północy.",
+    habitat: "Wielka hala.",
+    behavior: "Pozostaje nieruchomy, dopóki nie zostanie zaczepiony.",
+    flow: "Jest zasilany Przepływem zapisanym w lodzie.",
+    trivia: "Pod lodem widać twarz, która nie należy do nikogo z dzisiejszych mieszkańców."
+}, "frostCitadel");
+defineBestiaryBoss("winter_sovereign", "flow", ["ice"], {
+    story: "Władca twierdzy, w którego imieniu przemawia wieczna zima.",
+    place: "Twierdza stoi na zamarzniętej górze, a jej mury są zrobione z lodu i kamienia.",
+    meaning: "Mróz twierdzy podlega jego woli.",
+    origin: "Nie wiadomo, czy był kiedyś władcą, czy jest tworem lodu. Podania mówią o dwóch wersjach.",
+    role: "Władca twierdzy i strażnik zamrożonych wspomnień.",
+    reason: "Blokuje drogę do najgłębszej części twierdzy.",
+    ancient: "Twierdzę zbudowały dawne ludy, które wierzyły, że mróz najlepiej przechowuje wspomnienia.",
+    flowEcho: "Lód zatrzymał część Echa, którym on zarządza.",
+    placeHistory: "Twierdza była obserwatorium i świątynią, zanim zamieniła się w warownię.",
+    trueNature: "Niejasna. Może być związany z Królową Mrozu, ale nie ma dowodów.",
+    secret: "W jego tronie jest wmrożony przedmiot, którego nikt nie widział.",
+    outcome: "Po jego upadku lód twierdzy topnieje, a wspomnienia przestają się powtarzać."
+}, "frostCitadel");
+
+/* ---------- Serce Wulkanu (volcanoHeart) ---------- */
+defineBestiaryCreature("magma_warrior", "flow", ["volcano"], "aggressive", {
+    look: "Wojownik z czarnych skał, z żyłami magmy.",
+    trait: "Wojownik ognia, który służy wulkanowi.",
+    origin: "Prawdopodobnie ukształtowany przez Przepływ w żarze. Nie wiadomo, czy był kiedyś żywy.",
+    habitat: "Komory magmy.",
+    behavior: "Walczy bez wytchnienia.",
+    flow: "Jego ciało zawdzięcza kształt Przepływowi.",
+    trivia: "Jego kroki zostawiają wypalone odciski."
+}, "volcanoHeart");
+defineBestiaryCreature("ember_stalker", "nature", ["volcano"], "aggressive", {
+    look: "Smukły drapieżnik z żarzącymi się oczami.",
+    trait: "Łowca, który skrada się wśród iskier.",
+    origin: "Dzikie zwierzę przystosowane do życia przy lawie.",
+    habitat: "Wąskie półki skalne.",
+    behavior: "Podkrada się i atakuje z zaskoczenia.",
+    food: "Zwierzęta, które odważą się zbliżyć do wulkanu.",
+    trivia: "Jego futro dymi, kiedy biegnie."
+}, "volcanoHeart");
+defineBestiaryCreature("obsidian_sage", "flow", ["volcano"], "territorial", {
+    look: "Postać z czarnego szkła, która mówi cichym głosem.",
+    trait: "Mędrzec, który nasłuchuje wulkanu.",
+    origin: "Prawdopodobnie ukształtowany przez Przepływ wewnątrz wulkanu.",
+    habitat: "Obsydianowe komnaty.",
+    behavior: "Medytuje i odpiera intruzów.",
+    flow: "Jego ciało wibruje w rytmie wulkanu.",
+    trivia: "Jeśli przyłożyć do niego ucho, słychać odległe uderzenia młota."
+}, "volcanoHeart");
+defineBestiaryCreature("inferno_colossus", "flow", ["volcano"], "territorial", {
+    look: "Gigantyczny, płonący kolos.",
+    trait: "Wielki strażnik serca wulkanu.",
+    origin: "Powstał z lawy i żaru. Czy ktoś go ukształtował, nie wiadomo.",
+    habitat: "Centralna komora.",
+    behavior: "Chroni serce wulkanu.",
+    flow: "Utrzymywany przez Przepływ i żar.",
+    trivia: "Jego kroki wywołują wstrząsy."
+}, "volcanoHeart");
+defineBestiaryBoss("flame_tyrant", "flow", ["volcano"], {
+    story: "Tyran ognia, który rządzi sercem wulkanu.",
+    place: "Serce wulkanu to ogromna komora wypełniona magmą.",
+    meaning: "To źródło żaru pustkowia.",
+    origin: "Prawdopodobnie ukształtował się z żaru i Przepływu. Niektórzy łączą go ze smokiem.",
+    role: "Utrzymuje żar wulkanu.",
+    reason: "Trzyma dostęp do najgłębszej komory.",
+    ancient: "Komora była kiedyś paleniskiem dawnych kowali.",
+    flowEcho: "Przepływ zasila jego ciało. Echo powtarza dawny rytm kuźni.",
+    placeHistory: "Kowale uważali to miejsce za najlepsze palenisko świata.",
+    trueNature: "Być może wytwór Przepływu, a może coś starszego. Pozostaje nierozstrzygnięte.",
+    secret: "W jego ciele tli się mały kawałek metalu z kuźni.",
+    outcome: "Po jego upadku żar słabnie i komora milknie."
+}, "volcanoHeart");
+
+/* ---------- Cytadela Otchłani (abyssCitadel) ---------- */
+defineBestiaryCreature("memory_keeper", "anomaly", ["abyss"], "territorial", {
+    look: "Wysoka postać z licznymi lustrami zamiast twarzy.",
+    trait: "Strażnik wspomnień, które nie należą do nikogo.",
+    origin: "Pochodzenie nieznane. Opowieści łączą go z Echem.",
+    habitat: "Sale lustrzane.",
+    behavior: "Odtwarza wspomnienia i atakuje tych, którzy je zakłócają.",
+    echo: "Związany z Echem.",
+    trivia: "W jego lustrach widać sceny, których nigdy nie było."
+}, "abyssCitadel");
+defineBestiaryCreature("rift_stalker", "anomaly", ["abyss"], "aggressive", {
+    look: "Szybka, cienista sylwetka, która wyłania się z pęknięć.",
+    trait: "Łowca, który tropi tych, którzy wchodzą w rozdarcia.",
+    origin: "Nieznane. Jest związany z niestabilnością rzeczywistości.",
+    habitat: "Rozdarcia wewnątrz cytadeli.",
+    behavior: "Podąża za wędrowcami i atakuje, gdy ci się zatrzymają.",
+    echo: "Prawdopodobnie związany z Rozdarciem.",
+    trivia: "Pojawia się zawsze tuż za plecami."
+}, "abyssCitadel");
+defineBestiaryCreature("void_seer", "anomaly", ["abyss"], "territorial", {
+    look: "Szczupła postać z szeroko otwartymi, pustymi oczami.",
+    trait: "Wieszcz, który zagląda w pustkę.",
+    origin: "Nieznane. Mówi się, że przepowiada rzeczy, które się nie wydarzyły.",
+    habitat: "Komnaty wieszczów.",
+    behavior: "Mruczy przepowiednie i atakuje, gdy ktoś je przerywa.",
+    echo: "Jego wizje mogą być echem alternatywnych wersji wydarzeń.",
+    trivia: "Przepowiednie wieszcza czasem się sprawdzają, ale w innej kolejności."
+}, "abyssCitadel");
+defineBestiaryCreature("chaos_colossus", "anomaly", ["abyss"], "territorial", {
+    look: "Olbrzymia bryła, której kształt zmienia się z każdym krokiem.",
+    trait: "Zapora przed władcą cytadeli.",
+    origin: "Nieznane. Nie wiadomo, czy ktoś go stworzył.",
+    habitat: "Sala przed tronem.",
+    behavior: "Broni wejścia i nie rozpoznaje nikogo.",
+    flow: "Napędzany niestabilnym Przepływem.",
+    echo: "Jego kształt może być zbiorem dawnych form.",
+    trivia: "Żadne dwa jego ciosy nie są takie same."
+}, "abyssCitadel");
+defineBestiaryBoss("abyss_citadel_sovereign", "anomaly", ["abyss"], {
+    story: "Suweren, który rządzi cytadelą w sercu Otchłani.",
+    place: "Cytadela wyrasta z rozdarcia, jej mury są zbudowane z czegoś, co wygląda jak zastygłe wspomnienia.",
+    meaning: "Panuje nad strażnikami Rubieży.",
+    origin: "Nie wiadomo, kim był przed objęciem tronu. Imię zostało zapomniane.",
+    role: "Władca cytadeli.",
+    reason: "Blokuje dostęp do najgłębszych sal.",
+    ancient: "Cytadela mogła istnieć przed Rozdarciem. Nie ma na to dowodów.",
+    flowEcho: "Związek z Echem jest oczywisty, ale jego natura nie.",
+    placeHistory: "Mury cytadeli zmieniają się, gdy nikt na nie nie patrzy.",
+    trueNature: "Nie wiadomo, czy jest sługą Władcy Otchłani, czy jego rywalem.",
+    secret: "Na jego tronie wyryto imię, którego nie da się przeczytać dwa razy tak samo.",
+    outcome: "Po jego upadku cytadela milknie, ale Rozdarcie pozostaje otwarte."
+}, "abyssCitadel");
+
+/* ---------- Pałac Głębin (deepPalace) ---------- */
+defineBestiaryCreature("sunken_gate_guardian", "anomaly", ["sunkenKingdom"], "territorial", {
+    look: "Zbrojna postać w koralowej zbroi, stojąca przy bramie.",
+    trait: "Wartownik zatopionej bramy.",
+    origin: "Według legend to jeden z gwardzistów, którzy zginęli przy bramie.",
+    habitat: "Brama pałacu.",
+    behavior: "Pilnuje wejścia.",
+    echo: "Prawdopodobnie utrzymuje go Echo ostatniej warty.",
+    trivia: "Ma tarczę z herbem, którego nikt nie rozpoznaje."
+}, "deepPalace");
+defineBestiaryCreature("court_hydromancer", "flow", ["sunkenKingdom"], "territorial", {
+    look: "Postać w niebieskich szatach, z wodnymi kulami wokół dłoni.",
+    trait: "Nadworny mag wody.",
+    origin: "Według podań służył królewskiemu dworowi. Dzisiaj nie wiadomo, kim naprawdę jest.",
+    habitat: "Sala audiencyjna.",
+    behavior: "Kontroluje wodę i broni pałacu.",
+    flow: "Posługuje się Przepływem związanym z wodą.",
+    trivia: "Krople wody wokół niego nigdy nie spadają."
+}, "deepPalace");
+defineBestiaryCreature("royal_siren", "flow", ["sunkenKingdom"], "aggressive", {
+    look: "Syrena w koronie z pereł, z głosem jak dzwon.",
+    trait: "Śpiewaczka dworska.",
+    origin: "Prawdopodobnie istota morska związana z królestwem. Jej pochodzenie jest niepewne.",
+    habitat: "Komnaty muzyczne.",
+    behavior: "Śpiewa i wabi intruzów.",
+    flow: "Jej śpiew jest wzmocniony Przepływem.",
+    trivia: "Melodia jest zawsze taka sama, ale zdaje się brzmieć inaczej."
+}, "deepPalace");
+defineBestiaryCreature("palace_reef_colossus", "flow", ["sunkenKingdom"], "territorial", {
+    look: "Olbrzymia rafa o kształcie człowieka.",
+    trait: "Rafa, która pilnuje pałacu.",
+    origin: "Podobna do Koralowego Kolosa, lecz większa i starsza.",
+    habitat: "Wnętrza pałacu.",
+    behavior: "Broni pałacu i niszczy intruzów.",
+    flow: "Jego ruch wynika z Przepływu w koralu.",
+    trivia: "Rośnie dalej, nawet gdy stoi bez ruchu."
+}, "deepPalace");
+defineBestiaryBoss("spectral_deep_king", "anomaly", ["sunkenKingdom"], {
+    story: "Widmowy władca pałacu, który zasiada na tronie od dnia zatonięcia.",
+    place: "Pałac Głębin to zatopione serce królestwa, pełne sal i korytarzy.",
+    meaning: "Panuje nad strażnikami pałacu.",
+    origin: "Według podań to król, który zatonął wraz z królestwem. Nie ma na to dowodu.",
+    role: "Władca pałacu.",
+    reason: "Zagradza drogę do sali tronowej.",
+    ancient: "Pałac zbudowano w czasach, gdy królestwo słynęło z żeglarzy.",
+    flowEcho: "Prawdopodobnie jest Echem króla, które nie zgasło.",
+    placeHistory: "Królestwo zatonęło w jedną noc, a pałac zachował wszystko oprócz życia.",
+    trueNature: "Być może Echo, być może coś więcej. Kroniki nie rozstrzygają.",
+    secret: "Na jego tronie leży korona, którą nosi też Lewiatan Korony.",
+    outcome: "Po jego upadku pałac milknie, a zatopione dzwony cichną."
+}, "deepPalace");
+
+/* ---------- Pryzmatyczna Iglica (prismaticSpire) ---------- */
+defineBestiaryCreature("spire_crystal_sentinel", "construct", ["crystalPeaks"], "territorial", {
+    look: "Smukły konstrukt z kryształu, ze światłem w rdzeniu.",
+    trait: "Wartownik iglicy.",
+    origin: "Zbudowany przez uczonych Ery Wielkiej Pamięci.",
+    habitat: "Schody iglicy.",
+    behavior: "Pilnuje wejść i reaguje na ruch.",
+    flow: "Zasilany Przepływem w kryształach.",
+    trivia: "Jego rdzeń zmienia kolor w zależności od nastroju iglicy."
+}, "prismaticSpire");
+defineBestiaryCreature("prismatic_channeler", "flow", ["crystalPeaks"], "territorial", {
+    look: "Postać w szatach z kryształowych płatków.",
+    trait: "Kanalizator światła i energii.",
+    origin: "Prawdopodobnie dawny uczony związany z kryształami, który zmienił się pod wpływem Przepływu.",
+    habitat: "Sale rezonansu.",
+    behavior: "Kieruje światło i broni iglicy.",
+    flow: "Kieruje Przepływem, który zgromadził się w kryształach.",
+    echo: "Czasem w jego świetle pojawiają się zapisane rozmowy.",
+    trivia: "Nuci cicho, co wzmacnia kryształy wokół."
+}, "prismaticSpire");
+defineBestiaryCreature("geode_titan", "flow", ["crystalPeaks"], "territorial", {
+    look: "Wielki stwór z kryształowymi geodami zamiast mięśni.",
+    trait: "Ciężka, wolna istota.",
+    origin: "Według teorii powstał z geod, w których Przepływ zgromadził się wyjątkowo mocno.",
+    habitat: "Hale iglicy.",
+    behavior: "Broni swojego terytorium.",
+    flow: "Jego ciało jest ukształtowane Przepływem.",
+    trivia: "Gdy się porusza, geody wewnątrz brzęczą."
+}, "prismaticSpire");
+defineBestiaryCreature("spire_prismatic_guardian", "construct", ["crystalPeaks"], "territorial", {
+    look: "Wysoki strażnik z pryzmatycznymi skrzydłami z kryształu.",
+    trait: "Strażnik tronu iglicy.",
+    origin: "Zbudowany jako ostatnia zapora przed władcą iglicy.",
+    habitat: "Sala tronowa.",
+    behavior: "Pilnuje wejścia do tronu.",
+    flow: "Zasilany Przepływem iglicy.",
+    echo: "Powtarza polecenia zapisane w krysztale.",
+    trivia: "Jego skrzydła rozszczepiają światło na barwy, których nie ma w tęczy."
+}, "prismaticSpire");
+defineBestiaryBoss("prismatic_spire_sovereign", "flow", ["crystalPeaks"], {
+    story: "Władca iglicy, który rządzi światłem i kryształami.",
+    place: "Iglica to wysoka wieża z kryształu, której szczyt ginie w chmurach.",
+    meaning: "Kontroluje kryształy wokół i ich zapisy.",
+    origin: "Prawdopodobnie jest dziełem uczonych, którzy chcieli stworzyć strażnika wiedzy. Nie ma na to potwierdzenia.",
+    role: "Władca iglicy i strażnik archiwum.",
+    reason: "Blokuje dostęp do najwyższych zapisów.",
+    ancient: "Iglicę zbudowano w Erze Wielkiej Pamięci.",
+    flowEcho: "Ma związek z Przepływem w krysztale i Echem zapisanym w nim.",
+    placeHistory: "Iglica miała utrwalać wiedzę. Po Rozdarciu kryształy zaczęły ją odtwarzać chaotycznie.",
+    trueNature: "Być może konstrukt, który uzyskał własną wolę. Nie wiadomo.",
+    secret: "Jego tron odbija obrazy ludzi, których nigdy tu nie było.",
+    outcome: "Po jego upadku iglica milknie, a zapisy kryształów stają się spokojniejsze."
+}, "prismaticSpire");
+
+/* ---------- Kuźnia Tytana (titanForge) ---------- */
+defineBestiaryCreature("forge_sentry", "construct", ["forgottenDepths"], "territorial", {
+    look: "Smukły automat z mosiądzu, z młotem w ręku.",
+    trait: "Wartownik kuźni.",
+    origin: "Zbudowany przez dawnych mieszkańców Głębin do pilnowania warsztatów.",
+    habitat: "Wejścia do kuźni.",
+    behavior: "Pilnuje bram i atakuje intruzów.",
+    flow: "Napędza go Przepływ.",
+    trivia: "Jego młot zawsze bije w jednym rytmie."
+}, "titanForge");
+defineBestiaryCreature("clockwork_overseer", "construct", ["forgottenDepths"], "territorial", {
+    look: "Wysoki mechanizm z wieloma ramionami i wskazówkami.",
+    trait: "Nadzorca, który kontroluje pracę innych automatów.",
+    origin: "Zbudowany, by koordynować kuźnię. Jego programem są wzory zębatek.",
+    habitat: "Hala sterowania.",
+    behavior: "Nadzoruje i karze zakłócenia.",
+    flow: "Poruszany przepływem energii.",
+    trivia: "Jego zegary pokazują godzinę, której nikt nie zna."
+}, "titanForge");
+defineBestiaryCreature("slag_behemoth", "flow", ["forgottenDepths"], "aggressive", {
+    look: "Olbrzymia bryła z żużla, z żarem w szczelinach.",
+    trait: "Stwór, który powstał z odpadów kuźni.",
+    origin: "Według teorii żużel kuźni ożył pod wpływem Przepływu i żaru.",
+    habitat: "Zbiorniki żużla.",
+    behavior: "Przesuwa się powoli i niszczy wszystko.",
+    flow: "Ożywiony Przepływem.",
+    trivia: "Pozostawia za sobą smugi gorącego żużla."
+}, "titanForge");
+defineBestiaryCreature("anvil_warden", "construct", ["forgottenDepths"], "territorial", {
+    look: "Ciężki strażnik z kowadłem zamiast tarczy.",
+    trait: "Opiekun Wielkiego Kowadła.",
+    origin: "Zbudowany, by chronić najważniejsze kowadło kuźni.",
+    habitat: "Sala Wielkiego Kowadła.",
+    behavior: "Broni kowadła i uderza z całej siły.",
+    flow: "Zasilany Przepływem.",
+    trivia: "Każde uderzenie wydaje ten sam ton."
+}, "titanForge");
+defineBestiaryBoss("ancient_forge_titan", "construct", ["forgottenDepths"], {
+    story: "Pradawny tytan, najstarszy strażnik kuźni.",
+    place: "Kuźnia Tytana to najgłębsza część miasta, pełna rozżarzonych palenisk.",
+    meaning: "Chroni największe dzieło kuźni.",
+    origin: "Według legend poprzedza Tytana Kuźni z głównej hali. Niektórzy uważają, że to ten sam byt w innej epoce.",
+    role: "Pierwszy strażnik kuźni.",
+    reason: "Blokuje dostęp do najgłębszych palenisk.",
+    ancient: "Zbudowany przez dawnych mieszkańców Głębin.",
+    flowEcho: "Zasilany Przepływem, a jego rozkazy pochodzą z Echa dawnych mistrzów.",
+    placeHistory: "Mistrzowie ukryli tu swoje największe dzieła.",
+    trueNature: "Konstrukt, który nie wie, że kuźnia jest pusta.",
+    secret: "W jego piersi tli się płomień z pierwszego paleniska miasta.",
+    outcome: "Po jego upadku kuźnia milknie, a najgłębsze paleniska gasną."
+}, "titanForge");
+
+/* ---------- Błyskawiczna Cytadela (lightningCitadel) ---------- */
+defineBestiaryCreature("storm_sentinel", "construct", ["stormySkies"], "territorial", {
+    look: "Metalowy strażnik z antenami przyciągającymi pioruny.",
+    trait: "Wartownik cytadeli.",
+    origin: "Zbudowany, by chronić cytadelę przed burzą.",
+    habitat: "Mury cytadeli.",
+    behavior: "Pilnuje murów i atakuje intruzów.",
+    flow: "Zasilany energią burzy.",
+    trivia: "Przyciąga pioruny, ale nigdy się nie uszkadza."
+}, "lightningCitadel");
+defineBestiaryCreature("cloud_oracle", "flow", ["stormySkies"], "territorial", {
+    look: "Postać w szatach z chmur, z oczami jak błyskawice.",
+    trait: "Wyrocznia burzy.",
+    origin: "Według podań przepowiada pogodę. Pochodzenie jest nieznane.",
+    habitat: "Wieże cytadeli.",
+    behavior: "Przepowiada i broni wież.",
+    flow: "Jest związana z energią burzy.",
+    echo: "Jej przepowiednie mogą być echem dawnych burz.",
+    trivia: "Jej przepowiednie spełniają się z opóźnieniem."
+}, "lightningCitadel");
+defineBestiaryCreature("thunder_colossus", "flow", ["stormySkies"], "territorial", {
+    look: "Olbrzymia postać z chmur i metalu.",
+    trait: "Kolos, który grzmi przy każdym kroku.",
+    origin: "Powstał z burzy i metalowych konstrukcji cytadeli.",
+    habitat: "Hale cytadeli.",
+    behavior: "Broni głównej hali.",
+    flow: "Napędzany burzą.",
+    trivia: "Jego kroki słychać na całych wyspach."
+}, "lightningCitadel");
+defineBestiaryCreature("gale_templar_captain", "construct", ["stormySkies"], "territorial", {
+    look: "Wysoka zbroja ze skrzydłami z metalu i hełmem w kształcie głowy ptaka.",
+    trait: "Dowódca templariuszy burzy.",
+    origin: "Strażnik wysp. Czy to konstrukt, czy zbroja z dawnym duchem, nie ustalono.",
+    habitat: "Sala dowodzenia.",
+    behavior: "Dowodzi strażnikami i atakuje intruzów.",
+    flow: "Poruszany Przepływem zgromadzonym w zbroi.",
+    echo: "Prawdopodobnie powtarza rozkazy sprzed Rozdarcia.",
+    trivia: "Jego skrzydła zawsze skierowane są w stronę burzy."
+}, "lightningCitadel");
+defineBestiaryBoss("citadel_stormlord", "flow", ["stormySkies"], {
+    story: "Pan cytadeli, który zarządza burzą nad wyspami.",
+    place: "Błyskawiczna Cytadela to wieża pełna wyładowań, wzniesiona na szczycie największej wyspy.",
+    meaning: "Kontroluje przepływ energii burzy.",
+    origin: "Prawdopodobnie był dowódcą strażników, który zlał się z burzą. To tylko teoria.",
+    role: "Pan cytadeli.",
+    reason: "Blokuje dostęp do głównej komory cytadeli.",
+    ancient: "Cytadela powstała w czasach, gdy wyspy wzniesiono w górę.",
+    flowEcho: "Burza trwa od Rozdarcia. Jego związek z nią jest niepotwierdzony.",
+    placeHistory: "Cytadela miała chronić wyspy przed burzą, ale burza ją przejęła.",
+    trueNature: "Być może strażnik, który zjednoczył się z burzą.",
+    secret: "Każdy piorun w cytadeli uderza w ten sam punkt, w którym stoi jego tron.",
+    outcome: "Po jego upadku wyładowania w cytadeli słabną, a mosty między wyspami się uspokajają."
+}, "lightningCitadel");

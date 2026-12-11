@@ -1,0 +1,208 @@
+/* =====================================================================
+   VELMORA – ETAP 4E: korekta pozostałych teł HUD-u i panelu klasy
+   Tylko warstwa wizualna. Bez zmian mechaniki, statystyk i zapisu.
+   Ten arkusz jest ładowany jako ostatni, aby nadpisać stare reguły theme.css.
+   ===================================================================== */
+
+/* HUD bohatera: usuń czarne prostokąty z etykiet i torów pasków.
+   Kolory samych wypełnień HP/Mana/EXP pozostają bez zmian. */
+#menu .side-hero-bar-group,
+#menu .side-hero-bar-label,
+#menu .side-hero-bar-label > span,
+#menu .side-hero-bar-label > strong {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+#menu .side-hero-bar {
+  background: linear-gradient(145deg, #26383d, #172329) !important;
+  border: 1px solid rgba(117, 153, 147, .48) !important;
+  border-radius: 5px !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .38) !important;
+}
+
+#menu .side-hero-bar-label,
+#menu .side-hero-bar-label > span {
+  color: var(--vm-muted, #aab8b2) !important;
+}
+#menu .side-hero-bar-label > strong {
+  color: var(--vm-gold-bright, #dfc58e) !important;
+}
+
+/* Wybrana klasa: stare style nadawały osobne czarne tła tekstom.
+   Powierzchnią ma być cała karta, a nie paski za każdym wierszem. */
+#screen-hero #hero-character-class-section .hero-class-compact-card {
+  background: linear-gradient(145deg, #26383d, #172329) !important;
+  border: 1px solid rgba(117, 153, 147, .42) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+#screen-hero #hero-character-class-section .hero-class-compact-info,
+#screen-hero #hero-character-class-section .hero-class-compact-info > strong,
+#screen-hero #hero-character-class-section .hero-class-compact-info p,
+#screen-hero #hero-character-class-section .hero-class-compact-progress,
+#screen-hero #hero-character-class-section .hero-class-compact-progress > strong,
+#screen-hero #hero-character-class-section .hero-class-compact-progress small,
+#screen-hero #hero-character-class-section .hero-class-compact-progress > span,
+#screen-hero #hero-character-class-section .hero-class-bonus-list {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+#screen-hero #hero-character-class-section .hero-class-compact-info > strong {
+  color: var(--vm-gold-bright, #dfc58e) !important;
+}
+#screen-hero #hero-character-class-section .hero-class-compact-info p,
+#screen-hero #hero-character-class-section .hero-class-compact-progress small {
+  color: var(--vm-muted, #aab8b2) !important;
+}
+#screen-hero #hero-character-class-section .hero-class-compact-progress {
+  border-left-color: rgba(117, 153, 147, .36) !important;
+}
+#screen-hero #hero-character-class-section .hero-class-bonus-list > span,
+#screen-hero #hero-character-class-section .hero-class-bonus-chip {
+  background: linear-gradient(145deg, #26383d, #172329) !important;
+  border: 1px solid rgba(177, 166, 91, .48) !important;
+  color: var(--vm-gold-bright, #dfc58e) !important;
+}
+#screen-hero #hero-character-class-section .hero-class-compact-icon {
+  background: linear-gradient(145deg, #30464a, #1d3035) !important;
+  border-color: rgba(117, 153, 147, .48) !important;
+}
+
+/* Podklasy i opis klasy: tła tekstów pozostają przezroczyste. */
+#screen-hero #hero-character-class-section .hero-class-header,
+#screen-hero #hero-character-class-section .hero-class-header > div,
+#screen-hero #hero-character-class-section .hero-subclass-top,
+#screen-hero #hero-character-class-section .hero-subclass-name,
+#screen-hero #hero-character-class-section .hero-subclass-text,
+#screen-hero #hero-character-class-section .hero-subclass-bonuses {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+#screen-hero #hero-character-class-section .hero-subclass-card {
+  background: linear-gradient(145deg, #26383d, #172329) !important;
+  border-color: rgba(117, 153, 147, .42) !important;
+}
+#screen-hero #hero-character-class-section .hero-subclass-card.is-current {
+  background: linear-gradient(145deg, #304b46, #1b302e) !important;
+  border-color: rgba(177, 166, 91, .9) !important;
+}
+
+@media (max-width: 700px) {
+  #menu .side-hero-bar-group,
+  #menu .side-hero-bar-label,
+  #menu .side-hero-bar-label > span,
+  #menu .side-hero-bar-label > strong {
+    background: transparent !important;
+  }
+  #screen-hero #hero-character-class-section .hero-class-compact-card {
+    background: linear-gradient(145deg, #26383d, #172329) !important;
+  }
+}
+
+/* =====================================================================
+   VELMORA – ETAP 4F: zewnętrzny kontener klasy i podklas
+   Poprzednie poprawki zmieniały karty wewnętrzne, ale nadrzędna sekcja
+   .hero-class-section.has-selected-class nadal miała starą brązową skórkę.
+   Teraz cały kontener używa tej samej kamienno-turkusowej palety.
+   ===================================================================== */
+#screen-hero #hero-character-class-section.hero-class-section.has-selected-class {
+  background: linear-gradient(145deg, #202f35, #172329) !important;
+  background-color: #202f35 !important;
+  border: 1px solid rgba(117, 153, 147, .42) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035) !important;
+}
+
+#screen-hero #hero-character-class-section.hero-class-section.has-selected-class > .hero-subclass-section {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: rgba(117, 153, 147, .24) !important;
+  box-shadow: none !important;
+}
+
+@media (max-width: 700px) {
+  #screen-hero #hero-character-class-section.hero-class-section.has-selected-class {
+    background: linear-gradient(145deg, #202f35, #172329) !important;
+    background-color: #202f35 !important;
+  }
+}
+
+
+/* =====================================================================
+   VELMORA – ETAP 5C: karty jedzenia w plecaku
+   Ujednolicenie pól efektu i czasu działania z turkusową paletą kart.
+   Zachowujemy czytelność, treść oraz wszystkie funkcje przedmiotów.
+   ===================================================================== */
+#screen-hero .inventory-item-food .inventory-item-stats span {
+  background: linear-gradient(145deg, #20343a, #17282e) !important;
+  background-color: #20343a !important;
+  border-color: rgba(117, 153, 147, .34) !important;
+  color: var(--vm-text, #d6e0d9) !important;
+}
+
+/* =====================================================================
+   VELMORA – ETAP 5D: karty mikstur i stabilny efekt hover w plecaku
+   Usuwa pozostałości fioletowego motywu mikstur. Hover zmienia wyłącznie
+   delikatnie obramowanie całej karty, bez przefarbowywania jej wnętrza.
+   ===================================================================== */
+#screen-hero .inventory-item-potion,
+#screen-hero .inventory-item-potion:hover {
+  background: linear-gradient(145deg, #20343a, #17282e) !important;
+  background-color: #20343a !important;
+  border-color: rgba(117, 153, 147, .48) !important;
+  box-shadow: none !important;
+}
+
+#screen-hero .inventory-item-potion .inventory-potion-duration-tag,
+#screen-hero .inventory-item-potion .inventory-potion-effect {
+  background: linear-gradient(145deg, #263d42, #1b3035) !important;
+  background-color: #20343a !important;
+  border-color: rgba(117, 153, 147, .38) !important;
+  color: var(--vm-text, #d6e0d9) !important;
+  box-shadow: none !important;
+}
+
+#screen-hero .inventory-item-potion .inventory-item-tags span,
+#screen-hero .inventory-item-potion .inventory-rarity-tag,
+#screen-hero .inventory-item-potion .inventory-purpose-tag,
+#screen-hero .inventory-item-potion .inventory-value-tag {
+  background: #17282e !important;
+  background-color: #17282e !important;
+  border-color: rgba(117, 153, 147, .3) !important;
+  color: var(--vm-muted, #aab8b2) !important;
+  box-shadow: none !important;
+}
+
+#screen-hero .inventory-item-potion .inventory-potion-description {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--vm-text, #d6e0d9) !important;
+  box-shadow: none !important;
+}
+
+/* Kafelki plecaka zachowują jeden kolor również podczas najechania.
+   Rzadkość nadal może być sygnalizowana kolorem obramowania. */
+#screen-hero .inventory-items-grid > .inventory-item,
+#screen-hero .inventory-items-grid > .inventory-item:hover {
+  background-color: #1c2d33;
+  box-shadow: none;
+}
+
+#screen-hero .inventory-items-grid > .inventory-item:hover {
+  border-color: rgba(117, 153, 147, .62);
+}
+
+#screen-hero .inventory-items-grid > .inventory-item:hover .inventory-item-header,
+#screen-hero .inventory-items-grid > .inventory-item:hover .inventory-item-header strong,
+#screen-hero .inventory-items-grid > .inventory-item:hover .inventory-item-tags,
+#screen-hero .inventory-items-grid > .inventory-item:hover .inventory-item-stats,
+#screen-hero .inventory-items-grid > .inventory-item:hover .inventory-potion-description {
+  background-color: transparent;
+  box-shadow: none;
+}

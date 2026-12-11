@@ -705,6 +705,10 @@ function recordBestiaryEncounter(
         refreshBestiaryInterface();
     }
 
+    if (entry && typeof codexBestiaryOnEncounter === "function") {
+        codexBestiaryOnEncounter(enemyData);
+    }
+
     return entry;
 }
 
@@ -760,6 +764,10 @@ function recordBestiaryKills(
 
     entry[counterName] +=
         safeQuantity;
+
+    if (typeof codexBestiaryOnDefeat === "function") {
+        codexBestiaryOnDefeat(enemyData);
+    }
 
     if (
         typeof refreshBestiaryInterface ===

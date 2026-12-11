@@ -523,6 +523,10 @@ function renderInventory() {
 
     div.className = "inventory-item";
 
+    if (item.type === "food") {
+      div.classList.add("inventory-item-food");
+    }
+
     div.classList.add("rarity-" + (item.rarity || "common"));
 
     if (itemIsLocked) {

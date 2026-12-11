@@ -1,0 +1,258 @@
+/* =====================================================================
+   VELMORA – ETAP 4A: PODSUMOWANIE BOHATERA I ATRYBUTY
+   Warstwa wizualna. Nie zmienia logiki punktów, statystyk ani obliczeń.
+   ===================================================================== */
+
+#screen-hero .hero-stats-card {
+  gap: 16px;
+}
+
+#screen-hero .hero-summary-group {
+  background: linear-gradient(145deg, rgba(38, 56, 61, .94), rgba(20, 31, 36, .98)) !important;
+  border: 1px solid var(--vm-line) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+}
+
+#screen-hero .hero-summary-group-development {
+  border-color: var(--vm-line-gold) !important;
+}
+#screen-hero .hero-summary-group-resources,
+#screen-hero .hero-summary-group-defense {
+  border-color: rgba(117,170,154,.38) !important;
+}
+#screen-hero .hero-summary-group-rewards {
+  border-color: rgba(177,138,80,.38) !important;
+}
+#screen-hero .hero-summary-group-offense {
+  border-color: rgba(117,153,147,.34) !important;
+}
+
+#screen-hero .hero-summary-group-header {
+  border-bottom-color: var(--vm-line) !important;
+}
+#screen-hero .hero-summary-group-icon {
+  background: linear-gradient(145deg, #263d40, #172329) !important;
+  border-color: var(--vm-line) !important;
+}
+#screen-hero .hero-summary-group-header strong,
+#screen-hero .hero-summary-card .hero-summary-content strong {
+  color: var(--vm-gold-bright) !important;
+}
+#screen-hero .hero-summary-group-header span,
+#screen-hero .hero-summary-card .hero-summary-content span {
+  color: var(--vm-muted) !important;
+}
+
+#screen-hero .hero-summary-card {
+  background: linear-gradient(145deg, #26383d, #19262c) !important;
+  border: 1px solid rgba(117,153,147,.28) !important;
+  border-radius: 10px;
+  transition: border-color .16s ease, background .16s ease, transform .16s ease;
+}
+#screen-hero .hero-summary-card:hover {
+  background: linear-gradient(145deg, #30464a, #1d3035) !important;
+  border-color: rgba(117,170,154,.62) !important;
+  transform: translateY(-1px);
+}
+#screen-hero .hero-summary-icon {
+  background: rgba(16, 25, 30, .72) !important;
+  border: 1px solid var(--vm-line) !important;
+  border-radius: 9px;
+}
+
+/* Atrybuty: czytelne karty i wyraźny podział wartości od przycisków. */
+#screen-hero .hero-attribute-confirmation {
+  background: linear-gradient(145deg, #26383d, #172329) !important;
+  border: 1px solid var(--vm-line-gold) !important;
+  border-radius: 12px;
+}
+#screen-hero .hero-attribute-points-summary,
+#screen-hero .hero-attribute-points-summary span {
+  color: var(--vm-muted) !important;
+}
+#screen-hero .hero-attribute-points-summary strong {
+  color: var(--vm-gold-bright) !important;
+}
+#screen-hero .hero-attribute-card {
+  background: linear-gradient(145deg, #26383d, #19262c) !important;
+  border: 1px solid var(--vm-line) !important;
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+}
+#screen-hero .hero-attribute-main span {
+  color: var(--vm-muted) !important;
+}
+#screen-hero .hero-attribute-main strong {
+  color: var(--vm-gold-bright) !important;
+}
+#screen-hero .hero-attribute-buttons button {
+  background: linear-gradient(145deg, #30464a, #1d3035) !important;
+  border: 1px solid rgba(117,170,154,.42) !important;
+  color: var(--vm-text) !important;
+}
+#screen-hero .hero-attribute-buttons button:hover:not(:disabled) {
+  background: linear-gradient(145deg, #3a5b5b, #254448) !important;
+  border-color: var(--vm-teal-bright) !important;
+}
+#screen-hero .hero-attribute-buttons button:disabled {
+  opacity: .42;
+}
+#screen-hero .hero-attribute-confirmation-buttons button {
+  background: linear-gradient(145deg, #26383d, #172329) !important;
+  border: 1px solid var(--vm-line) !important;
+  color: var(--vm-text) !important;
+}
+#screen-hero .hero-attribute-confirmation-buttons .hero-attribute-confirm-button {
+  background: linear-gradient(145deg, #315c55, #203e3b) !important;
+  border-color: rgba(117,190,154,.72) !important;
+  color: #f0eadb !important;
+}
+#screen-hero .hero-attribute-confirmation-buttons button:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+#screen-hero .hero-attribute-effects {
+  border-top-color: var(--vm-line) !important;
+}
+#screen-hero .hero-attribute-effects span {
+  background: rgba(16,25,30,.72) !important;
+  border-color: rgba(117,153,147,.32) !important;
+  color: var(--vm-text) !important;
+}
+#screen-hero .hero-attribute-effects strong {
+  color: var(--vm-gold-bright) !important;
+}
+
+#screen-hero .hero-active-bonuses-section {
+  background: linear-gradient(145deg, rgba(38,56,61,.88), rgba(20,31,36,.94)) !important;
+  border: 1px solid var(--vm-line) !important;
+  border-radius: 12px;
+  padding: 14px;
+}
+#screen-hero .hero-active-bonuses-header strong {
+  color: var(--vm-gold-bright) !important;
+}
+#screen-hero .hero-active-bonuses-header span {
+  color: var(--vm-muted) !important;
+}
+
+@media (max-width: 700px) {
+  #screen-hero .hero-summary-group {
+    padding: 11px;
+  }
+  #screen-hero .hero-summary-group .hero-summary-grid,
+  #screen-hero .hero-summary-group-development .hero-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #screen-hero .hero-summary-group .hero-summary-card {
+    min-width: 0;
+    padding: 9px;
+  }
+  #screen-hero .hero-summary-group .hero-summary-content strong {
+    font-size: 16px;
+  }
+  #screen-hero .hero-attribute-card {
+    padding: 11px;
+  }
+}
+
+@media (max-width: 380px) {
+  #screen-hero .hero-summary-group .hero-summary-grid,
+  #screen-hero .hero-summary-group-development .hero-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #screen-hero .hero-summary-card { transition: none; }
+  #screen-hero .hero-summary-card:hover { transform: none; }
+}
+
+/* =====================================================================
+   VELMORA – ETAP 4C: ostatnie brązowe elementy ekranu atrybutów
+   Wyłącznie warstwa wizualna. Bez zmian mechaniki i danych.
+   ===================================================================== */
+#screen-hero .hero-attribute-breakdown span,
+#screen-hero .hero-attribute-per-point,
+#screen-hero .hero-attribute-effect-panel,
+#screen-hero .hero-attribute-effect-row,
+#screen-hero .hero-class-growth-preview,
+#screen-hero .hero-class-card,
+#screen-hero .hero-subclass-card {
+  background: linear-gradient(145deg, #26383d, #172329) !important;
+  border-color: rgba(117, 153, 147, .38) !important;
+  box-shadow: none;
+}
+
+#screen-hero .hero-attribute-breakdown span {
+  color: var(--vm-muted) !important;
+}
+#screen-hero .hero-attribute-breakdown strong,
+#screen-hero .hero-class-card-name,
+#screen-hero .hero-subclass-name {
+  color: var(--vm-gold-bright) !important;
+}
+
+#screen-hero .hero-class-card:hover,
+#screen-hero .hero-subclass-card:hover {
+  background: linear-gradient(145deg, #30464a, #1d3035) !important;
+  border-color: rgba(117, 170, 154, .7) !important;
+}
+
+#screen-hero .hero-subclass-card.is-current {
+  background: linear-gradient(145deg, #304b46, #1b302e) !important;
+  border: 2px solid rgba(177, 166, 91, .9) !important;
+  box-shadow: 0 0 12px rgba(117, 170, 154, .16) !important;
+}
+
+#screen-hero .hero-class-card button,
+#screen-hero .hero-subclass-card button,
+#screen-hero .hero-subclass-button {
+  background: linear-gradient(145deg, #30464a, #1d3035) !important;
+  border: 1px solid rgba(117, 170, 154, .48) !important;
+  color: var(--vm-text) !important;
+}
+#screen-hero .hero-class-card button:hover:not(:disabled),
+#screen-hero .hero-subclass-card button:hover:not(:disabled),
+#screen-hero .hero-subclass-button:hover:not(:disabled) {
+  background: linear-gradient(145deg, #3a5b5b, #254448) !important;
+  border-color: var(--vm-teal-bright) !important;
+}
+#screen-hero .hero-class-card button:disabled,
+#screen-hero .hero-subclass-card button:disabled {
+  background: linear-gradient(145deg, #26383d, #172329) !important;
+  border-color: var(--vm-line) !important;
+  color: var(--vm-muted) !important;
+  opacity: .9;
+}
+
+#screen-hero .hero-class-bonuses span,
+#screen-hero .hero-subclass-bonuses span {
+  background: rgba(16, 25, 30, .76) !important;
+  border-color: rgba(177, 166, 91, .48) !important;
+  color: var(--vm-gold-bright) !important;
+}
+
+/* Etap 4D – podklasy: usunięcie ciemnych pasów pod tekstem. */
+#screen-hero .hero-subclass-top,
+#screen-hero .hero-subclass-name,
+#screen-hero .hero-subclass-text,
+#screen-hero .hero-subclass-bonuses {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+#screen-hero .hero-subclass-card .hero-class-bonus-chip,
+#screen-hero .hero-subclass-bonuses span {
+  background: linear-gradient(145deg, #26383d, #172329) !important;
+  border: 1px solid rgba(177, 166, 91, .48) !important;
+  color: var(--vm-gold-bright) !important;
+}
+
+#screen-hero .hero-subclass-card .hero-subclass-button {
+  background: linear-gradient(145deg, #30464a, #1d3035) !important;
+  border: 1px solid rgba(117, 170, 154, .48) !important;
+}
+#screen-hero .hero-subclass-card .hero-subclass-button:disabled {
+  background: linear-gradient(145deg, #26383d, #172329) !important;
+  border-color: var(--vm-line) !important;
+}

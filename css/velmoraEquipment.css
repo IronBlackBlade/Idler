@@ -1,0 +1,487 @@
+/* =====================================================================
+   VELMORA – ETAP 3A: EKWIPUNEK
+   Kierunek: ciemny kamień, turkusowa patyna, stare złoto.
+   Wyłącznie warstwa prezentacji. Bez zmian mechaniki i danych.
+   ===================================================================== */
+
+/* Główna karta ekwipunku */
+.equipment-panel {
+  --eq-bg: #121b20;
+  --eq-panel: #1b292f;
+  --eq-panel-raised: #24383e;
+  --eq-line: rgba(117, 170, 154, .30);
+  --eq-gold: #b18a50;
+  --eq-gold-bright: #dfc58e;
+  --eq-text: #e8e3d5;
+  --eq-muted: #9eaea8;
+  background: linear-gradient(145deg, #202f35, #141f24) !important;
+  border: 1px solid rgba(117, 153, 147, .38) !important;
+  border-radius: 14px;
+  color: var(--eq-text);
+  padding: clamp(10px, 1.4vw, 18px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 12px 28px rgba(0,0,0,.18);
+}
+
+.equipment-panel > .card-header {
+  color: var(--eq-gold-bright) !important;
+  border-bottom: 1px solid var(--eq-line) !important;
+  padding: 4px 2px 12px;
+  margin-bottom: 12px;
+  font-size: clamp(20px, 2vw, 26px);
+}
+
+/* Zapisane zestawy – cztery czytelne kamienne karty */
+.equipment-loadouts-panel {
+  margin-top: 10px;
+  padding: 12px;
+  background: linear-gradient(145deg, #1d2c32, #131e23) !important;
+  border: 1px solid var(--eq-line) !important;
+  border-radius: 11px;
+}
+.equipment-loadouts-header strong,
+.equipment-section-header strong {
+  color: var(--eq-gold-bright) !important;
+}
+.equipment-loadouts-header span,
+.equipment-loadouts-header small,
+.equipment-section-header > div > span {
+  color: var(--eq-muted) !important;
+}
+.equipment-loadout-card {
+  background: linear-gradient(145deg, #22343a, #172329) !important;
+  border-color: color-mix(in srgb, var(--equipment-loadout-accent) 42%, #47605e) !important;
+  border-radius: 9px;
+}
+.equipment-loadout-card.is-active {
+  background: linear-gradient(145deg, #29463f, #1a302f) !important;
+  border-color: var(--vm-teal-bright, #75aa9a) !important;
+  box-shadow: 0 0 0 1px rgba(117,170,154,.16), 0 0 14px rgba(82,125,112,.14);
+}
+.equipment-loadout-icon,
+.equipment-loadout-preview,
+.equipment-loadout-item {
+  background: #10191e !important;
+  border-color: var(--eq-line) !important;
+}
+.equipment-loadout-card > header strong { color: var(--eq-text) !important; }
+.equipment-loadout-card > header span,
+.equipment-loadout-meta { color: var(--eq-muted) !important; }
+.equipment-loadout-actions button {
+  color: #e8e3d5 !important;
+  background: linear-gradient(145deg, #36564f, #203b39) !important;
+  border: 1px solid rgba(117,170,154,.48) !important;
+  box-shadow: none !important;
+}
+.equipment-loadout-actions button.is-secondary {
+  color: var(--eq-muted) !important;
+  background: #172329 !important;
+  border-color: var(--eq-line) !important;
+}
+
+/* Dwie główne sekcje */
+.equipment-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  align-items: start;
+  gap: 14px;
+  margin-top: 14px;
+}
+.equipment-equipped-section,
+.equipment-backpack-section {
+  min-width: 0;
+  padding: 13px;
+  background: linear-gradient(155deg, #1d2c32, #121d22) !important;
+  border: 1px solid var(--eq-line) !important;
+  border-radius: 11px;
+}
+.equipment-section-header {
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(117,170,154,.20);
+}
+.equipment-backpack-count {
+  color: var(--eq-gold-bright) !important;
+  background: #10191e !important;
+  border-color: rgba(177,138,80,.48) !important;
+}
+
+/* Siatka założonych przedmiotów */
+.equipment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.equipment-slot {
+  min-height: 78px;
+  padding: 10px;
+  background: linear-gradient(145deg, #24383e, #172329) !important;
+  border: 1px solid rgba(117,170,154,.30) !important;
+  border-radius: 9px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+}
+.equipment-slot > span {
+  color: #91b9aa !important;
+  letter-spacing: .45px;
+}
+.equipment-slot > strong { color: var(--eq-text) !important; }
+.equipment-slot.empty-slot {
+  background: rgba(15,24,29,.72) !important;
+  border-color: rgba(117,153,147,.20) !important;
+  border-style: dashed;
+}
+.equipment-slot.empty-slot > strong { color: #82938d !important; }
+.equipment-slot:hover {
+  background: linear-gradient(145deg, #2d4949, #1b3034) !important;
+  border-color: rgba(117,190,154,.72) !important;
+}
+.equipment-slot.selected-slot {
+  background: linear-gradient(145deg, #31564e, #1c3534) !important;
+  border-color: var(--eq-gold) !important;
+  box-shadow: 0 0 0 2px rgba(177,138,80,.15), 0 0 14px rgba(82,125,112,.12);
+}
+.equipment-slot.selected-slot > span { color: var(--eq-gold-bright) !important; }
+.equipment-item-name { color: var(--eq-text) !important; }
+.equipment-item-tags span {
+  color: var(--eq-gold-bright) !important;
+  background: #111d22 !important;
+  border-color: rgba(177,138,80,.32) !important;
+}
+
+/* Filtry plecaka */
+.equipment-backpack-filters { gap: 6px; }
+.equipment-backpack-filter,
+.equipment-backpack-subfilter {
+  color: #b9c7c1 !important;
+  background: #172329 !important;
+  border: 1px solid rgba(117,153,147,.30) !important;
+  border-radius: 7px;
+  box-shadow: none !important;
+}
+.equipment-backpack-filter:hover,
+.equipment-backpack-subfilter:hover {
+  color: var(--eq-text) !important;
+  background: #263d40 !important;
+  border-color: rgba(117,170,154,.72) !important;
+}
+.equipment-backpack-filter.active,
+.equipment-backpack-subfilter.active {
+  color: var(--eq-gold-bright) !important;
+  background: linear-gradient(145deg, #31534c, #203a39) !important;
+  border-color: rgba(177,138,80,.65) !important;
+}
+.equipment-backpack-subfilters {
+  background: #121d22 !important;
+  border-color: var(--eq-line) !important;
+}
+
+/* Przedmioty do założenia */
+.equipment-backpack-list { gap: 7px; }
+.equipment-backpack-item {
+  padding: 8px;
+  background: linear-gradient(145deg, #22343a, #172329) !important;
+  border: 1px solid rgba(117,153,147,.28) !important;
+  border-radius: 8px;
+  transition: border-color .15s ease, background .15s ease, transform .15s ease;
+}
+.equipment-backpack-item:hover {
+  background: linear-gradient(145deg, #294247, #1a2c31) !important;
+  border-color: rgba(117,170,154,.65) !important;
+  transform: translateY(-1px);
+}
+.equipment-backpack-item-info strong { color: var(--eq-text) !important; }
+.equipment-backpack-item-info span,
+.equipment-comparison-target { color: var(--eq-muted) !important; }
+.equipment-backpack-item-icon {
+  background: #10191e !important;
+  border-color: var(--eq-line) !important;
+}
+.equipment-comparison-target { border-top-color: rgba(117,153,147,.20) !important; }
+.equipment-comparison-target strong { color: var(--eq-gold-bright) !important; }
+.equipment-comparison-stat {
+  background: #121e23 !important;
+  border-color: rgba(117,153,147,.22) !important;
+}
+.equipment-comparison-label { color: #aab8b2 !important; }
+.equipment-comparison-value { color: var(--eq-text) !important; }
+.equipment-comparison-stat.positive {
+  background: rgba(43,91,72,.25) !important;
+  border-color: rgba(104,180,133,.42) !important;
+}
+.equipment-comparison-stat.negative {
+  background: rgba(104,52,54,.22) !important;
+  border-color: rgba(190,105,105,.38) !important;
+}
+.equipment-comparison-empty,
+.equipment-backpack-empty {
+  color: var(--eq-muted) !important;
+  background: rgba(15,24,29,.58) !important;
+  border-color: rgba(117,153,147,.26) !important;
+}
+.equipment-equip-button {
+  color: #e8e3d5 !important;
+  background: linear-gradient(145deg, #36564f, #203b39) !important;
+  border: 1px solid rgba(117,170,154,.52) !important;
+  box-shadow: none !important;
+}
+.equipment-equip-button:hover:not(:disabled) {
+  background: linear-gradient(145deg, #41695e, #294b47) !important;
+  border-color: var(--vm-teal-bright, #75aa9a) !important;
+}
+.equipment-equip-button:disabled,
+.equipment-equip-button-locked {
+  color: #a58d8d !important;
+  background: #20272a !important;
+  border-color: rgba(145,63,56,.42) !important;
+}
+
+/* Rzadkość nadal jest rozpoznawalna, ale nie zmienia całej powierzchni. */
+.equipment-backpack-item.rarity-uncommon { border-left: 3px solid #65a878 !important; }
+.equipment-backpack-item.rarity-rare { border-left: 3px solid #659bc9 !important; }
+.equipment-backpack-item.rarity-epic { border-left: 3px solid #a17bc4 !important; }
+.equipment-backpack-item.rarity-legendary { border-left: 3px solid #d2a84f !important; }
+
+/* Tablet i wąskie okna: zachowujemy czytelność bez nadmiernego przewijania. */
+@container (max-width: 900px) {
+  .equipment-layout { grid-template-columns: 1fr; }
+  .equipment-backpack-list { max-height: 520px; }
+}
+@container (max-width: 560px) {
+  .equipment-loadouts-header { align-items: flex-start; flex-direction: column; }
+  .equipment-loadouts-header small { text-align: left; }
+  .equipment-loadout-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .equipment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .equipment-slot { min-height: 68px; padding: 8px; }
+  .equipment-backpack-list { grid-template-columns: 1fr; max-height: none; }
+  .equipment-backpack-item-main { grid-template-columns: 28px minmax(0, 1fr) auto; }
+  .equipment-backpack-item-icon { width: 26px; height: 26px; }
+  .equipment-backpack-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .equipment-backpack-filter { width: 100%; }
+  .equipment-backpack-subfilters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .equipment-backpack-subfilter { width: 100%; }
+}
+
+@media (max-width: 390px) {
+  .equipment-panel { padding: 8px; }
+  .equipment-equipped-section,
+  .equipment-backpack-section { padding: 8px; }
+  .equipment-slot > span { font-size: 9px; }
+  .equipment-slot > strong { font-size: 11px; }
+  .equipment-backpack-item-main { grid-template-columns: 25px minmax(0, 1fr); }
+  .equipment-equip-button { grid-column: 2; justify-self: start; }
+}
+
+/* =====================================================================
+   VELMORA – ETAP 3B: DOPRACOWANIE EKWIPUNKU
+   Tylko prezentacja: bez zmian logiki, danych, slotów i zapisu zestawów.
+   ===================================================================== */
+
+/* Spójny nagłówek ekranu postaci i zakładki – bez starej czerwieni. */
+#screen-hero > h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: auto;
+  max-width: 100%;
+  margin: 0 0 14px;
+  padding: 10px 20px 12px;
+  color: #e2c68d !important;
+  background: linear-gradient(110deg, #29463f, #1b2b30 82%) !important;
+  border: 1px solid rgba(117,170,154,.55);
+  border-left: 3px solid #75aa9a;
+  border-radius: 9px;
+  clip-path: none !important;
+  filter: none !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 6px 16px rgba(0,0,0,.18);
+}
+#screen-hero .hero-tabs {
+  gap: 8px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid rgba(117,170,154,.24);
+}
+#screen-hero .hero-tab-button {
+  color: #b9c7c1 !important;
+  background: linear-gradient(145deg, #24363c, #172329) !important;
+  border: 1px solid rgba(117,153,147,.34) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  transition: background .16s ease, border-color .16s ease, color .16s ease;
+}
+#screen-hero .hero-tab-button:hover {
+  color: #eee4d0 !important;
+  background: linear-gradient(145deg, #2b4948, #1b3034) !important;
+  border-color: rgba(117,190,154,.68) !important;
+}
+#screen-hero .hero-tab-button.active {
+  color: #f0dfb6 !important;
+  background: linear-gradient(145deg, #31584f, #203b39) !important;
+  border: 1px solid #75aa9a !important;
+  box-shadow: inset 0 0 0 1px rgba(177,138,80,.18), 0 0 12px rgba(75,155,145,.12) !important;
+}
+
+/* Więcej miejsca dla plecaka na szerokich ekranach. */
+@media (min-width: 1100px) {
+  .equipment-layout {
+    grid-template-columns: minmax(0, .94fr) minmax(0, 1.16fr);
+    gap: 16px;
+  }
+  .equipment-equipped-section,
+  .equipment-backpack-section { padding: 15px; }
+  .equipment-backpack-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    align-content: start;
+    gap: 10px;
+    max-height: 680px;
+    overflow-y: auto;
+  }
+  .equipment-backpack-item { min-width: 0; }
+}
+
+/* Przyciski zdejmowania – turkusowo-kamienne zamiast brązowych. */
+#screen-hero .equipment-slot button,
+#screen-hero .equipment-unequip-btn {
+  color: #e8e3d5 !important;
+  background: linear-gradient(145deg, #36564f, #203b39) !important;
+  border: 1px solid rgba(117,170,154,.48) !important;
+  border-radius: 7px !important;
+  box-shadow: none !important;
+}
+#screen-hero .equipment-slot button:hover,
+#screen-hero .equipment-unequip-btn:hover {
+  color: #fff2d4 !important;
+  background: linear-gradient(145deg, #41695e, #294b47) !important;
+  border-color: #75aa9a !important;
+}
+#screen-hero .equipment-slot button:disabled,
+#screen-hero .equipment-unequip-btn:disabled {
+  color: #899792 !important;
+  background: #172329 !important;
+  border-color: rgba(117,153,147,.2) !important;
+}
+
+/* Delikatniejsze i bardziej jednoznaczne porównanie statystyk. */
+#screen-hero .equipment-comparison-stat.positive {
+  background: rgba(43,91,72,.30) !important;
+  border-color: rgba(104,180,133,.48) !important;
+}
+#screen-hero .equipment-comparison-stat.negative {
+  background: rgba(104,52,54,.27) !important;
+  border-color: rgba(190,105,105,.46) !important;
+}
+#screen-hero .equipment-comparison-stat.positive .equipment-comparison-value {
+  color: #a8dfb5 !important;
+}
+#screen-hero .equipment-comparison-stat.negative .equipment-comparison-value {
+  color: #e4a0a0 !important;
+}
+
+/* Tablet i telefon: zakładki w czytelnej siatce, bez uciętych etykiet. */
+@media (max-width: 768px) {
+  #screen-hero .hero-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  #screen-hero .hero-tab-button {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 7px;
+    white-space: normal;
+    line-height: 1.2;
+  }
+  .equipment-layout { grid-template-columns: 1fr; }
+  .equipment-backpack-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    max-height: none;
+    overflow: visible;
+  }
+}
+@media (max-width: 420px) {
+  #screen-hero > h2 {
+    padding: 8px 13px 10px;
+    font-size: 22px;
+  }
+  #screen-hero .hero-tab-button { font-size: 11px; }
+  .equipment-layout { gap: 10px; }
+  .equipment-loadout-list { gap: 7px; }
+  .equipment-loadout-card { padding: 8px; }
+  .equipment-slot button,
+  .equipment-unequip-btn { min-height: 34px; padding: 6px 9px; }
+}
+
+/* =====================================================================
+   VELMORA – ETAP 3C: ostatnie brązowe elementy na telefonie
+   Górny pasek mobilny i tło przyklejonych zakładek Bohatera.
+   Wyłącznie prezentacja – bez zmian układu, mechaniki i danych.
+   ===================================================================== */
+@media (max-width: 1000px) {
+  body.has-mobile-menu .mobile-topbar {
+    background: linear-gradient(145deg, #202f35, #141f24) !important;
+    border-bottom: 2px solid rgba(117, 170, 154, .48) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .34) !important;
+    color: #e8e3d5 !important;
+  }
+
+  body.has-mobile-menu .mobile-topbar-menu {
+    background: linear-gradient(145deg, #30464a, #1b2b30) !important;
+    border: 1px solid rgba(117, 170, 154, .48) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 3px 8px rgba(0,0,0,.24) !important;
+    color: #e8e3d5 !important;
+  }
+
+  body.has-mobile-menu .mobile-topbar-dot {
+    background: #b18a50 !important;
+    box-shadow: 0 0 0 2px #1b292f !important;
+  }
+
+  body.has-mobile-menu .mobile-topbar-avatar {
+    background: linear-gradient(145deg, #263d40, #142126) !important;
+    box-shadow: 0 0 0 2px rgba(117, 170, 154, .58) !important;
+  }
+
+  body.has-mobile-menu .mobile-topbar-hero strong {
+    color: #eee4d0 !important;
+  }
+  body.has-mobile-menu .mobile-topbar-hero small {
+    color: #a9bbb4 !important;
+  }
+
+  body.has-mobile-menu .mobile-topbar-track {
+    background: #10191e !important;
+    box-shadow: inset 0 0 0 1px rgba(117, 153, 147, .42) !important;
+  }
+
+  body.has-mobile-menu .mobile-topbar-gold {
+    color: #dfc58e !important;
+  }
+
+  /* Nadpisanie starego brązowego tła przyklejonego paska zakładek. */
+  html body #screen-hero .hero-tabs {
+    background: linear-gradient(145deg, #1d2c32, #121d22) !important;
+    border-bottom: 1px solid rgba(117, 170, 154, .34) !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .24) !important;
+  }
+}
+
+
+/* ETAP 3D – zapisane komplety nad plecakiem, po prawej stronie */
+.equipment-backpack-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.equipment-backpack-column > .equipment-loadouts-panel {
+  margin-top: 14px;
+}
+.equipment-backpack-column > .equipment-backpack-section {
+  margin-top: 0;
+}
+@media (max-width: 1050px) {
+  .equipment-backpack-column {
+    width: 100%;
+  }
+  .equipment-backpack-column > .equipment-loadouts-panel {
+    margin-top: 0;
+  }
+}

@@ -1,0 +1,701 @@
+/* =====================================================================
+   VELMORA REFRESH – etap 1: ekran lokacji
+   Warstwa wizualna. Nie zmienia mechaniki, danych ani logiki odblokowań.
+   ===================================================================== */
+:root {
+  --vm-bg: #171d22;
+  --vm-panel: #202a30;
+  --vm-panel-deep: #12191e;
+  --vm-line: rgba(190, 160, 105, .48);
+  --vm-gold: #c4a36a;
+  --vm-gold-bright: #e2c68d;
+  --vm-text: #eee4d0;
+  --vm-muted: #b6b5aa;
+  --vm-teal: #4b9b91;
+  --vm-teal-soft: rgba(75, 155, 145, .18);
+}
+
+/* Ekran lokacji: spokojniejszy, bardziej nowoczesny kamień zamiast desek. */
+#screen-hunting {
+  background: linear-gradient(145deg, rgba(28, 39, 45, .97), rgba(17, 24, 29, .98));
+  border: 1px solid rgba(176, 151, 105, .42);
+  border-radius: 12px;
+  box-shadow: 0 16px 38px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.045);
+  padding: clamp(14px, 2vw, 24px);
+  overflow: hidden;
+}
+
+#screen-hunting .screen-header {
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+#screen-hunting .screen-header h2 {
+  display: block;
+  width: auto;
+  margin: 0 0 5px;
+  padding: 0;
+  background: none;
+  color: var(--vm-gold-bright);
+  clip-path: none;
+  filter: none;
+  font-size: clamp(25px, 2.5vw, 34px);
+  letter-spacing: .04em;
+  text-shadow: 0 2px 12px rgba(0,0,0,.5);
+}
+
+#screen-hunting .screen-header p {
+  color: var(--vm-muted);
+  font-size: 15px;
+}
+
+.location-screen-intro {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 900px;
+  margin: 0 auto 20px;
+  padding: 13px 18px;
+  border: 1px solid rgba(91, 151, 143, .34);
+  border-radius: 10px;
+  background: linear-gradient(100deg, rgba(49, 102, 96, .22), rgba(20, 30, 35, .58));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
+}
+
+.location-screen-intro-mark {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(196,163,106,.55);
+  border-radius: 50%;
+  color: var(--vm-gold-bright);
+  font-size: 22px;
+  background: rgba(12,20,24,.65);
+}
+
+.location-screen-intro strong,
+.location-screen-eyebrow,
+.location-screen-intro p { display: block; }
+.location-screen-eyebrow {
+  margin-bottom: 2px;
+  color: #82b8ac;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .17em;
+}
+.location-screen-intro strong {
+  color: var(--vm-text);
+  font-family: var(--font-head, Georgia, serif);
+  font-size: 17px;
+  font-weight: 400;
+}
+.location-screen-intro p {
+  margin: 2px 0 0;
+  color: var(--vm-muted);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+#locations-list.locations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  align-items: stretch;
+  gap: 16px;
+}
+
+#locations-list .location-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  padding: 0 13px 13px;
+  overflow: hidden;
+  border: 1px solid rgba(190,160,105,.43);
+  border-radius: 11px;
+  background: linear-gradient(145deg, rgba(39,51,57,.98), rgba(21,29,34,.99));
+  box-shadow: 0 8px 20px rgba(0,0,0,.26), inset 0 1px 0 rgba(255,255,255,.045);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+#locations-list .location-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(213,183,124,.82);
+  box-shadow: 0 13px 26px rgba(0,0,0,.34), 0 0 18px rgba(75,155,145,.10);
+}
+
+#locations-list .location-card.location-current {
+  border-color: #6bb5a7;
+  box-shadow: 0 0 0 1px rgba(75,155,145,.3), 0 0 22px rgba(75,155,145,.15);
+}
+
+#locations-list .location-art {
+  position: relative;
+  height: clamp(112px, 12vw, 154px);
+  margin: 0 -13px 12px;
+  overflow: hidden;
+  background-color: #24343a;
+  background-position: center;
+  background-size: cover;
+  border-bottom: 1px solid rgba(196,163,106,.55);
+}
+
+#locations-list .location-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8,14,18,.02) 35%, rgba(12,19,23,.78) 100%);
+}
+
+/* Grafiki koncepcyjne regionów – kadry wycięte z zatwierdzonego projektu. */
+.location-card-forest .location-art { background-image: url("../assets/locations/forest.webp"); }
+.location-card-cave .location-art { background-image: url("../assets/locations/cave.webp"); }
+.location-card-ruins .location-art { background-image: url("../assets/locations/ruins.webp"); }
+.location-card-ice .location-art { background-image: url("../assets/locations/ice.webp"); }
+.location-card-volcano .location-art { background-image: url("../assets/locations/volcano.webp"); }
+.location-card-abyss .location-art { background-image: url("../assets/locations/abyss.webp"); }
+.location-card-crystalPeaks .location-art { background-image: radial-gradient(ellipse at 70% 40%, #4cb5c7 0, transparent 24%), linear-gradient(125deg,#142d39,#345e69 48%,#17232d); }
+.location-card-forgottenDepths .location-art { background-image: radial-gradient(ellipse at 50% 65%, #d17a39 0, transparent 20%), linear-gradient(125deg,#171c20,#514033 52%,#15191d); }
+.location-card-stormySkies .location-art { background-image: radial-gradient(ellipse at 70% 20%, #d5d9db 0, transparent 17%), linear-gradient(125deg,#253b4c,#6c7d8b 48%,#1a2631); }
+.location-card-sunkenKingdom .location-art { background-image: radial-gradient(ellipse at 65% 45%, #42b6bd 0, transparent 22%), linear-gradient(125deg,#102c39,#1c6270 50%,#10202c); }
+
+#locations-list .location-card-top {
+  align-items: center;
+  margin-bottom: 8px;
+}
+#locations-list .location-card h3 {
+  color: var(--vm-gold-bright);
+  font-size: 21px;
+  line-height: 1.15;
+}
+#locations-list .location-status {
+  color: #85b7aa;
+  font-size: 11px;
+  letter-spacing: .035em;
+}
+#locations-list .location-level-badge {
+  min-width: auto;
+  padding: 6px 10px;
+  border: 1px solid rgba(196,163,106,.45);
+  border-radius: 7px;
+  background: rgba(10,17,21,.72);
+  color: var(--vm-gold-bright);
+}
+#locations-list .location-description {
+  min-height: 36px;
+  color: #c3c9c4;
+  font-size: 13px;
+}
+#locations-list .location-info-box {
+  padding: 8px 5px;
+  border: 1px solid rgba(151,166,161,.16);
+  border-radius: 7px;
+  background: rgba(10,17,21,.58);
+  box-shadow: none;
+  color: var(--vm-text);
+}
+#locations-list .location-info-box span { color: #aab8b2; }
+#locations-list .location-info-box strong { color: var(--vm-gold-bright); }
+#locations-list .location-hourly-tile,
+#locations-list .location-mastery-panel,
+#locations-list .location-boss-panel {
+  border: 1px solid rgba(151,166,161,.18);
+  border-radius: 8px;
+  background: rgba(10,17,21,.55);
+  box-shadow: none;
+}
+#locations-list .location-enter-btn {
+  min-height: 42px;
+  margin-top: 12px;
+  border: 1px solid rgba(222,194,139,.55);
+  border-radius: 7px;
+  background: linear-gradient(180deg,#477f77,#28564f);
+  color: #f2ead8;
+  box-shadow: 0 3px 0 #142e2b, inset 0 1px 0 rgba(255,255,255,.15);
+  font-family: var(--font-body, Georgia, serif);
+  font-size: 15px;
+}
+#locations-list .location-enter-btn:hover {
+  background: linear-gradient(180deg,#57988e,#326b61);
+}
+#locations-list .location-locked { filter: saturate(.55); opacity: .68; }
+
+@media (min-width: 1200px) {
+  #locations-list.locations-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
+@media (min-width: 700px) and (max-width: 1199px) {
+  #locations-list.locations-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 699px) {
+  #screen-hunting { padding: 12px; border-radius: 9px; }
+  .location-screen-intro { gap: 10px; margin-bottom: 14px; padding: 11px; }
+  .location-screen-intro-mark { flex-basis: 34px; width: 34px; height: 34px; }
+  .location-screen-intro strong { font-size: 15px; }
+  .location-screen-intro p { font-size: 12px; }
+  #locations-list.locations-grid { grid-template-columns: minmax(0,1fr); gap: 13px; }
+  #locations-list .location-art { height: 126px; }
+  #locations-list .location-card { padding-left: 11px; padding-right: 11px; }
+  #locations-list .location-art { margin-left: -11px; margin-right: -11px; }
+  #locations-list .location-info-grid { gap: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #locations-list .location-card { transition: none; }
+  #locations-list .location-card:hover { transform: none; }
+}
+
+
+/* =====================================================================
+   VELMORA REFRESH – etap 1B: dopracowanie HUD, menu i urządzeń dotykowych
+   Warstwa wyłącznie wizualna. Nie zmienia logiki aktywności ani nawigacji.
+   ===================================================================== */
+
+/* ---------- wspólny język wizualny ---------- */
+:root {
+  --vm-bg: #171d22;
+  --vm-panel: #202a30;
+  --vm-panel-deep: #12191e;
+  --vm-line: rgba(190, 160, 105, .48);
+  --vm-gold: #c4a36a;
+  --vm-gold-bright: #e2c68d;
+  --vm-text: #eee4d0;
+  --vm-muted: #b6b5aa;
+  --vm-teal: #4b9b91;
+  --vm-teal-soft: rgba(75, 155, 145, .18);
+}
+
+/* ---------- HUD aktywności: mniej wysokości, bez ukrywania informacji ---------- */
+#activity-hud {
+  gap: 7px;
+  margin-bottom: 10px;
+  padding: 8px;
+  border: 1px solid rgba(190, 160, 105, .38);
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(31, 43, 49, .97), rgba(17, 25, 30, .98));
+  box-shadow: 0 8px 22px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.045);
+}
+
+.activity-hud-overview {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: 7px;
+}
+
+.activity-hud-main {
+  gap: 9px;
+  padding: 6px 8px;
+  border-color: rgba(190,160,105,.18);
+  border-radius: 8px;
+  background: rgba(10,17,21,.56);
+}
+
+.activity-hud-icon,
+.activity-hud-work-icon {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-color: rgba(196,163,106,.42);
+  border-radius: 8px;
+  background: rgba(34,48,54,.88);
+  font-size: 19px;
+}
+
+.activity-hud-label,
+.activity-hud-work-label {
+  color: #8eb9b0;
+  letter-spacing: .1em;
+}
+
+.activity-hud-info strong,
+.activity-hud-work-info strong {
+  color: var(--vm-text);
+}
+
+#activity-hud-details,
+.activity-hud-work-description {
+  color: #aebbb7;
+}
+
+.activity-hud-time,
+.activity-hud-work-time {
+  border-color: rgba(196,163,106,.35);
+  background: rgba(8,14,18,.72);
+  color: var(--vm-gold-bright);
+}
+
+.activity-hud-progress {
+  height: 4px;
+  margin-top: 3px;
+  background: #0b1115;
+}
+
+.activity-hud-progress-fill,
+.activity-hud-work-progress-fill {
+  background: linear-gradient(90deg, #39766f, #c4a36a);
+}
+
+.activity-hud-background {
+  gap: 5px;
+}
+
+.activity-hud-background-empty {
+  min-height: 34px;
+  padding: 5px 8px;
+  border-color: rgba(110,153,148,.25);
+  background: rgba(10,17,21,.42);
+  color: #8eaaa4;
+}
+
+.activity-hud-background-empty strong {
+  color: #a9c2bc;
+  font-size: 11px;
+}
+
+.activity-hud-background-empty small {
+  color: #82938f;
+  font-size: 9px;
+}
+
+.activity-hud-work-row {
+  gap: 5px;
+  padding: 6px;
+  border-color: rgba(190,160,105,.28);
+  border-radius: 8px;
+  background: rgba(10,17,21,.58);
+}
+
+.activity-hud-work-main { gap: 8px; }
+.activity-hud-work-icon { font-size: 18px; }
+
+#next-goal {
+  margin-top: 0;
+  border-color: rgba(196,163,106,.34);
+  border-radius: 8px;
+  background: linear-gradient(100deg, rgba(91,70,37,.26), rgba(25,35,39,.7));
+}
+
+#timed-effects-container,
+#potion-effects-container {
+  padding-top: 5px;
+  border-top-color: rgba(190,160,105,.18);
+}
+
+.timed-effects-empty {
+  color: #81938e;
+  font-size: 10px;
+}
+
+/* ---------- menu boczne: kamień, metal i turkusowe aktywne elementy ---------- */
+#menu {
+  background: linear-gradient(180deg, #202a30 0%, #151d22 100%) !important;
+  border-right: 1px solid rgba(196,163,106,.42) !important;
+  box-shadow: 8px 0 24px rgba(0,0,0,.24), inset -1px 0 0 rgba(255,255,255,.025) !important;
+}
+
+#menu .side-hero-card,
+#menu .menu-quick-tile,
+#menu .menu-category-toggle,
+#menu .menu-category-items > button,
+#menu .menu-footer > button {
+  background: linear-gradient(145deg, rgba(43,56,62,.96), rgba(25,35,40,.98)) !important;
+  border: 1px solid rgba(176,151,105,.28) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 3px 8px rgba(0,0,0,.18) !important;
+  color: #e8dfcc !important;
+}
+
+#menu .menu-quick-tile:hover,
+#menu .menu-category-toggle:hover,
+#menu .menu-category-items > button:hover,
+#menu .menu-footer > button:hover {
+  border-color: rgba(104,177,164,.65) !important;
+  background: linear-gradient(145deg, rgba(53,91,87,.95), rgba(27,51,53,.98)) !important;
+}
+
+#menu .menu-category-items > button.active,
+#menu .menu-category-items > button[aria-current="page"],
+#menu .menu-category-items > button.menu-active,
+#menu button.active[data-menu-section] {
+  border-color: rgba(104,190,174,.85) !important;
+  background: linear-gradient(100deg, rgba(49,113,104,.95), rgba(27,64,63,.98)) !important;
+  color: #fff1d2 !important;
+  box-shadow: inset 3px 0 0 #83c8b7, 0 0 14px rgba(75,155,145,.12) !important;
+}
+
+#menu .menu-category-toggle {
+  color: #cbb98e !important;
+  letter-spacing: .06em;
+}
+
+#menu .menu-category-icon { filter: saturate(.8); }
+
+/* ---------- dolny pasek: wyraźny, ale nie zasłaniający zawartości ---------- */
+#bottom-bar {
+  min-height: 48px;
+  height: calc(48px + env(safe-area-inset-bottom, 0px));
+  padding: 4px 10px env(safe-area-inset-bottom, 0px);
+  gap: 6px;
+  background: linear-gradient(180deg, rgba(31,43,49,.98), rgba(17,25,30,.99));
+  border-top: 1px solid rgba(196,163,106,.48);
+  box-shadow: 0 -6px 18px rgba(0,0,0,.38);
+  backdrop-filter: blur(10px);
+}
+
+.bottom-tab {
+  min-height: 40px;
+  border: 1px solid rgba(196,163,106,.28);
+  border-radius: 7px 7px 0 0;
+  background: linear-gradient(180deg, #34464b, #202f34);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+  color: #e8dfcc;
+}
+
+.bottom-tab.active,
+.bottom-tab[aria-expanded="true"] {
+  border-color: rgba(111,190,174,.72);
+  background: linear-gradient(180deg, #397b72, #234f4b);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 0 12px rgba(75,155,145,.12);
+}
+
+html body {
+  padding-bottom: 54px;
+}
+
+html body #system-log-panel {
+  bottom: calc(50px + env(safe-area-inset-bottom, 0px)) !important;
+  border-color: rgba(196,163,106,.48) !important;
+  background: linear-gradient(145deg, #202a30, #12191e) !important;
+}
+
+/* ---------- karty lokacji: równe odstępy i czytelne rozwijanie ---------- */
+#locations-list .location-card {
+  background: linear-gradient(145deg, rgba(34,47,53,.98), rgba(17,26,31,.99));
+  border-color: rgba(190,160,105,.42);
+}
+
+#locations-list .location-art {
+  border-bottom-color: rgba(104,177,164,.42);
+}
+
+#locations-list .location-card-top {
+  gap: 8px;
+}
+
+#locations-list .location-info-grid {
+  align-items: stretch;
+}
+
+#locations-list .location-info-box {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#locations-list .location-enter-btn {
+  touch-action: manipulation;
+}
+
+/* ---------- tablet: dwa czytelne kafle i spokojniejszy HUD ---------- */
+@media (min-width: 700px) and (max-width: 1199px) {
+  #activity-hud { padding: 8px; }
+  .activity-hud-overview { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
+  #locations-list.locations-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  #locations-list .location-art { height: clamp(112px, 16vw, 150px); }
+}
+
+/* ---------- telefony: kompaktowy HUD, bez kolizji z dolną nawigacją ---------- */
+@media (max-width: 699px) {
+  html body {
+    padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  #content {
+    padding-bottom: 14px !important;
+  }
+
+  #activity-hud {
+    position: static !important;
+    gap: 6px;
+    margin: 0 0 9px !important;
+    padding: 7px;
+    border-radius: 9px;
+  }
+
+  .activity-hud-overview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .activity-hud-main {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    padding: 6px;
+  }
+
+  .activity-hud-icon,
+  .activity-hud-work-icon {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    font-size: 17px;
+  }
+
+  .activity-hud-label,
+  .activity-hud-work-label {
+    font-size: 9px;
+  }
+
+  .activity-hud-info strong,
+  .activity-hud-work-info strong {
+    font-size: 13px;
+  }
+
+  #activity-hud-details,
+  .activity-hud-work-description {
+    font-size: 10px;
+  }
+
+  .activity-hud-background-list {
+    grid-template-columns: minmax(0,1fr);
+    gap: 5px;
+  }
+
+  .activity-hud-background-empty {
+    min-height: 30px;
+  }
+
+  #next-goal {
+    padding: 7px 9px;
+    margin: 0;
+  }
+
+  #timed-effects-container,
+  #potion-effects-container {
+    gap: 5px;
+    padding-top: 5px;
+  }
+
+  #bottom-bar {
+    height: calc(58px + env(safe-area-inset-bottom, 0px));
+    min-height: 58px;
+    padding: 5px 7px env(safe-area-inset-bottom, 0px);
+    gap: 5px;
+  }
+
+  .bottom-tab {
+    min-height: 46px;
+    padding: 0 8px;
+    font-size: 13px;
+  }
+
+  html body #system-log-panel {
+    bottom: calc(60px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  #screen-hunting {
+    margin-bottom: 8px;
+  }
+
+  #locations-list .location-card {
+    border-radius: 10px;
+  }
+
+  #locations-list .location-art {
+    height: 116px;
+  }
+
+  #locations-list .location-description {
+    min-height: 0;
+  }
+}
+
+/* Zachowanie dostępności przy ograniczeniu animacji systemowych. */
+@media (prefers-reduced-motion: reduce) {
+  #menu *,
+  #bottom-bar *,
+  #activity-hud *,
+  #locations-list .location-card {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+/* Rezerwa przewijania pod stałym paskiem dolnym. */
+#content { padding-bottom: 66px !important; }
+@media (max-width: 699px) { #content { padding-bottom: 78px !important; } }
+
+
+/* =====================================================================
+   VELMORA REFRESH – poprawka 1C po testach na telefonie i iPadzie
+   Naprawia kolizję flex-wrap z paskiem postępu aktywności.
+   ===================================================================== */
+@media (max-width: 850px) {
+  /* Pasek postępu jest osobnym wierszem, a nie elementem rozpychającym HUD. */
+  #activity-hud .activity-hud-main {
+    display: flex;
+    flex-wrap: wrap !important;
+    align-items: center;
+    min-width: 0;
+  }
+
+  #activity-hud .activity-hud-icon {
+    flex: 0 0 34px;
+  }
+
+  #activity-hud .activity-hud-info {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #activity-hud .activity-hud-time {
+    flex: 0 0 auto;
+    max-width: 100%;
+  }
+
+  #activity-hud .activity-hud-progress {
+    order: 10;
+    display: block;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin-inline: 0;
+  }
+}
+
+@media (max-width: 699px) {
+  /* Utrzymujemy kompaktowy układ, ale nie pozwalamy paskowi wyjść poza kartę. */
+  #activity-hud,
+  #activity-hud .activity-hud-overview,
+  #activity-hud .activity-hud-main,
+  #activity-hud .activity-hud-background,
+  #activity-hud .activity-hud-background-list,
+  #activity-hud .activity-hud-work-row {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  #activity-hud .activity-hud-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #activity-hud .activity-hud-main {
+    flex-wrap: wrap !important;
+    row-gap: 5px;
+  }
+
+  #activity-hud .activity-hud-progress {
+    flex-basis: 100% !important;
+    width: 100% !important;
+    max-width: 100%;
+  }
+
+  #activity-hud .activity-hud-info strong,
+  #activity-hud #activity-hud-details {
+    max-width: 100%;
+  }
+}
