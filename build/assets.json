@@ -31,7 +31,8 @@
     "css/velmoraHeroFinal.css",
     "css/velmoraInventory.css",
     "css/velmoraCodex.css",
-    "css/velmoraQuests.css"
+    "css/velmoraQuests.css",
+    "css/velmoraOfflineSummary.css"
   ],
   "js": [
     "js/online/testConfig.js",
