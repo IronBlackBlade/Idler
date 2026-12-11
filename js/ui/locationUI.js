@@ -1380,6 +1380,17 @@ function showHuntingLocationsScreen() {
         }
     });
 
+    /* Rozwija kartę harmonijki na telefonie (np. po przejściu z dziennika materiałów). */
+    window.expandAccordionCard = function (card) {
+        for (const group of GROUPS) {
+            if (card && card.matches(group.card)) {
+                overrides.set(keyOf(group, card), true);
+                apply();
+                return;
+            }
+        }
+    };
+
     window.addEventListener("resize", schedule);
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", init);

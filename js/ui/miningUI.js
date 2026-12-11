@@ -89,6 +89,7 @@ function renderMiningAreas(container) {
         const card = document.createElement("div");
 
         card.className = "mining-area-card";
+        card.dataset.areaId = area.id;
 
         if (!isUnlocked) {
             card.classList.add(

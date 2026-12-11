@@ -190,3 +190,47 @@ test("telefon: wiersz karmienia towarzysza ma przyciski w jednej linii pod nazw�
     assert.ok(r.rowHeight <= 90, JSON.stringify(r));
     await g.close();
 });
+
+test("dziennik/wytwarzanie: źródła materiałów (kopalnia, zbieractwo, łowienie) otwierają istniejące ekrany bez błędów", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(async () => {
+        document.querySelectorAll(".game-dialog-overlay,.account-dialog").forEach(e => e.remove());
+        const errors = [];
+        const originalError = console.error;
+        console.error = (...args) => { errors.push(args.join(" ")); };
+        const visible = {};
+        for (const [type, screen] of [["mining", "screen-mining-locations"], ["herbalism", "screen-herbalism-locations"], ["fishing", "screen-fishing-locations"]]) {
+            openJournalMaterialSource(type, "");
+            await new Promise(resolve => setTimeout(resolve, 150));
+            visible[type] = getComputedStyle(document.getElementById(screen)).display !== "none";
+        }
+        console.error = originalError;
+        return { errors, visible };
+    });
+    assert.deepEqual(r.errors, []);
+    assert.deepEqual(r.visible, { mining: true, herbalism: true, fishing: true });
+    await g.close();
+});
+
+test("telefon: źródło materiału z lokacją rozwija i podświetla kartę lokacji (kopanie, zbieractwo, łowienie)", async () => {
+    const g = await openGame();
+    await g.page.setViewportSize({ width: 390, height: 844 });
+    const r = await g.evaluate(async () => {
+        document.querySelectorAll(".game-dialog-overlay,.account-dialog").forEach(e => e.remove());
+        player.mining.level = 50; player.herbalism = player.herbalism || {}; 
+        const result = {};
+        for (const [type, list, cls] of [["mining", miningAreas, ".mining-area-card"], ["herbalism", herbalismAreas, ".herbalism-area-card"], ["fishing", fishingAreas, ".fishing-area-card"]]) {
+            const area = list[list.length - 1];
+            openJournalMaterialSource(type, area.id);
+            await new Promise(resolve => setTimeout(resolve, 700));
+            const card = document.querySelector(cls + '[data-area-id="' + area.id + '"]');
+            result[type] = { found: Boolean(card), expanded: card ? !card.classList.contains("accordion-collapsed") : null };
+        }
+        return result;
+    });
+    for (const type of ["mining", "herbalism", "fishing"]) {
+        assert.equal(r[type].found, true, type + " " + JSON.stringify(r));
+        assert.equal(r[type].expanded, true, type + " " + JSON.stringify(r));
+    }
+    await g.close();
+});

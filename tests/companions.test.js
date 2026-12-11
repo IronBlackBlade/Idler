@@ -802,3 +802,35 @@ test("karma dla towarzyszy: kategoria Jedzenie, opis przeznaczenia, da się sprz
     assert.equal(r.inTavern, false);
     await g.close();
 });
+
+test("karmienie: bez ulubionej karmy pokazuje jej nazwę i przycisk przejścia do Gotowania", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(async code => {
+        eval(code);
+        document.querySelectorAll(".game-dialog-overlay,.account-dialog").forEach(e => e.remove());
+        showScreen("screen-companions");
+        renderCompanionsScreen();
+        await new Promise(resolve => setTimeout(resolve, 300));
+        [...document.querySelectorAll("#screen-companions button")].find(b => b.textContent === "Nakarm").click();
+        await new Promise(resolve => setTimeout(resolve, 200));
+        const empty = document.querySelector(".companion-feed-cook-text")?.textContent;
+        const ingredients = document.querySelector(".companion-feed-cook-ingredients")?.textContent;
+        const button = [...document.querySelectorAll(".companion-feed-cook button")][0];
+        button.click();
+        await new Promise(resolve => setTimeout(resolve, 300));
+        const onCooking = document.getElementById("screen-cooking")?.classList.contains("active") || getComputedStyle(document.getElementById("screen-cooking")).display !== "none";
+        addItemToInventory("companion_feed_herb", 1);
+        showScreen("screen-companions");
+        renderCompanionsScreen();
+        await new Promise(resolve => setTimeout(resolve, 300));
+        const open = [...document.querySelectorAll("#screen-companions button")].find(b => b.textContent === "Nakarm" || b.textContent === "Zwiń karmienie");
+        if (open.textContent === "Nakarm") open.click();
+        await new Promise(resolve => setTimeout(resolve, 200));
+        return { empty, ingredients, onCooking, withFavorite: document.querySelectorAll(".companion-feed-cook").length };
+    }, GIVE("fox", 2));
+    assert.match(r.empty, /Nie masz karmy\. Ulubiona: Karma ziołowa/);
+    assert.match(r.ingredients, /Składniki: ✖ .+ 0\/3, ✖ .+ 0\/2/);
+    assert.equal(r.onCooking, true);
+    assert.equal(r.withFavorite, 0, "z ulubioną karmą w plecaku wiersz z odnośnikiem znika");
+    await g.close();
+});

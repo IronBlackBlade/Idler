@@ -769,14 +769,21 @@ function openJournalMaterialSource(sourceType, targetId = "") {
     return;
   }
 
+  /* Ekrany źródeł: kopalnia, zbieractwo i łowienie mają ekrany z listą lokacji. */
   const screenIds = {
-    mining: "screen-mining",
+    mining: "screen-mining-locations",
 
-    herbalism: "screen-herbalism",
+    herbalism: "screen-herbalism-locations",
 
-    fishing: "screen-fishing",
+    fishing: "screen-fishing-locations",
 
     hunting: "screen-hunting",
+  };
+
+  const sourceOpeners = {
+    mining: "openMiningScreen",
+    herbalism: "openHerbalismScreen",
+    fishing: "openFishingScreen",
   };
 
   if (sourceType === "hunting" && typeof showHuntingLocationsScreen === "function") {
@@ -786,6 +793,34 @@ function openJournalMaterialSource(sourceType, targetId = "") {
       const selector = '#locations-list .location-card[data-location-id="' + targetId + '"]';
 
       document.querySelector(selector)?.classList.remove("location-collapsed");
+
+      focusJournalNavigationTarget(selector);
+    }
+
+    return;
+  }
+
+  const openerName = sourceOpeners[sourceType];
+
+  if (openerName && typeof window[openerName] === "function") {
+    window[openerName]();
+
+    if (targetId) {
+      /* Jak przy polowaniu: rozwiń kartę lokacji z materiałem i przewiń do niej. */
+      const cardClass = {
+        mining: ".mining-area-card",
+        herbalism: ".herbalism-area-card",
+        fishing: ".fishing-area-card",
+      }[sourceType];
+      const selector = cardClass + '[data-area-id="' + targetId + '"]';
+
+      requestAnimationFrame(() => {
+        const card = document.querySelector(selector);
+
+        if (card && typeof expandAccordionCard === "function") {
+          expandAccordionCard(card);
+        }
+      });
 
       focusJournalNavigationTarget(selector);
     }

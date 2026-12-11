@@ -68,6 +68,7 @@ function renderHerbalismAreas(
 
         card.className =
             "herbalism-area-card";
+        card.dataset.areaId = area.id;
 
         if (!isUnlocked) {
             card.classList.add(

@@ -47,6 +47,7 @@ function renderFishingAreas(container) {
             document.createElement("div");
         card.className =
             "fishing-area-card";
+        card.dataset.areaId = area.id;
 
         if (!isUnlocked) {
             card.classList.add(

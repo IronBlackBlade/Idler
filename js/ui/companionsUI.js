@@ -126,8 +126,41 @@ function buildCompanionFeedPanel(def) {
         "Karma z Gotowania daje Dobry nastrój (limit " + (COMPANION_RULES.moodMaxMs / 3600000) + " godz.). Opcjonalne – awans nie wymaga karmienia."
     ));
 
+    const favoriteFood = Object.values(items).find(item => item.type === "companion_food" && item.companionFood === def.favorite);
+    const hasFavorite = entries.some(entry => items[entry.itemId].companionFood === def.favorite);
+
+    if (!hasFavorite) {
+        const cookRow = companionEl("div", "companion-feed-cook");
+        cookRow.appendChild(companionEl(
+            "span",
+            "companion-feed-cook-text",
+            (entries.length === 0 ? "Nie masz karmy. " : "") +
+            "Ulubiona: " + (favoriteFood ? favoriteFood.name : getCompanionFavoriteLabel(def.favorite)) + " (brak w plecaku)."
+        ));
+        const feedRecipe = favoriteFood && typeof cookingRecipes !== "undefined"
+            ? cookingRecipes.find(recipe => recipe.resultItemId === favoriteFood.id)
+            : null;
+
+        if (feedRecipe) {
+            cookRow.appendChild(companionEl(
+                "span",
+                "companion-feed-cook-ingredients",
+                "Składniki: " + feedRecipe.ingredients.map(ingredient => {
+                    const have = getInventoryItemQuantity(ingredient.itemId);
+                    const name = items[ingredient.itemId]?.name || ingredient.itemId;
+                    return (have >= ingredient.quantity ? "✔ " : "✖ ") + name + " " + Math.min(have, ingredient.quantity) + "/" + ingredient.quantity;
+                }).join(", ")
+            ));
+        }
+
+        const cookButton = companionEl("button", "companion-small-button", "🍳 Do Gotowania");
+        cookButton.type = "button";
+        cookButton.onclick = () => openCookingScreen();
+        cookRow.appendChild(cookButton);
+        panel.appendChild(cookRow);
+    }
+
     if (entries.length === 0) {
-        panel.appendChild(companionEl("p", "companion-empty", "Nie masz karmy. Przygotuj ją w Gotowaniu."));
         return panel;
     }
 
