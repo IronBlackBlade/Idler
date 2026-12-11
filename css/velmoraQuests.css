@@ -1,0 +1,738 @@
+/* =====================================================================
+   VELMORA – ETAP 7A: TABLICA ZADAŃ
+   Odświeżenie prezentacji zadań i zleceń dziennych/tygodniowych.
+   Bez zmian mechaniki, postępu, nagród, filtrów i zapisów.
+   ===================================================================== */
+
+/* Główna powierzchnia ekranu zadań */
+#screen-quests {
+  flex-direction: column;
+  gap: 15px;
+  min-width: 0;
+  padding: clamp(13px, 2vw, 23px);
+  overflow: hidden;
+  border: 1px solid rgba(117, 153, 147, .3);
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 86% 0%, rgba(57, 125, 155, .13), transparent 34%),
+    linear-gradient(145deg, #202a30, #151d22 76%);
+  box-shadow: 0 15px 34px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255,255,255,.035);
+}
+
+#screen-quests > .screen-header {
+  margin: 0;
+  padding: 2px 2px 12px;
+  border: 0;
+  border-bottom: 1px solid rgba(117, 153, 147, .24);
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+}
+
+#screen-quests > .screen-header h2 {
+  display: block;
+  width: auto;
+  margin: 0 0 5px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #e2c68d;
+  clip-path: none;
+  filter: none;
+  font-family: var(--font-head, Georgia, serif);
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 500;
+  letter-spacing: .025em;
+  text-shadow: 0 2px 12px rgba(0,0,0,.4);
+}
+
+#screen-quests > .screen-header p {
+  margin: 0;
+  color: #aebbb7;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+#daily-quests,
+#quests {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Zlecenia dzienne i tygodniowe */
+#daily-quests .daily-quests-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid rgba(117, 153, 147, .28);
+  border-radius: 11px;
+  background: linear-gradient(145deg, rgba(33, 47, 53, .9), rgba(19, 29, 34, .94));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025), 0 6px 18px rgba(0,0,0,.12);
+}
+
+#daily-quests .daily-quests-section h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 3px 0 0;
+  padding: 0 0 8px;
+  border-bottom: 1px solid rgba(117, 153, 147, .17);
+  color: #e2c68d;
+  font-family: var(--font-head, Georgia, serif);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+#daily-quests .daily-quests-section h3:not(:first-of-type) {
+  margin-top: 12px;
+}
+
+#daily-quests .daily-quests-section h3 small {
+  margin: 0;
+  color: #8fa69f;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+#daily-quests .daily-quests-streak {
+  align-self: flex-start;
+  margin: -3px 0 1px;
+  padding: 5px 9px;
+  border: 1px solid rgba(177, 138, 80, .35);
+  border-radius: 999px;
+  background: rgba(177, 138, 80, .09);
+  color: #d8bd8c;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+#daily-quests .daily-quest-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  padding: 0;
+}
+
+#daily-quests .daily-quest-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  align-items: center;
+  gap: 7px 10px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid rgba(117, 153, 147, .28);
+  border-radius: 9px;
+  background: linear-gradient(150deg, rgba(39, 54, 60, .95), rgba(23, 34, 39, .98));
+  color: #d7ded8;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+  transition: border-color .16s ease, transform .16s ease, background .16s ease;
+}
+
+#daily-quests .daily-quest-card:hover {
+  border-color: rgba(129, 177, 164, .55);
+  transform: translateY(-1px);
+}
+
+#daily-quests .daily-quest-title {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 0;
+  color: #e8dfcc;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+#daily-quests .daily-quest-desc {
+  grid-column: 1 / -1;
+  min-width: 0;
+  color: #9eafa8;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+#daily-quests .daily-quest-bar {
+  grid-column: 1 / -1;
+  height: 7px;
+  margin: 2px 0 0;
+  overflow: hidden;
+  border: 1px solid rgba(117, 153, 147, .24);
+  border-radius: 999px;
+  background: #10191e;
+}
+
+#daily-quests .daily-quest-bar > div {
+  border-radius: inherit;
+  background: linear-gradient(90deg, #397d9b, #5ca994);
+  box-shadow: 0 0 10px rgba(57, 125, 155, .24);
+  transition: width .25s ease;
+}
+
+#daily-quests .daily-quest-meta {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  color: #a9b9b1;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+#daily-quests .daily-quest-meta span:last-child {
+  color: #d4bd8c;
+  text-align: right;
+}
+
+#daily-quests .daily-quest-card button {
+  width: auto;
+  min-width: 0;
+  min-height: 34px;
+  margin: 2px 0 0;
+  padding: 7px 10px;
+  border: 1px solid rgba(117, 153, 147, .38);
+  border-radius: 7px;
+  background: linear-gradient(145deg, #2c5964, #20434e);
+  color: #e4eee8;
+  font-size: 10px;
+  font-weight: 750;
+  box-shadow: none;
+}
+
+#daily-quests .daily-quest-card button:hover:not(:disabled) {
+  border-color: #80b8ae;
+  background: linear-gradient(145deg, #376c76, #28515b);
+}
+
+#daily-quests .daily-quest-card button:disabled {
+  border-color: rgba(117, 153, 147, .16);
+  background: rgba(13, 21, 26, .65);
+  color: #82918b;
+  opacity: .8;
+}
+
+#daily-quests .daily-quest-card .daily-reroll-button {
+  border-color: rgba(177, 138, 80, .32);
+  background: rgba(177, 138, 80, .08);
+  color: #cdb58c;
+}
+
+#daily-quests .daily-quest-card .daily-reroll-button:hover:not(:disabled) {
+  border-color: rgba(196, 163, 106, .7);
+  background: rgba(177, 138, 80, .16);
+  color: #f0d7a1;
+}
+
+#daily-quests .daily-quest-card.complete {
+  border-color: rgba(95, 164, 119, .65);
+  background: linear-gradient(145deg, rgba(39, 72, 60, .82), rgba(22, 43, 40, .96));
+}
+
+#daily-quests .daily-quest-card.complete .daily-quest-title { color: #c5e1c8; }
+#daily-quests .daily-quest-card.complete .daily-quest-bar > div { background: linear-gradient(90deg, #527d70, #8fc69c); }
+
+#daily-quests .daily-quest-card.claimed {
+  border-color: rgba(117, 153, 147, .2);
+  background: rgba(19, 29, 34, .72);
+  opacity: .72;
+}
+
+#daily-quests .daily-bonus-button {
+  width: auto;
+  align-self: flex-start;
+  min-height: 38px;
+  margin: 0 0 5px;
+  padding: 8px 13px;
+  border: 1px solid rgba(196, 163, 106, .56);
+  border-radius: 8px;
+  background: linear-gradient(145deg, rgba(115, 86, 45, .34), rgba(51, 45, 34, .72));
+  color: #f0d7a1;
+  font-size: 11px;
+  font-weight: 750;
+  box-shadow: none;
+}
+
+#daily-quests .daily-bonus-button:hover:not(:disabled) {
+  border-color: #d2b579;
+  background: linear-gradient(145deg, rgba(139, 103, 53, .48), rgba(67, 55, 37, .82));
+}
+
+#daily-quests .daily-bonus-button:disabled { opacity: .48; }
+
+/* Główna tablica: odbieranie nagród i filtry aktywności */
+#quests .quest-actions {
+  justify-content: flex-end;
+  margin: 0;
+}
+
+#quests .quest-claim-all-button {
+  min-width: 220px;
+  min-height: 40px;
+  padding: 9px 15px;
+  border: 1px solid rgba(196, 163, 106, .62);
+  border-radius: 8px;
+  background: linear-gradient(145deg, rgba(115, 86, 45, .34), rgba(51, 45, 34, .72));
+  color: #f0d7a1;
+  font-size: 11px;
+  font-weight: 750;
+  box-shadow: none;
+}
+
+#quests .quest-claim-all-button:hover:not(:disabled) {
+  border-color: #d2b579;
+  background: linear-gradient(145deg, rgba(139, 103, 53, .48), rgba(67, 55, 37, .82));
+}
+
+#quests .quest-claim-all-button:disabled {
+  border-color: rgba(117, 153, 147, .2);
+  background: rgba(15, 23, 28, .65);
+  color: #84918b;
+  opacity: .7;
+}
+
+#quests .quest-category-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+  margin: 0;
+  padding: 9px;
+  border: 1px solid rgba(117, 153, 147, .27);
+  border-radius: 10px;
+  background: rgba(13, 21, 26, .72);
+}
+
+#quests .quest-category-tab-button {
+  min-width: 0;
+  min-height: 42px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid rgba(117, 153, 147, .2);
+  border-radius: 7px;
+  background: linear-gradient(145deg, rgba(38, 52, 58, .92), rgba(25, 36, 41, .96));
+  color: #aebbb7;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: none;
+  transition: border-color .16s ease, background .16s ease, color .16s ease;
+}
+
+#quests .quest-category-tab-button:hover {
+  border-color: rgba(129, 177, 164, .52);
+  background: rgba(75, 155, 145, .13);
+  color: #e7e1d3;
+}
+
+#quests .quest-category-tab-button.active {
+  border-color: rgba(196, 163, 106, .62);
+  background: linear-gradient(145deg, rgba(62, 92, 83, .72), rgba(34, 58, 57, .82));
+  color: #f0d7a1;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 3px 10px rgba(0,0,0,.14);
+}
+
+#quests .quest-category-tab-button small {
+  padding: 2px 6px;
+  border: 1px solid rgba(117, 153, 147, .25);
+  border-radius: 999px;
+  background: rgba(10, 18, 22, .42);
+  color: #a4b8af;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+#quests .quest-category-tab-button.active small {
+  border-color: rgba(196, 163, 106, .35);
+  color: #f0d7a1;
+}
+
+#quests .quest-location-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid rgba(117, 153, 147, .22);
+  border-radius: 9px;
+  background: rgba(13, 21, 26, .54);
+}
+
+#quests .quest-location-subtabs::before {
+  color: #8fa69f;
+  font-size: 10px;
+}
+
+#quests .quest-location-subtab-button {
+  width: auto;
+  min-height: 30px;
+  margin: 0;
+  padding: 5px 10px;
+  border: 1px solid rgba(117, 153, 147, .24);
+  border-radius: 999px;
+  background: rgba(32, 46, 52, .78);
+  color: #afbeb6;
+  font-size: 10px;
+  box-shadow: none;
+}
+
+#quests .quest-location-subtab-button.active {
+  border-color: rgba(196, 163, 106, .58);
+  background: rgba(177, 138, 80, .15);
+  color: #f0d7a1;
+}
+
+/* Podsumowanie ukończenia wybranej kategorii */
+#quests .quest-completion-summary {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(75, 155, 145, .33);
+  border-radius: 9px;
+  background: linear-gradient(110deg, rgba(35, 75, 73, .3), rgba(18, 29, 34, .9));
+}
+
+#quests .quest-completion-summary-header strong {
+  color: #e2c68d;
+  font-family: var(--font-head, Georgia, serif);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+#quests .quest-completion-summary-header span { color: #9eafa8; font-size: 10px; }
+#quests .quest-completion-summary-result strong { color: #f0d7a1; font-size: 16px; }
+#quests .quest-completion-summary-result span { color: #8dc2b5; font-variant-numeric: tabular-nums; }
+
+#quests .quest-completion-summary-track {
+  height: 8px;
+  border: 1px solid rgba(117, 153, 147, .26);
+  background: #10191e;
+}
+
+#quests .quest-completion-summary-fill {
+  background: linear-gradient(90deg, #397d9b, #5ca994);
+  box-shadow: 0 0 12px rgba(57, 125, 155, .24);
+}
+
+/* Karty pojedynczych zadań */
+#quests .quest {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(117, 153, 147, .28);
+  border-radius: 10px;
+  background: linear-gradient(150deg, rgba(39, 54, 60, .96), rgba(20, 30, 35, .98));
+  color: #d7ded8;
+  box-shadow: 0 5px 15px rgba(0,0,0,.14), inset 0 1px 0 rgba(255,255,255,.025);
+  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+
+#quests .quest::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(180deg, rgba(57,125,155,.9), rgba(82,125,112,.55));
+  opacity: .8;
+}
+
+#quests .quest:hover {
+  border-color: rgba(129, 177, 164, .5);
+  box-shadow: 0 8px 20px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.03);
+  transform: translateY(-1px);
+}
+
+#quests .quest h3 {
+  margin: 0;
+  color: #e2c68d;
+  font-family: var(--font-head, Georgia, serif);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+#quests .quest p {
+  margin: 0;
+  color: #aebbb7;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+#quests .quest-progress-text {
+  margin-top: 3px;
+  color: #9eafa8;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+#quests .quest-progress-text strong {
+  color: #d9e3da;
+  font-size: 11px;
+}
+
+#quests .quest-progress-bar {
+  height: 8px;
+  margin-top: -3px;
+  border: 1px solid rgba(117, 153, 147, .24);
+  background: #10191e;
+}
+
+#quests .quest-progress-fill {
+  background: linear-gradient(90deg, #397d9b, #5ca994);
+  box-shadow: 0 0 10px rgba(57, 125, 155, .2);
+  transition: width .25s ease;
+}
+
+#quests .quest-reward {
+  gap: 6px;
+  margin-top: 2px;
+}
+
+#quests .quest-reward span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 25px;
+  padding: 4px 8px;
+  border: 1px solid rgba(117, 153, 147, .24);
+  border-radius: 6px;
+  background: rgba(13, 21, 26, .62);
+  color: #c3d0c8;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+#quests .quest-reward .quest-experience-reward-bonus {
+  border-color: rgba(57, 125, 155, .38);
+  background: rgba(57, 125, 155, .1);
+  color: #a9d0df;
+}
+
+#quests .quest-reward .quest-trade-reward-bonus,
+#quests .quest-reward .quest-gold-reward-bonus {
+  border-color: rgba(82, 125, 112, .48);
+  background: rgba(82, 125, 112, .12);
+  color: #b4d7bd;
+}
+
+#quests .quest-action { margin-top: auto; }
+
+#quests .quest-action button {
+  width: 100%;
+  min-height: 38px;
+  margin: 2px 0 0;
+  padding: 8px 12px;
+  border: 1px solid rgba(117, 153, 147, .42);
+  border-radius: 7px;
+  background: linear-gradient(145deg, #2c5964, #20434e);
+  color: #e4eee8;
+  font-size: 11px;
+  font-weight: 750;
+  box-shadow: none;
+}
+
+#quests .quest-action button:hover {
+  border-color: #80b8ae;
+  background: linear-gradient(145deg, #376c76, #28515b);
+}
+
+#quests .quest.quest-completed {
+  border-color: rgba(95, 164, 119, .68);
+  background: linear-gradient(145deg, rgba(39, 72, 60, .82), rgba(22, 43, 40, .96));
+}
+
+#quests .quest.quest-completed::before { background: #78b58b; }
+#quests .quest.quest-completed h3 { color: #c8e3c9; }
+#quests .quest.quest-completed .quest-progress-fill { background: linear-gradient(90deg, #527d70, #8fc69c); }
+
+#quests .quest.quest-claimed {
+  border-color: rgba(117, 153, 147, .18);
+  background: linear-gradient(145deg, rgba(29, 41, 46, .74), rgba(18, 27, 31, .82));
+  opacity: .68;
+}
+
+#quests .quest.quest-claimed::before { background: #527d70; }
+#quests .quest.quest-claimed h3 { color: #aab9b1; }
+
+#quests .quest-empty-state {
+  min-height: 170px;
+  padding: 28px 18px;
+  border: 1px dashed rgba(117, 153, 147, .34);
+  border-radius: 10px;
+  background: rgba(13, 21, 26, .58);
+  color: #9eafa8;
+}
+
+#quests .quest-empty-state > span { font-size: 27px; }
+#quests .quest-empty-state strong { color: #e2c68d; font-size: 14px; }
+#quests .quest-empty-state p { color: #9eafa8; }
+
+#screen-quests button:focus-visible {
+  outline: 2px solid #80b8ae;
+  outline-offset: 2px;
+}
+
+/* Tablet i małe ekrany */
+@media (max-width: 1050px) {
+  #daily-quests .daily-quest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #quests .quest-category-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 650px) {
+  #screen-quests { gap: 11px; padding: 11px; border-radius: 11px; }
+  #screen-quests > .screen-header { padding-bottom: 9px; }
+  #screen-quests > .screen-header h2 { font-size: 23px; }
+  #screen-quests > .screen-header p { font-size: 11px; }
+  #daily-quests .daily-quests-section { gap: 8px; padding: 10px; }
+  #daily-quests .daily-quests-section h3 { align-items: flex-start; font-size: 15px; }
+  #daily-quests .daily-quests-section h3 small { font-size: 9px; }
+  #daily-quests .daily-quest-grid { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+  #daily-quests .daily-quest-card { padding: 10px; }
+  #daily-quests .daily-quest-card button { min-height: 36px; }
+  #daily-quests .daily-bonus-button { width: 100%; align-self: stretch; }
+  #quests .quest-actions { justify-content: stretch; }
+  #quests .quest-claim-all-button { width: 100%; min-width: 0; }
+  #quests .quest-category-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 7px; }
+  #quests .quest-category-tab-button { min-height: 40px; padding: 7px 8px; font-size: 10px; }
+  #quests .quest-location-subtabs { gap: 5px; }
+  #quests .quest-location-subtab-button { min-height: 32px; }
+  #quests .quest-completion-summary { padding: 10px; }
+  #quests .quest { padding: 12px; }
+}
+
+@media (max-width: 380px) {
+  #screen-quests { padding: 9px; }
+  #daily-quests .daily-quest-meta { flex-direction: column; gap: 3px; }
+  #daily-quests .daily-quest-meta span:last-child { text-align: left; }
+  #quests .quest-category-tab-button { gap: 5px; font-size: 9px; }
+  #quests .quest-category-tab-button small { font-size: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #daily-quests .daily-quest-card,
+  #daily-quests .daily-quest-bar > div,
+  #quests .quest,
+  #quests .quest-progress-fill,
+  #quests .quest-category-tab-button { transition: none; }
+}
+
+/* =====================================================================
+   VELMORA – ETAP 7A HOTFIX
+   Usunięcie resztek starego, brązowego motywu oraz siatka zadań.
+   ===================================================================== */
+
+/* Stary theme.css ma bardziej szczegółowy selektor dla nieaktywnych zakładek.
+   Ten zapis celowo ma wyższą specyficzność, aby kolor Velmory zawsze wygrywał. */
+#screen-quests #quests .quest-category-tab-button:not(.active) {
+  border-color: rgba(117, 153, 147, .24) !important;
+  background: linear-gradient(145deg, #27363c, #192429) !important;
+  color: #aebbb7 !important;
+  box-shadow: none !important;
+}
+
+#screen-quests #quests .quest-category-tab-button:not(.active):hover {
+  border-color: rgba(129, 177, 164, .56) !important;
+  background: linear-gradient(145deg, #30464b, #203238) !important;
+  color: #e7e1d3 !important;
+}
+
+#screen-quests #quests .quest-category-tab-button.active {
+  border-color: rgba(129, 177, 164, .62) !important;
+  background: linear-gradient(145deg, #3e5c53, #223a39) !important;
+  color: #f0d7a1 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 3px 10px rgba(0,0,0,.14) !important;
+}
+
+#screen-quests #quests .quest-category-tab-button small {
+  border-color: rgba(117, 153, 147, .28) !important;
+  background: rgba(10, 18, 22, .62) !important;
+  color: #a9c0b7 !important;
+}
+
+#screen-quests #quests .quest-category-tab-button.active small {
+  border-color: rgba(196, 163, 106, .35) !important;
+  background: rgba(10, 18, 22, .48) !important;
+  color: #f0d7a1 !important;
+}
+
+/* Neutralne, kamienno-grafitowe wnętrze podsumowania – bez starej deski. */
+#screen-quests #quests .quest-completion-summary {
+  border-color: rgba(75, 155, 145, .38) !important;
+  background: linear-gradient(110deg, rgba(35, 75, 73, .30), rgba(18, 29, 34, .94)) !important;
+}
+
+#screen-quests #quests .quest-completion-summary-header,
+#screen-quests #quests .quest-completion-summary-header > div,
+#screen-quests #quests .quest-completion-summary-result {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+#screen-quests #quests .quest-completion-summary-track {
+  border-color: rgba(117, 153, 147, .26) !important;
+  background: #10191e !important;
+}
+
+/* Przyciski odbierania nagród korzystają z turkusowego kamienia,
+   a stare złoto pozostaje tylko kolorem obramowania i akcentów. */
+#screen-quests #quests .quest-claim-all-button {
+  border-color: rgba(117, 153, 147, .44) !important;
+  background: linear-gradient(145deg, #2c5964, #20434e) !important;
+  color: #e4eee8 !important;
+}
+
+#screen-quests #quests .quest-claim-all-button:hover:not(:disabled) {
+  border-color: #80b8ae !important;
+  background: linear-gradient(145deg, #376c76, #28515b) !important;
+}
+
+/* Zadania główne: osobne karty zamiast jednej długiej kolumny.
+   Elementy sterujące i podsumowanie pozostają na pełną szerokość. */
+#screen-quests #quests {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px;
+}
+
+#screen-quests #quests > .quest-actions,
+#screen-quests #quests > .quest-category-tabs,
+#screen-quests #quests > .quest-location-subtabs,
+#screen-quests #quests > .quest-completion-summary,
+#screen-quests #quests > .quest-empty-state {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+#screen-quests #quests > .quest {
+  min-width: 0;
+  margin: 0;
+}
+
+@media (min-width: 1600px) {
+  #screen-quests #quests {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  #screen-quests #quests {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  #screen-quests #quests {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+}

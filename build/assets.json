@@ -30,7 +30,8 @@
     "css/velmoraHero.css",
     "css/velmoraHeroFinal.css",
     "css/velmoraInventory.css",
-    "css/velmoraCodex.css"
+    "css/velmoraCodex.css",
+    "css/velmoraQuests.css"
   ],
   "js": [
     "js/online/testConfig.js",
