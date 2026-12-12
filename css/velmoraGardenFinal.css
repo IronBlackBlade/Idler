@@ -1,0 +1,330 @@
+/* ==========================================================
+   VELMORA — OGRÓD / FINALNY REFRESH POWIERZCHNI
+   Wyłącznie warstwa wizualna. Bez zmian mechaniki i układu danych.
+========================================================== */
+
+#screen-garden {
+    color: #d8c8a8 !important;
+    background: transparent !important;
+}
+
+/* Nagłówek ekranu — bez czerwonego sztandaru i drewnianej oprawy. */
+#screen-garden > .screen-header {
+    margin: 0 0 16px !important;
+    padding: 14px 18px !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(82, 125, 112, 0.38) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+#screen-garden > .screen-header h2 {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin: 0 0 6px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #d8c8a8 !important;
+    font-size: 25px !important;
+}
+
+#screen-garden > .screen-header p {
+    margin: 0 !important;
+    color: #a9ad9e !important;
+}
+
+#content:has(#screen-garden:not([hidden])) {
+    background: transparent !important;
+}
+
+/* Panele poziomu, główna karta oraz wszystkie duże kontenery. */
+#screen-garden #garden-panel,
+#screen-garden .garden-level-panel,
+#screen-garden .garden-card,
+#screen-garden .game-card.garden-card,
+#screen-garden .garden-bulk-actions,
+#screen-garden .garden-plots,
+#screen-garden .garden-upgrades-grid,
+#screen-garden .garden-upgrade-panel,
+#screen-garden .garden-upgrade-card,
+#screen-garden .garden-greenhouse-upgrade {
+    background-color: #20272b !important;
+    background-image: none !important;
+    border-color: #3b574f !important;
+    color: #d8c8a8 !important;
+    box-shadow: none !important;
+}
+
+#screen-garden .garden-level-panel {
+    display: flex;
+    gap: 8px !important;
+    padding: 13px 15px !important;
+    border: 1px solid #3b574f !important;
+    border-radius: 12px !important;
+}
+
+#screen-garden .garden-level-label,
+#screen-garden .garden-level-label span,
+#screen-garden .garden-level-panel small {
+    color: #a9b5a8 !important;
+}
+
+#screen-garden .garden-level-label strong {
+    color: #d8c8a8 !important;
+}
+
+#screen-garden .garden-level-bar {
+    height: 8px !important;
+    border: 1px solid #34463f !important;
+    border-radius: 999px !important;
+    background: #12171b !important;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.65) !important;
+}
+
+#screen-garden .garden-level-fill {
+    border-radius: inherit !important;
+    background: linear-gradient(90deg, #527d70, #83aa8a) !important;
+}
+
+/* Wewnętrzny nagłówek i opis. */
+#screen-garden .garden-header span {
+    color: #83aa8a !important;
+}
+
+#screen-garden .garden-header strong,
+#screen-garden .garden-header p {
+    color: #d8c8a8 !important;
+}
+
+#screen-garden .garden-header p {
+    color: #a9ad9e !important;
+}
+
+/* Pasek wyboru nasion i akcje masowe. */
+#screen-garden .garden-bulk-actions {
+    padding: 10px !important;
+    border: 1px solid #344b45 !important;
+    border-radius: 12px !important;
+    background: #1b2226 !important;
+}
+
+#screen-garden .garden-seed-select,
+#screen-garden .garden-bulk-actions .garden-seed-select,
+#screen-garden .garden-plot .garden-seed-select {
+    border: 1px solid #527d70 !important;
+    border-radius: 9px !important;
+    background: #171b20 !important;
+    color: #e0d5bf !important;
+    box-shadow: none !important;
+}
+
+#screen-garden .garden-seed-select:focus {
+    border-color: #83aa8a !important;
+    outline: none !important;
+    box-shadow: 0 0 0 2px rgba(82, 125, 112, 0.22) !important;
+}
+
+#screen-garden .garden-seed-select option {
+    background: #20272b !important;
+    color: #e0d5bf !important;
+}
+
+/* Karty grządek i ich wewnętrzne powierzchnie. */
+#screen-garden .garden-plot,
+#screen-garden .garden-plot:hover,
+#screen-garden .garden-plot-ready,
+#screen-garden .garden-plot-ready:hover {
+    background: #252c32 !important;
+    background-image: none !important;
+    border: 1px solid #405b52 !important;
+    border-radius: 12px !important;
+    color: #d8c8a8 !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035) !important;
+    transform: none !important;
+}
+
+#screen-garden .garden-plot:hover {
+    border-color: #668f7f !important;
+    filter: brightness(1.04) !important;
+}
+
+#screen-garden .garden-plot-ready,
+#screen-garden .garden-plot-ready:hover {
+    border-color: #6b9b7c !important;
+    background: #26352f !important;
+    box-shadow: inset 0 0 0 1px rgba(107, 155, 124, 0.2) !important;
+}
+
+#screen-garden .garden-plot::before {
+    display: none !important;
+}
+
+#screen-garden .garden-plot-header strong,
+#screen-garden .garden-plant-main strong,
+#screen-garden .garden-plot-empty > strong {
+    color: #d8c8a8 !important;
+}
+
+#screen-garden .garden-plot-header span {
+    border-color: #405b52 !important;
+    background: #1b2425 !important;
+    color: #a9c2ad !important;
+}
+
+#screen-garden .garden-plant-time,
+#screen-garden .garden-plant-harvests,
+#screen-garden .garden-growing-info span {
+    color: #a9b5a8 !important;
+}
+
+#screen-garden .garden-plot-ready .garden-plant-time {
+    color: #91c69d !important;
+}
+
+#screen-garden .garden-growing-info {
+    border: 1px solid #3b514a !important;
+    border-radius: 9px !important;
+    background: #1b2428 !important;
+    color: #d8c8a8 !important;
+}
+
+/* Przyciski sadzenia, zbioru i zbioru wszystkich. */
+#screen-garden .garden-action-button,
+#screen-garden .garden-harvest-all-button,
+#screen-garden .garden-bulk-actions .garden-action-button,
+#screen-garden .garden-bulk-plant .garden-action-button {
+    border: 1px solid #527d70 !important;
+    border-radius: 9px !important;
+    background: linear-gradient(180deg, #3e6659, #2d5148) !important;
+    color: #f0e8d8 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+#screen-garden .garden-action-button:hover:not(:disabled),
+#screen-garden .garden-harvest-all-button:hover:not(:disabled),
+#screen-garden .garden-bulk-actions .garden-action-button:hover:not(:disabled) {
+    border-color: #83aa8a !important;
+    background: linear-gradient(180deg, #527d70, #3e6659) !important;
+    color: #fff7e8 !important;
+}
+
+#screen-garden .garden-action-button:disabled,
+#screen-garden .garden-upgrade-button:disabled {
+    border: 1px solid #394640 !important;
+    background: #1b2226 !important;
+    color: #77847a !important;
+    box-shadow: none !important;
+    opacity: 0.85 !important;
+}
+
+/* Cztery ulepszenia ogrodu. */
+#screen-garden .garden-upgrades-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    margin-top: 14px !important;
+    padding: 0 !important;
+}
+
+#screen-garden .garden-upgrade-card,
+#screen-garden .garden-upgrade-card:hover {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 14px !important;
+    margin: 0 !important;
+    padding: 15px !important;
+    border: 1px solid #405b52 !important;
+    border-radius: 12px !important;
+    background: #252c32 !important;
+    background-image: none !important;
+    color: #d8c8a8 !important;
+    box-shadow: none !important;
+    filter: none !important;
+    outline: none !important;
+}
+
+#screen-garden .garden-upgrade-card > div {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+}
+
+#screen-garden .garden-upgrade-card strong {
+    color: #d8c8a8 !important;
+}
+
+#screen-garden .garden-upgrade-card span,
+#screen-garden .garden-upgrade-card small {
+    color: #a9b5a8 !important;
+    line-height: 1.45 !important;
+}
+
+#screen-garden .garden-upgrade-button {
+    min-width: 150px !important;
+    min-height: 42px !important;
+    height: auto !important;
+    padding: 9px 14px !important;
+    border: 1px solid #527d70 !important;
+    border-radius: 9px !important;
+    background: #31594e !important;
+    color: #f0e8d8 !important;
+    box-shadow: none !important;
+    white-space: normal !important;
+}
+
+#screen-garden .garden-upgrade-button:hover:not(:disabled) {
+    border-color: #83aa8a !important;
+    background: #416d5d !important;
+}
+
+/* Responsywność: utrzymanie siatki grządek, bez zmiany mechaniki. */
+@media (max-width: 900px) {
+    #screen-garden .garden-upgrades-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+@media (max-width: 760px) {
+    #screen-garden .garden-bulk-actions {
+        grid-template-columns: 1fr !important;
+    }
+
+    #screen-garden .garden-bulk-actions .garden-seed-select,
+    #screen-garden .garden-bulk-actions .garden-action-button {
+        grid-column: auto !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        height: auto !important;
+        min-height: 42px !important;
+    }
+
+    #screen-garden .garden-upgrade-card {
+        align-items: stretch !important;
+        flex-direction: column !important;
+    }
+
+    #screen-garden .garden-upgrade-button {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+}
+
+@media (max-width: 700px) {
+    #screen-garden .garden-plots {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 9px !important;
+    }
+}
+
+@media (max-width: 430px) {
+    #screen-garden .garden-plots {
+        grid-template-columns: 1fr !important;
+    }
+}

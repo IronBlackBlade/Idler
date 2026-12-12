@@ -558,3 +558,180 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+
+/* =====================================================================
+   VELMORA – ETAP 10A.3
+   Właściwy panel zamówień znajduje się w #screen-cooking #tavern-panel.
+   Ujednolicenie tła, obcięcie narożników i wyciszenie teł tekstowych.
+   ===================================================================== */
+
+#screen-cooking #tavern-panel {
+    min-width: 0;
+    isolation: isolate;
+}
+
+#screen-cooking #tavern-panel > .tavern-card {
+    position: relative;
+    overflow: hidden !important;
+    box-sizing: border-box;
+    border: 1px solid rgba(117, 153, 147, .42) !important;
+    border-radius: 14px !important;
+    background: linear-gradient(145deg, #26383d 0%, #1c2b31 58%, #19272d 100%) !important;
+    background-color: #203238 !important;
+    background-clip: padding-box !important;
+    box-shadow: 0 10px 24px rgba(0,0,0,.20), inset 0 1px 0 rgba(255,255,255,.035) !important;
+    color: #e8e3d5;
+}
+
+/* Narożniki i powierzchnie wewnętrzne nie mogą odsłaniać starego brązu. */
+#screen-cooking #tavern-panel > .tavern-card::before,
+#screen-cooking #tavern-panel > .tavern-card::after {
+    content: none !important;
+    display: none !important;
+}
+#screen-cooking #tavern-panel .tavern-header,
+#screen-cooking #tavern-panel .tavern-title,
+#screen-cooking #tavern-panel .tavern-title > div,
+#screen-cooking #tavern-panel .tavern-reputation-row,
+#screen-cooking #tavern-panel .tavern-orders-grid {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Nagłówek i renoma – tekst bez prostokątnych podkładów. */
+#screen-cooking #tavern-panel .cooking-eyebrow,
+#screen-cooking #tavern-panel .tavern-title h3,
+#screen-cooking #tavern-panel .tavern-title p,
+#screen-cooking #tavern-panel .tavern-reputation-row,
+#screen-cooking #tavern-panel .tavern-reputation-row span,
+#screen-cooking #tavern-panel .tavern-reputation-row small,
+#screen-cooking #tavern-panel .tavern-order-card header,
+#screen-cooking #tavern-panel .tavern-order-card header > div,
+#screen-cooking #tavern-panel .tavern-order-card header span,
+#screen-cooking #tavern-panel .tavern-order-card h4,
+#screen-cooking #tavern-panel .tavern-order-card p {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none;
+}
+#screen-cooking #tavern-panel .cooking-eyebrow,
+#screen-cooking #tavern-panel .tavern-order-card header span:not(.tavern-order-icon) {
+    color: #91b5a9 !important;
+}
+#screen-cooking #tavern-panel .tavern-title h3,
+#screen-cooking #tavern-panel .tavern-order-card h4 {
+    color: #dfc58e !important;
+}
+#screen-cooking #tavern-panel .tavern-title p,
+#screen-cooking #tavern-panel .tavern-order-card > p,
+#screen-cooking #tavern-panel .tavern-reputation-row small {
+    color: #aab8b2 !important;
+}
+
+/* Karty zamówień – spójne grafitowo-turkusowe powierzchnie. */
+#screen-cooking #tavern-panel .tavern-order-card,
+#screen-cooking #tavern-panel .tavern-order-card.is-ready {
+    overflow: hidden;
+    border: 1px solid rgba(117, 153, 147, .42) !important;
+    border-radius: 11px !important;
+    background: linear-gradient(145deg, #22343a, #1a292f) !important;
+    background-color: #203238 !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.025) !important;
+}
+#screen-cooking #tavern-panel .tavern-order-card.is-ready {
+    border-color: rgba(117, 190, 154, .58) !important;
+}
+
+/* Wymagania – bez ciemnych, ostrych pasków pod tekstem. */
+#screen-cooking #tavern-panel .tavern-order-requirements {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    background: transparent !important;
+    background-color: transparent !important;
+}
+#screen-cooking #tavern-panel .tavern-order-requirement,
+#screen-cooking #tavern-panel .tavern-order-requirement.has-enough,
+#screen-cooking #tavern-panel .tavern-order-requirement.not-enough {
+    padding: 3px 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    font-size: 11px;
+}
+#screen-cooking #tavern-panel .tavern-order-requirement.has-enough {
+    color: #8bd6a0 !important;
+}
+#screen-cooking #tavern-panel .tavern-order-requirement.not-enough {
+    color: #df9292 !important;
+}
+
+/* Nagrody – lekkie etykiety, bez masywnych prostokątów. */
+#screen-cooking #tavern-panel .tavern-order-rewards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 2px;
+    background: transparent !important;
+}
+#screen-cooking #tavern-panel .tavern-order-rewards span {
+    padding: 2px 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    color: #b7c5bd !important;
+}
+#screen-cooking #tavern-panel .tavern-order-rewards strong {
+    color: #dfc58e !important;
+}
+
+/* Ikona zostaje jedynym małym, celowym kafelkiem w nagłówku zamówienia. */
+#screen-cooking #tavern-panel .tavern-order-icon {
+    border: 1px solid rgba(117, 153, 147, .38) !important;
+    border-radius: 9px !important;
+    background: linear-gradient(145deg, #26383d, #172329) !important;
+    box-shadow: none !important;
+}
+
+/* Pasek renomy – chłodny, subtelny i bez brązowego podkładu. */
+#screen-cooking #tavern-panel .tavern-reputation-track {
+    overflow: hidden;
+    border: 1px solid rgba(117, 153, 147, .20) !important;
+    border-radius: 999px !important;
+    background: #111d22 !important;
+}
+#screen-cooking #tavern-panel .tavern-reputation-track span {
+    background: linear-gradient(90deg, #527d70, #75aa9a) !important;
+}
+
+/* Przyciski zachowują czytelne, turkusowe wyróżnienie. */
+#screen-cooking #tavern-panel .tavern-complete-button {
+    border: 1px solid rgba(130, 190, 174, .58) !important;
+    border-radius: 8px !important;
+    background: linear-gradient(180deg, #527d70, #315c55) !important;
+    color: #f0eee3 !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+#screen-cooking #tavern-panel .tavern-complete-button:disabled {
+    border-color: rgba(117, 153, 147, .20) !important;
+    background: linear-gradient(145deg, #202b30, #172126) !important;
+    color: #84938e !important;
+    box-shadow: none !important;
+}
+
+@media (max-width: 760px) {
+    #screen-cooking #tavern-panel .tavern-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    #screen-cooking #tavern-panel .tavern-summary {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}

@@ -2,7 +2,7 @@ const ruins = {
     id: "ruins",
 
     name:
-        "🏛️ Zapomniane Ruiny",
+        "🏛️ Twierdza Wygasłych Wart",
 
     description:
         "Pozostałości pradawnej twierdzy, strzeżone przez ożywione zbroje i niespokojne duchy.",

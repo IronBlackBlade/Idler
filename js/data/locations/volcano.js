@@ -1,7 +1,7 @@
 const volcano = {
     id: "volcano",
 
-    name: "🌋 Wulkaniczne Pustkowie",
+    name: "🌋 Pustkowie Wiecznego Żaru",
 
     description:
         "Spalona kraina pełna lawy, ognistych bestii i rozgrzanych żywiołaków.",

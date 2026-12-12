@@ -32,7 +32,7 @@ test("po ukończeniu pierwszego lochu cel to odblokowanie Jaskini z paskiem post
         return { type: el.dataset.goalType, text: el.textContent, bar: !!el.querySelector(".next-goal-progress-fill") };
     });
     assert.equal(r.type, "nextLocation");
-    assert.match(r.text, /Jaskinia/);
+    assert.match(r.text, /Jaskinie Cichego Kamienia/);
     assert.equal(r.bar, true);
     await g.close();
 });

@@ -190,6 +190,28 @@ function processOfflineHerbalismProgress(
             bonusQuantity;
     });
 
+    /* Nasiona roślin ogrodowych (jak w completeHerbalismCycle: GARDEN_PLANT_SEED_DROP_CHANCE_PERCENT na cykl). */
+    let gardenSeedsFound = 0;
+
+    if (
+        typeof GARDEN_PLANT_SEED_DROP_CHANCE_PERCENT !== "undefined" &&
+        typeof pickGardenSeedPlantId === "function"
+    ) {
+        const seedCount = getOfflineOccurrenceCount(
+            cycleProgress.completedCycles,
+            GARDEN_PLANT_SEED_DROP_CHANCE_PERCENT
+        );
+
+        for (let index = 0; index < seedCount; index++) {
+            const plantId = pickGardenSeedPlantId();
+
+            if (plantId) {
+                addItemToInventory(plantId + "_seed", 1);
+                gardenSeedsFound += 1;
+            }
+        }
+    }
+
     let totalItems = 0;
     let totalHerbalismExp = 0;
 
@@ -253,6 +275,14 @@ function processOfflineHerbalismProgress(
             prefix: "+"
         }
     ];
+
+    if (gardenSeedsFound > 0) {
+        summaryStats.push({
+            label: "Nasiona ogrodu",
+            value: gardenSeedsFound,
+            prefix: "+"
+        });
+    }
 
     if (
         player.herbalism.level >

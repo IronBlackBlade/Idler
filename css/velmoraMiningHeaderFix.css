@@ -1,0 +1,57 @@
+/* =====================================================================
+   VELMORA – Kopalnia: poprawka pozostałych brązowych nagłówków
+   Stary theme.css traktuje każdą klasę zawierającą "-card" jak kartę
+   i nakłada na nią drewniane tło. Dotyczy to również
+   .mining-area-card-header, a nie tylko głównej karty szybu.
+   Wyłącznie wygląd – bez zmian mechaniki i układu siatki.
+   ===================================================================== */
+
+html body #screen-mining-locations .mining-area-card-header {
+    background: linear-gradient(145deg, #26383d, #1a2429) !important;
+    background-color: #202d32 !important;
+    border: 1px solid rgba(117, 153, 147, .34) !important;
+    border-radius: 8px !important;
+    padding: 7px 8px !important;
+    margin: 0 0 7px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035) !important;
+}
+
+html body #screen-mining-locations .mining-area-card-header > div:first-child {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+html body #screen-mining-locations .mining-area-card-header .mining-area-status {
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 0 !important;
+    margin: 0 0 2px !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #9eb5ad !important;
+}
+
+html body #screen-mining-locations .mining-area-card-header h3 {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #e5d8b8 !important;
+}
+
+html body #screen-mining-locations .mining-area-card-header .mining-level-badge {
+    background: #171f24 !important;
+    background-color: #171f24 !important;
+    border: 1px solid rgba(117, 153, 147, .42) !important;
+    color: #d8c49b !important;
+    box-shadow: none !important;
+}
+
+@media (max-width: 700px) {
+    html body #screen-mining-locations .mining-area-card-header {
+        margin-bottom: 6px !important;
+    }
+}

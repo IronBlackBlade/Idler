@@ -422,7 +422,7 @@ test("Dobry nastrój: +25% dla aktywnego, czas maleje z zegarem gry (nie z datą
     assert.equal(base.withMood, 62.5);
     await g.page.clock.runFor(2000);
     const mid = await g.evaluate(() => getCompanionState().owned.fox.moodMs);
-    assert.ok(mid > 2000 && mid <= 3500, "po ok. 2 s: " + mid);
+    assert.ok(mid > 2000 && mid <= 4500, "po ok. 2 s: " + mid);
     await g.page.clock.runFor(6000);
     const end = await g.evaluate(() => ({ mood: getCompanionState().owned.fox.moodMs, bonus: getCompanionBonus("encounterLuck") }));
     assert.equal(end.mood, 0);

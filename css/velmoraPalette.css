@@ -6,6 +6,19 @@
    ===================================================================== */
 
 :root {
+  --font-head: "Almendra", "Georgia", serif;
+  --font-body: "Alegreya", "Georgia", serif;
+  /* Semantyczne tokeny wspólnych komponentów – jedyne źródło kolorów. */
+  --vm-button-bg: linear-gradient(145deg, #344b50, #22343a);
+  --vm-button-bg-hover: linear-gradient(145deg, #3a5557, #263d42);
+  --vm-button-primary: linear-gradient(180deg, #527d70, #315c55);
+  --vm-button-danger: linear-gradient(180deg, #913f38, #642d2b);
+  --vm-button-disabled: #202a2e;
+  --vm-control-bg: #172329;
+  --vm-control-border: rgba(130, 170, 160, .32);
+  --vm-surface-border: rgba(130, 170, 160, .28);
+  --vm-focus-ring: 0 0 0 2px rgba(117, 170, 154, .28);
+
   --vm-bg: #171d22;
   --vm-bg-deep: #10171b;
   --vm-panel: #202b31;
@@ -61,17 +74,8 @@ body::before {
   color: var(--vm-text);
 }
 
-/* Karty i sekcje modułów. Wyłączamy elementy, które celowo mają pergaminowy
-   charakter (Kodeks, dziennik, księgi i receptury). */
-:is([class*="-panel"], [class*="-section"], [class*="-card"], [class*="-group"],
-    [class*="-block"], [class*="-row"], [class*="-detail"], [class*="-summary"],
-    [class*="-slot"], [class*="-tile"])
-:not(.codex):not([class*="codex-"]):not([class*="journal-"])
-:not([class*="book"]):not([class*="parchment"]):not([class*="recipe-"]):not([class*="crafting-recipe"])
-:not(.location-card):not(.enemy-card):not(.combat-log-card) {
-  background-color: var(--vm-panel);
-}
-
+/* Brak globalnego kolorowania kart po fragmentach nazw klas.
+   Powierzchnie definiują style konkretnych komponentów. */
 /* Walka: nagłówki kart, czary i panele sterowania bez ciężkiego brązu. */
 #screen-combat .enemy-card-top,
 #screen-combat .combat-spell-slot-header,
@@ -94,35 +98,7 @@ body::before {
   color: #8eb6aa;
 }
 
-/* Przyciski: standardowe kamienne, aktywne turkusowe, destrukcyjne czerwone. */
-button[class]:not(:disabled):not(.menu-active):not(.active)
-:not([class*="stop"]):not([class*="delete"]):not([class*="remove"])
-:not([class*="cancel"]):not([class*="danger"]) {
-  background: linear-gradient(145deg, #344b50, #22343a);
-  border-color: rgba(130, 170, 160, .32);
-  color: var(--vm-text);
-}
-button[class]:not(:disabled):hover {
-  border-color: rgba(117, 170, 154, .72);
-}
-button[class*="primary"], button[class*="confirm"], button[class*="enter"],
-button[class*="start"], button[class*="craft-button"],
-#screen-combat .combat-fight-button:not(.fight-active) {
-  background: linear-gradient(180deg, #527d70, #315c55);
-  border-color: rgba(130, 190, 174, .58);
-  color: #f0eee3;
-}
-button[class*="stop"], button[class*="delete"], button[class*="remove"],
-button[class*="cancel"], button[class*="danger"],
-#screen-combat .combat-fight-button.fight-active {
-  background: linear-gradient(180deg, #913f38, #642d2b);
-  border-color: rgba(190, 112, 98, .58);
-  color: #f5e8dc;
-}
-button[class]:disabled {
-  background: #202a2e;
-  color: #788782;
-}
+/* Wspólne przyciski i pola formularzy są w velmoraComponents.css. */
 
 /* Menu, HUD i paski – ten sam kamienno-turkusowy język. */
 #menu,
@@ -160,5 +136,243 @@ button[class]:disabled {
   #screen-combat .enemy-card-top,
   #screen-combat .combat-spell-slot-header {
     border-radius: 7px;
+  }
+}
+
+
+/* =====================================================================
+   VELMORA – etap 2F: usunięcie pozostałości starej brązowej stylistyki
+   Ciemny kamień + turkusowa patyna + stare złoto.
+   Ciepły brąz zostaje tylko w świadomie pergaminowych/księgowych modułach.
+   Wyłącznie prezentacja – bez zmian w logice i danych.
+   ===================================================================== */
+
+/* Lokacje: neutralne kamienne powierzchnie zamiast brązowych bloków. */
+#locations-list .location-card-top,
+#locations-list .location-card-top > div,
+#locations-list .location-status,
+#locations-list .location-penalty {
+  background: transparent !important;
+}
+
+#locations-list .location-card-top {
+  padding: 8px 8px 9px;
+  border: 1px solid rgba(117, 170, 154, .20);
+  border-radius: 8px;
+  background: linear-gradient(110deg, rgba(38, 58, 63, .92), rgba(20, 32, 37, .88)) !important;
+}
+
+#locations-list .location-status {
+  display: block;
+  width: fit-content;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #8eb6aa !important;
+}
+
+#locations-list .location-penalty {
+  color: #d7b56e;
+}
+
+#locations-list .location-level-badge {
+  background: linear-gradient(145deg, #26383d, #172329) !important;
+  border-color: rgba(177, 138, 80, .45) !important;
+}
+
+/* HUD aktywności: prawa kolumna i kafle pracy w tym samym kamiennym tonie. */
+#activity-hud .activity-hud-main,
+#activity-hud .activity-hud-background,
+#activity-hud .activity-hud-background-list,
+#activity-hud .activity-hud-work-row,
+#activity-hud .activity-hud-work-main,
+#activity-hud .activity-hud-background-empty {
+  background: linear-gradient(145deg, rgba(32, 45, 51, .97), rgba(17, 26, 31, .98)) !important;
+  border-color: rgba(117, 153, 147, .30) !important;
+  box-shadow: none;
+}
+
+#activity-hud[data-activity="idle"] {
+  border-color: rgba(117, 153, 147, .30) !important;
+}
+
+#next-goal {
+  background: linear-gradient(100deg, rgba(45, 82, 77, .30), rgba(25, 38, 43, .88)) !important;
+  border-color: rgba(117, 170, 154, .30) !important;
+}
+
+/* Szybkie mikstury: zachowujemy fioletowy motyw alchemii,
+   ale sam przycisk nie może wyglądać jak stara brązowa deska. */
+.quick-potion {
+  background: linear-gradient(145deg, #30464a, #1d3035) !important;
+  border-color: rgba(117, 170, 154, .42) !important;
+  color: #e8e3d5 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.045);
+}
+
+.quick-potion:hover:not(:disabled) {
+  background: linear-gradient(145deg, #3a5b5b, #254448) !important;
+  border-color: rgba(117, 170, 154, .78) !important;
+}
+
+.quick-potion.is-active {
+  background: linear-gradient(145deg, #315c55, #203e3b) !important;
+  border-color: rgba(117, 190, 154, .78) !important;
+}
+
+.quick-potion-qty {
+  background: rgba(10, 17, 21, .62) !important;
+  color: #dfc58e !important;
+}
+
+/* Panele i przyciski starego motywu, które bywają używane poza ekranem lokacji. */
+#activity-hud .activity-hud-time,
+#activity-hud .activity-hud-work-time {
+  background: rgba(10, 17, 21, .72) !important;
+  border-color: rgba(117, 153, 147, .28) !important;
+}
+
+@media (max-width: 699px) {
+  #locations-list .location-card-top {
+    padding: 7px 7px 8px;
+  }
+}
+
+
+/* =====================================================================
+   VELMORA – etap 2G: ostatnie porządki starej palety
+   Ciemny kamień / grafit / turkusowa patyna / stare złoto.
+   Wyłącznie warstwa wizualna. Bez zmian mechaniki, danych i zapisu.
+   ===================================================================== */
+
+/* Nagrody bossów i możliwy łup – zachowujemy złote akcenty, usuwamy brązowe płaszczyzny. */
+#locations-list .location-boss-panel,
+#locations-list .location-boss-header,
+#locations-list .location-first-boss-reward,
+#locations-list .location-first-reward-header,
+#locations-list .location-first-reward-list,
+#locations-list .location-first-reward-list span,
+#locations-list .location-boss-loot,
+#locations-list .location-boss-loot-list,
+#locations-list .location-boss-loot-item,
+#locations-list .location-boss-kill-badge {
+  background: linear-gradient(145deg, #26383d, #172329) !important;
+  border-color: rgba(117, 153, 147, .34) !important;
+  box-shadow: none !important;
+}
+
+#locations-list .location-boss-header > div > span,
+#locations-list .location-boss-loot > strong {
+  color: #9eb5ad !important;
+}
+#locations-list .location-boss-header > div > strong,
+#locations-list .location-first-reward-header,
+#locations-list .location-boss-loot-item strong,
+#locations-list .location-boss-kill-badge {
+  color: var(--vm-gold-bright) !important;
+}
+#locations-list .location-first-reward-list span,
+#locations-list .location-boss-loot-item {
+  color: var(--vm-text) !important;
+}
+#locations-list .location-boss-panel.reward-claimed,
+#locations-list .location-boss-panel.reward-claimed .location-first-boss-reward {
+  background: linear-gradient(145deg, #202e33, #141f24) !important;
+}
+
+/* Prawa część HUD-u: również pusty stan i pojedyncze zadanie w tle. */
+#activity-hud .activity-hud-overview,
+#activity-hud .activity-hud-overview > *,
+#activity-hud .activity-hud-background,
+#activity-hud .activity-hud-background-list,
+#activity-hud .activity-hud-background-empty,
+#activity-hud .activity-hud-work-row,
+#activity-hud .activity-hud-work-main,
+#activity-hud .activity-hud-work-row[data-work-type],
+#activity-hud .activity-hud-work-row[data-work-type] * {
+  background-color: transparent !important;
+}
+#activity-hud .activity-hud-background,
+#activity-hud .activity-hud-background-list,
+#activity-hud .activity-hud-background-empty,
+#activity-hud .activity-hud-work-row {
+  background: linear-gradient(145deg, #202d33, #121c21) !important;
+  border-color: rgba(117, 153, 147, .32) !important;
+}
+#activity-hud .activity-hud-work-row:hover {
+  background: linear-gradient(145deg, #293d42, #18282d) !important;
+}
+
+/* Szybkie mikstury: kamienny przycisk; fioletowa rama modułu alchemii zostaje. */
+#content .quick-potions .quick-potion,
+.quick-potions-list .quick-potion {
+  background: linear-gradient(145deg, #30464a, #1d3035) !important;
+  border-color: rgba(117, 170, 154, .46) !important;
+  color: var(--vm-text) !important;
+}
+#content .quick-potions .quick-potion:hover:not(:disabled),
+.quick-potions-list .quick-potion:hover:not(:disabled) {
+  background: linear-gradient(145deg, #3a5b5b, #254448) !important;
+  border-color: rgba(117, 170, 154, .82) !important;
+}
+#content .quick-potions .quick-potion.is-active,
+.quick-potions-list .quick-potion.is-active {
+  background: linear-gradient(145deg, #315c55, #203e3b) !important;
+  border-color: rgba(117, 190, 154, .8) !important;
+}
+
+/* Karta bohatera i przyciski punktów: turkusowy kamień zamiast brązowej skóry. */
+#menu .side-hero-card,
+#menu .side-hero-points,
+#menu .side-hero-point-button,
+#menu .side-hero-card .side-hero-point-button {
+  background: linear-gradient(145deg, #26383d, #172329) !important;
+  border-color: rgba(117, 153, 147, .38) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035) !important;
+}
+#menu .side-hero-card .side-hero-point-button:hover {
+  background: linear-gradient(145deg, #304b4d, #1d3539) !important;
+  border-color: rgba(117, 170, 154, .78) !important;
+}
+#menu .side-hero-card .side-hero-point-button.points-available {
+  background: linear-gradient(145deg, #3b5146, #233b36) !important;
+  border-color: rgba(177, 138, 80, .72) !important;
+}
+#menu .side-hero-bar {
+  background: #10191e !important;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,.7), 0 0 0 1px rgba(117,153,147,.32) !important;
+}
+
+/* Drobne nagłówki i etykiety, które dziedziczyły drewniany kolor tła. */
+#locations-list .location-mastery-header,
+#locations-list .location-mastery-footer,
+#locations-list .location-mastery-milestones > *,
+#locations-list .location-hourly-values > div {
+  background-color: transparent !important;
+}
+
+@media (max-width: 699px) {
+  #locations-list .location-first-reward-list span,
+  #locations-list .location-boss-loot-item {
+    min-width: 0;
+  }
+  #menu .side-hero-card .side-hero-point-button {
+    min-width: 0;
+  }
+}
+
+/* =====================================================================
+   VELMORA – etap 4D: ostatnie ciemne pola HUD-u i podklas
+   Wyłącznie warstwa wizualna. Bez zmian mechaniki, danych i zapisu.
+   ===================================================================== */
+#menu .side-hero-bar {
+  background: linear-gradient(145deg, #26383d, #172329) !important;
+  border: 1px solid rgba(117, 153, 147, .42) !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .48) !important;
+}
+
+@media (max-width: 1000px) {
+  body.has-mobile-menu .mobile-topbar-track {
+    background: linear-gradient(145deg, #26383d, #172329) !important;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, .48), 0 0 0 1px rgba(117, 153, 147, .34) !important;
   }
 }

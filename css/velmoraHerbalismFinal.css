@@ -1,0 +1,783 @@
+/* =====================================================================
+   VELMORA – ETAP 8C2: ZIELARSTWO
+   Kompleksowe odświeżenie ekranu Zielarstwa.
+   Obejmuje również duże kontenery i tła sekcji, nie tylko karty.
+   Nie zmienia mechaniki, czasu zbierania, dropów, poziomów ani zapisów.
+   ===================================================================== */
+
+html body #screen-herbalism-locations.screen {
+    --vm-herb-bg: #171B20;
+    --vm-herb-panel: #252C32;
+    --vm-herb-raised: #2D3537;
+    --vm-herb-deep: #14191D;
+    --vm-herb-border: rgba(82, 125, 112, .38);
+    --vm-herb-border-strong: rgba(110, 151, 131, .58);
+    --vm-herb-text: #e3e3da;
+    --vm-herb-muted: #A7B0A8;
+    --vm-herb-gold: #B18A50;
+    --vm-herb-patina: #527D70;
+    --vm-herb-flow: #397D9B;
+    --vm-herb-violet: #74518C;
+    gap: 14px !important;
+    padding: clamp(10px, 1.5vw, 21px) !important;
+    background:
+        radial-gradient(ellipse at 86% 0%, rgba(82, 125, 112, .075), transparent 38%),
+        linear-gradient(155deg, #252C32 0%, #171B20 58%, #1B2024 100%) !important;
+    border: 1px solid var(--vm-herb-border) !important;
+    border-radius: 14px !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 14px 34px rgba(0,0,0,.28) !important;
+    color: var(--vm-herb-text) !important;
+}
+
+/* Nagłówek ekranu – zastępuje czerwony sztandar neutralnym stylem Velmory. */
+html body #screen-herbalism-locations > .screen-header {
+    margin: 0 0 2px !important;
+    padding: 0 0 12px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(82, 125, 112, .30) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+html body #screen-herbalism-locations > .screen-header h2 {
+    display: block !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    margin: 0 0 8px !important;
+    padding: 0 0 0 13px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-left: 3px solid var(--vm-herb-patina) !important;
+    border-radius: 0 !important;
+    clip-path: none !important;
+    filter: none !important;
+    box-shadow: none !important;
+    color: #e4d3ad !important;
+    text-shadow: 0 2px 8px rgba(0,0,0,.28) !important;
+    font-size: clamp(22px, 1.85vw, 28px) !important;
+    letter-spacing: .02em;
+}
+
+html body #screen-herbalism-locations > .screen-header p {
+    margin: 0 !important;
+    color: var(--vm-herb-muted) !important;
+    font-size: 13px !important;
+}
+
+/* Wspólne wygaszenie odziedziczonych, drewnianych ramek i teł w ekranie. */
+html body #screen-herbalism-locations * {
+    border-color: var(--vm-herb-border) !important;
+}
+
+html body #screen-herbalism-locations .herbalism-areas-list {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)) !important;
+    gap: 12px !important;
+    width: 100%;
+    min-width: 0;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Panel poziomu i bieżącej lokacji – cały kontener, nie tylko wskaźniki. */
+html body #screen-herbalism-locations .herbalism-activity-card {
+    width: 100% !important;
+    min-width: 0;
+    padding: 14px !important;
+    background:
+        radial-gradient(circle at 0 0, rgba(82, 125, 112, .075), transparent 42%),
+        linear-gradient(145deg, #252C32, #1B2024) !important;
+    background-color: var(--vm-herb-panel) !important;
+    border: 1px solid var(--vm-herb-border-strong) !important;
+    border-radius: 12px !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 8px 20px rgba(0,0,0,.18) !important;
+    color: var(--vm-herb-text) !important;
+}
+
+html body #screen-herbalism-locations .herbalism-activity-header {
+    display: grid !important;
+    grid-template-columns: minmax(145px, .75fr) minmax(320px, 1.7fr) auto !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    margin: 0 0 9px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+html body #screen-herbalism-locations .herbalism-activity-header > div:first-child {
+    min-width: 0;
+    padding: 10px 12px !important;
+    background: rgba(13, 25, 30, .52) !important;
+    background-color: rgba(13, 25, 30, .52) !important;
+    border: 1px solid rgba(82, 125, 112, .24) !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+}
+
+html body #screen-herbalism-locations .herbalism-activity-header > div:first-child > span {
+    color: #9ab9b1 !important;
+    font-size: 10px !important;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+html body #screen-herbalism-locations .herbalism-activity-header h3 {
+    margin: 3px 0 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #e3e3da !important;
+    font-size: 15px !important;
+    line-height: 1.25;
+}
+
+/* Sierp i jego wspólny panel narzędzia profesji. */
+html body #screen-herbalism-locations [data-profession-tool-panel="sickle"] {
+    min-width: 0;
+    --tool-accent: #8FB58B;
+    --tool-accent-rgb: 82, 125, 112;
+    --tool-border: rgba(110, 151, 131, .48);
+    --tool-surface: rgba(37, 49, 45, .92);
+    --tool-icon-surface: #1B2422;
+}
+
+html body #screen-herbalism-locations .profession-tool-context-card {
+    min-width: 0;
+    background:
+        radial-gradient(circle at 0 0, rgba(82, 125, 112, .08), transparent 44%),
+        linear-gradient(145deg, #2B3336, #171B20) !important;
+    background-color: #252C32 !important;
+    border: 1px solid rgba(110, 151, 131, .40) !important;
+    border-radius: 10px !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.03), 0 5px 15px rgba(0,0,0,.16) !important;
+    color: var(--vm-herb-text) !important;
+}
+
+html body #screen-herbalism-locations .profession-tool-context-current,
+html body #screen-herbalism-locations .profession-tool-context-upgrade,
+html body #screen-herbalism-locations .profession-tool-context-master,
+html body #screen-herbalism-locations .profession-tool-context-empty-body {
+    min-width: 0;
+    background: rgba(13, 25, 30, .58) !important;
+    background-color: rgba(13, 25, 30, .58) !important;
+    border: 1px solid rgba(82, 125, 112, .25) !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+}
+
+html body #screen-herbalism-locations .profession-tool-context-title > span {
+    background: #1B2827 !important;
+    border-color: rgba(110, 151, 131, .42) !important;
+    box-shadow: inset 0 0 14px rgba(82, 125, 112, .08) !important;
+}
+
+html body #screen-herbalism-locations .profession-tool-context-title strong,
+html body #screen-herbalism-locations .profession-tool-context-upgrade-title strong,
+html body #screen-herbalism-locations .profession-tool-context-master strong {
+    color: #e3e3da !important;
+}
+
+html body #screen-herbalism-locations .profession-tool-context-title small,
+html body #screen-herbalism-locations .profession-tool-context-upgrade-title small,
+html body #screen-herbalism-locations .profession-tool-context-rank-copy {
+    color: #9ab9b1 !important;
+}
+
+html body #screen-herbalism-locations .profession-tool-context-level,
+html body #screen-herbalism-locations .profession-tool-context-status,
+html body #screen-herbalism-locations .profession-tool-context-materials > span {
+    background: #20272B !important;
+    background-color: #20272B !important;
+    border-color: rgba(82, 125, 112, .32) !important;
+    color: #c4d2cc !important;
+}
+
+html body #screen-herbalism-locations .profession-tool-context-status.is-ready,
+html body #screen-herbalism-locations .profession-tool-context-materials > span.is-ready {
+    background: rgba(42, 91, 73, .32) !important;
+    border-color: rgba(91, 164, 125, .58) !important;
+    color: #a7d6b7 !important;
+}
+
+html body #screen-herbalism-locations .profession-tool-context-status.is-locked,
+html body #screen-herbalism-locations .profession-tool-context-status.is-missing,
+html body #screen-herbalism-locations .profession-tool-context-materials > span.is-missing {
+    background: rgba(104, 49, 52, .26) !important;
+    border-color: rgba(170, 91, 91, .54) !important;
+    color: #e1a3a0 !important;
+}
+
+html body #screen-herbalism-locations .profession-tool-context-ranks > span {
+    background: #1B2024 !important;
+    border-color: rgba(82, 125, 112, .38) !important;
+}
+
+html body #screen-herbalism-locations .profession-tool-context-ranks > span.is-complete {
+    background: rgba(82, 125, 112, .24) !important;
+    border-color: #527D70 !important;
+    color: #C7D8D0 !important;
+}
+
+html body #screen-herbalism-locations .profession-tool-context-ranks > span.is-next {
+    background: rgba(82, 125, 112, .38) !important;
+    border-color: #6ea18e !important;
+    color: #c7e4d0 !important;
+}
+
+html body #screen-herbalism-locations .profession-tool-context-manage {
+    background: #263b42 !important;
+    background-color: #263b42 !important;
+    border-color: rgba(117, 153, 147, .42) !important;
+    color: #d3ddd4 !important;
+}
+
+html body #screen-herbalism-locations .profession-tool-context-button,
+html body #screen-herbalism-locations .profession-tool-context-button.is-ready {
+    background: linear-gradient(145deg, #527D70, #355F55) !important;
+    border: 1px solid rgba(110, 151, 131, .58) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 3px 0 #203D37 !important;
+    color: #F0F1E8 !important;
+}
+
+/* Poziom zielarstwa i aktualna lokacja. */
+html body #screen-herbalism-locations .herbalism-current-level {
+    min-width: 96px;
+    padding: 9px 12px !important;
+    justify-content: center !important;
+    background: linear-gradient(145deg, #252C32, #1B2024) !important;
+    background-color: #252C32 !important;
+    border: 1px solid var(--vm-herb-border) !important;
+    border-radius: 9px !important;
+    color: var(--vm-herb-muted) !important;
+    text-align: center;
+}
+
+html body #screen-herbalism-locations .herbalism-current-level strong {
+    color: var(--vm-herb-gold) !important;
+    font-size: 22px !important;
+}
+
+html body #screen-herbalism-locations .herbalism-area-description {
+    margin: 8px 0 10px !important;
+    padding: 0 2px !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: var(--vm-herb-muted) !important;
+    font-size: 12px !important;
+    line-height: 1.45;
+}
+
+html body #screen-herbalism-locations .herbalism-exp-label,
+html body #screen-herbalism-locations .herbalism-cycle-label {
+    display: flex !important;
+    justify-content: space-between !important;
+    gap: 10px;
+    margin: 9px 0 4px !important;
+    padding: 0 2px !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: var(--vm-herb-muted) !important;
+    font-size: 11px !important;
+}
+
+html body #screen-herbalism-locations .herbalism-exp-label strong,
+html body #screen-herbalism-locations .herbalism-cycle-label strong {
+    color: var(--vm-herb-gold) !important;
+}
+
+html body #screen-herbalism-locations .herbalism-exp-bar,
+html body #screen-herbalism-locations .herbalism-cycle-bar,
+html body #screen-herbalism-locations .herbalism-overview-exp-bar {
+    height: 10px !important;
+    overflow: hidden;
+    background: #10191a !important;
+    background-color: #10191a !important;
+    border: 1px solid rgba(82, 125, 112, .38) !important;
+    border-radius: 999px !important;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,.55) !important;
+}
+
+html body #screen-herbalism-locations .herbalism-exp-fill,
+html body #screen-herbalism-locations .herbalism-cycle-fill,
+html body #screen-herbalism-locations .herbalism-overview-exp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #397D9B 0%, #527D70 54%, #8FB58B 100%) !important;
+    border-radius: 999px !important;
+}
+
+html body #screen-herbalism-locations .herbalism-cycle-fill {
+    transition: width .12s linear;
+}
+
+html body #screen-herbalism-locations .herbalism-toggle-button {
+    min-height: 39px !important;
+    margin-top: 11px !important;
+    background: linear-gradient(145deg, #527D70, #355F55) !important;
+    background-color: #527D70 !important;
+    border: 1px solid rgba(125, 184, 151, .52) !important;
+    border-radius: 8px !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 3px 0 #203D37 !important;
+    color: #F0F1E8 !important;
+    font-size: 11px !important;
+    font-weight: 700;
+}
+
+html body #screen-herbalism-locations .herbalism-toggle-button:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+html body #screen-herbalism-locations .herbalism-stop-button {
+    background: linear-gradient(145deg, #713C3B, #512A2A) !important;
+    border-color: rgba(180, 103, 99, .58) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 3px 0 #321B1C !important;
+    color: #F0D8D4 !important;
+}
+
+/* Ostatnie zbiory – pełne tło i wiersze wyników. */
+html body #screen-herbalism-locations .herbalism-last-result {
+    margin-top: 12px !important;
+    padding: 12px !important;
+    background: rgba(13, 25, 30, .42) !important;
+    background-color: rgba(13, 25, 30, .42) !important;
+    border: 1px solid rgba(82, 125, 112, .27) !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+}
+
+html body #screen-herbalism-locations .herbalism-last-result h4 {
+    margin: 0 0 10px !important;
+    padding: 0 0 7px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(82, 125, 112, .25) !important;
+    box-shadow: none !important;
+    color: #e4d3ad !important;
+    font-size: 14px !important;
+}
+
+html body #screen-herbalism-locations .herbalism-empty-result {
+    margin: 0 !important;
+    padding: 7px 0 !important;
+    background: transparent !important;
+    color: var(--vm-herb-muted) !important;
+    font-size: 12px !important;
+}
+
+html body #screen-herbalism-locations .herbalism-result-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px !important;
+    background: transparent !important;
+}
+
+html body #screen-herbalism-locations .herbalism-result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px !important;
+    background: #20292D !important;
+    background-color: #20292D !important;
+    border: 1px solid rgba(82, 125, 112, .26) !important;
+    border-left: 3px solid #527D70 !important;
+    border-radius: 7px !important;
+    box-shadow: none !important;
+    color: var(--vm-herb-text) !important;
+    font-size: 12px !important;
+}
+
+html body #screen-herbalism-locations .herbalism-result-row strong {
+    color: #d8c49b !important;
+}
+
+html body #screen-herbalism-locations .herbalism-result-row small {
+    color: var(--vm-herb-muted) !important;
+    font-size: 9px !important;
+}
+
+html body #screen-herbalism-locations .herbalism-result-rare {
+    border-left-color: #6F8FB0 !important;
+}
+
+html body #screen-herbalism-locations .herbalism-result-exceptional {
+    border-left-color: #9A6FB0 !important;
+}
+
+html body #screen-herbalism-locations .herbalism-result-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px !important;
+    padding-top: 9px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-top: 1px solid rgba(82, 125, 112, .28) !important;
+    box-shadow: none !important;
+    color: var(--vm-herb-muted) !important;
+    font-size: 11px !important;
+}
+
+html body #screen-herbalism-locations .herbalism-result-total strong {
+    color: #b9d1aa !important;
+}
+
+/* Karty lokacji – usunięcie drewnianych powierzchni z kart i całego wnętrza. */
+html body #screen-herbalism-locations .herbalism-area-card {
+    display: flex !important;
+    flex-direction: column !important;
+    min-width: 0;
+    padding: 11px !important;
+    background:
+        radial-gradient(circle at 100% 0, rgba(82, 125, 112, .055), transparent 40%),
+        linear-gradient(150deg, #252C32, #1B2024) !important;
+    background-color: #252C32 !important;
+    border: 1px solid var(--vm-herb-border-strong) !important;
+    border-radius: 11px !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 7px 17px rgba(0,0,0,.20) !important;
+    color: var(--vm-herb-text) !important;
+    transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+
+html body #screen-herbalism-locations .herbalism-area-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(127, 174, 151, .72) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 10px 22px rgba(0,0,0,.26) !important;
+}
+
+html body #screen-herbalism-locations .herbalism-area-card-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    margin: 0 0 7px !important;
+    padding: 8px 9px !important;
+    background: linear-gradient(145deg, #263338, #1C282D) !important;
+    background-color: #202D32 !important;
+    border: 1px solid rgba(117, 153, 147, .32) !important;
+    border-radius: 8px !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.025) !important;
+}
+
+html body #screen-herbalism-locations .herbalism-area-card-header > div:first-child {
+    min-width: 0;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+html body #screen-herbalism-locations .herbalism-area-status {
+    display: inline-flex !important;
+    align-items: center;
+    margin: 0 0 3px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #9eb5ad !important;
+    font-size: 9px !important;
+    line-height: 1.2;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+html body #screen-herbalism-locations .herbalism-area-card h3 {
+    margin: 2px 0 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: #e5d8b8 !important;
+    font-size: 15px !important;
+    line-height: 1.25;
+}
+
+html body #screen-herbalism-locations .herbalism-level-badge {
+    flex: 0 0 auto;
+    padding: 5px 7px !important;
+    background: #171F24 !important;
+    background-color: #171F24 !important;
+    border: 1px solid rgba(117, 153, 147, .42) !important;
+    border-radius: 7px !important;
+    box-shadow: none !important;
+    color: #d8c49b !important;
+    font-size: 9px !important;
+    white-space: nowrap;
+}
+
+html body #screen-herbalism-locations .herbalism-area-card > p {
+    min-height: 0;
+    margin: 6px 0 8px !important;
+    padding: 0 1px !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: var(--vm-herb-muted) !important;
+    font-size: 11px !important;
+    line-height: 1.4;
+}
+
+html body #screen-herbalism-locations .herbalism-area-info {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 5px !important;
+    margin: 7px 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+html body #screen-herbalism-locations .herbalism-area-info span {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 7px !important;
+    background: #1D282D !important;
+    background-color: #1D282D !important;
+    border: 1px solid rgba(82, 125, 112, .28) !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+    color: var(--vm-herb-muted) !important;
+    font-size: 9px !important;
+}
+
+html body #screen-herbalism-locations .herbalism-area-info strong {
+    color: #d8c49b !important;
+    font-size: 10px !important;
+}
+
+html body #screen-herbalism-locations .herbalism-drop-groups {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    margin: 2px 0 10px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+html body #screen-herbalism-locations .herbalism-drop-group {
+    display: grid !important;
+    grid-template-columns: 72px minmax(0, 1fr) !important;
+    align-items: start;
+    gap: 7px !important;
+    padding: 6px 8px !important;
+    background: #1C272C !important;
+    background-color: #1C272C !important;
+    border: 1px solid rgba(82, 125, 112, .24) !important;
+    border-left: 3px solid #527D70 !important;
+    border-radius: 7px !important;
+    box-shadow: none !important;
+    color: var(--vm-herb-text) !important;
+    font-size: 10px !important;
+    line-height: 1.3;
+}
+
+html body #screen-herbalism-locations .herbalism-drop-basic {
+    border-left-color: #527D70 !important;
+}
+
+html body #screen-herbalism-locations .herbalism-drop-rare {
+    border-left-color: #6F8FB0 !important;
+}
+
+html body #screen-herbalism-locations .herbalism-drop-exceptional {
+    border-left-color: #9A6FB0 !important;
+}
+
+html body #screen-herbalism-locations .herbalism-drop-group span {
+    color: #9eb5ad !important;
+}
+
+html body #screen-herbalism-locations .herbalism-drop-group strong {
+    color: #d7d9cf !important;
+    font-weight: 600;
+}
+
+html body #screen-herbalism-locations .herbalism-select-button {
+    width: 100% !important;
+    min-height: 36px !important;
+    margin-top: auto !important;
+    padding: 7px 10px !important;
+    background: linear-gradient(145deg, #527D70, #355F55) !important;
+    background-color: #527D70 !important;
+    border: 1px solid rgba(125, 184, 151, .48) !important;
+    border-radius: 8px !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 3px 0 #203D37 !important;
+    color: #F0F1E8 !important;
+    font-size: 11px !important;
+    font-weight: 700;
+}
+
+html body #screen-herbalism-locations .herbalism-select-button:hover:not(:disabled) {
+    filter: brightness(1.08);
+}
+
+html body #screen-herbalism-locations .herbalism-select-button:disabled {
+    background: #20292D !important;
+    background-color: #20292D !important;
+    border-color: rgba(82, 125, 112, .28) !important;
+    box-shadow: none !important;
+    color: #9eaaa2 !important;
+    opacity: 1 !important;
+    cursor: default;
+}
+
+html body #screen-herbalism-locations .herbalism-area-selected,
+html body #screen-herbalism-locations .herbalism-area-active {
+    border-color: rgba(145, 190, 160, .78) !important;
+    box-shadow: inset 0 0 0 1px rgba(82, 125, 112, .22), 0 0 0 1px rgba(82, 125, 112, .12), 0 8px 18px rgba(0,0,0,.22) !important;
+}
+
+html body #screen-herbalism-locations .herbalism-area-locked {
+    opacity: .58;
+    filter: saturate(.72);
+}
+
+html body #screen-herbalism-locations .herbalism-overview-card {
+    grid-column: 1 / -1;
+    display: grid !important;
+    grid-template-columns: minmax(160px, auto) minmax(200px, 1fr) !important;
+    align-items: center;
+    gap: 14px !important;
+    padding: 12px 14px !important;
+    background: linear-gradient(145deg, #252C32, #1B2024) !important;
+    background-color: #252C32 !important;
+    border: 1px solid var(--vm-herb-border-strong) !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+
+html body #screen-herbalism-locations .herbalism-overview-level {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--vm-herb-muted) !important;
+    font-size: 12px !important;
+}
+
+html body #screen-herbalism-locations .herbalism-overview-level strong {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    height: 30px;
+    background: #1B2428 !important;
+    border: 1px solid var(--vm-herb-border-strong) !important;
+    border-radius: 7px !important;
+    color: #d8c49b !important;
+    font-size: 18px !important;
+}
+
+html body #screen-herbalism-locations .herbalism-overview-exp-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 5px;
+    color: var(--vm-herb-muted) !important;
+    font-size: 11px !important;
+}
+
+html body #screen-herbalism-locations .herbalism-overview-exp-label strong {
+    color: #d8c49b !important;
+}
+
+/* Przywróć małe, semantyczne kolory statusu – nie zmieniaj ich powierzchni. */
+html body #screen-herbalism-locations .system-log-herbalism,
+html body #screen-herbalism-locations .system-log-herbalism-level,
+html body #screen-herbalism-locations .system-log-herbalism-unlock {
+    border-left-color: #527D70 !important;
+}
+
+html body #screen-herbalism-locations .system-log-herbalism-rare {
+    border-left-color: #6F8FB0 !important;
+}
+
+html body #screen-herbalism-locations .system-log-herbalism-exceptional {
+    border-left-color: #9A6FB0 !important;
+}
+
+@media (max-width: 1050px) {
+    html body #screen-herbalism-locations .herbalism-activity-header {
+        grid-template-columns: minmax(140px, .7fr) minmax(260px, 1.3fr) !important;
+    }
+
+    html body #screen-herbalism-locations .herbalism-current-level {
+        grid-column: 1 / -1;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        text-align: left;
+    }
+}
+
+@media (max-width: 700px) {
+    html body #screen-herbalism-locations.screen {
+        gap: 10px !important;
+        padding: 9px !important;
+        border-radius: 10px !important;
+    }
+
+    html body #screen-herbalism-locations .herbalism-activity-card {
+        padding: 10px !important;
+    }
+
+    html body #screen-herbalism-locations .herbalism-activity-header {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 8px !important;
+    }
+
+    html body #screen-herbalism-locations .profession-tool-context-body {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    html body #screen-herbalism-locations .herbalism-current-level {
+        grid-column: auto;
+    }
+
+    html body #screen-herbalism-locations .herbalism-areas-list {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 9px !important;
+    }
+
+    html body #screen-herbalism-locations .herbalism-area-card {
+        padding: 9px !important;
+    }
+
+    html body #screen-herbalism-locations .herbalism-overview-card {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 8px !important;
+    }
+
+    html body #screen-herbalism-locations .herbalism-overview-level {
+        justify-content: flex-start;
+    }
+
+    html body #screen-herbalism-locations .herbalism-overview-level strong {
+        margin-left: auto;
+    }
+
+    html body #screen-herbalism-locations .herbalism-drop-group {
+        grid-template-columns: 66px minmax(0, 1fr) !important;
+    }
+
+    html body #screen-herbalism-locations .profession-tool-context-header {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+}

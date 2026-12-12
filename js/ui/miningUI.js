@@ -151,6 +151,8 @@ function renderMiningAreas(container) {
                     Wyjątkowy:
                     <strong>${area.exceptionalChance}%</strong>
                 </span>
+
+                ${getGatheringAreaExpHtml("mining", area)}
             </div>
 
             <div class="mining-drop-groups">

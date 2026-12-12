@@ -1,0 +1,502 @@
+/* =====================================================================
+   VELMORA – Kupiec i handel: grafitowo-turkusowe wykończenie
+   Warstwa prezentacyjna. Nie zmienia logiki zakupów ani danych.
+   ===================================================================== */
+
+#screen-shop > .game-card {
+  background: linear-gradient(145deg, #202a30 0%, #192126 100%) !important;
+  background-image: none !important;
+  border: 1px solid rgba(103, 145, 132, .48) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 10px 24px rgba(0,0,0,.22) !important;
+  color: #d8c8a8;
+}
+
+#screen-shop > .game-card > .card-header {
+  background: transparent !important;
+  background-image: none !important;
+  border-bottom: 1px solid rgba(103,145,132,.3) !important;
+  color: #e4d4b5 !important;
+  box-shadow: none !important;
+}
+
+#screen-shop #shop-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* Baner kupca i saldo */
+#screen-shop .shop-rpg-header {
+  background: linear-gradient(135deg, #26353b, #202a30) !important;
+  background-image: none !important;
+  border: 1px solid rgba(103,145,132,.48) !important;
+  border-radius: 9px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 4px 12px rgba(0,0,0,.18) !important;
+  color: #d8c8a8 !important;
+}
+
+#screen-shop .shop-rpg-merchant-icon,
+#screen-shop .shop-rpg-icon-box {
+  background: #182329 !important;
+  border: 1px solid rgba(103,145,132,.38) !important;
+  border-radius: 8px !important;
+}
+
+#screen-shop .shop-rpg-merchant-name,
+#screen-shop .shop-rpg-name,
+#screen-shop .shop-rpg-section-title,
+#screen-shop .shop-rpg-comparison-title {
+  color: #e1c783 !important;
+}
+
+#screen-shop .shop-rpg-merchant-description,
+#screen-shop .shop-rpg-rarity,
+#screen-shop .shop-rpg-comparison-target {
+  color: #aab8b3 !important;
+}
+
+#screen-shop .shop-rpg-gold,
+#screen-shop .shop-rpg-gold strong {
+  color: #e5c77e !important;
+}
+
+/* Główne zakładki, podkategorie i filtry typu – bez brązowych pasów */
+#screen-shop .shop-category-panel,
+#screen-shop .shop-subcategory-panel,
+#screen-shop .shop-type-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+#screen-shop .shop-side-button,
+#screen-shop .shop-subcategory-button,
+#screen-shop .shop-type-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 13px !important;
+  border: 1px solid rgba(103,145,132,.42) !important;
+  border-radius: 7px !important;
+  background: #222e34 !important;
+  background-image: none !important;
+  color: #c3cec8 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035) !important;
+  font-weight: 700;
+  transition: background .16s ease, border-color .16s ease, transform .16s ease;
+}
+
+#screen-shop .shop-side-button span,
+#screen-shop .shop-side-button small {
+  color: inherit !important;
+}
+
+#screen-shop .shop-side-button small {
+  min-width: 22px;
+  width: auto;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: #172127 !important;
+  color: #b7c8c0 !important;
+}
+
+#screen-shop .shop-side-button:hover,
+#screen-shop .shop-subcategory-button:hover,
+#screen-shop .shop-type-button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(125,190,169,.78) !important;
+  background: #293a40 !important;
+  color: #f0dfbd !important;
+}
+
+#screen-shop .shop-side-button.active,
+#screen-shop .shop-subcategory-button.active,
+#screen-shop .shop-type-button.active {
+  border-color: #b99b58 !important;
+  background: linear-gradient(135deg, #344a4b, #26383c) !important;
+  color: #f0d48e !important;
+  box-shadow: inset 0 0 0 1px rgba(185,155,88,.18), 0 0 12px rgba(91,157,137,.10) !important;
+}
+
+/* Karty produktów */
+#screen-shop .shop-category-tab-panel {
+  overflow: visible !important;
+  margin: 4px 0 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#screen-shop .shop-category-tab-panel > summary {
+  display: none !important;
+}
+
+#screen-shop .shop-category-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+  align-items: stretch;
+  gap: 12px;
+  padding: 12px 0 4px !important;
+  background: transparent !important;
+}
+
+#screen-shop .shop-item {
+  position: relative;
+  min-width: 0;
+  padding: 10px !important;
+  border: 1px solid rgba(103,145,132,.48) !important;
+  border-radius: 9px !important;
+  background: linear-gradient(155deg, #263238, #1d272d) !important;
+  background-image: none !important;
+  color: #d8c8a8 !important;
+  box-shadow: 0 5px 14px rgba(0,0,0,.19), inset 0 1px 0 rgba(255,255,255,.035) !important;
+}
+
+#screen-shop .shop-item:hover {
+  border-color: rgba(125,190,169,.78) !important;
+  background: linear-gradient(155deg, #2a393e, #202d32) !important;
+  transform: translateY(-1px);
+}
+
+#screen-shop .shop-rpg-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  padding: 9px !important;
+  border: 1px solid rgba(103,145,132,.28) !important;
+  border-radius: 7px !important;
+  background: #202b31 !important;
+  background-image: none !important;
+  color: #d8c8a8 !important;
+  transition: border-color .16s ease, background .16s ease;
+}
+
+#screen-shop .shop-rpg-card:hover {
+  border-color: rgba(125,190,169,.55) !important;
+  background: #243239 !important;
+  transform: none !important;
+}
+
+#screen-shop .shop-rpg-top { gap: 10px; align-items: center; }
+#screen-shop .shop-rpg-icon-box { width: 58px; height: 58px; flex: 0 0 58px; }
+#screen-shop .shop-rpg-icon { font-size: 32px; }
+#screen-shop .shop-rpg-title-area { min-width: 0; }
+#screen-shop .shop-rpg-name { font-size: 16px; line-height: 1.25; overflow-wrap: anywhere; }
+
+#screen-shop .shop-rpg-info span,
+#screen-shop .shop-item-tags span {
+  border: 1px solid rgba(103,145,132,.32) !important;
+  border-radius: 5px !important;
+  background: #19242a !important;
+  color: #b9c7c0 !important;
+}
+
+#screen-shop .shop-rpg-stats-section { margin-top: 2px; }
+#screen-shop .shop-rpg-section-title,
+#screen-shop .shop-rpg-comparison-title {
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(103,145,132,.22);
+  font-size: 13px;
+}
+
+#screen-shop .shop-rpg-stats { gap: 5px; }
+#screen-shop .shop-stat-box {
+  gap: 10px;
+  padding: 7px 9px;
+  border: 1px solid rgba(103,145,132,.24) !important;
+  border-radius: 5px !important;
+  background: #19242a !important;
+  color: #b9c7c0 !important;
+}
+#screen-shop .shop-stat-box strong,
+#screen-shop .shop-stat-value { color: #e2c783 !important; }
+
+#screen-shop .shop-rpg-price {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 8px;
+  border: 1px solid rgba(185,155,88,.3) !important;
+  border-radius: 5px !important;
+  background: #171f24 !important;
+  color: #e2c783 !important;
+  font-weight: 800;
+}
+#screen-shop .shop-rpg-price del { color: #89958f !important; }
+
+/* Akcje handlowe */
+#screen-shop .shop-rpg-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+#screen-shop .shop-buy-btn,
+#screen-shop .shop-quantity-buy-button {
+  min-width: 0 !important;
+  min-height: 36px;
+  padding: 7px 9px !important;
+  border: 1px solid rgba(104,171,150,.7) !important;
+  border-radius: 6px !important;
+  background: linear-gradient(180deg, #477e70, #315c54) !important;
+  color: #f0e7d2 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 2px 0 #172b2a !important;
+  font-weight: 700;
+  white-space: normal;
+}
+
+#screen-shop .shop-buy-btn:hover:not(:disabled),
+#screen-shop .shop-quantity-buy-button:hover:not(:disabled) {
+  background: linear-gradient(180deg, #579381, #3b6e62) !important;
+  border-color: #91c8b2 !important;
+  filter: brightness(1.04);
+}
+
+#screen-shop .shop-buy-equip-btn {
+  border-color: rgba(185,155,88,.65) !important;
+  background: linear-gradient(180deg, #39464a, #28363b) !important;
+  color: #e7d19a !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 2px 0 #141d21 !important;
+}
+#screen-shop .shop-buy-equip-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #48595b, #314448) !important;
+  border-color: #c5aa6d !important;
+}
+#screen-shop .shop-buy-btn:disabled,
+#screen-shop .shop-quantity-buy-button:disabled {
+  background: #283136 !important;
+  border-color: #3b4b4d !important;
+  color: #83908c !important;
+  box-shadow: none !important;
+  opacity: .78;
+}
+
+/* Zakup ilościowy – pole, koszt i przycisk */
+#screen-shop .shop-quantity-purchase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(100px, .7fr);
+  align-items: end;
+  gap: 8px;
+  padding: 9px !important;
+  border: 1px solid rgba(103,145,132,.38) !important;
+  border-radius: 7px !important;
+  background: #1a252b !important;
+  color: #b9c7c0 !important;
+}
+#screen-shop .shop-quantity-purchase label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  color: #aebdb6 !important;
+  font-size: 11px;
+}
+#screen-shop .shop-quantity-purchase input {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 7px 9px;
+  border: 1px solid rgba(103,145,132,.48) !important;
+  border-radius: 5px !important;
+  background: #111a1f !important;
+  color: #e2d5b9 !important;
+  box-sizing: border-box;
+}
+#screen-shop .shop-quantity-total {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #aebdb6 !important;
+  font-size: 11px;
+}
+#screen-shop .shop-quantity-total strong { color: #e2c783 !important; }
+#screen-shop .shop-quantity-buy-button { grid-column: 1 / -1; width: 100%; }
+
+/* Porównanie i status posiadania */
+#screen-shop .shop-rpg-comparison {
+  padding-top: 7px;
+  border-top: 1px solid rgba(103,145,132,.28);
+  background: transparent !important;
+}
+#screen-shop .shop-rpg-comparison-target strong { color: #e2c783 !important; }
+#screen-shop .shop-comparison-stat {
+  border-color: rgba(103,145,132,.24) !important;
+  background: #19242a !important;
+}
+#screen-shop .shop-comparison-stat.positive { border-color: #477a60 !important; background: #1b3029 !important; }
+#screen-shop .shop-comparison-stat.negative { border-color: #754a4a !important; background: #302326 !important; }
+#screen-shop .shop-comparison-label { color: #aebdb6 !important; }
+#screen-shop .shop-comparison-value { color: #e1d4b7 !important; }
+#screen-shop .shop-comparison-empty { border-color: rgba(103,145,132,.3) !important; color: #899a93 !important; }
+
+#screen-shop .shop-item-owned {
+  border-color: rgba(89,151,119,.62) !important;
+  background: linear-gradient(155deg, #23352f, #1c2a29) !important;
+}
+#screen-shop .shop-item-equipped {
+  border-color: #b99b58 !important;
+  background: linear-gradient(155deg, #303a35, #222d2e) !important;
+  box-shadow: inset 0 0 0 1px rgba(185,155,88,.22), 0 5px 16px rgba(0,0,0,.22) !important;
+}
+#screen-shop .shop-item-equipped .shop-rpg-card {
+  border-color: rgba(185,155,88,.55) !important;
+  background: #263338 !important;
+}
+#screen-shop .shop-item-equipped::before {
+  border: 1px solid #c6aa67 !important;
+  border-radius: 999px !important;
+  background: #c6aa67 !important;
+  color: #1d292d !important;
+  box-shadow: 0 2px 7px rgba(0,0,0,.35) !important;
+}
+#screen-shop .shop-ownership-equipped {
+  border-color: rgba(185,155,88,.65) !important;
+  background: #34372d !important;
+  color: #e4ca86 !important;
+}
+#screen-shop .shop-ownership-inventory {
+  border-color: #477a60 !important;
+  background: #1b3029 !important;
+  color: #9bd3ae !important;
+}
+
+#screen-shop .shop-upgrade-badge {
+  border-radius: 5px !important;
+  background: #1b292e !important;
+}
+#screen-shop .shop-upgrade-upgrade { border-color: #477a60 !important; background: #1b3029 !important; color: #9bd3ae !important; }
+#screen-shop .shop-upgrade-similar { border-color: #536568 !important; background: #253338 !important; color: #b9c7c0 !important; }
+#screen-shop .shop-upgrade-downgrade { border-color: #754a4a !important; background: #302326 !important; color: #e3a0a0 !important; }
+
+#screen-shop .empty-category { color: #9eada7 !important; }
+
+@media (max-width: 760px) {
+  #screen-shop .shop-category-panel,
+  #screen-shop .shop-subcategory-panel,
+  #screen-shop .shop-type-panel {
+    gap: 6px;
+    padding: 5px 0 !important;
+  }
+  #screen-shop .shop-side-button,
+  #screen-shop .shop-subcategory-button,
+  #screen-shop .shop-type-button {
+    min-height: 36px;
+    padding: 7px 10px !important;
+    font-size: 12px !important;
+  }
+  #screen-shop .shop-category-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    padding-top: 12px !important;
+  }
+  #screen-shop .shop-rpg-card { padding: 8px !important; }
+  #screen-shop .shop-rpg-icon-box { width: 48px; height: 48px; flex-basis: 48px; }
+  #screen-shop .shop-rpg-icon { font-size: 27px; }
+  #screen-shop .shop-rpg-name { font-size: 14px; }
+  #screen-shop .shop-rpg-actions { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+  #screen-shop .shop-category-items { grid-template-columns: 1fr; }
+  #screen-shop .shop-rpg-header { gap: 9px; padding: 10px; }
+  #screen-shop .shop-rpg-merchant-icon { width: 44px; height: 44px; font-size: 28px; }
+  #screen-shop .shop-rpg-merchant-name { font-size: 15px; }
+  #screen-shop .shop-rpg-merchant-description { font-size: 11px; }
+  #screen-shop .shop-rpg-gold { font-size: 12px; white-space: nowrap; }
+  #screen-shop .shop-quantity-purchase { grid-template-columns: 1fr; }
+  #screen-shop .shop-quantity-buy-button { grid-column: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #screen-shop .shop-side-button,
+  #screen-shop .shop-subcategory-button,
+  #screen-shop .shop-type-button,
+  #screen-shop .shop-item,
+  #screen-shop .shop-rpg-card { transition: none !important; }
+}
+
+
+/* ETAP 9B – ostatnie neutralizowanie brązowych powierzchni w panelu kupca */
+#screen-shop .shop-rpg-info,
+#screen-shop .shop-rpg-info span,
+#screen-shop .shop-item-tags,
+#screen-shop .shop-item-tags span,
+#screen-shop .shop-rpg-section-title,
+#screen-shop .shop-rpg-comparison-title,
+#screen-shop .shop-rpg-comparison-target,
+#screen-shop .shop-rpg-stats,
+#screen-shop .shop-rpg-comparison,
+#screen-shop .shop-comparison-stat,
+#screen-shop .shop-stat-box,
+#screen-shop .shop-upgrade-badge,
+#screen-shop .shop-ownership-equipped,
+#screen-shop .shop-ownership-inventory {
+  background-color: #202c32 !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+#screen-shop .shop-rpg-price {
+  background: #172329 !important;
+  background-image: none !important;
+  border-color: rgba(103,145,132,.34) !important;
+}
+#screen-shop .shop-rpg-comparison-target,
+#screen-shop .shop-rpg-comparison-target strong {
+  color: #b9c7c0 !important;
+}
+#screen-shop .shop-upgrade-upgrade,
+#screen-shop .shop-ownership-inventory { background: #1b3029 !important; }
+#screen-shop .shop-upgrade-downgrade { background: #302326 !important; }
+#screen-shop .shop-upgrade-similar { background: #253338 !important; }
+#screen-shop .shop-item-equipped .shop-rpg-card { background: #263338 !important; }
+
+
+/* ETAP 9C – porównanie statystyk: usuń pozostałe brązowe kapsułki +/- */
+#screen-shop .stat-comparison,
+#screen-shop .shop-comparison-difference {
+    display: inline !important;
+    padding: 0 !important;
+    margin-left: 6px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: 0 !important;
+    min-width: 0 !important;
+    line-height: inherit !important;
+}
+
+#screen-shop .stat-comparison.positive,
+#screen-shop .shop-comparison-difference.positive {
+    color: #83d99a !important;
+    background: transparent !important;
+}
+
+#screen-shop .stat-comparison.negative,
+#screen-shop .shop-comparison-difference.negative {
+    color: #e58b8b !important;
+    background: transparent !important;
+}
+
+#screen-shop .stat-comparison.neutral,
+#screen-shop .shop-comparison-difference.neutral {
+    color: #aebdb6 !important;
+    background: transparent !important;
+}

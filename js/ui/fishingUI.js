@@ -116,6 +116,7 @@ function renderFishingAreas(container) {
                     Skarb:
                     <strong>${area.treasureChance}%</strong>
                 </span>
+                ${getGatheringAreaExpHtml("fishing", area)}
             </div>
 
             <div class="fishing-drop-groups">

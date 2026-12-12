@@ -104,6 +104,30 @@ function renderQuickPotions(screenId) {
     if (!box) {
         box = document.createElement("div");
         box.className = "quick-potions";
+    }
+
+    // Na ekranie walki pełna nazwa aktualnej lokacji ma być nagłówkiem
+    // ekranu, nad paskiem szybkich mikstur. Nazwa jest pobierana z danych
+    // lokacji przez renderCombat(), więc działa tak samo dla każdej lokacji.
+    if (screenId === "screen-combat") {
+        const locationTitle = section.querySelector("#current-location-name");
+
+        if (locationTitle) {
+            section.insertBefore(locationTitle, section.firstChild);
+            section.insertBefore(box, locationTitle.nextSibling);
+        } else if (!box.parentElement) {
+            section.insertBefore(box, section.firstChild);
+        }
+    } else if (screenId === "screen-hunting") {
+        // Nagłówek „Lokacje” ma pozostać nad miksturami, wyrównany do lewej.
+        const screenHeader = section.querySelector(":scope > .screen-header");
+
+        if (screenHeader) {
+            section.insertBefore(box, screenHeader.nextSibling);
+        } else if (!box.parentElement) {
+            section.insertBefore(box, section.firstChild);
+        }
+    } else if (!box.parentElement) {
         section.insertBefore(box, section.firstChild);
     }
 

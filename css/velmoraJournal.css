@@ -1,0 +1,959 @@
+/* ==========================================================================
+   VELMORA – ETAP 7B: DZIENNIK POSTACI I LOG WYDARZEŃ
+   Wyłącznie warstwa prezentacji. Bez zmian mechaniki, danych, filtrów
+   i struktury zapisów. Arkusz ładowany na końcu listy CSS.
+   ========================================================================== */
+
+:root {
+  --velmora-journal-bg: #171b20;
+  --velmora-journal-panel: #252c32;
+  --velmora-journal-panel-deep: #1b242a;
+  --velmora-journal-border: rgba(117, 153, 147, .30);
+  --velmora-journal-border-strong: rgba(117, 190, 169, .48);
+  --velmora-journal-text: #e2e8e2;
+  --velmora-journal-muted: #9eaea8;
+  --velmora-journal-gold: #d8c29a;
+  --velmora-journal-teal: #6fae9e;
+  --velmora-journal-flow: #4b93ad;
+}
+
+/* --------------------------------------------------------------------------
+   GŁÓWNY EKRAN DZIENNIKA
+   -------------------------------------------------------------------------- */
+
+#screen-journal {
+  min-width: 0;
+  gap: 15px;
+  padding: clamp(13px, 2vw, 23px);
+  overflow: hidden;
+  border: 1px solid var(--velmora-journal-border);
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 86% 0%, rgba(57, 125, 155, .13), transparent 35%),
+    radial-gradient(ellipse at 0% 100%, rgba(82, 125, 112, .09), transparent 40%),
+    linear-gradient(145deg, #202a30 0%, #171f24 72%, #141c21 100%);
+  box-shadow:
+    0 15px 34px rgba(0, 0, 0, .24),
+    inset 0 1px 0 rgba(255, 255, 255, .035);
+}
+
+#screen-journal > .screen-header {
+  margin: 0;
+  padding: 2px 2px 13px;
+  border: 0;
+  border-bottom: 1px solid rgba(117, 153, 147, .25);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+}
+
+#screen-journal > .screen-header h2 {
+  display: block;
+  width: auto;
+  margin: 0 0 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #e2c68d;
+  clip-path: none;
+  filter: none;
+  font-family: var(--font-head, Georgia, serif);
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 500;
+  letter-spacing: .025em;
+  line-height: 1.2;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .4);
+}
+
+#screen-journal > .screen-header p {
+  margin: 0;
+  color: #aebbb7;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Zakładki – spójne kafle nawigacyjne, również dla dodawanej zakładki Materiały. */
+#screen-journal .journal-tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 7px;
+  width: 100%;
+  margin: 0;
+  padding: 7px;
+  overflow: visible;
+  border: 1px solid var(--velmora-journal-border);
+  border-radius: 11px;
+  background: rgba(12, 20, 25, .76);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .025);
+}
+
+#screen-journal .journal-tabs button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  margin: 0;
+  padding: 8px 9px;
+  border: 1px solid rgba(117, 153, 147, .20);
+  border-radius: 8px;
+  background: linear-gradient(145deg, rgba(38, 53, 59, .92), rgba(25, 37, 43, .96));
+  color: #afbeb7;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: normal;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .025);
+  transition: background .16s ease, color .16s ease, border-color .16s ease, transform .16s ease;
+}
+
+#screen-journal .journal-tabs button:hover {
+  border-color: var(--velmora-journal-border-strong);
+  background: linear-gradient(145deg, rgba(48, 73, 76, .95), rgba(27, 47, 52, .98));
+  color: #e3e9df;
+  transform: translateY(-1px);
+}
+
+#screen-journal .journal-tabs button.active {
+  border-color: rgba(196, 163, 106, .58);
+  background:
+    linear-gradient(145deg, rgba(55, 91, 83, .95), rgba(31, 59, 59, .98));
+  color: #f0d7a1;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .06),
+    0 4px 12px rgba(0, 0, 0, .20);
+}
+
+#screen-journal .journal-tabs button:focus-visible,
+#screen-journal button:focus-visible,
+#system-log-panel button:focus-visible {
+  outline: 2px solid #78b9ad;
+  outline-offset: 2px;
+}
+
+#journal-achievements-tab-button.has-new-achievement::after,
+#journal-materials-tab-button.has-new-achievement::after {
+  border-color: #1b252a;
+  background: #d5ad62;
+  box-shadow: 0 0 0 2px rgba(19, 30, 35, .9), 0 0 10px rgba(213, 173, 98, .35);
+}
+
+/* Wspólne powierzchnie paneli. */
+#screen-journal .journal-panel {
+  width: 100%;
+  min-width: 0;
+}
+
+#screen-journal .journal-panel[hidden] {
+  display: none !important;
+}
+
+#screen-journal .journal-panel-header {
+  align-items: center;
+  margin: 0 0 11px;
+  padding: 12px 14px;
+  border: 1px solid var(--velmora-journal-border);
+  border-radius: 10px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(57, 125, 155, .10), transparent 50%),
+    linear-gradient(145deg, rgba(38, 54, 60, .94), rgba(24, 36, 42, .97));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .03);
+}
+
+#screen-journal .journal-panel-header strong {
+  color: var(--velmora-journal-gold);
+  font-family: var(--font-head, Georgia, serif);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+#screen-journal .journal-panel-header span {
+  color: var(--velmora-journal-muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+#screen-journal .journal-empty-card,
+#screen-journal .journal-material-empty {
+  min-height: 190px;
+  padding: 25px 20px;
+  border: 1px dashed rgba(117, 153, 147, .38);
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(57, 125, 155, .10), transparent 64%),
+    linear-gradient(145deg, rgba(31, 45, 51, .92), rgba(20, 30, 35, .97));
+  color: var(--velmora-journal-muted);
+}
+
+#screen-journal .journal-empty-icon,
+#screen-journal .journal-material-empty > span {
+  color: #80b8ae;
+  filter: drop-shadow(0 3px 8px rgba(57, 125, 155, .18));
+}
+
+#screen-journal .journal-empty-card strong,
+#screen-journal .journal-material-empty strong {
+  color: #e2d4b8;
+  font-family: var(--font-head, Georgia, serif);
+  font-size: 15px;
+}
+
+#screen-journal .journal-empty-card p,
+#screen-journal .journal-material-empty p {
+  color: #a2b0aa;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+/* --------------------------------------------------------------------------
+   BESTIARIUSZ
+   -------------------------------------------------------------------------- */
+
+#screen-journal .journal-bestiary-summary > div,
+#screen-journal .journal-bestiary-counters > div {
+  border: 1px solid rgba(117, 153, 147, .25);
+  border-radius: 9px;
+  background: linear-gradient(145deg, rgba(36, 52, 58, .94), rgba(23, 35, 40, .98));
+}
+
+#screen-journal .journal-bestiary-summary span,
+#screen-journal .journal-bestiary-counters span {
+  color: #9baea6;
+}
+
+#screen-journal .journal-bestiary-summary strong,
+#screen-journal .journal-bestiary-counters strong {
+  color: #d9c69d;
+}
+
+#screen-journal .journal-bestiary-location {
+  padding: 12px;
+  border: 1px solid rgba(117, 153, 147, .28);
+  border-radius: 11px;
+  background: linear-gradient(145deg, rgba(33, 48, 54, .96), rgba(21, 32, 37, .98));
+}
+
+#screen-journal .journal-bestiary-location-header strong,
+#screen-journal .journal-bestiary-card-header strong {
+  color: #e2d4b8;
+}
+
+#screen-journal .journal-bestiary-location-header span,
+#screen-journal .journal-bestiary-card-header span {
+  color: #91a59d;
+}
+
+#screen-journal .journal-bestiary-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 9px;
+}
+
+#screen-journal .journal-bestiary-card {
+  border: 1px solid rgba(117, 153, 147, .24);
+  border-radius: 10px;
+  background: linear-gradient(150deg, rgba(40, 55, 61, .96), rgba(24, 35, 40, .98));
+}
+
+#screen-journal .journal-bestiary-card.discovered {
+  border-color: rgba(105, 166, 145, .48);
+}
+
+#screen-journal .journal-bestiary-icon {
+  border-color: rgba(117, 153, 147, .34);
+  background: #19262c;
+}
+
+#screen-journal .journal-bestiary-card p {
+  color: #a0aea8;
+}
+
+#screen-journal .journal-bestiary-loot {
+  border-top-color: rgba(117, 153, 147, .22);
+}
+
+#screen-journal .journal-bestiary-loot-header span {
+  color: #9aaca4;
+}
+
+#screen-journal .journal-bestiary-loot-header strong,
+#screen-journal .journal-bestiary-loot-item.discovered {
+  color: #d8c29a;
+}
+
+#screen-journal .journal-bestiary-loot-item {
+  border-color: rgba(117, 153, 147, .22);
+  background: rgba(14, 23, 28, .62);
+}
+
+/* --------------------------------------------------------------------------
+   BOSSOWIE I LOKACJE
+   -------------------------------------------------------------------------- */
+
+#screen-journal .journal-boss-summary > div,
+#screen-journal .journal-boss-stats > div,
+#screen-journal .journal-location-stats > div {
+  border-color: rgba(117, 153, 147, .24);
+  background: rgba(15, 25, 30, .68);
+}
+
+#screen-journal .journal-boss-summary span,
+#screen-journal .journal-boss-stats span,
+#screen-journal .journal-location-stats span {
+  color: #96aaa2;
+}
+
+#screen-journal .journal-boss-summary strong,
+#screen-journal .journal-boss-stats strong,
+#screen-journal .journal-location-stats strong {
+  color: #d9c69d;
+}
+
+#screen-journal .journal-boss-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+  gap: 10px;
+}
+
+#screen-journal .journal-boss-card,
+#screen-journal .journal-location-card {
+  border: 1px solid rgba(117, 153, 147, .28);
+  border-radius: 11px;
+  background: linear-gradient(150deg, rgba(39, 54, 60, .96), rgba(22, 33, 38, .98));
+  box-shadow: 0 6px 17px rgba(0, 0, 0, .15), inset 0 1px 0 rgba(255, 255, 255, .025);
+}
+
+#screen-journal .journal-boss-card.defeated,
+#screen-journal .journal-location-card.current {
+  border-color: rgba(105, 166, 145, .55);
+  box-shadow: inset 3px 0 0 rgba(105, 166, 145, .42), 0 6px 17px rgba(0, 0, 0, .15);
+}
+
+#screen-journal .journal-boss-card.locked,
+#screen-journal .journal-location-card.locked {
+  border-color: rgba(117, 153, 147, .17);
+}
+
+#screen-journal .journal-boss-icon {
+  border-color: rgba(117, 153, 147, .34);
+  background: #19262c;
+}
+
+#screen-journal .journal-boss-header > div strong,
+#screen-journal .journal-location-header strong {
+  color: #e2d4b8;
+}
+
+#screen-journal .journal-boss-header > div span,
+#screen-journal .journal-location-header span,
+#screen-journal .journal-boss-card > p,
+#screen-journal .journal-location-card > p {
+  color: #9eaea8;
+}
+
+#screen-journal .journal-boss-status,
+#screen-journal .journal-location-status {
+  border-color: rgba(117, 153, 147, .3);
+  background: rgba(14, 23, 28, .55);
+  color: #a5b4ad;
+}
+
+#screen-journal .journal-boss-status.defeated,
+#screen-journal .journal-location-status.current {
+  border-color: rgba(105, 166, 145, .52);
+  background: rgba(56, 103, 87, .22);
+  color: #a9d2bd;
+}
+
+#screen-journal .journal-boss-first-reward,
+#screen-journal .journal-boss-first-reward-details,
+#screen-journal .journal-location-mastery {
+  border-color: rgba(117, 153, 147, .25);
+  background: rgba(15, 25, 30, .58);
+}
+
+#screen-journal .journal-boss-first-reward span,
+#screen-journal .journal-boss-loot-header span,
+#screen-journal .journal-location-mastery-header span,
+#screen-journal .journal-location-mastery-kills,
+#screen-journal .journal-location-reward span,
+#screen-journal .journal-location-chests span {
+  color: #9baca5;
+}
+
+#screen-journal .journal-boss-first-reward strong,
+#screen-journal .journal-boss-loot-header strong,
+#screen-journal .journal-location-mastery-header strong,
+#screen-journal .journal-location-mastery-header > strong,
+#screen-journal .journal-location-reward.unlocked,
+#screen-journal .journal-location-reward.unlocked strong,
+#screen-journal .journal-location-chests strong {
+  color: #d8c29a;
+}
+
+#screen-journal .journal-boss-first-reward.claimed {
+  border-color: rgba(105, 166, 145, .38);
+  background: rgba(38, 79, 65, .24);
+}
+
+#screen-journal .journal-boss-first-reward.claimed strong {
+  color: #a9d2bd;
+}
+
+#screen-journal .journal-boss-first-reward-details span,
+#screen-journal .journal-location-chests span {
+  border-color: rgba(117, 153, 147, .24);
+  background: rgba(14, 23, 28, .68);
+  color: #c4d0c8;
+}
+
+#screen-journal .journal-location-stats > div {
+  border-radius: 7px;
+}
+
+#screen-journal .journal-location-mastery-track,
+#screen-journal .journal-achievement-track {
+  background: #111a1f;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .55);
+}
+
+#screen-journal .journal-location-mastery-fill,
+#screen-journal .journal-achievement-fill,
+#screen-journal .journal-achievement-card.completed .journal-achievement-fill {
+  background: linear-gradient(90deg, #397d9b, #5ca994);
+  box-shadow: 0 0 10px rgba(57, 125, 155, .18);
+}
+
+/* --------------------------------------------------------------------------
+   PROFESJE
+   -------------------------------------------------------------------------- */
+
+#screen-journal .journal-profession-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 7px;
+}
+
+#screen-journal .journal-profession-tab {
+  min-width: 0;
+  border: 1px solid rgba(117, 153, 147, .26);
+  border-radius: 9px;
+  background: linear-gradient(145deg, rgba(37, 53, 59, .95), rgba(22, 34, 39, .98));
+  color: #adbbb4;
+}
+
+#screen-journal .journal-profession-tab:hover,
+#screen-journal .journal-profession-tab.active {
+  border-color: rgba(117, 190, 169, .5);
+  background: linear-gradient(145deg, rgba(48, 79, 75, .9), rgba(27, 51, 53, .98));
+  color: #e4d8bd;
+}
+
+#screen-journal .journal-profession-tab.active {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .045), 0 3px 10px rgba(0, 0, 0, .16);
+}
+
+#screen-journal .journal-profession-overview,
+#screen-journal .journal-profession-section,
+#screen-journal .journal-profession-area,
+#screen-journal .journal-profession-discovery,
+#screen-journal .journal-profession-special {
+  border-color: rgba(117, 153, 147, .27);
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgba(36, 52, 58, .94), rgba(22, 34, 39, .98));
+}
+
+#screen-journal .journal-profession-overview-header strong,
+#screen-journal .journal-profession-section-title strong,
+#screen-journal .journal-profession-discovery strong,
+#screen-journal .journal-profession-area strong {
+  color: #e2d4b8;
+}
+
+#screen-journal .journal-profession-overview-header span,
+#screen-journal .journal-profession-section-title span,
+#screen-journal .journal-profession-discovery span,
+#screen-journal .journal-profession-area span,
+#screen-journal .journal-profession-level span,
+#screen-journal .journal-profession-exp-info span,
+#screen-journal .journal-profession-stat span {
+  color: #9bada5;
+}
+
+#screen-journal .journal-profession-level,
+#screen-journal .journal-profession-stat {
+  border-color: rgba(117, 153, 147, .23);
+  background: rgba(13, 23, 28, .60);
+}
+
+#screen-journal .journal-profession-level strong,
+#screen-journal .journal-profession-stat strong,
+#screen-journal .journal-profession-exp-info strong {
+  color: #d8c29a;
+}
+
+#screen-journal .journal-profession-exp-track {
+  background: #111a1f;
+}
+
+#screen-journal .journal-profession-exp-fill {
+  background: linear-gradient(90deg, #397d9b, #5ca994);
+}
+
+#screen-journal .journal-profession-area.locked,
+#screen-journal .journal-profession-discovery.locked {
+  opacity: .63;
+  background: rgba(22, 31, 36, .86);
+}
+
+/* --------------------------------------------------------------------------
+   MATERIAŁY
+   -------------------------------------------------------------------------- */
+
+#screen-journal .journal-material-summary,
+#screen-journal .journal-material-card,
+#screen-journal .journal-material-section,
+#screen-journal .journal-material-no-data {
+  border-color: rgba(117, 153, 147, .27);
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgba(36, 52, 58, .95), rgba(22, 34, 39, .98));
+  color: var(--velmora-journal-text);
+}
+
+#screen-journal .journal-material-summary-header strong,
+#screen-journal .journal-material-header > div > strong,
+#screen-journal .journal-material-section-title strong {
+  color: #e2d4b8;
+}
+
+#screen-journal .journal-material-summary-header span,
+#screen-journal .journal-material-header > div > span,
+#screen-journal .journal-material-section-title span,
+#screen-journal .journal-material-quantity span,
+#screen-journal .journal-material-use small {
+  color: #9bada5;
+}
+
+#screen-journal .journal-material-progress-track {
+  background: #111a1f;
+}
+
+#screen-journal .journal-material-progress-fill {
+  background: linear-gradient(90deg, #397d9b, #5ca994);
+}
+
+#screen-journal .journal-material-controls {
+  gap: 10px;
+}
+
+#screen-journal .journal-material-search {
+  border-color: rgba(117, 153, 147, .28);
+  border-radius: 9px;
+  background: rgba(14, 23, 28, .72);
+}
+
+#screen-journal .journal-material-search input {
+  border-color: rgba(117, 153, 147, .24);
+  border-radius: 7px;
+  background: #172229;
+  color: #e2e8e2;
+}
+
+#screen-journal .journal-material-search input::placeholder {
+  color: #849890;
+}
+
+#screen-journal .journal-material-filter {
+  border-color: rgba(117, 153, 147, .25);
+  border-radius: 8px;
+  background: linear-gradient(145deg, rgba(36, 52, 58, .95), rgba(22, 34, 39, .98));
+  color: #afbeb7;
+}
+
+#screen-journal .journal-material-filter:hover,
+#screen-journal .journal-material-filter.active {
+  border-color: rgba(117, 190, 169, .50);
+  background: rgba(49, 88, 82, .58);
+  color: #e2d4b8;
+}
+
+#screen-journal .journal-material-filter small,
+#screen-journal .journal-material-quantity strong {
+  color: #d8c29a;
+}
+
+#screen-journal .journal-material-card.locked {
+  opacity: .62;
+}
+
+#screen-journal .journal-material-card.discovered {
+  border-color: rgba(105, 166, 145, .48);
+}
+
+#screen-journal .journal-material-source-list li,
+#screen-journal .journal-material-use {
+  border-color: rgba(117, 153, 147, .22);
+  background: rgba(14, 23, 28, .58);
+  color: #c4d0c8;
+}
+
+#screen-journal .journal-material-use.enough {
+  border-color: rgba(105, 166, 145, .38);
+  background: rgba(43, 82, 69, .28);
+}
+
+#screen-journal .journal-material-use.missing {
+  border-color: rgba(145, 63, 56, .34);
+  background: rgba(78, 42, 42, .28);
+}
+
+/* --------------------------------------------------------------------------
+   OSIĄGNIĘCIA
+   -------------------------------------------------------------------------- */
+
+#screen-journal .journal-achievement-summary {
+  border-color: rgba(117, 153, 147, .28);
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgba(36, 52, 58, .94), rgba(22, 34, 39, .98));
+}
+
+#screen-journal .journal-achievement-summary span,
+#screen-journal .journal-achievement-progress-info span,
+#screen-journal .journal-achievement-header span {
+  color: #9bada5;
+}
+
+#screen-journal .journal-achievement-summary strong,
+#screen-journal .journal-achievement-progress-info strong {
+  color: #d8c29a;
+}
+
+#screen-journal .journal-achievement-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+#screen-journal .journal-achievement-tab {
+  border-color: rgba(117, 153, 147, .25);
+  border-radius: 8px;
+  background: rgba(24, 37, 43, .95);
+  color: #aebbb5;
+}
+
+#screen-journal .journal-achievement-tab:hover,
+#screen-journal .journal-achievement-tab.active {
+  border-color: rgba(117, 190, 169, .48);
+  background: rgba(49, 85, 79, .58);
+  color: #e2d4b8;
+}
+
+#screen-journal .journal-achievement-card {
+  border-color: rgba(117, 153, 147, .24);
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgba(37, 53, 59, .95), rgba(22, 34, 39, .98));
+}
+
+#screen-journal .journal-achievement-card.completed {
+  border-color: rgba(105, 166, 145, .50);
+  box-shadow: inset 3px 0 0 rgba(105, 166, 145, .42);
+}
+
+#screen-journal .journal-achievement-icon {
+  border-color: rgba(117, 153, 147, .30);
+  background: #19262c;
+}
+
+#screen-journal .journal-achievement-header strong {
+  color: #e2d4b8;
+}
+
+#screen-journal .journal-achievement-card > p {
+  color: #a0aea8;
+}
+
+#screen-journal .journal-achievement-check {
+  color: #83928b;
+}
+
+#screen-journal .journal-achievement-card.completed .journal-achievement-check {
+  color: #a9d2bd;
+}
+
+/* --------------------------------------------------------------------------
+   LOG POSTACI – boczny dziennik wydarzeń
+   Zachowujemy dotychczasowe wymiary i zachowanie na mobile/tablecie.
+   -------------------------------------------------------------------------- */
+
+#system-log-panel {
+  border-left-color: rgba(117, 153, 147, .34);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(57, 125, 155, .10), transparent 55%),
+    linear-gradient(180deg, #1d272d, #151e23);
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, .025);
+}
+
+.system-log-header {
+  border-bottom-color: rgba(117, 153, 147, .28);
+}
+
+.system-log-header strong {
+  color: #e2c68d;
+  font-family: var(--font-head, Georgia, serif);
+  font-size: 16px;
+}
+
+.system-log-header span {
+  color: #97aaa2;
+}
+
+.system-log-toggle-button,
+.system-log-clear-button {
+  border-color: rgba(117, 153, 147, .30);
+  background: #202d33;
+  color: #c8d6ce;
+}
+
+.system-log-toggle-button:hover,
+.system-log-clear-button:hover {
+  border-color: rgba(117, 190, 169, .52);
+  background: #2b4447;
+  color: #f0dfbd;
+}
+
+.system-log-filters {
+  gap: 6px;
+}
+
+.system-log-filter {
+  min-height: 31px;
+  border-color: rgba(117, 153, 147, .22);
+  border-radius: 7px;
+  background: rgba(20, 31, 36, .92);
+  color: #a8b8b0;
+  font-size: 10px;
+}
+
+.system-log-filter > strong {
+  background: rgba(57, 125, 155, .20);
+  color: #b6d2d2;
+}
+
+.system-log-filter:hover {
+  border-color: rgba(117, 190, 169, .42);
+  background: rgba(46, 74, 75, .66);
+  color: #e1e9e2;
+}
+
+.system-log-filter.active {
+  border-color: rgba(196, 163, 106, .52);
+  background: linear-gradient(135deg, rgba(54, 88, 79, .85), rgba(29, 55, 57, .95));
+  color: #f0d7a1;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
+}
+
+.system-log-filter.active > strong {
+  background: rgba(196, 163, 106, .20);
+  color: #f0d7a1;
+}
+
+.system-log {
+  gap: 7px;
+  scrollbar-color: #527d70 #152027;
+}
+
+.system-log::-webkit-scrollbar-track {
+  background: #152027;
+}
+
+.system-log::-webkit-scrollbar-thumb {
+  border-color: #152027;
+  background: #527d70;
+}
+
+.system-log::-webkit-scrollbar-thumb:hover {
+  background: #78a99b;
+}
+
+.system-log-entry {
+  gap: 5px;
+  padding: 10px 10px 10px 11px;
+  border: 1px solid rgba(117, 153, 147, .20);
+  border-left-width: 3px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, rgba(34, 49, 55, .92), rgba(22, 33, 38, .98));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .02);
+}
+
+.system-log-time {
+  color: #87a49a;
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+
+.system-log-message {
+  color: #d1dcd4;
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.system-log-level {
+  border-left-color: #b18a50;
+}
+
+.system-log-level .system-log-message {
+  color: #e5d2a8;
+}
+
+.system-log-purchase,
+.system-log-location,
+.system-log-activities {
+  border-left-color: #397d9b;
+}
+
+.system-log-crafting,
+.system-log-alchemy,
+.system-log-cooking {
+  border-left-color: #527d70;
+}
+
+.system-log-sale,
+.system-log-quest,
+.system-log-journal {
+  border-left-color: #6aa68e;
+}
+
+.system-log-loot,
+.system-log-spell {
+  border-left-color: #74518c;
+}
+
+.system-log-death {
+  border-left-color: #913f38;
+}
+
+.system-log-info {
+  border-left-color: #78918a;
+}
+
+.system-log-empty {
+  border-color: rgba(117, 153, 147, .25);
+  border-style: dashed;
+  background: rgba(21, 32, 37, .75);
+  color: #9eaea8;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSYWNOŚĆ
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+  #screen-journal .journal-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #screen-journal .journal-location-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  #screen-journal {
+    gap: 11px;
+    padding: 11px;
+    border-radius: 11px;
+  }
+
+  #screen-journal > .screen-header {
+    padding-bottom: 10px;
+  }
+
+  #screen-journal > .screen-header h2 {
+    font-size: 23px;
+  }
+
+  #screen-journal > .screen-header p {
+    font-size: 12px;
+  }
+
+  #screen-journal .journal-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 6px;
+  }
+
+  #screen-journal .journal-tabs button {
+    min-height: 40px;
+    padding: 8px 6px;
+    font-size: 11px;
+  }
+
+  #screen-journal .journal-panel-header {
+    padding: 10px 11px;
+  }
+
+  #screen-journal .journal-bestiary-summary,
+  #screen-journal .journal-boss-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #screen-journal .journal-bestiary-grid,
+  #screen-journal .journal-boss-grid,
+  #screen-journal .journal-location-grid,
+  #screen-journal .journal-achievement-grid,
+  #screen-journal .journal-material-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #screen-journal .journal-profession-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #screen-journal .journal-boss-stats,
+  #screen-journal .journal-location-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #screen-journal .journal-material-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #screen-journal .journal-achievement-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 380px) {
+  #screen-journal .journal-tabs {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #screen-journal .journal-bestiary-summary,
+  #screen-journal .journal-boss-summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tablet/mobile system-log surface colors; geometry remains from tablet.css. */
+@media (max-width: 1000px) {
+  #system-log-panel {
+    border-top-color: rgba(117, 153, 147, .42) !important;
+    border-left: 0 !important;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(57, 125, 155, .12), transparent 58%),
+      linear-gradient(180deg, #202c32, #151e23) !important;
+  }
+
+  .system-log-header {
+    flex: 0 0 56px;
+    background: transparent;
+  }
+
+  .system-log-filters {
+    background: transparent;
+  }
+}

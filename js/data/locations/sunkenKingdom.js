@@ -1,6 +1,6 @@
 const sunkenKingdom = {
     id: "sunkenKingdom",
-    name: "🌊 Zatopione Królestwo",
+    name: "🌊 Królestwo pod Falami",
     description:
         "Ruiny dawnego królestwa spoczywające pod wzburzonym morzem, zamieszkane przez topielców i istoty głębin.",
     recommendedLevel: 80,

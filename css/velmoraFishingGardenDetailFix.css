@@ -1,0 +1,91 @@
+/* ==========================================================
+   VELMORA — DROBNE POPRAWKI POWIERZCHNI: ŁOWIENIE + OGRÓD
+   Korekta wyłącznie warstwy wizualnej.
+   Usuwa ostatnie brązowe paski pozostawione przez theme.css.
+   ========================================================== */
+
+/* ŁOWIENIE ------------------------------------------------- */
+
+/* Dashboard dodawał brązową powierzchnię pod nagłówkiem „Aktywność”. */
+#screen-fishing-locations .fishing-dashboard {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: rgba(82, 125, 112, 0.38) !important;
+    box-shadow: none !important;
+}
+
+/* Wiersz parametrów łowiska miał stare brązowe tło na całej szerokości. */
+#screen-fishing-locations .fishing-area-card .fishing-area-info {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Pojedyncze parametry pozostają osobnymi grafitowymi kapsułkami. */
+#screen-fishing-locations .fishing-area-card .fishing-area-info > span {
+    background: #20272C !important;
+    background-image: none !important;
+    border: 1px solid #40594F !important;
+    box-shadow: none !important;
+    color: #B5C0B9 !important;
+}
+
+/* Statystyki połowu: przezroczysty rodzic, jednolite grafitowe kafelki. */
+#screen-fishing-locations .fishing-statistics {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+#screen-fishing-locations .fishing-statistics > * {
+    background: #252C32 !important;
+    background-color: #252C32 !important;
+    background-image: none !important;
+    border: 1px solid #40594F !important;
+    box-shadow: none !important;
+    color: #B5C0B9 !important;
+}
+
+/* Dodatkowe wiersze parametrów, jeżeli są generowane jako osobne elementy. */
+#screen-fishing-locations .fishing-area-card [class*="fishing-area-"][class*="row"],
+#screen-fishing-locations .fishing-area-card [class*="fishing-area-"][class*="item"] {
+    background: #20272C !important;
+    background-color: #20272C !important;
+    background-image: none !important;
+    border-color: #40594F !important;
+    box-shadow: none !important;
+}
+
+/* OGRÓD ---------------------------------------------------- */
+
+/* Ostatni brązowy pasek za etykietą „Ogrodnictwo”. */
+#screen-garden .garden-level-panel > .garden-level-label,
+#screen-garden .garden-level-panel .garden-level-label {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Dzieci etykiety też nie powinny rysować własnych prostokątnych teł. */
+#screen-garden .garden-level-panel .garden-level-label > span,
+#screen-garden .garden-level-panel .garden-level-label > strong {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}
+
+/* Wyłącz ewentualne dekoracyjne tło pseudo-elementów starego motywu. */
+#screen-garden .garden-level-panel .garden-level-label::before,
+#screen-garden .garden-level-panel .garden-level-label::after {
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}

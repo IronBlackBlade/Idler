@@ -314,7 +314,7 @@ function getProfessionToolContextUpgradeStatus(
         return {
             className: "is-locked",
             text:
-                "🔒 Rzemiosło Lv. " +
+                "🔒 Wytworzenie: Rzemiosło Lv. " +
                 model.requiredCraftingLevel
         };
     }
@@ -496,13 +496,13 @@ function renderLegacyProfessionToolContextPanel(
     const statusBadges = model.upgradeRecipe
         ? [
             `<span class="profession-tool-context-status ${model.hasCraftingLevel ? "is-ready" : "is-locked"}"
-                title="Poziom rzemiosła potrzebny do ulepszenia (masz ${model.craftingLevel})">
-                ${model.hasCraftingLevel ? "✓" : "🔒"} Rzemiosło Lv. ${model.requiredCraftingLevel}
+                title="Poziom rzemiosła (umiejętności wytwarzania przedmiotów) potrzebny, żeby wytworzyć to ulepszenie (masz ${model.craftingLevel})">
+                ${model.hasCraftingLevel ? "✓" : "🔒"} Wytworzenie: Rzemiosło Lv. ${model.requiredCraftingLevel}
             </span>`,
             requiredProfessionLevel > 0
                 ? `<span class="profession-tool-context-status ${hasProfessionLevel ? "is-ready" : "is-locked"}"
-                    title="Poziom profesji potrzebny do używania nowej rangi (masz ${model.professionLevel})">
-                    ${hasProfessionLevel ? "✓" : "🔒"} ${model.definition.professionName} Lv. ${requiredProfessionLevel}
+                    title="Poziom profesji potrzebny do używania nowej rangi narzędzia (masz ${model.professionLevel})">
+                    ${hasProfessionLevel ? "✓" : "🔒"} Używanie: ${model.definition.professionName} Lv. ${requiredProfessionLevel}
                 </span>`
                 : "",
             !model.hasMaterials

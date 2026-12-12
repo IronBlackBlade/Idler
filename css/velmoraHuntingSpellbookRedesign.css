@@ -1,0 +1,710 @@
+/* ==========================================================================
+   VELMORA – Polowanie i Księga czarów: finalny redesign powierzchni
+   Wyłącznie CSS. Bez zmian mechaniki, danych, umiejętności ani zapisów.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   POLOWANIE / WALKA – neutralny grafit, chłodna patyna i czytelne stany.
+   Usuwamy odziedziczone pergaminowe/brązowe tła również z pseudoelementów.
+   -------------------------------------------------------------------------- */
+#screen-combat {
+  background: linear-gradient(145deg, #1d292f 0%, #131e24 100%) !important;
+  background-image: none !important;
+  border: 1px solid rgba(104, 151, 143, .46) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 14px 34px rgba(0,0,0,.24) !important;
+}
+
+#screen-combat::before,
+#screen-combat::after {
+  background: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+#screen-combat .enemy-card,
+#screen-combat .combat-log-card {
+  background: linear-gradient(145deg, #222e34 0%, #1a252b 100%) !important;
+  background-image: none !important;
+  color: #d7e0da !important;
+  border: 1px solid rgba(104, 151, 143, .46) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 8px 20px rgba(0,0,0,.2) !important;
+}
+
+#screen-combat .enemy-card::before,
+#screen-combat .enemy-card::after,
+#screen-combat .combat-log-card::before,
+#screen-combat .combat-log-card::after {
+  background: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+#screen-combat .enemy-card-top,
+#screen-combat .enemy-title-box,
+#screen-combat .enemy-hp-section,
+#screen-combat .enemy-hp-label,
+#screen-combat .enemy-modifier-description,
+#screen-combat .combat-controls,
+#screen-combat .combat-spell-slots,
+#screen-combat .combat-action-buttons,
+#screen-combat .combat-log-header,
+#screen-combat .enemy-stats-row {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+#screen-combat .enemy-card-top {
+  border-bottom: 1px solid rgba(104, 151, 143, .28) !important;
+}
+
+#screen-combat .enemy-card-top h3,
+#screen-combat .enemy-title-box h3,
+#screen-combat #current-location-name {
+  background: transparent !important;
+  background-image: none !important;
+  color: #e2d4b4 !important;
+  box-shadow: none !important;
+}
+
+#screen-combat .enemy-icon {
+  background: radial-gradient(circle at 45% 30%, #30464a, #172329 72%) !important;
+  border: 1px solid rgba(104, 151, 143, .52) !important;
+  box-shadow: inset 0 1px 10px rgba(0,0,0,.28), 0 0 0 3px rgba(10,18,22,.24) !important;
+}
+
+#screen-combat .boss-label {
+  background: #2b3c3e !important;
+  background-image: none !important;
+  color: #e0c989 !important;
+  border: 1px solid rgba(180, 151, 91, .42) !important;
+  box-shadow: none !important;
+}
+
+#screen-combat .enemy-hp-label,
+#screen-combat .enemy-hp-label span {
+  background: transparent !important;
+  color: #b7c8c0 !important;
+}
+
+#screen-combat .enemy-hp-label strong {
+  color: #e2d4b4 !important;
+}
+
+#screen-combat .enemy-hp-bar,
+#screen-combat .boss-chance-track {
+  background: #10191e !important;
+  background-image: none !important;
+  border: 1px solid rgba(104, 151, 143, .38) !important;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,.55) !important;
+}
+
+#screen-combat .enemy-hp-fill {
+  background: linear-gradient(90deg, #873b38, #bd5b50 72%, #d77b64) !important;
+  box-shadow: 0 0 9px rgba(189, 91, 80, .2) !important;
+}
+
+/* Trzy statystyki pod paskiem HP – bez pergaminu i brązowych ramek. */
+#screen-combat .enemy-stat-box,
+#screen-combat .enemy-stat-box:nth-child(n),
+#screen-combat .enemy-stat-box::before,
+#screen-combat .enemy-stat-box::after {
+  background: #253138 !important;
+  background-color: #253138 !important;
+  background-image: none !important;
+  color: #d7e0da !important;
+  border: 1px solid rgba(104, 151, 143, .42) !important;
+  border-radius: 8px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 3px 8px rgba(0,0,0,.14) !important;
+}
+
+#screen-combat .enemy-stat-box span,
+#screen-combat .enemy-stat-box small {
+  background: transparent !important;
+  background-image: none !important;
+  color: #9eb4ab !important;
+  box-shadow: none !important;
+}
+
+#screen-combat .enemy-stat-box strong {
+  background: transparent !important;
+  background-image: none !important;
+  color: #e2d4b4 !important;
+  box-shadow: none !important;
+}
+
+#screen-combat .boss-chance-panel {
+  background: linear-gradient(145deg, #202d33, #18242a) !important;
+  background-image: none !important;
+  border: 1px solid rgba(104, 151, 143, .42) !important;
+  border-radius: 10px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025) !important;
+}
+
+#screen-combat .boss-chance-panel::before,
+#screen-combat .boss-chance-panel::after,
+#screen-combat .boss-chance-header,
+#screen-combat .boss-chance-header span,
+#screen-combat .boss-chance-header strong,
+#screen-combat .boss-chance-message {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+#screen-combat .boss-chance-header span,
+#screen-combat .boss-chance-message {
+  color: #a9bbb2 !important;
+}
+
+#screen-combat .boss-chance-header strong {
+  color: #e2d4b4 !important;
+}
+
+#screen-combat .boss-chance-fill {
+  background: linear-gradient(90deg, #397d9b, #527d70) !important;
+  box-shadow: 0 0 8px rgba(82, 125, 112, .22) !important;
+}
+
+/* Sloty czarów, leczenia i jedzenia – te same grafitowe kafle. */
+#screen-combat .combat-spell-slot {
+  background: linear-gradient(145deg, #253138, #1d292f) !important;
+  background-image: none !important;
+  color: #d7e0da !important;
+  border: 1px solid rgba(104, 151, 143, .44) !important;
+  border-radius: 9px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 3px 9px rgba(0,0,0,.14) !important;
+}
+
+#screen-combat .combat-spell-slot-header,
+#screen-combat .combat-spell-slot-header > div,
+#screen-combat .combat-spell-type,
+#screen-combat .combat-spell-slot strong,
+#screen-combat .combat-spell-status,
+#screen-combat .combat-spell-status > span,
+#screen-combat .combat-food-active-effect > span,
+#screen-combat .combat-food-active-effect > strong,
+#screen-combat .combat-food-active-effect > small {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+#screen-combat .combat-spell-type,
+#screen-combat .combat-spell-status {
+  color: #9eb4ab !important;
+}
+
+#screen-combat .combat-spell-slot strong {
+  color: #e2d4b4 !important;
+}
+
+#screen-combat .combat-spell-icon {
+  background: #172329 !important;
+  background-image: none !important;
+  border: 1px solid rgba(104, 151, 143, .44) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035) !important;
+}
+
+#screen-combat .combat-spell-select,
+#screen-combat select.combat-spell-select {
+  background: #141f25 !important;
+  background-image: none !important;
+  color: #d7e0da !important;
+  border: 1px solid rgba(104, 151, 143, .48) !important;
+  border-radius: 7px !important;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.35) !important;
+}
+
+#screen-combat .combat-spell-select option {
+  background: #202c32 !important;
+  color: #d7e0da !important;
+}
+
+#screen-combat .combat-food-active-effect {
+  background: #202d33 !important;
+  background-image: none !important;
+  color: #d7e0da !important;
+  border: 1px solid rgba(104, 151, 143, .42) !important;
+  box-shadow: none !important;
+}
+
+#screen-combat .combat-food-use-button,
+#screen-combat .combat-location-button {
+  background: linear-gradient(180deg, #527d70, #355c53) !important;
+  background-image: linear-gradient(180deg, #527d70, #355c53) !important;
+  color: #f0eadc !important;
+  border: 1px solid rgba(142, 185, 176, .48) !important;
+  box-shadow: 0 2px 0 #1b302c, inset 0 1px 0 rgba(255,255,255,.12) !important;
+}
+
+#screen-combat .combat-food-use-button:hover:not(:disabled),
+#screen-combat .combat-location-button:hover:not(:disabled) {
+  background: linear-gradient(180deg, #659487, #426f64) !important;
+  filter: none !important;
+}
+
+#screen-combat .combat-food-use-button:disabled,
+#screen-combat .combat-location-button:disabled {
+  background: #20282d !important;
+  color: #82938d !important;
+  border-color: rgba(104, 151, 143, .25) !important;
+  box-shadow: none !important;
+}
+
+#screen-combat .combat-log-header {
+  color: #d7e0da !important;
+  border-bottom: 1px solid rgba(104, 151, 143, .28) !important;
+}
+
+#screen-combat .combat-log-header button {
+  background: #253138 !important;
+  background-image: none !important;
+  color: #d7e0da !important;
+  border: 1px solid rgba(104, 151, 143, .42) !important;
+  box-shadow: none !important;
+}
+
+#screen-combat .combat-log {
+  background: #10191e !important;
+  background-image: none !important;
+  color: #c5cfc8 !important;
+  border: 1px solid rgba(104, 151, 143, .34) !important;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,.4) !important;
+  scrollbar-color: #527d70 #172329 !important;
+}
+
+#screen-combat .combat-log-entry {
+  background: #202c32 !important;
+  background-image: none !important;
+  border: 1px solid rgba(104, 151, 143, .28) !important;
+  color: #c5cfc8 !important;
+}
+
+#screen-combat .combat-log-entry * {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   KSIĘGA CZARÓW – nowy panel dwukolumnowy z osobnymi kartami zaklęć.
+   Zachowujemy istniejące elementy HTML, wartości i akcję wyboru czaru.
+   -------------------------------------------------------------------------- */
+.spellbook-overlay {
+  background: rgba(5, 11, 14, .86) !important;
+  background-image: none !important;
+  backdrop-filter: blur(7px) saturate(.8) !important;
+  -webkit-backdrop-filter: blur(7px) saturate(.8) !important;
+  padding: clamp(8px, 2vw, 22px) !important;
+}
+
+.spellbook-overlay .spellbook {
+  display: block !important;
+  width: min(1040px, 100%) !important;
+  max-width: 1040px !important;
+  max-height: min(90vh, 1080px) !important;
+  overflow: auto !important;
+  box-sizing: border-box !important;
+  padding: clamp(14px, 2vw, 24px) !important;
+  background: linear-gradient(145deg, #202c32 0%, #172329 100%) !important;
+  background-image: none !important;
+  color: #d7e0da !important;
+  border: 1px solid rgba(104, 151, 143, .62) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 24px 70px rgba(0,0,0,.62), inset 0 1px 0 rgba(255,255,255,.055) !important;
+  scrollbar-color: #527d70 #141f25 !important;
+}
+
+.spellbook-overlay .spellbook-head {
+  position: sticky !important;
+  top: -1px !important;
+  z-index: 4 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  margin: -2px -2px 14px !important;
+  padding: 8px 2px 13px !important;
+  background: linear-gradient(180deg, #202c32 82%, rgba(32,44,50,.94)) !important;
+  border-bottom: 1px solid rgba(104, 151, 143, .38) !important;
+  box-shadow: none !important;
+}
+
+.spellbook-overlay .spellbook-head h2 {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #e4d7b8 !important;
+  background: transparent !important;
+  background-image: none !important;
+  font-family: var(--font-head, Georgia, serif) !important;
+  font-size: clamp(21px, 2.4vw, 28px) !important;
+  letter-spacing: .025em !important;
+  text-shadow: 0 2px 10px rgba(0,0,0,.28) !important;
+  box-shadow: none !important;
+}
+
+.spellbook-overlay .spellbook-close {
+  min-height: 40px !important;
+  padding: 8px 17px !important;
+  background: linear-gradient(180deg, #527d70, #355c53) !important;
+  background-image: linear-gradient(180deg, #527d70, #355c53) !important;
+  color: #f0eadc !important;
+  border: 1px solid rgba(142, 185, 176, .55) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 2px 0 #1b302c, inset 0 1px 0 rgba(255,255,255,.12) !important;
+  text-shadow: none !important;
+}
+
+.spellbook-overlay .spellbook-close:hover:not(:disabled) {
+  background: linear-gradient(180deg, #659487, #426f64) !important;
+}
+
+.spellbook-overlay .spellbook-note,
+.spellbook-overlay .spellbook > p {
+  margin: 8px 0 14px !important;
+  padding: 10px 12px !important;
+  color: #b8c8c0 !important;
+  background: #172329 !important;
+  background-image: none !important;
+  border: 1px solid rgba(104, 151, 143, .28) !important;
+  border-left: 3px solid #527d70 !important;
+  border-radius: 7px !important;
+  font-size: .92em !important;
+  line-height: 1.5 !important;
+  box-shadow: none !important;
+}
+
+/* Kategorie czarów jako osobne kolumny. */
+.spellbook-overlay .spellbook-group {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+  margin: 14px 0 18px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+@media (min-width: 760px) {
+  .spellbook-overlay .spellbook {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    align-content: start !important;
+    column-gap: 18px !important;
+    row-gap: 8px !important;
+  }
+
+  .spellbook-overlay .spellbook-head,
+  .spellbook-overlay .spellbook > .spellbook-note,
+  .spellbook-overlay .spellbook > p {
+    grid-column: 1 / -1 !important;
+  }
+
+  .spellbook-overlay .spellbook-group {
+    margin: 4px 0 10px !important;
+  }
+}
+
+.spellbook-overlay .spellbook-group h3 {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 11px 13px !important;
+  background: linear-gradient(145deg, #2b4143, #1c3035) !important;
+  background-image: linear-gradient(145deg, #2b4143, #1c3035) !important;
+  color: #e1d4b7 !important;
+  border: 1px solid rgba(104, 151, 143, .46) !important;
+  border-left: 4px solid #6b9b8c !important;
+  border-radius: 8px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04) !important;
+  font-family: var(--font-head, Georgia, serif) !important;
+  font-size: 1.08em !important;
+}
+
+.spellbook-overlay .spellbook-spell {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 9px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 13px !important;
+  background: linear-gradient(145deg, #253138, #1b272d) !important;
+  background-image: linear-gradient(145deg, #253138, #1b272d) !important;
+  color: #d7e0da !important;
+  border: 1px solid rgba(104, 151, 143, .38) !important;
+  border-left: 3px solid #557f75 !important;
+  border-radius: 9px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.03), 0 4px 11px rgba(0,0,0,.14) !important;
+  opacity: 1 !important;
+}
+
+.spellbook-overlay .spellbook-spell.selected {
+  background: linear-gradient(145deg, #2b4844, #1d3535) !important;
+  background-image: linear-gradient(145deg, #2b4844, #1d3535) !important;
+  border-color: rgba(119, 177, 154, .8) !important;
+  border-left-color: #8bc0a7 !important;
+  box-shadow: inset 0 0 0 1px rgba(119,177,154,.12), 0 0 15px rgba(82,125,112,.12) !important;
+}
+
+.spellbook-overlay .spellbook-spell.locked {
+  background: linear-gradient(145deg, #1c262b, #161f24) !important;
+  background-image: linear-gradient(145deg, #1c262b, #161f24) !important;
+  border-color: rgba(104, 126, 120, .25) !important;
+  border-left-color: #3d5953 !important;
+  opacity: .78 !important;
+}
+
+.spellbook-overlay .spellbook-spell header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.spellbook-overlay .spellbook-spell header strong {
+  color: #e5d7b7 !important;
+  background: transparent !important;
+  background-image: none !important;
+  font-size: 1.04em !important;
+  letter-spacing: .01em !important;
+  box-shadow: none !important;
+}
+
+.spellbook-overlay .spellbook-spell header span {
+  flex: 0 0 auto !important;
+  padding: 4px 9px !important;
+  color: #c8d8d1 !important;
+  background: #172329 !important;
+  background-image: none !important;
+  border: 1px solid rgba(104, 151, 143, .38) !important;
+  border-radius: 999px !important;
+  font-size: .82em !important;
+  box-shadow: none !important;
+  white-space: nowrap !important;
+}
+
+.spellbook-overlay .spellbook-spell p {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #c1cec8 !important;
+  background: transparent !important;
+  background-image: none !important;
+  line-height: 1.48 !important;
+  box-shadow: none !important;
+}
+
+/* Parametry zaklęcia w jednym, neutralnym panelu. */
+.spellbook-overlay .spellbook-spell .spell-details {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  min-width: 0 !important;
+  padding: 7px 10px !important;
+  background: #172329 !important;
+  background-image: none !important;
+  color: #bdcbc4 !important;
+  border: 1px solid rgba(104, 151, 143, .32) !important;
+  border-radius: 7px !important;
+  box-shadow: none !important;
+  font-size: .9em !important;
+}
+
+.spellbook-overlay .spellbook-spell .spell-details > span {
+  display: block !important;
+  padding: 4px 2px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: #bdcbc4 !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(104, 151, 143, .15) !important;
+  box-shadow: none !important;
+  line-height: 1.4 !important;
+}
+
+.spellbook-overlay .spellbook-spell .spell-details > span:last-child {
+  border-bottom: 0 !important;
+}
+
+.spellbook-overlay .spellbook-spell .spell-details .spell-damage-preview {
+  color: #e0c989 !important;
+  font-weight: 700 !important;
+}
+
+.spellbook-overlay .spellbook-spell .spell-details .spell-numbers {
+  color: #d5e0da !important;
+}
+
+.spellbook-overlay .spellbook-select {
+  width: 100% !important;
+  min-height: 42px !important;
+  margin-top: auto !important;
+  padding: 9px 14px !important;
+  background: linear-gradient(180deg, #527d70, #355c53) !important;
+  background-image: linear-gradient(180deg, #527d70, #355c53) !important;
+  color: #f0eadc !important;
+  border: 1px solid rgba(142, 185, 176, .52) !important;
+  border-radius: 7px !important;
+  box-shadow: 0 2px 0 #1b302c, inset 0 1px 0 rgba(255,255,255,.1) !important;
+  text-shadow: none !important;
+}
+
+.spellbook-overlay .spellbook-select:hover:not(:disabled) {
+  background: linear-gradient(180deg, #659487, #426f64) !important;
+  background-image: linear-gradient(180deg, #659487, #426f64) !important;
+}
+
+.spellbook-overlay .spellbook-select:disabled {
+  background: #202c32 !important;
+  color: #82938d !important;
+  border-color: rgba(104, 151, 143, .26) !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+}
+
+.spellbook-overlay .spellbook-locked {
+  display: block !important;
+  padding: 7px 9px !important;
+  color: #9eada6 !important;
+  background: #172329 !important;
+  background-image: none !important;
+  border: 1px solid rgba(104, 151, 143, .24) !important;
+  border-radius: 6px !important;
+  font-size: .85em !important;
+  box-shadow: none !important;
+}
+
+.spellbook-overlay .spellbook :focus-visible {
+  outline: 2px solid #82b8a8 !important;
+  outline-offset: 2px !important;
+}
+
+@media (max-width: 759px) {
+  .spellbook-overlay {
+    align-items: center !important;
+    padding: 8px !important;
+  }
+
+  .spellbook-overlay .spellbook {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 92vh !important;
+    padding: 12px !important;
+    border-radius: 10px !important;
+  }
+
+  .spellbook-overlay .spellbook-head {
+    position: static !important;
+  }
+
+  .spellbook-overlay .spellbook-group {
+    margin: 14px 0 16px !important;
+  }
+
+  .spellbook-overlay .spellbook-spell {
+    padding: 10px !important;
+  }
+}
+
+/* =====================================================================
+   HOTFIX ETAP 12.1 – POLOWANIE: POWRÓT DO TURKUSOWO-GRAFITOWEJ PALETY
+   Poprawia zbyt neutralne, ciemnoszare tło po centralizacji stylów.
+   Wyłącznie powierzchnie ekranu walki; bez zmian mechaniki i układu.
+   ===================================================================== */
+#screen-combat {
+  background: linear-gradient(145deg, #202a30 0%, #151d22 100%) !important;
+  background-color: #202a30 !important;
+  border-color: rgba(117, 153, 147, .38) !important;
+}
+
+#screen-combat .enemy-card,
+#screen-combat .combat-log-card {
+  background: linear-gradient(145deg, #26383d 0%, #172329 100%) !important;
+  background-color: #26383d !important;
+  border-color: rgba(117, 153, 147, .38) !important;
+}
+
+#screen-combat .enemy-stat-box,
+#screen-combat .combat-spell-slot {
+  background: linear-gradient(145deg, #26383d 0%, #1b2b30 100%) !important;
+  background-color: #26383d !important;
+  border-color: rgba(117, 153, 147, .38) !important;
+}
+
+#screen-combat .boss-chance-panel,
+#screen-combat .combat-food-active-effect {
+  background: linear-gradient(145deg, #202f34 0%, #17252a 100%) !important;
+  background-color: #202f34 !important;
+  border-color: rgba(117, 153, 147, .34) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Nagłówek lokacji – pełna nazwa, dyskretnie nad szybkimi miksturami.
+   Treść pozostaje pobierana z locations[].name (również dla lochów).
+   -------------------------------------------------------------------------- */
+#screen-combat #current-location-name {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 0 7px !important;
+  padding: 0 2px !important;
+  color: #e2d4b4 !important;
+  font-size: clamp(17px, 1.45vw, 21px) !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  letter-spacing: .015em !important;
+  text-align: left !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+@media (max-width: 699px) {
+  #screen-combat #current-location-name {
+    width: 100% !important;
+    margin: 0 0 7px !important;
+    padding: 0 2px !important;
+    font-size: 17px !important;
+    text-align: left !important;
+  }
+}
+
+
+/* Ekran wyboru lokacji: nagłówek po lewej, nad paskiem mikstur. */
+#screen-hunting > .screen-header {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 0 10px !important;
+  text-align: left !important;
+}
+
+#screen-hunting > .screen-header h2 {
+  margin: 0 0 3px !important;
+  font-size: clamp(19px, 1.55vw, 23px) !important;
+  line-height: 1.2 !important;
+  text-align: left !important;
+}
+
+#screen-hunting > .screen-header p {
+  margin: 0 !important;
+  text-align: left !important;
+}
+
+#screen-hunting > .quick-potions {
+  margin-top: 0 !important;
+}

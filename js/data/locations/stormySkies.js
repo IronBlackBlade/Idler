@@ -1,7 +1,7 @@
 const stormySkies = {
     id: "stormySkies",
 
-    name: "⛈️ Burzowe Niebiosa",
+    name: "⛈️ Niebiosa Nieustającej Burzy",
 
     description:
         "Archipelag latających wysp ponad wiecznym nawałnicznym frontem, " +

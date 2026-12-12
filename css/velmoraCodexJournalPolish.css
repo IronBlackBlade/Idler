@@ -1,0 +1,184 @@
+/* ==========================================================================
+   VELMORA – DOPRACOWANIE KODEKSU I LOGU POSTACI
+   Nadpisuje pozostałości starej, brązowej palety w elementach wewnętrznych.
+   Bez zmian mechaniki, danych, filtrów i zachowania paneli.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   KODEKS – KARTY BESTIARIUSZA
+   -------------------------------------------------------------------------- */
+
+#screen-codex #codex-content .codex-bestiary-grid .codex-bestiary-card,
+#screen-codex #codex-content .codex-bestiary-grid .codex-bestiary-card[open] {
+  background: linear-gradient(150deg, #293b42 0%, #1d2c32 58%, #19262c 100%) !important;
+  border: 1px solid rgba(117, 153, 147, .34) !important;
+  border-left: 3px solid #527d70 !important;
+  border-radius: 10px !important;
+  color: #dce5df !important;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, .19), inset 0 1px 0 rgba(255, 255, 255, .035) !important;
+}
+
+#screen-codex #codex-content .codex-bestiary-grid .codex-bestiary-card:hover {
+  border-color: rgba(130, 184, 174, .58) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255, 255, 255, .04) !important;
+}
+
+#screen-codex #codex-content .codex-bestiary-grid .codex-bestiary-card > .codex-card-title {
+  background: transparent !important;
+  color: #e6e9df !important;
+}
+
+#screen-codex #codex-content .codex-bestiary-grid .codex-bestiary-card > .codex-card-title > span:not(.codex-card-icon) {
+  color: #e6e9df !important;
+}
+
+#screen-codex #codex-content .codex-bestiary-grid .codex-bestiary-card .codex-card-icon {
+  border: 1px solid rgba(117, 153, 147, .35) !important;
+  background: linear-gradient(145deg, #1d3037, #14242a) !important;
+  color: #d8c29a !important;
+}
+
+#screen-codex #codex-content .codex-bestiary-grid .codex-bestiary-card .codex-card-body {
+  border-top: 1px solid rgba(117, 153, 147, .22) !important;
+  background: transparent !important;
+  color: #c4d0c8 !important;
+}
+
+#screen-codex #codex-content .codex-bestiary-grid .codex-bestiary-card .codex-card-body p,
+#screen-codex #codex-content .codex-bestiary-grid .codex-bestiary-card .codex-fact {
+  background: transparent !important;
+  color: #c4d0c8 !important;
+}
+
+#screen-codex #codex-content .codex-bestiary-grid .codex-bestiary-card .codex-fact strong {
+  color: #83b9ad !important;
+}
+
+#screen-codex #codex-content .codex-bestiary-grid .codex-bestiary-card .codex-section-title {
+  border-top-color: rgba(117, 153, 147, .22) !important;
+  color: #e2c68d !important;
+}
+
+#screen-codex #codex-content .codex-bestiary-grid .codex-bestiary-card .codex-hint {
+  border: 1px solid rgba(116, 81, 140, .25) !important;
+  background: rgba(116, 81, 140, .13) !important;
+  color: #c7b1d5 !important;
+}
+
+/* Zachowujemy tylko wąski kolorowy akcent kategorii; powierzchnia pozostaje grafitowa. */
+#screen-codex #codex-content .codex-bestiary-grid .codex-kind-flow {
+  border-left-color: #397d9b !important;
+}
+
+#screen-codex #codex-content .codex-bestiary-grid .codex-kind-construct {
+  border-left-color: #b18a50 !important;
+}
+
+#screen-codex #codex-content .codex-bestiary-grid .codex-kind-anomaly {
+  border-left-color: #74518c !important;
+}
+
+#screen-codex #codex-content .codex-bestiary-grid .codex-bestiary-boss {
+  border-color: rgba(145, 63, 56, .48) !important;
+  border-left-color: #913f38 !important;
+}
+
+/* Wiersz pod paskiem postępu nie może dziedziczyć starego pergaminowego tła. */
+#screen-codex #codex-content .codex-progress-panel .codex-bestiary-summary {
+  margin: 8px 0 0 !important;
+  padding: 6px 0 0 !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(117, 153, 147, .18) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #9eaea8 !important;
+}
+
+/* --------------------------------------------------------------------------
+   LOG POSTACI – FILTRY I PRZYCISKI
+   -------------------------------------------------------------------------- */
+
+#system-log-panel .system-log-filters .system-log-filter {
+  border: 1px solid rgba(117, 153, 147, .26) !important;
+  border-radius: 7px !important;
+  background: linear-gradient(145deg, #263940, #1b2b31) !important;
+  color: #b8c8bf !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .025) !important;
+}
+
+#system-log-panel .system-log-filters .system-log-filter:hover {
+  border-color: rgba(117, 190, 169, .52) !important;
+  background: linear-gradient(145deg, #304b50, #20373c) !important;
+  color: #e3e9df !important;
+}
+
+#system-log-panel .system-log-filters .system-log-filter.active,
+#system-log-panel .system-log-filters .system-log-filter[aria-pressed="true"] {
+  border-color: rgba(196, 163, 106, .58) !important;
+  background: linear-gradient(145deg, #385c54, #244144) !important;
+  color: #f0d7a1 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .055), 0 3px 9px rgba(0, 0, 0, .16) !important;
+}
+
+#system-log-panel .system-log-filters .system-log-filter > strong {
+  border: 1px solid rgba(117, 153, 147, .20) !important;
+  background: rgba(57, 125, 155, .20) !important;
+  color: #c3d9d5 !important;
+}
+
+#system-log-panel .system-log-filters .system-log-filter.active > strong,
+#system-log-panel .system-log-filters .system-log-filter[aria-pressed="true"] > strong {
+  border-color: rgba(196, 163, 106, .26) !important;
+  background: rgba(196, 163, 106, .19) !important;
+  color: #f0d7a1 !important;
+}
+
+#system-log-panel .system-log-header-actions button,
+#system-log-panel .system-log-clear-button,
+#system-log-panel .system-log-toggle-button {
+  border-color: rgba(117, 153, 147, .30) !important;
+  border-radius: 8px !important;
+  background: linear-gradient(145deg, #263940, #1b2b31) !important;
+  color: #c8d6ce !important;
+}
+
+#system-log-panel .system-log-header-actions button:hover,
+#system-log-panel .system-log-clear-button:hover,
+#system-log-panel .system-log-toggle-button:hover {
+  border-color: rgba(117, 190, 169, .54) !important;
+  background: linear-gradient(145deg, #304b50, #20373c) !important;
+  color: #f0dfbd !important;
+}
+
+@media (max-width: 650px) {
+  #screen-codex #codex-content .codex-bestiary-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #system-log-panel .system-log-filters .system-log-filter {
+    min-height: 34px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   OSTATNI BRĄZOWY ELEMENT – NAGŁÓWEK „PEŁNA HISTORIA”
+   Zmieniamy wyłącznie wygląd etykiety w rozwiniętej karcie Bestiariusza.
+   -------------------------------------------------------------------------- */
+#screen-codex #codex-content .codex-bestiary-grid .codex-bestiary-card .codex-card-body > .codex-section-title {
+  display: block !important;
+  width: auto !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 14px 0 8px !important;
+  padding: 6px 0 6px 10px !important;
+  border: 0 !important;
+  border-left: 2px solid #5ca994 !important;
+  border-bottom: 1px solid rgba(117, 153, 147, .18) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #e2c68d !important;
+  line-height: 1.35 !important;
+}

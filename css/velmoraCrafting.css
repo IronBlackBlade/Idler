@@ -1,0 +1,855 @@
+/* =====================================================================
+   VELMORA – ETAP 8A: Wytwarzanie
+   Odświeżenie wyłącznie warstwy wizualnej. Bez zmian mechaniki, receptur,
+   kosztów, kolejki, identyfikatorów ani zapisów gry.
+   ===================================================================== */
+
+#screen-crafting.screen {
+    background:
+        radial-gradient(ellipse at 86% 0%, rgba(57, 125, 155, .13), transparent 38%),
+        linear-gradient(155deg, #1d2b31 0%, #172329 58%, #141e23 100%) !important;
+    border: 1px solid rgba(117, 153, 147, .38) !important;
+    border-radius: 14px !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .035),
+        0 14px 34px rgba(0, 0, 0, .28) !important;
+    padding: clamp(12px, 1.6vw, 22px) !important;
+}
+
+#screen-crafting > .game-card {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+#screen-crafting > .game-card > .card-header {
+    margin: 0 0 16px !important;
+    padding: 0 0 13px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(117, 153, 147, .30) !important;
+    color: #e4d3ad !important;
+    font-size: clamp(21px, 1.8vw, 27px) !important;
+    letter-spacing: .02em;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, .28);
+}
+
+#screen-crafting #crafting-list {
+    --vm-craft-surface: #202f35;
+    --vm-craft-surface-deep: #17252b;
+    --vm-craft-surface-raised: #26383e;
+    --vm-craft-border: rgba(117, 153, 147, .34);
+    --vm-craft-border-strong: rgba(117, 170, 154, .55);
+    --vm-craft-text: #e3e1d7;
+    --vm-craft-muted: #9eb2ad;
+    --vm-craft-gold: #b18a50;
+    --vm-craft-blue: #397d9b;
+    --vm-craft-patina: #527d70;
+    gap: 11px !important;
+    min-width: 0;
+}
+
+/* Podsumowanie poziomu i panel młota rzemieślniczego. */
+#screen-crafting #crafting-list .crafting-overview {
+    display: grid !important;
+    grid-template-columns: minmax(155px, .34fr) minmax(0, 1.66fr) !important;
+    align-items: stretch;
+    gap: 11px 14px !important;
+    padding: 13px !important;
+    background:
+        radial-gradient(circle at 90% 0%, rgba(57, 125, 155, .12), transparent 40%),
+        linear-gradient(145deg, #26383e, #18262c) !important;
+    border: 1px solid var(--vm-craft-border-strong) !important;
+    border-radius: 12px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035), 0 8px 20px rgba(0, 0, 0, .18) !important;
+}
+
+#screen-crafting #crafting-list .crafting-tool-context-slot {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+    --tool-accent: #b18a50;
+    --tool-accent-rgb: 177, 138, 80;
+    --tool-border: rgba(117, 153, 147, .46);
+    --tool-surface: rgba(35, 54, 61, .94);
+    --tool-icon-surface: #17262c;
+}
+
+#screen-crafting #crafting-list .crafting-overview-level {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    justify-content: center;
+    min-width: 0;
+    padding: 10px 12px !important;
+    background: linear-gradient(145deg, #1b2b31, #172329) !important;
+    border: 1px solid var(--vm-craft-border) !important;
+    border-radius: 9px !important;
+    color: var(--vm-craft-muted) !important;
+}
+
+#screen-crafting #crafting-list .crafting-overview-level strong {
+    color: #e4c78e !important;
+    font-size: 25px !important;
+}
+
+#screen-crafting #crafting-list .crafting-overview-exp {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    align-self: center;
+    min-width: 0;
+    padding: 10px 12px !important;
+    background: rgba(16, 27, 32, .48) !important;
+    border: 1px solid rgba(117, 153, 147, .22) !important;
+    border-radius: 9px !important;
+}
+
+#screen-crafting #crafting-list .crafting-overview-exp-label,
+#screen-crafting #crafting-list .crafting-overview-exp-label strong {
+    color: var(--vm-craft-text) !important;
+}
+
+#screen-crafting #crafting-list .crafting-overview-exp-bar {
+    height: 11px !important;
+    background: #10191e !important;
+    border: 1px solid rgba(117, 153, 147, .38) !important;
+    border-radius: 999px !important;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, .55) !important;
+}
+
+#screen-crafting #crafting-list .crafting-overview-exp-fill {
+    background: linear-gradient(90deg, #397d9b, #527d70) !important;
+    border-radius: 999px !important;
+}
+
+/* Wspólny panel kontekstu narzędzia – bez brązowych powierzchni. */
+#screen-crafting #crafting-list .profession-tool-context-card {
+    background:
+        radial-gradient(circle at 0 0, rgba(57, 125, 155, .13), transparent 44%),
+        linear-gradient(145deg, #24373e, #17252b) !important;
+    border: 1px solid rgba(117, 153, 147, .40) !important;
+    border-radius: 10px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .03), 0 5px 15px rgba(0, 0, 0, .16) !important;
+    color: var(--vm-craft-text) !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-context-current,
+#screen-crafting #crafting-list .profession-tool-context-upgrade,
+#screen-crafting #crafting-list .profession-tool-context-master,
+#screen-crafting #crafting-list .profession-tool-context-empty-body {
+    background: rgba(13, 25, 30, .58) !important;
+    border: 1px solid rgba(117, 153, 147, .25) !important;
+    border-radius: 8px !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-context-title > span {
+    background: #17272e !important;
+    border-color: rgba(117, 170, 154, .45) !important;
+    box-shadow: inset 0 0 14px rgba(57, 125, 155, .12) !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-context-title strong,
+#screen-crafting #crafting-list .profession-tool-context-upgrade-title strong,
+#screen-crafting #crafting-list .profession-tool-context-master strong {
+    color: #e3e3da !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-context-title small,
+#screen-crafting #crafting-list .profession-tool-context-upgrade-title small {
+    color: #9ab9b1 !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-context-level,
+#screen-crafting #crafting-list .profession-tool-context-status,
+#screen-crafting #crafting-list .profession-tool-context-materials > span {
+    background: #1b2c32 !important;
+    border-color: rgba(117, 153, 147, .32) !important;
+    color: #c4d2cc !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-context-status.is-ready,
+#screen-crafting #crafting-list .profession-tool-context-materials > span.is-ready {
+    background: rgba(42, 91, 73, .32) !important;
+    border-color: rgba(91, 164, 125, .58) !important;
+    color: #a7d6b7 !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-context-status.is-locked,
+#screen-crafting #crafting-list .profession-tool-context-status.is-missing,
+#screen-crafting #crafting-list .profession-tool-context-materials > span.is-missing {
+    background: rgba(104, 49, 52, .26) !important;
+    border-color: rgba(170, 91, 91, .54) !important;
+    color: #e1a3a0 !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-context-ranks > span {
+    background: #17262c !important;
+    border-color: rgba(117, 153, 147, .36) !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-context-ranks > span.is-complete {
+    background: rgba(57, 125, 155, .30) !important;
+    border-color: #397d9b !important;
+    color: #b9dbe5 !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-context-ranks > span.is-next {
+    background: rgba(82, 125, 112, .38) !important;
+    border-color: #6ea18e !important;
+    color: #c7e4d0 !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-context-manage {
+    background: #263b42 !important;
+    border-color: rgba(117, 153, 147, .42) !important;
+    color: #d3ddd4 !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-context-button {
+    background: linear-gradient(145deg, #397d9b, #285b70) !important;
+    border: 1px solid rgba(117, 190, 190, .56) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 3px 0 #173b49 !important;
+    color: #eff8f4 !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-context-button.is-ready {
+    background: linear-gradient(145deg, #527d70, #355f55) !important;
+    border-color: rgba(125, 184, 151, .62) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .09), 0 3px 0 #203d37 !important;
+}
+
+#screen-crafting #crafting-list .profession-mastery-strip {
+    background: linear-gradient(145deg, #1d3036, #17252b) !important;
+    border: 1px solid rgba(117, 153, 147, .26) !important;
+    border-left: 3px solid #b18a50 !important;
+    border-radius: 8px !important;
+    color: #c3d0c9 !important;
+}
+
+#screen-crafting #crafting-list .profession-mastery-title,
+#screen-crafting #crafting-list .profession-mastery-strip strong {
+    color: #dfc28e !important;
+}
+
+#screen-crafting #crafting-list .profession-mastery-next {
+    color: #9eb2ad !important;
+}
+
+/* Ulepszenie narzędzia oraz jego poszczególne etapy. */
+#screen-crafting #crafting-list .profession-tool-upgrade-intro {
+    background: linear-gradient(145deg, #243840, #18262c) !important;
+    border: 1px solid rgba(117, 153, 147, .42) !important;
+    border-radius: 10px !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-upgrade-intro > span {
+    background: #17282f !important;
+    border-color: rgba(117, 153, 147, .45) !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-upgrade-intro strong,
+#screen-crafting #crafting-list .profession-tool-upgrade-header > strong {
+    color: #e3e2d9 !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-upgrade-intro p,
+#screen-crafting #crafting-list .profession-tool-upgrade-source small,
+#screen-crafting #crafting-list .profession-tool-upgrade-action span {
+    color: #9eb2ad !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-upgrade-card {
+    background:
+        radial-gradient(circle at 92% 4%, rgba(57, 125, 155, .13), transparent 38%),
+        linear-gradient(150deg, #26383e, #18262c) !important;
+    border-color: rgba(117, 153, 147, .48) !important;
+    border-radius: 12px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035), 0 8px 18px rgba(0, 0, 0, .18) !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-upgrade-card::before {
+    background: linear-gradient(180deg, #397d9b, #527d70) !important;
+    box-shadow: 0 0 13px rgba(57, 125, 155, .24) !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-upgrade-kicker,
+#screen-crafting #crafting-list .profession-tool-upgrade-stage.is-result small {
+    color: #9fc2b8 !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-upgrade-progress::before {
+    background: rgba(117, 153, 147, .30) !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-upgrade-progress span {
+    background: #17262c !important;
+    border-color: rgba(117, 153, 147, .40) !important;
+    color: #93a8a3 !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-upgrade-progress span.is-complete {
+    background: rgba(57, 125, 155, .30) !important;
+    border-color: #397d9b !important;
+    color: #b9dbe5 !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-upgrade-progress span.is-target {
+    background: rgba(82, 125, 112, .38) !important;
+    border-color: #6ea18e !important;
+    color: #c7e4d0 !important;
+    box-shadow: 0 0 12px rgba(82, 125, 112, .22) !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-upgrade-stage,
+#screen-crafting #crafting-list .profession-tool-upgrade-source,
+#screen-crafting #crafting-list .profession-tool-upgrade-bonus-row,
+#screen-crafting #crafting-list .profession-tool-upgrade-bonus-row > div span,
+#screen-crafting #crafting-list .profession-tool-upgrade-materials span {
+    background: #1b2c32 !important;
+    border-color: rgba(117, 153, 147, .30) !important;
+    border-radius: 8px !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-upgrade-stage.is-result {
+    background: linear-gradient(145deg, rgba(57, 125, 155, .20), #1b2c32) !important;
+    border-color: rgba(117, 170, 154, .58) !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-upgrade-stage strong,
+#screen-crafting #crafting-list .profession-tool-upgrade-source strong {
+    color: #e0e5dc !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-upgrade-stage small,
+#screen-crafting #crafting-list .profession-tool-upgrade-stage > span:last-child,
+#screen-crafting #crafting-list .profession-tool-upgrade-bonuses h4,
+#screen-crafting #crafting-list .profession-tool-upgrade-materials h4,
+#screen-crafting #crafting-list .profession-tool-upgrade-source small {
+    color: #9eb2ad !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-upgrade-arrow {
+    color: #b18a50 !important;
+    filter: none !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-upgrade-bonuses,
+#screen-crafting #crafting-list .profession-tool-upgrade-materials,
+#screen-crafting #crafting-list .profession-tool-upgrade-action {
+    border-color: rgba(117, 153, 147, .26) !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-upgrade-bonus-row > span {
+    color: #c0ccc4 !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-upgrade-bonus-row strong {
+    color: #a9d8b8 !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-upgrade-action > div span {
+    background: #1b2c32 !important;
+    border-color: rgba(117, 153, 147, .30) !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-upgrade-button {
+    background: linear-gradient(145deg, #397d9b, #285b70) !important;
+    border: 1px solid rgba(117, 190, 190, .58) !important;
+    border-radius: 8px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 3px 0 #173b49 !important;
+    color: #eff8f4 !important;
+}
+
+#screen-crafting #crafting-list .profession-tool-upgrade-button:disabled,
+#screen-crafting #crafting-list .profession-tool-upgrade-button.crafting-button-unavailable {
+    background: #202a2e !important;
+    border-color: rgba(170, 91, 91, .48) !important;
+    box-shadow: none !important;
+    color: #c28f8c !important;
+}
+
+/* Aktywna praca i kolejka produkcji. */
+#screen-crafting #crafting-list .crafting-activity {
+    padding: 13px 15px !important;
+    background: linear-gradient(145deg, #22353c, #17262c) !important;
+    border: 1px solid rgba(117, 153, 147, .40) !important;
+    border-radius: 11px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .025) !important;
+}
+
+#screen-crafting #crafting-list .crafting-activity-label {
+    color: #9ab9b1 !important;
+}
+
+#screen-crafting #crafting-list .crafting-activity-header strong {
+    color: #e3e2d9 !important;
+}
+
+#screen-crafting #crafting-list .crafting-activity-count {
+    background: #17282f !important;
+    border-color: rgba(117, 153, 147, .40) !important;
+    color: #c5dcd5 !important;
+}
+
+#screen-crafting #crafting-list .crafting-activity-progress {
+    background: #10191e !important;
+    border-color: rgba(117, 153, 147, .34) !important;
+    border-radius: 999px !important;
+}
+
+#screen-crafting #crafting-list .crafting-activity-progress-fill {
+    background: linear-gradient(90deg, #397d9b, #65a994) !important;
+    border-radius: 999px !important;
+}
+
+#screen-crafting #crafting-list .crafting-activity-footer {
+    color: #9eb2ad !important;
+}
+
+#screen-crafting #crafting-list .crafting-activity-footer strong {
+    color: #d9e2dc !important;
+}
+
+#screen-crafting #crafting-list .crafting-queue {
+    padding: 12px 14px !important;
+    background: linear-gradient(145deg, #202f35, #172329) !important;
+    border: 1px solid rgba(117, 153, 147, .38) !important;
+    border-radius: 11px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .025) !important;
+}
+
+#screen-crafting #crafting-list .crafting-queue-header strong {
+    color: #e3d6b8 !important;
+}
+
+#screen-crafting #crafting-list .crafting-queue-header span {
+    background: #17282f !important;
+    border-color: rgba(117, 153, 147, .38) !important;
+    color: #c5dcd5 !important;
+}
+
+#screen-crafting #crafting-list .crafting-queue-list {
+    scrollbar-color: #397d9b #172329 !important;
+}
+
+#screen-crafting #crafting-list .crafting-queue-item {
+    background: #1b2b31 !important;
+    border-color: rgba(117, 153, 147, .28) !important;
+    border-radius: 8px !important;
+}
+
+#screen-crafting #crafting-list .crafting-queue-item:first-child,
+#screen-crafting #crafting-list .crafting-queue-item.is-active {
+    background: linear-gradient(145deg, #243940, #1b2e34) !important;
+    border-color: rgba(57, 125, 155, .62) !important;
+}
+
+#screen-crafting #crafting-list .crafting-queue-item-info strong {
+    color: #e2e4dc !important;
+}
+
+#screen-crafting #crafting-list .crafting-queue-item-info span {
+    color: #9eb2ad !important;
+}
+
+#screen-crafting #crafting-list .crafting-queue-drag-handle {
+    background: #17282f !important;
+    border-color: rgba(117, 153, 147, .36) !important;
+    color: #a9c6bd !important;
+}
+
+#screen-crafting #crafting-list .crafting-queue-priority {
+    background: rgba(48, 96, 77, .35) !important;
+    border-color: rgba(95, 164, 125, .50) !important;
+    color: #b1dbbd !important;
+}
+
+#screen-crafting #crafting-list .crafting-queue-cancel {
+    background: rgba(100, 47, 51, .28) !important;
+    border-color: rgba(170, 91, 91, .52) !important;
+    color: #e0a4a0 !important;
+}
+
+/* Zakładki kategorii i podkategorii. */
+#screen-crafting #crafting-list .crafting-tabs,
+#screen-crafting #crafting-list .crafting-subcategory-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px !important;
+    margin: 0 !important;
+    padding: 7px !important;
+    background: #17252b !important;
+    border: 1px solid rgba(117, 153, 147, .34) !important;
+    border-radius: 10px !important;
+}
+
+#screen-crafting #crafting-list .crafting-tab-button,
+#screen-crafting #crafting-list .crafting-subcategory-button {
+    min-height: 36px;
+    padding: 8px 12px !important;
+    background: linear-gradient(145deg, #26383e, #1b2b31) !important;
+    border: 1px solid rgba(117, 153, 147, .30) !important;
+    border-radius: 8px !important;
+    color: #bac9c2 !important;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .025) !important;
+}
+
+#screen-crafting #crafting-list .crafting-tab-button:hover,
+#screen-crafting #crafting-list .crafting-subcategory-button:hover {
+    background: linear-gradient(145deg, #304a50, #20383e) !important;
+    border-color: rgba(117, 170, 154, .62) !important;
+    color: #e7eee6 !important;
+}
+
+#screen-crafting #crafting-list .crafting-tab-button.active,
+#screen-crafting #crafting-list .crafting-subcategory-button.active {
+    background: linear-gradient(145deg, #355c56, #264940) !important;
+    border-color: rgba(117, 190, 154, .72) !important;
+    color: #f0f3e8 !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 0 0 1px rgba(117, 190, 154, .12) !important;
+}
+
+#screen-crafting #crafting-list .crafting-category,
+#screen-crafting #crafting-list .crafting-category-tab-panel,
+#screen-crafting #crafting-list .crafting-category-items {
+    background: transparent !important;
+    border-color: rgba(117, 153, 147, .28) !important;
+    box-shadow: none !important;
+}
+
+#screen-crafting #crafting-list .crafting-show-hidden-button {
+    background: linear-gradient(145deg, #263b42, #1a2e34) !important;
+    border: 1px solid rgba(117, 153, 147, .44) !important;
+    border-radius: 8px !important;
+    color: #c9d9d2 !important;
+}
+
+#screen-crafting #crafting-list .crafting-show-hidden-button:hover {
+    background: linear-gradient(145deg, #31515a, #203a42) !important;
+    border-color: rgba(117, 190, 190, .68) !important;
+}
+
+/* Karty receptur, ulepszeń i zestawów. */
+#screen-crafting #crafting-list .crafting-item {
+    background: linear-gradient(150deg, #26383e, #1a2a30 72%, #17252b) !important;
+    border: 1px solid rgba(117, 153, 147, .34) !important;
+    border-left: 3px solid var(--vm-recipe-accent, rgba(117, 153, 147, .48)) !important;
+    border-radius: 11px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035), 0 7px 17px rgba(0, 0, 0, .18) !important;
+    color: var(--vm-craft-text) !important;
+    transition: border-color .16s ease, transform .16s ease, box-shadow .16s ease;
+}
+
+#screen-crafting #crafting-list .crafting-item:hover {
+    border-color: rgba(117, 170, 154, .62) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .045), 0 10px 22px rgba(0, 0, 0, .24) !important;
+}
+
+#screen-crafting #crafting-list .crafting-item.rarity-common { --vm-recipe-accent: #527d70; }
+#screen-crafting #crafting-list .crafting-item.rarity-uncommon { --vm-recipe-accent: #6d9d7c; }
+#screen-crafting #crafting-list .crafting-item.rarity-rare { --vm-recipe-accent: #5f9bb9; }
+#screen-crafting #crafting-list .crafting-item.rarity-epic { --vm-recipe-accent: #9676b5; }
+#screen-crafting #crafting-list .crafting-item.rarity-legendary { --vm-recipe-accent: #b18a50; }
+#screen-crafting #crafting-list .crafting-item.rarity-mythic { --vm-recipe-accent: #b4779e; }
+
+#screen-crafting #crafting-list .crafting-item-name,
+#screen-crafting #crafting-list .crafting-item-title-row {
+    color: #e5dfcf !important;
+}
+
+#screen-crafting #crafting-list .crafting-meta-badge,
+#screen-crafting #crafting-list .crafting-item-tags span,
+#screen-crafting #crafting-list .crafting-item-stats span,
+#screen-crafting #crafting-list .crafting-materials span,
+#screen-crafting #crafting-list .crafting-batch-summary span,
+#screen-crafting #crafting-list .crafting-batch-limit {
+    background: #1a2b31 !important;
+    border: 1px solid rgba(117, 153, 147, .28) !important;
+    border-radius: 7px !important;
+    color: #c2cec7 !important;
+}
+
+#screen-crafting #crafting-list .crafting-requirement-badge,
+#screen-crafting #crafting-list .crafting-exp-badge {
+    background: rgba(57, 125, 155, .16) !important;
+    border-color: rgba(117, 170, 190, .38) !important;
+    color: #bedbe1 !important;
+}
+
+#screen-crafting #crafting-list .crafting-exp-badge {
+    background: rgba(64, 125, 91, .18) !important;
+    border-color: rgba(99, 164, 125, .42) !important;
+    color: #b6d9bc !important;
+}
+
+#screen-crafting #crafting-list .crafting-materials span.material-ok,
+#screen-crafting #crafting-list .crafting-item-stats span.material-ok {
+    background: rgba(43, 91, 72, .24) !important;
+    border-color: rgba(95, 164, 125, .38) !important;
+    color: #b6d9bc !important;
+}
+
+#screen-crafting #crafting-list .crafting-materials span.material-missing,
+#screen-crafting #crafting-list .crafting-item-stats span.material-missing {
+    background: rgba(100, 47, 51, .24) !important;
+    border-color: rgba(170, 91, 91, .44) !important;
+    color: #e0a4a0 !important;
+}
+
+#screen-crafting #crafting-list .crafting-batch-panel {
+    background: rgba(15, 26, 31, .75) !important;
+    border: 1px solid rgba(117, 153, 147, .26) !important;
+    border-radius: 9px !important;
+}
+
+#screen-crafting #crafting-list .crafting-batch-button {
+    background: linear-gradient(145deg, #263d44, #1a2d33) !important;
+    border-color: rgba(117, 153, 147, .42) !important;
+    color: #d5e0d9 !important;
+}
+
+#screen-crafting #crafting-list .crafting-batch-button:hover:not(:disabled) {
+    background: linear-gradient(145deg, #31525a, #203b42) !important;
+    border-color: rgba(117, 190, 190, .65) !important;
+}
+
+#screen-crafting #crafting-list .crafting-count-input {
+    background: #101b20 !important;
+    border: 1px solid rgba(117, 153, 147, .38) !important;
+    color: #e1e4da !important;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, .40) !important;
+}
+
+#screen-crafting #crafting-list .crafting-count-input:focus {
+    border-color: rgba(117, 190, 190, .78) !important;
+    box-shadow: 0 0 0 2px rgba(57, 125, 155, .18) !important;
+}
+
+#screen-crafting #crafting-list .crafting-batch-limit,
+#screen-crafting #crafting-list .crafting-batch-summary {
+    color: #a9bbb3 !important;
+}
+
+#screen-crafting #crafting-list .crafting-batch-summary strong {
+    color: #e4d3ad !important;
+}
+
+#screen-crafting #crafting-list .crafting-main-btn {
+    background: linear-gradient(145deg, #397d9b, #285b70) !important;
+    border: 1px solid rgba(117, 190, 190, .58) !important;
+    border-radius: 8px !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 3px 0 #173b49 !important;
+    color: #eff8f4 !important;
+}
+
+#screen-crafting #crafting-list .crafting-main-btn:hover:not(:disabled) {
+    background: linear-gradient(145deg, #468da5, #316a78) !important;
+    border-color: rgba(145, 210, 204, .74) !important;
+}
+
+#screen-crafting #crafting-list .crafting-main-btn.crafting-button-unavailable,
+#screen-crafting #crafting-list .crafting-main-btn:disabled {
+    background: #202a2e !important;
+    border-color: rgba(170, 91, 91, .48) !important;
+    box-shadow: none !important;
+    color: #c28f8c !important;
+}
+
+#screen-crafting #crafting-list .crafting-level-lock-message {
+    background: rgba(100, 47, 51, .24) !important;
+    border-color: rgba(170, 91, 91, .48) !important;
+    border-radius: 8px !important;
+    color: #e0a4a0 !important;
+}
+
+#screen-crafting #crafting-list .crafting-set-context,
+#screen-crafting #crafting-list .crafting-set-next-bonus,
+#screen-crafting #crafting-list .crafting-set-progress-label,
+#screen-crafting #crafting-list .crafting-set-ownership,
+#screen-crafting #crafting-list .equipment-upgrade-path-item,
+#screen-crafting #crafting-list .equipment-upgrade-path-icon {
+    background: #1b2c32 !important;
+    border-color: rgba(117, 153, 147, .30) !important;
+    border-radius: 8px !important;
+}
+
+#screen-crafting #crafting-list .crafting-set-context strong,
+#screen-crafting #crafting-list .equipment-upgrade-path-item strong {
+    color: #e1e3d9 !important;
+}
+
+#screen-crafting #crafting-list .crafting-set-progress-label,
+#screen-crafting #crafting-list .crafting-set-ownership,
+#screen-crafting #crafting-list .crafting-set-next-bonus span,
+#screen-crafting #crafting-list .equipment-upgrade-path-item small,
+#screen-crafting #crafting-list .equipment-upgrade-path span {
+    color: #a9bbb3 !important;
+}
+
+#screen-crafting #crafting-list .crafting-set-progress-label strong,
+#screen-crafting #crafting-list .crafting-set-next-bonus small,
+#screen-crafting #crafting-list .equipment-upgrade-path-arrow {
+    color: #dfc28e !important;
+}
+
+#screen-crafting #crafting-list .crafting-set-duplicate-warning {
+    background: rgba(177, 138, 80, .11) !important;
+    border-color: rgba(177, 138, 80, .40) !important;
+    color: #dfc28e !important;
+}
+
+#screen-crafting #crafting-list .crafting-recipe-pref-bar button,
+#screen-crafting #crafting-list .crafting-pin-button,
+#screen-crafting #crafting-list .crafting-hide-button {
+    background: #1b2b31 !important;
+    border: 1px solid rgba(117, 153, 147, .34) !important;
+    border-radius: 7px !important;
+    color: #b9ccc4 !important;
+}
+
+#screen-crafting #crafting-list .crafting-recipe-pref-bar button.active {
+    background: rgba(82, 125, 112, .30) !important;
+    border-color: rgba(117, 190, 154, .66) !important;
+    color: #e0eee2 !important;
+}
+
+#screen-crafting #crafting-list .crafting-weapon-damage-comparison,
+#screen-crafting #crafting-list .crafting-armor-comparison,
+#screen-crafting #crafting-list .weapon-main-stat-picker,
+#screen-crafting #crafting-list .crafting-material-source-box,
+#screen-crafting #crafting-list .crafting-material-source-popup {
+    background: #1b2b31 !important;
+    border-color: rgba(117, 153, 147, .30) !important;
+    border-radius: 8px !important;
+    color: #c3d0c8 !important;
+}
+
+#screen-crafting #crafting-list .crafting-material-link {
+    color: #8fc5d3 !important;
+}
+
+#screen-crafting #crafting-list .crafting-material-link:hover,
+#screen-crafting #crafting-list .crafting-material-link:focus-visible {
+    color: #c3e3e8 !important;
+}
+
+/* Małe wyrównanie tabeli porównań i pasków w kartach receptur. */
+#screen-crafting #crafting-list .crafting-item-stats::before,
+#screen-crafting #crafting-list .crafting-materials::before {
+    color: #9ab9b1 !important;
+}
+
+#screen-crafting #crafting-list .crafting-weapon-damage-header {
+    color: #dfc28e !important;
+}
+
+#screen-crafting #crafting-list .crafting-weapon-damage-row {
+    color: #c4d2cb !important;
+}
+
+@media (max-width: 900px) {
+    #screen-crafting.screen {
+        padding: 12px !important;
+    }
+
+    #screen-crafting #crafting-list .crafting-overview {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    #screen-crafting #crafting-list .crafting-overview-level,
+    #screen-crafting #crafting-list .crafting-overview-exp {
+        grid-column: 1 !important;
+        grid-row: auto !important;
+    }
+}
+
+@media (max-width: 760px) {
+    #screen-crafting > .game-card > .card-header {
+        margin-bottom: 12px !important;
+        font-size: 21px !important;
+    }
+
+    #screen-crafting #crafting-list .crafting-tabs,
+    #screen-crafting #crafting-list .crafting-subcategory-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px !important;
+    }
+
+    #screen-crafting #crafting-list .crafting-tab-button,
+    #screen-crafting #crafting-list .crafting-subcategory-button {
+        width: 100%;
+        min-width: 0;
+        white-space: normal;
+        padding: 8px 7px !important;
+    }
+
+    #screen-crafting #crafting-list .profession-tool-context-header,
+    #screen-crafting #crafting-list .profession-tool-context-upgrade-title {
+        align-items: flex-start;
+    }
+
+    #screen-crafting #crafting-list .profession-tool-upgrade-transform {
+        grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr);
+        gap: 5px;
+    }
+
+    #screen-crafting #crafting-list .profession-tool-upgrade-stage {
+        padding: 8px;
+    }
+
+    #screen-crafting #crafting-list .profession-tool-upgrade-materials > div {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #screen-crafting #crafting-list .crafting-queue-item {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    #screen-crafting #crafting-list .crafting-queue-item-info {
+        flex-basis: calc(100% - 50px);
+    }
+
+    #screen-crafting #crafting-list .crafting-item {
+        min-width: 0;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    #screen-crafting.screen {
+        padding: 8px !important;
+    }
+
+    #screen-crafting #crafting-list .crafting-overview {
+        padding: 9px !important;
+    }
+
+    #screen-crafting #crafting-list .crafting-overview-level,
+    #screen-crafting #crafting-list .crafting-overview-exp {
+        padding: 8px !important;
+    }
+
+    #screen-crafting #crafting-list .crafting-tabs,
+    #screen-crafting #crafting-list .crafting-subcategory-tabs {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #screen-crafting #crafting-list .profession-tool-context-header-actions {
+        flex-wrap: wrap;
+    }
+
+    #screen-crafting #crafting-list .profession-tool-context-level {
+        white-space: normal;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #screen-crafting #crafting-list .crafting-item {
+        transition: none !important;
+    }
+}

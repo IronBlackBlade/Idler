@@ -3802,6 +3802,8 @@ const items = {
         type: "talisman",
         requiredLevel: 25,
         luck: 8,
+        endurance: 4,
+        intelligence: 3,
         value: 2100
     },
 

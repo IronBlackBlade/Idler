@@ -34,4 +34,7 @@ Opis czaru (drzewko umiejętności i Księga czarów, funkcja `getSpellNumbersLi
 
 ## EXP za wytwarzanie ekwipunku (0.2.23)
 
+Sztuka ekwipunku (broń, zbroja, biżuteria) to kamień milowy, więc daje 6× EXP receptury (zestawy tier 13+ — 10×). Pojedyncze wytworzenie to teraz ok. 15–60
+## EXP za wytwarzanie ekwipunku (0.2.23)
+
 Sztuka ekwipunku (broń, zbroja, biżuteria) to kamień milowy, więc daje 6× EXP receptury (zestawy tier 13+ — 10×). Pojedyncze wytworzenie to teraz ok. 20–45% poziomu rzemiosła zamiast 3–9% (przy niskich poziomach więcej). Mnożniki: `craftingBalance.experience.gearMultiplier` i `setGearMultiplier`. Materiały i półprodukty bez zmian.

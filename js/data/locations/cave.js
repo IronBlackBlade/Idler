@@ -1,6 +1,6 @@
 const cave = {
     id: "cave",
-    name: "⛰️ Jaskinia",
+    name: "⛰️ Jaskinie Cichego Kamienia",
     description: "Ciemna jaskinia pełna niebezpiecznych stworzeń.",
     recommendedLevel: 10,
     chestGoldMultiplier: 4.7,

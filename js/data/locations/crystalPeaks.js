@@ -1,7 +1,7 @@
 const crystalPeaks = {
     id: "crystalPeaks",
 
-    name: "💎 Kryształowe Szczyty",
+    name: "💎 Szczyty Śpiewających Kryształów",
 
     description:
         "Wysokogórska kraina pełna lewitujących kryształów, " +

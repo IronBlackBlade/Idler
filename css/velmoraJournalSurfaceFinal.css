@@ -1,0 +1,243 @@
+/* ============================================================================
+   VELMORA – DZIENNIK: CAŁKOWITE WYŁĄCZENIE BRĄZOWYCH POWIERZCHNI
+   Końcowa warstwa palety dla wszystkich sześciu działów Dziennika.
+   Nadpisuje ogólne selektory theme.css, które barwią klasy *-panel,
+   *-summary, *-section, *-card i podobne na kolor starego dębu.
+   Wyłącznie wygląd. Bez zmian HTML renderowanego przez JS, mechaniki i zapisów.
+   ============================================================================ */
+
+:root {
+  --velmora-journal-surface: #203239;
+  --velmora-journal-surface-deep: #18272d;
+  --velmora-journal-surface-raised: #263b42;
+  --velmora-journal-surface-inset: #142229;
+  --velmora-journal-line: rgba(117, 153, 147, .34);
+  --velmora-journal-line-strong: rgba(117, 190, 169, .52);
+}
+
+/* 1. Główny kontener aktualnie wybranej zakładki.
+   To on pozostawiał duże brązowe pasy pomiędzy kartami. */
+html body #screen-journal .journal-panel {
+  background: linear-gradient(145deg, #1d2d33 0%, #17262c 100%) !important;
+  background-image: linear-gradient(145deg, #1d2d33 0%, #17262c 100%) !important;
+  border: 1px solid var(--velmora-journal-line) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025), 0 5px 16px rgba(0,0,0,.14) !important;
+  padding: 10px !important;
+  color: #dce5df !important;
+}
+
+/* Wewnętrzne kontenery renderujące treść nie mają już własnego dębowego tła. */
+html body #screen-journal .journal-bestiary-content,
+html body #screen-journal .journal-location-content,
+html body #screen-journal .journal-boss-content,
+html body #screen-journal .journal-achievement-content,
+html body #screen-journal .journal-profession-content,
+html body #screen-journal .journal-material-content,
+html body #screen-journal .journal-bestiary-grid,
+html body #screen-journal .journal-location-grid,
+html body #screen-journal .journal-boss-grid,
+html body #screen-journal .journal-achievement-grid,
+html body #screen-journal .journal-material-grid {
+  background: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* 2. Ogólna reguła awaryjna: theme.css nakładał drewno na każdą klasę,
+   której nazwa zawiera -summary / -section / -card / -detail itd.
+   Dla wszystkich takich elementów wewnątrz Dziennika wymuszamy chłodną paletę. */
+html body #screen-journal [class*="journal-"][class*="-panel"],
+html body #screen-journal [class*="journal-"][class*="-summary"],
+html body #screen-journal [class*="journal-"][class*="-section"],
+html body #screen-journal [class*="journal-"][class*="-card"],
+html body #screen-journal [class*="journal-"][class*="-detail"],
+html body #screen-journal [class*="journal-"][class*="-group"],
+html body #screen-journal [class*="journal-"][class*="-block"],
+html body #screen-journal [class*="journal-"][class*="-row"],
+html body #screen-journal [class*="journal-"][class*="-slot"],
+html body #screen-journal [class*="journal-"][class*="-plot"],
+html body #screen-journal [class*="journal-"][class*="-sign"] {
+  background: linear-gradient(145deg, #233840 0%, #1a2b31 100%) !important;
+  background-image: linear-gradient(145deg, #233840 0%, #1a2b31 100%) !important;
+  border-color: var(--velmora-journal-line) !important;
+  color: #dce5df !important;
+}
+
+/* Karty główne – odrobinę jaśniejsze od tła panelu. */
+html body #screen-journal .journal-bestiary-location,
+html body #screen-journal .journal-bestiary-card,
+html body #screen-journal .journal-boss-card,
+html body #screen-journal .journal-location-card,
+html body #screen-journal .journal-achievement-card,
+html body #screen-journal .journal-material-card,
+html body #screen-journal .journal-material-section,
+html body #screen-journal .journal-profession-overview,
+html body #screen-journal .journal-profession-section,
+html body #screen-journal .journal-profession-area,
+html body #screen-journal .journal-profession-discovery,
+html body #screen-journal .journal-profession-special {
+  background: linear-gradient(150deg, #253a41 0%, #1a2b31 100%) !important;
+  background-image: linear-gradient(150deg, #253a41 0%, #1a2b31 100%) !important;
+  border-color: var(--velmora-journal-line) !important;
+  color: #dce5df !important;
+}
+
+/* 3. Bestiariusz – cały pasek statystyk, listy regionów i nagłówki kart. */
+html body #screen-journal .journal-bestiary-summary,
+html body #screen-journal .journal-bestiary-counters,
+html body #screen-journal .journal-bestiary-location-header,
+html body #screen-journal .journal-bestiary-card-header,
+html body #screen-journal .journal-bestiary-loot-header {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+html body #screen-journal .journal-bestiary-summary > div,
+html body #screen-journal .journal-bestiary-counters > div,
+html body #screen-journal .journal-bestiary-loot-item {
+  background: linear-gradient(145deg, #1b2c33, #14242a) !important;
+  background-image: linear-gradient(145deg, #1b2c33, #14242a) !important;
+  border-color: var(--velmora-journal-line) !important;
+}
+
+/* 4. Lokacje i bossowie – również statystyki, nagrody i mastery. */
+html body #screen-journal .journal-location-stats > div,
+html body #screen-journal .journal-boss-stats > div,
+html body #screen-journal .journal-boss-summary > div,
+html body #screen-journal .journal-location-mastery,
+html body #screen-journal .journal-boss-first-reward,
+html body #screen-journal .journal-boss-first-reward-details,
+html body #screen-journal .journal-location-chests span,
+html body #screen-journal .journal-location-reward {
+  background: linear-gradient(145deg, #1b2d33, #14242a) !important;
+  background-image: linear-gradient(145deg, #1b2d33, #14242a) !important;
+  border-color: var(--velmora-journal-line) !important;
+  color: #cbd9d1 !important;
+}
+
+/* 5. Osiągnięcia – pas kategorii nie może prześwitywać brązem spod kafelków. */
+html body #screen-journal .journal-achievement-tabs {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html body #screen-journal .journal-achievement-tab,
+html body #screen-journal .journal-achievement-tab:not(.active) {
+  background: linear-gradient(145deg, #263a41, #1a2b31) !important;
+  background-image: linear-gradient(145deg, #263a41, #1a2b31) !important;
+  border-color: var(--velmora-journal-line) !important;
+  color: #b7c8c0 !important;
+}
+
+html body #screen-journal .journal-achievement-tab.active {
+  background: linear-gradient(145deg, #345b54, #244144) !important;
+  background-image: linear-gradient(145deg, #345b54, #244144) !important;
+  border-color: var(--velmora-journal-line-strong) !important;
+  color: #f0d7a1 !important;
+}
+
+/* 6. Materiały – nagłówki kompendium i paski sekcji "Skąd zdobyć" /
+   "Wykorzystywany w" były trafiane przez ogólny selektor *-summary/*-section. */
+html body #screen-journal .journal-material-summary,
+html body #screen-journal .journal-material-controls,
+html body #screen-journal .journal-material-card,
+html body #screen-journal .journal-material-section,
+html body #screen-journal .journal-material-no-data {
+  background: linear-gradient(145deg, #233840, #192a30) !important;
+  background-image: linear-gradient(145deg, #233840, #192a30) !important;
+  border-color: var(--velmora-journal-line) !important;
+}
+
+html body #screen-journal .journal-material-summary-header,
+html body #screen-journal .journal-material-section-title {
+  background: transparent !important;
+  background-image: none !important;
+  border-color: rgba(117, 153, 147, .22) !important;
+  box-shadow: none !important;
+}
+
+html body #screen-journal .journal-material-source-list li,
+html body #screen-journal .journal-material-source-button,
+html body #screen-journal .journal-material-quantity,
+html body #screen-journal .journal-material-use {
+  background: linear-gradient(145deg, #1b2d33, #14242a) !important;
+  background-image: linear-gradient(145deg, #1b2d33, #14242a) !important;
+  border-color: rgba(117, 153, 147, .26) !important;
+  color: #cbd9d1 !important;
+}
+
+html body #screen-journal .journal-material-use.enough {
+  background: rgba(43, 82, 69, .30) !important;
+  border-color: rgba(105, 166, 145, .42) !important;
+}
+
+html body #screen-journal .journal-material-use.missing {
+  background: rgba(78, 42, 42, .30) !important;
+  border-color: rgba(145, 63, 56, .38) !important;
+}
+
+/* 7. Profesje i panel mistrzostwa – ostatnie klasy *-section / *-panel. */
+html body #screen-journal .journal-profession-tabs,
+html body #screen-journal .journal-profession-tab,
+html body #screen-journal .journal-profession-level,
+html body #screen-journal .journal-profession-stat,
+html body #screen-journal .journal-mastery-panel,
+html body #screen-journal .journal-mastery-bonuses,
+html body #screen-journal .journal-mastery-next {
+  background: linear-gradient(145deg, #21363d, #17282e) !important;
+  background-image: linear-gradient(145deg, #21363d, #17282e) !important;
+  border-color: var(--velmora-journal-line) !important;
+  color: #d5e0d9 !important;
+}
+
+html body #screen-journal .journal-profession-section-title,
+html body #screen-journal .journal-profession-overview-header {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+html body #screen-journal .journal-mastery-track,
+html body #screen-journal .journal-profession-exp-track,
+html body #screen-journal .journal-achievement-track,
+html body #screen-journal .journal-location-mastery-track,
+html body #screen-journal .journal-material-progress-track {
+  background: #111a1f !important;
+  border-color: rgba(117, 153, 147, .25) !important;
+}
+
+html body #screen-journal .journal-mastery-fill,
+html body #screen-journal .journal-profession-exp-fill,
+html body #screen-journal .journal-achievement-fill,
+html body #screen-journal .journal-location-mastery-fill,
+html body #screen-journal .journal-material-progress-fill {
+  background: linear-gradient(90deg, #397d9b, #5ca994) !important;
+}
+
+/* Ikony, liczniki i statusy – grafit zamiast czarno-brązowych wgłębień. */
+html body #screen-journal [class*="journal-"][class*="-icon"],
+html body #screen-journal [class*="journal-"][class*="-quantity"],
+html body #screen-journal [class*="journal-"][class*="-status"],
+html body #screen-journal [class*="journal-"][class*="-badge"] {
+  background-color: #1a2a30 !important;
+  border-color: rgba(117, 153, 147, .28) !important;
+}
+
+html body #screen-journal .journal-boss-status.defeated,
+html body #screen-journal .journal-location-status.current {
+  background: rgba(56, 103, 87, .28) !important;
+  border-color: rgba(105, 166, 145, .52) !important;
+  color: #a9d2bd !important;
+}
+
+/* Zachowujemy obecny wygląd nagłówków i głównej nawigacji z poprzednich etapów. */
+html body #screen-journal .journal-tabs,
+html body #screen-journal .journal-tabs button,
+html body #screen-journal .journal-panel-header {
+  background-image: initial;
+}

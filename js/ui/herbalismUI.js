@@ -156,6 +156,8 @@ function renderHerbalismAreas(
                         ${area.exceptionalChance}%
                     </strong>
                 </span>
+
+                ${getGatheringAreaExpHtml("herbalism", area)}
             </div>
 
             <div class="herbalism-drop-groups">

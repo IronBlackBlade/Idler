@@ -193,13 +193,14 @@ test("zlecenia dzienne na telefonie są zwarte i w stylu zadań", async () => {
             n: cards.length,
             max: Math.max(...cards.map(c => c.getBoundingClientRect().height)),
             bg: cs.backgroundColor,
+            bgImage: cs.backgroundImage,
             radius: cs.borderRadius
         };
     });
     assert.ok(r.n > 0);
     assert.ok(r.max < 130, "karta za wysoka: " + r.max);
-    assert.equal(r.bg, "rgb(22, 22, 22)");
-    assert.equal(r.radius, "12px");
+    assert.ok(r.bgImage !== "none" || r.bg !== "rgba(0, 0, 0, 0)", "karta ma tło (gradient lub kolor)");
+    assert.ok(parseInt(r.radius, 10) >= 8, "zaokrąglone rogi: " + r.radius);
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });

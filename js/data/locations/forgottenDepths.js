@@ -1,7 +1,7 @@
 const forgottenDepths = {
     id: "forgottenDepths",
 
-    name: "🕳️ Zapomniane Głębie",
+    name: "🕳️ Głębie Zapomnianych Kuźni",
 
     description:
         "Podziemne miasto pradawnych krasnoludów, zalane żarem magmowych kuźni, " +

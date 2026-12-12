@@ -1,6 +1,6 @@
 const forest = {
     id: "forest",
-    name: "🌳 Las",
+    name: "🌳 Szmaragdowy Las",
     description: "Spokojny las pełen słabych stworzeń.",
     recommendedLevel: 1,
     requiredLevel: 1,

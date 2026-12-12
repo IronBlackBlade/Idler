@@ -399,3 +399,482 @@
 
 .tavern-provision-choice{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px;font-size:14px}
 .tavern-provision-choice select{min-height:38px;max-width:100%}
+
+
+/* =====================================================================
+   VELMORA – ETAP 10A: KARCZMA
+   Grafitowy kamień, turkusowa patyna i stare złoto.
+   Wyłącznie warstwa wizualna – bez zmian mechaniki i danych.
+   ===================================================================== */
+
+#screen-tavern {
+    gap: 18px;
+}
+
+/* Nagłówek ekranu – usuń czerwony szyld, pozostaw spokojną typografię. */
+#screen-tavern > .screen-header {
+    padding: 0 0 14px;
+    border-bottom: 1px solid rgba(117, 153, 147, .28);
+    background: transparent !important;
+    box-shadow: none !important;
+}
+#screen-tavern > .screen-header h2 {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--vm-gold-bright, #dfc58e) !important;
+    font-size: clamp(22px, 2vw, 29px);
+}
+#screen-tavern > .screen-header p {
+    margin-top: 8px;
+    color: var(--vm-muted, #aab8b2) !important;
+}
+
+/* Główna powierzchnia karczmy i jej wewnętrzne sekcje. */
+#screen-tavern .tavern-unified,
+#screen-tavern .tavern-card,
+#screen-tavern .tavern-dashboard-card {
+    background: linear-gradient(145deg, #26383d, #172329) !important;
+    border: 1px solid rgba(117, 153, 147, .42) !important;
+    border-radius: 14px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255,255,255,.035) !important;
+    color: var(--vm-text, #e8e3d5);
+}
+#screen-tavern .tavern-unified {
+    gap: 16px;
+    padding: 16px;
+}
+#screen-tavern .tavern-unified #tavern-adventurers-panel {
+    padding-top: 16px;
+    border-top: 1px solid rgba(117, 153, 147, .30) !important;
+}
+#screen-tavern .tavern-unified .tavern-card,
+#screen-tavern .tavern-unified .tavern-dashboard-card {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Nagłówek karczmarza i statystyki renomy. */
+#screen-tavern .tavern-header,
+#screen-tavern .tavern-dashboard-header {
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(117, 153, 147, .25);
+}
+#screen-tavern .tavern-title h3,
+#screen-tavern .tavern-dashboard-title strong {
+    color: var(--vm-gold-bright, #dfc58e) !important;
+}
+#screen-tavern .tavern-title p,
+#screen-tavern .tavern-dashboard-title p,
+#screen-tavern .tavern-dashboard-title span,
+#screen-tavern .tavern-dashboard-title > span {
+    color: var(--vm-muted, #aab8b2) !important;
+}
+#screen-tavern .tavern-sign,
+#screen-tavern .tavern-keeper-portrait,
+#screen-tavern .tavern-order-icon,
+#screen-tavern .tavern-adventurer-icon {
+    background: linear-gradient(145deg, #26383d, #172329) !important;
+    border: 1px solid rgba(117, 170, 154, .42) !important;
+    color: var(--vm-text, #e8e3d5);
+}
+#screen-tavern .tavern-summary > div {
+    background: linear-gradient(145deg, #202f35, #172329) !important;
+    border: 1px solid rgba(117, 153, 147, .32) !important;
+    border-radius: 9px;
+}
+#screen-tavern .tavern-summary span,
+#screen-tavern .tavern-reputation-row small,
+#screen-tavern .tavern-muted-text,
+#screen-tavern .tavern-section-header span {
+    color: var(--vm-muted, #aab8b2) !important;
+}
+#screen-tavern .tavern-summary strong,
+#screen-tavern .tavern-reputation-row > span {
+    color: var(--vm-gold-bright, #dfc58e) !important;
+}
+#screen-tavern .tavern-reputation-track {
+    background: #10191e !important;
+    border: 1px solid rgba(117, 153, 147, .24);
+}
+#screen-tavern .tavern-reputation-track span {
+    background: linear-gradient(90deg, #527d70, #75aa9a) !important;
+}
+
+/* Zamówienia gości – karty i ich zawartość. */
+#screen-tavern .tavern-orders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    align-items: stretch;
+    gap: 12px;
+}
+#screen-tavern .tavern-order-card {
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid rgba(117, 153, 147, .34) !important;
+    border-radius: 11px;
+    background: linear-gradient(145deg, #202f35, #172329) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.025) !important;
+}
+#screen-tavern .tavern-order-card.is-ready {
+    border-color: rgba(117, 190, 154, .68) !important;
+    background: linear-gradient(145deg, #243b3a, #192d2e) !important;
+    box-shadow: inset 0 0 18px rgba(82, 160, 130, .07) !important;
+}
+#screen-tavern .tavern-order-card header span:not(.tavern-order-icon) {
+    color: #8eb6aa !important;
+}
+#screen-tavern .tavern-order-card h4 {
+    color: var(--vm-gold-bright, #dfc58e) !important;
+}
+#screen-tavern .tavern-order-card > p {
+    color: #b7c1bc !important;
+}
+#screen-tavern .tavern-order-requirement {
+    background: rgba(10, 18, 22, .52) !important;
+    border: 1px solid rgba(117, 153, 147, .22);
+    border-radius: 7px;
+}
+#screen-tavern .tavern-order-requirement.has-enough {
+    color: #8bd6a0 !important;
+}
+#screen-tavern .tavern-order-requirement.not-enough {
+    color: #df9292 !important;
+}
+#screen-tavern .tavern-order-rewards span,
+#screen-tavern .tavern-reward-pill {
+    background: rgba(10, 18, 22, .48) !important;
+    border: 1px solid rgba(117, 153, 147, .26) !important;
+    color: #b8c5bd !important;
+}
+#screen-tavern .tavern-order-rewards strong,
+#screen-tavern .tavern-reward-pill strong {
+    color: var(--vm-gold-bright, #dfc58e) !important;
+}
+#screen-tavern .tavern-complete-button,
+#screen-tavern .tavern-claim-button,
+#screen-tavern .tavern-hire-button {
+    border: 1px solid rgba(130, 190, 174, .58) !important;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #527d70, #315c55) !important;
+    color: #f0eee3 !important;
+    box-shadow: 0 2px 0 rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+#screen-tavern .tavern-complete-button:hover:not(:disabled),
+#screen-tavern .tavern-claim-button:hover:not(:disabled),
+#screen-tavern .tavern-hire-button:hover:not(:disabled) {
+    background: linear-gradient(180deg, #659786, #3e7066) !important;
+    border-color: rgba(150, 210, 190, .8) !important;
+}
+#screen-tavern .tavern-complete-button:disabled,
+#screen-tavern .tavern-claim-button:disabled,
+#screen-tavern .tavern-hire-button:disabled {
+    background: linear-gradient(145deg, #202b30, #172126) !important;
+    border-color: rgba(117, 153, 147, .20) !important;
+    color: #84938e !important;
+    box-shadow: none !important;
+}
+
+/* Powroty, kontrakty i wybór prowiantu. */
+#screen-tavern .tavern-dashboard-section {
+    padding: 12px;
+    border: 1px solid rgba(117, 153, 147, .30) !important;
+    border-radius: 11px;
+    background: linear-gradient(145deg, rgba(32, 47, 53, .92), rgba(20, 31, 36, .96)) !important;
+}
+#screen-tavern .tavern-section-header strong {
+    color: var(--vm-gold-bright, #dfc58e) !important;
+}
+#screen-tavern .tavern-adventurer-row {
+    grid-template-columns: minmax(0, 1fr) minmax(150px, 210px) minmax(145px, 160px) minmax(105px, 120px);
+    border: 1px solid rgba(117, 153, 147, .28) !important;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #202f35, #172329) !important;
+}
+#screen-tavern .tavern-adventurer-main strong {
+    color: var(--vm-gold-bright, #dfc58e) !important;
+}
+#screen-tavern .tavern-adventurer-main span {
+    color: var(--vm-muted, #aab8b2) !important;
+}
+#screen-tavern .tavern-area-select,
+#screen-tavern .tavern-duration-select,
+#screen-tavern .tavern-provision-choice select {
+    border: 1px solid rgba(117, 153, 147, .38) !important;
+    border-radius: 8px;
+    background: #172329 !important;
+    color: var(--vm-text, #e8e3d5) !important;
+}
+#screen-tavern .tavern-active-time {
+    border: 1px solid rgba(117, 153, 147, .30) !important;
+    background: #172329 !important;
+    color: var(--vm-muted, #aab8b2) !important;
+}
+
+/* Wszystkie nagłówki sekcji i drobne elementy – bez brązowych pasów. */
+#screen-tavern .tavern-section-header,
+#screen-tavern .tavern-order-card header,
+#screen-tavern .tavern-title,
+#screen-tavern .tavern-reputation-row,
+#screen-tavern .tavern-active-compact,
+#screen-tavern .tavern-last-return-compact {
+    background-color: transparent !important;
+}
+#screen-tavern .tavern-dashboard-section *,
+#screen-tavern .tavern-order-card * {
+    box-shadow: none;
+}
+
+@media (max-width: 900px) {
+    #screen-tavern .tavern-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    #screen-tavern .tavern-summary {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    #screen-tavern .tavern-adventurer-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@media (max-width: 600px) {
+    #screen-tavern .tavern-unified {
+        padding: 10px;
+        gap: 12px;
+    }
+    #screen-tavern .tavern-card {
+        padding: 10px;
+    }
+    #screen-tavern .tavern-summary {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    #screen-tavern .tavern-summary > div {
+        min-width: 0;
+        padding: 7px;
+    }
+    #screen-tavern .tavern-summary span {
+        font-size: 9px;
+    }
+    #screen-tavern .tavern-summary strong {
+        font-size: 14px;
+    }
+    #screen-tavern .tavern-reputation-row {
+        flex-direction: column;
+        gap: 4px;
+    }
+}
+
+
+/* ETAP 10A.2 – usunięcie ostatniego brązowego tła głównej karty zamówień.
+   Reguły celowo mają wyższą specyficzność niż starsze cooking.css/theme.css. */
+#screen-tavern #tavern-panel .tavern-card,
+#screen-tavern .tavern-unified #tavern-panel .tavern-card,
+#screen-tavern #tavern-panel .tavern-card.tavern-card {
+    background: linear-gradient(145deg, #26383d, #19282e) !important;
+    background-color: #203238 !important;
+    border: 1px solid rgba(117, 153, 147, .42) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 8px 20px rgba(0,0,0,.18) !important;
+}
+
+/* Usuń brązowe tło z wnętrza nagłówka i obszaru renomy. */
+#screen-tavern #tavern-panel .tavern-header,
+#screen-tavern #tavern-panel .tavern-title,
+#screen-tavern #tavern-panel .tavern-reputation-row,
+#screen-tavern #tavern-panel .tavern-reputation-track,
+#screen-tavern #tavern-panel .tavern-orders-grid {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* Statystyki renomy – chłodne, grafitowe kafelki zamiast brązowych. */
+#screen-tavern #tavern-panel .tavern-summary > div,
+#screen-tavern #tavern-panel .tavern-summary div {
+    background: linear-gradient(145deg, #26383d, #1a292f) !important;
+    background-color: #203238 !important;
+    border: 1px solid rgba(117, 153, 147, .38) !important;
+    box-shadow: none !important;
+}
+#screen-tavern #tavern-panel .tavern-summary span {
+    color: #aab8b2 !important;
+}
+#screen-tavern #tavern-panel .tavern-summary strong {
+    color: #dfc58e !important;
+}
+
+/* Ostatnie zabezpieczenie: wewnętrzne elementy nie dziedziczą brązowych teł. */
+#screen-tavern #tavern-panel .tavern-card > .tavern-header,
+#screen-tavern #tavern-panel .tavern-card > .tavern-reputation-row,
+#screen-tavern #tavern-panel .tavern-card > .tavern-reputation-track,
+#screen-tavern #tavern-panel .tavern-card > .tavern-orders-grid {
+    background: transparent !important;
+}
+
+
+/* =====================================================================
+   VELMORA – ETAP 10A.4
+   Korekta właściwego ekranu: #screen-tavern.
+   Wcześniejsza reguła 10A.3 była skierowana do #screen-cooking.
+   ===================================================================== */
+
+/* Cały kontener karczmy: żadnego brązowego podkładu widocznego na rogach. */
+#screen-tavern .tavern-unified,
+#screen-tavern #tavern-panel,
+#screen-tavern #tavern-panel > .tavern-card {
+    background: linear-gradient(145deg, #26383d 0%, #1d2c32 58%, #19272d 100%) !important;
+    background-color: #203238 !important;
+    background-image: linear-gradient(145deg, #26383d 0%, #1d2c32 58%, #19272d 100%) !important;
+    border-color: rgba(117, 153, 147, .38) !important;
+    border-radius: 14px !important;
+    background-clip: padding-box !important;
+    box-shadow: 0 8px 22px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.025) !important;
+}
+#screen-tavern .tavern-unified {
+    overflow: hidden !important;
+}
+#screen-tavern #tavern-panel {
+    overflow: hidden !important;
+    min-width: 0;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+#screen-tavern #tavern-panel > .tavern-card {
+    overflow: hidden !important;
+    margin: 0 !important;
+    border: 1px solid rgba(117, 153, 147, .38) !important;
+}
+
+/* Usuń wszelkie pseudo-elementy dekoracyjne odsłaniające starą paletę. */
+#screen-tavern .tavern-unified::before,
+#screen-tavern .tavern-unified::after,
+#screen-tavern #tavern-panel::before,
+#screen-tavern #tavern-panel::after,
+#screen-tavern #tavern-panel > .tavern-card::before,
+#screen-tavern #tavern-panel > .tavern-card::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Nagłówek: wrappery i teksty bez prostokątnych teł. */
+#screen-tavern #tavern-panel .tavern-header,
+#screen-tavern #tavern-panel .tavern-title,
+#screen-tavern #tavern-panel .tavern-title > div,
+#screen-tavern #tavern-panel .tavern-title .cooking-eyebrow,
+#screen-tavern #tavern-panel .tavern-title h3,
+#screen-tavern #tavern-panel .tavern-title p,
+#screen-tavern #tavern-panel .tavern-reputation-row,
+#screen-tavern #tavern-panel .tavern-reputation-row span,
+#screen-tavern #tavern-panel .tavern-reputation-row small,
+#screen-tavern #tavern-panel .tavern-order-card header,
+#screen-tavern #tavern-panel .tavern-order-card header > div,
+#screen-tavern #tavern-panel .tavern-order-card header div span,
+#screen-tavern #tavern-panel .tavern-order-card h4,
+#screen-tavern #tavern-panel .tavern-order-card > p {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border-color: transparent !important;
+    text-shadow: none !important;
+}
+
+/* Teksty zamówień – typografia bez podkładów i ramek. */
+#screen-tavern #tavern-panel .cooking-eyebrow,
+#screen-tavern #tavern-panel .tavern-order-card header div span {
+    color: #91b5a9 !important;
+}
+#screen-tavern #tavern-panel .tavern-title h3,
+#screen-tavern #tavern-panel .tavern-order-card h4 {
+    color: #dfc58e !important;
+}
+#screen-tavern #tavern-panel .tavern-title p,
+#screen-tavern #tavern-panel .tavern-order-card > p,
+#screen-tavern #tavern-panel .tavern-reputation-row,
+#screen-tavern #tavern-panel .tavern-reputation-row small {
+    color: #aab8b2 !important;
+}
+
+/* Podsumowanie renomy: subtelne powierzchnie zamiast ciemnych prostokątów. */
+#screen-tavern #tavern-panel .tavern-summary {
+    background: transparent !important;
+}
+#screen-tavern #tavern-panel .tavern-summary > div {
+    background: rgba(19, 31, 36, .34) !important;
+    background-image: none !important;
+    border: 1px solid rgba(117, 153, 147, .26) !important;
+    box-shadow: none !important;
+}
+#screen-tavern #tavern-panel .tavern-summary span {
+    color: #aab8b2 !important;
+    background: transparent !important;
+}
+#screen-tavern #tavern-panel .tavern-summary strong {
+    color: #dfc58e !important;
+    background: transparent !important;
+}
+
+/* Karty gości i ich elementy tekstowe – delikatne, spójne powierzchnie. */
+#screen-tavern #tavern-panel .tavern-order-card {
+    background: linear-gradient(145deg, #22343a, #1a292f) !important;
+    background-color: #203238 !important;
+    border: 1px solid rgba(117, 153, 147, .40) !important;
+    border-radius: 11px !important;
+    overflow: hidden !important;
+}
+#screen-tavern #tavern-panel .tavern-order-card.is-ready {
+    background: linear-gradient(145deg, #243b3a, #1b302f) !important;
+    border-color: rgba(117, 190, 154, .55) !important;
+}
+#screen-tavern #tavern-panel .tavern-order-requirements,
+#screen-tavern #tavern-panel .tavern-order-requirement,
+#screen-tavern #tavern-panel .tavern-order-requirement strong,
+#screen-tavern #tavern-panel .tavern-order-rewards,
+#screen-tavern #tavern-panel .tavern-order-rewards span,
+#screen-tavern #tavern-panel .tavern-order-rewards strong {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}
+#screen-tavern #tavern-panel .tavern-order-requirement {
+    border: 0 !important;
+    padding: 2px 0 !important;
+}
+#screen-tavern #tavern-panel .tavern-order-requirement.has-enough {
+    color: #8bd6a0 !important;
+}
+#screen-tavern #tavern-panel .tavern-order-requirement.not-enough {
+    color: #df9292 !important;
+}
+#screen-tavern #tavern-panel .tavern-order-rewards span {
+    border: 0 !important;
+    padding: 2px 0 !important;
+    color: #b7c5bd !important;
+}
+#screen-tavern #tavern-panel .tavern-order-rewards strong {
+    color: #dfc58e !important;
+}
+
+/* Ikona i przyciski pozostają wyraźnymi elementami interfejsu. */
+#screen-tavern #tavern-panel .tavern-sign,
+#screen-tavern #tavern-panel .tavern-order-icon {
+    background: linear-gradient(145deg, #26383d, #172329) !important;
+    border: 1px solid rgba(117, 153, 147, .38) !important;
+    box-shadow: none !important;
+}
+#screen-tavern #tavern-panel .tavern-reputation-track {
+    background: #111d22 !important;
+    border: 1px solid rgba(117, 153, 147, .20) !important;
+}
+#screen-tavern #tavern-panel .tavern-reputation-track span {
+    background: linear-gradient(90deg, #527d70, #75aa9a) !important;
+}

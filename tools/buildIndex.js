@@ -15,6 +15,30 @@ const root = path.resolve(__dirname, "..");
 const indexPath = path.join(root, "index.html");
 const manifest = JSON.parse(fs.readFileSync(path.join(root, "build", "assets.json"), "utf8"));
 
+function validateManifest() {
+    for (const kind of ["css", "js"]) {
+        if (!Array.isArray(manifest[kind])) {
+            throw new Error("build/assets.json: pole " + kind + " musi być tablicą");
+        }
+
+        const seen = new Set();
+        for (const file of manifest[kind]) {
+            if (typeof file !== "string" || !file || path.isAbsolute(file)) {
+                throw new Error("Nieprawidłowa ścieżka w build/assets.json: " + file);
+            }
+            if (seen.has(file)) {
+                throw new Error("Powtórzony plik w build/assets.json: " + file);
+            }
+            seen.add(file);
+            if (!fs.existsSync(path.join(root, file))) {
+                throw new Error("Brak pliku z build/assets.json: " + file);
+            }
+        }
+    }
+}
+
+validateManifest();
+
 function hashOf(file) {
     const full = path.join(root, file);
 
@@ -61,7 +85,7 @@ function getStyleWithImportHashes() {
         const target = path.join("css", file);
 
         if (!fs.existsSync(path.join(root, target))) {
-            return whole;
+            throw new Error("Brak pliku CSS importowanego przez css/style.css: " + target);
         }
 
         return '@import url("' + file + "?v=" + hashOf(target) + '");';

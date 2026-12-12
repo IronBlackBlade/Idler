@@ -1030,52 +1030,54 @@ function getShopItemTypeName(item) {
 }
 
 function getShopItemIcon(item) {
-  const weaponType = getShopItemType(item.id || item.itemId);
+  const itemId = String(item.id || item.itemId || "").toLowerCase();
+  const weaponType = getShopItemType(itemId);
 
   if (item.type === "weapon") {
-    if (item.weaponClass === "slashing" || weaponType === "sword") {
-      return "⚔️";
-    }
+    if (item.weaponClass === "slashing" || weaponType === "sword") return "⚔️";
+    if (item.weaponClass === "dagger" || weaponType === "dagger") return "🗡️";
+    if (item.weaponClass === "blunt" || weaponType === "blunt") return "🔨";
+    if (weaponType === "bow") return "🏹";
+    if (weaponType === "crossbow") return "🎯";
+    if (weaponType === "wand") return "🪄";
+    if (weaponType === "staff") return "🔮";
+  }
 
-    if (item.weaponClass === "dagger" || weaponType === "dagger") {
-      return "🗡️";
-    }
+  const baitIcons = {
+    worm_bait: "🪱",
+    royal_grub: "🐛",
+    magnetic_lure: "🧲"
+  };
+  if (item.type === "fishing_bait") return baitIcons[itemId] || "🎣";
 
-    if (item.weaponClass === "blunt" || weaponType === "blunt") {
-      return "🔨";
-    }
-
-    if (weaponType === "bow") {
-      return "🏹";
-    }
-
-    if (weaponType === "crossbow") {
-      return "🏹";
-    }
-
-    if (weaponType === "wand") {
-      return "🪄";
-    }
-
-    if (weaponType === "staff") {
-      return "🔮";
-    }
+  if (item.type === "potion") {
+    const potionIcons = {
+      instant_healing: "❤️‍🩹",
+      herbalism_speed: "🌿",
+      hunter_luck: "🏹",
+      melee_weapon_damage: "⚔️",
+      ranged_weapon_damage: "🎯",
+      magic_weapon_damage: "🪄",
+      spell_damage: "✨",
+      combat_defense: "🛡️",
+      mana_regeneration: "🔮",
+      attack_speed: "⚡",
+      crit_chance: "🎯",
+      mining_speed: "⛏️",
+      fishing_speed: "🎣",
+      cooking_exp: "🍲",
+      crafting_exp: "🔨",
+      alchemy_exp: "⚗️"
+    };
+    return potionIcons[item.potionEffectId] || "🧪";
   }
 
   const icons = {
-    shield: "🛡️",
-    helmet: "⛑️",
-    armor: "🥋",
-    pants: "👖",
-    boots: "🥾",
-    gloves: "🧤",
-
-    ring: "💍",
-    amulet: "📿",
-    talisman: "🔮",
-
-    profession_tool: "🛠️",
+    shield: "🛡️", helmet: "⛑️", armor: "🥋", pants: "👖",
+    boots: "🥾", gloves: "🧤", ring: "💍", amulet: "📿",
+    talisman: "🔮", profession_tool: "🛠️"
   };
-
-  return icons[item.type] || "🪱";
+  if (icons[item.type]) return icons[item.type];
+  if (typeof getItemIcon === "function") return getItemIcon(item, itemId);
+  return "📦";
 }

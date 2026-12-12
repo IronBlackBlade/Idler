@@ -1,0 +1,163 @@
+/* =====================================================================
+   VELMORA – KODEKS: FINALNE POWIERZCHNIE KRONIK I ATLASU
+   Końcowe, wysokopriorytetowe wykończenie istniejących elementów.
+   Bez zmian w danych, mechanice odkrywania, identyfikatorach i zapisach.
+   ===================================================================== */
+
+/* Kontenery list nie mogą prześwitywać brązem ze starego motywu. */
+html body #screen-codex #codex-content,
+html body #screen-codex #codex-content > .codex-list,
+html body #screen-codex #codex-content > .codex-atlas-grid,
+html body #screen-codex #codex-content > .codex-chronicles-list {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Główne karty Kronik i regionów. */
+html body #screen-codex #codex-content details.codex-card,
+html body #screen-codex #codex-content details.codex-card[open],
+html body #screen-codex #codex-content details.codex-card:hover,
+html body #screen-codex #codex-content details.codex-card.codex-card-locked {
+  background: linear-gradient(145deg, #263a40 0%, #1e3036 56%, #18282e 100%) !important;
+  background-color: #203239 !important;
+  border: 1px solid rgba(117, 153, 147, .38) !important;
+  color: #dce5df !important;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, .20), inset 0 1px 0 rgba(255, 255, 255, .035) !important;
+}
+
+/* Nagłówki zwykłych wpisów Kronik – bez brązowych powierzchni. */
+html body #screen-codex #codex-content details.codex-card:not(.codex-region-entry) > summary.codex-card-title,
+html body #screen-codex #codex-content details.codex-card:not(.codex-region-entry) > summary.codex-card-title:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: #e5e9df !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Regiony zachowują panoramy; zmieniamy tylko bazowe tło pod obrazem. */
+html body #screen-codex #codex-content details.codex-region-entry > summary.codex-card-title {
+  background-color: #14262c !important;
+  border: 0 !important;
+}
+
+/* Rozwinięta treść karty – jednolity grafitowo-niebieski panel. */
+html body #screen-codex #codex-content details.codex-card > .codex-card-body,
+html body #screen-codex #codex-content details.codex-card[open] > .codex-card-body {
+  background: linear-gradient(155deg, #20343b 0%, #1b2d33 58%, #17272d 100%) !important;
+  background-color: #1d3036 !important;
+  border-top: 1px solid rgba(117, 153, 147, .24) !important;
+  color: #cbd7d0 !important;
+  box-shadow: none !important;
+}
+
+/* Wewnętrzne sekcje, np. Materia, Przepływ, Echo i epoki. */
+html body #screen-codex #codex-content .codex-card-body .codex-sub {
+  background: linear-gradient(145deg, #1b3037, #17282e) !important;
+  background-color: #192d33 !important;
+  border: 1px solid rgba(117, 153, 147, .24) !important;
+  border-left: 2px solid rgba(92, 169, 148, .82) !important;
+  border-radius: 0 8px 8px 0 !important;
+  color: #cbd7d0 !important;
+  box-shadow: none !important;
+}
+
+html body #screen-codex #codex-content .codex-card-body .codex-sub > strong {
+  display: block !important;
+  margin: 0 0 5px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #8fc1b4 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Nagłówki Historia / Ślady Rozdarcia / Pełna historia. */
+html body #screen-codex #codex-content .codex-card-body > strong,
+html body #screen-codex #codex-content .codex-card-body .codex-section-title {
+  display: block !important;
+  margin: 13px 0 5px !important;
+  padding: 4px 0 4px 9px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-left: 2px solid #5ca994 !important;
+  border-bottom: 1px solid rgba(117, 153, 147, .20) !important;
+  border-radius: 0 !important;
+  color: #e2c68d !important;
+  box-shadow: none !important;
+}
+
+/* Tekstowe elementy nie dostają własnych, niezamierzonych teł. */
+html body #screen-codex #codex-content .codex-card-body p,
+html body #screen-codex #codex-content .codex-card-body .codex-fact,
+html body #screen-codex #codex-content .codex-card-body .codex-region-name {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #cbd7d0 !important;
+  box-shadow: none !important;
+}
+
+html body #screen-codex #codex-content .codex-card-body .codex-fact strong,
+html body #screen-codex #codex-content .codex-card-body .codex-region-name {
+  color: #8fc1b4 !important;
+}
+
+/* Cytaty – subtelna patyna, bez brązowego pergaminu. */
+html body #screen-codex #codex-content .codex-card-body .codex-atmosphere {
+  background: linear-gradient(145deg, rgba(44, 80, 78, .36), rgba(22, 43, 48, .92)) !important;
+  background-color: #20383a !important;
+  border: 1px solid rgba(92, 169, 148, .22) !important;
+  border-left: 2px solid #5ca994 !important;
+  border-radius: 0 8px 8px 0 !important;
+  color: #d0ddd4 !important;
+  box-shadow: none !important;
+}
+
+/* Ikony i przyciski rozwijania kart. */
+html body #screen-codex #codex-content .codex-card-icon {
+  background: linear-gradient(145deg, #20363d, #17282e) !important;
+  background-color: #1b3037 !important;
+  border-color: rgba(117, 153, 147, .38) !important;
+  color: #dfc58e !important;
+  box-shadow: none !important;
+}
+
+html body #screen-codex #codex-content .codex-card-title::after {
+  background: rgba(17, 29, 34, .72) !important;
+  border-color: rgba(117, 153, 147, .42) !important;
+  color: #9dc9bb !important;
+}
+
+html body #screen-codex #codex-content .codex-card[open] > .codex-card-title::after {
+  border-color: rgba(117, 190, 169, .55) !important;
+  color: #e2c68d !important;
+}
+
+/* Nawigacja, postęp i filtry pozostają w tej samej palecie. */
+html body #screen-codex #codex-content .codex-tabs {
+  background: linear-gradient(145deg, #121f25, #17262c) !important;
+  border-color: rgba(117, 153, 147, .30) !important;
+}
+
+html body #screen-codex #codex-content .codex-tabs button:not(.active) {
+  background: linear-gradient(145deg, #223239, #19282e) !important;
+  border-color: rgba(117, 153, 147, .20) !important;
+  color: #b7c8c0 !important;
+}
+
+html body #screen-codex #codex-content .codex-tabs button.active {
+  background: linear-gradient(145deg, #345b54, #244144) !important;
+  border-color: rgba(117, 190, 169, .56) !important;
+  color: #f0d7a1 !important;
+}
+
+@media (max-width: 650px) {
+  html body #screen-codex #codex-content details.codex-card > .codex-card-body {
+    background: linear-gradient(155deg, #20343b 0%, #1b2d33 58%, #17272d 100%) !important;
+  }
+}

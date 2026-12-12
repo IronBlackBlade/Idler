@@ -136,3 +136,403 @@
     box-shadow: inset 0 1px 3px rgba(0, 0, 0, .48), 0 0 0 1px rgba(117, 153, 147, .34) !important;
   }
 }
+
+
+
+/* =====================================================================
+   VELMORA – Etap 8C1: Kopalnia
+   Wyłącznie wygląd ekranu kopalni. Zachowuje układ, dane i mechanikę.
+   Umieszczone w arkuszu ładowanym po theme.css.
+   ===================================================================== */
+
+#screen-mining-locations {
+    --vm-mining-bg: #171b20;
+    --vm-mining-surface: #252c32;
+    --vm-mining-surface-deep: #1b2328;
+    --vm-mining-patina: #527d70;
+    --vm-mining-patina-soft: rgba(82, 125, 112, .34);
+    --vm-mining-gold: #b18a50;
+    background: linear-gradient(145deg, #202a2f, #151c21) !important;
+    border: 1px solid rgba(117, 153, 147, .30) !important;
+    border-radius: 14px !important;
+    color: #d8ded8 !important;
+}
+
+/* Nagłówek ekranu: bez czerwonego sztandaru starego motywu. */
+#screen-mining-locations .screen-header {
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(117, 153, 147, .25) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 0 12px !important;
+}
+
+#screen-mining-locations .screen-header h2 {
+    display: inline-flex !important;
+    align-items: center !important;
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 0 0 8px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    clip-path: none !important;
+    color: #e4d7b5 !important;
+    filter: none !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+}
+
+#screen-mining-locations .screen-header p {
+    margin: 0 !important;
+    color: #aab8b2 !important;
+}
+
+/* Główny panel wydobycia oraz pasek aktualnego obszaru. */
+#screen-mining-locations .mining-activity-card {
+    background: linear-gradient(145deg, #263238, #1a2328) !important;
+    border: 1px solid rgba(117, 153, 147, .38) !important;
+    border-radius: 13px !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255,255,255,.035) !important;
+    color: #d8ded8 !important;
+}
+
+#screen-mining-locations .mining-activity-header {
+    background: transparent !important;
+    border-bottom: 1px solid rgba(117, 153, 147, .22) !important;
+}
+
+#screen-mining-locations .mining-activity-header > div > span,
+#screen-mining-locations .mining-activity-header span {
+    color: #9eb5ad !important;
+}
+
+#screen-mining-locations .mining-activity-header h3 {
+    color: #e5d8b8 !important;
+}
+
+/* Narzędzie górnicze: grafitowa powierzchnia, patynowe obramowanie,
+   stare złoto pozostaje tylko akcentem narzędzia. */
+#screen-mining-locations [data-profession-tool-panel="pickaxe"] {
+    --tool-accent: #b18a50;
+    --tool-accent-rgb: 177, 138, 80;
+    --tool-border: rgba(117, 153, 147, .48);
+    --tool-surface: rgba(37, 44, 50, .96);
+    --tool-icon-surface: #171b20;
+}
+
+#screen-mining-locations [data-profession-tool-panel="pickaxe"] .profession-tool-context-card {
+    background:
+        radial-gradient(circle at 0 0, rgba(82, 125, 112, .10), transparent 44%),
+        linear-gradient(145deg, #252c32, #182126) !important;
+    border: 1px solid rgba(117, 153, 147, .45) !important;
+    border-radius: 11px !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 5px 16px rgba(0,0,0,.18) !important;
+}
+
+#screen-mining-locations [data-profession-tool-panel="pickaxe"] .profession-tool-context-current,
+#screen-mining-locations [data-profession-tool-panel="pickaxe"] .profession-tool-context-upgrade,
+#screen-mining-locations [data-profession-tool-panel="pickaxe"] .profession-tool-context-master {
+    background: #1b2328 !important;
+    border-color: rgba(117, 153, 147, .30) !important;
+    border-radius: 9px !important;
+}
+
+#screen-mining-locations [data-profession-tool-panel="pickaxe"] .profession-tool-context-title > span {
+    background: #171b20 !important;
+    border-color: rgba(117, 153, 147, .50) !important;
+}
+
+#screen-mining-locations [data-profession-tool-panel="pickaxe"] .profession-tool-context-level,
+#screen-mining-locations [data-profession-tool-panel="pickaxe"] .profession-tool-context-manage {
+    background: #171f24 !important;
+    border-color: rgba(117, 153, 147, .38) !important;
+    color: #d6ded8 !important;
+}
+
+#screen-mining-locations [data-profession-tool-panel="pickaxe"] .profession-tool-context-manage:hover {
+    background: #2b403b !important;
+    border-color: rgba(117, 170, 154, .75) !important;
+}
+
+#screen-mining-locations [data-profession-tool-panel="pickaxe"] .profession-tool-context-ranks > span {
+    background: #171f24 !important;
+    border-color: rgba(117, 153, 147, .28) !important;
+}
+
+#screen-mining-locations [data-profession-tool-panel="pickaxe"] .profession-tool-context-ranks > span.is-complete,
+#screen-mining-locations [data-profession-tool-panel="pickaxe"] .profession-tool-context-ranks > span.is-next {
+    border-color: rgba(117, 170, 154, .65) !important;
+}
+
+#screen-mining-locations [data-profession-tool-panel="pickaxe"] .profession-tool-context-materials > span {
+    background: #1a2429 !important;
+    border-color: rgba(117, 153, 147, .32) !important;
+}
+
+#screen-mining-locations [data-profession-tool-panel="pickaxe"] .profession-tool-context-materials > span.is-ready {
+    background: rgba(55, 96, 76, .28) !important;
+    border-color: rgba(103, 166, 125, .58) !important;
+}
+
+#screen-mining-locations [data-profession-tool-panel="pickaxe"] .profession-tool-context-materials > span.is-missing {
+    background: rgba(102, 47, 49, .24) !important;
+    border-color: rgba(174, 91, 87, .62) !important;
+}
+
+#screen-mining-locations [data-profession-tool-panel="pickaxe"] .profession-tool-context-button,
+#screen-mining-locations [data-profession-tool-panel="pickaxe"] .profession-tool-context-button.is-ready {
+    background: linear-gradient(145deg, #527d70, #35584f) !important;
+    border-color: rgba(137, 183, 162, .62) !important;
+    box-shadow: none !important;
+    color: #f0eee3 !important;
+}
+
+#screen-mining-locations [data-profession-tool-panel="pickaxe"] .profession-tool-context-button:disabled {
+    background: #20282d !important;
+    border-color: rgba(117, 153, 147, .22) !important;
+    color: #7d8b85 !important;
+    box-shadow: none !important;
+}
+
+/* Poziom kopania i paski doświadczenia/postępu. */
+#screen-mining-locations .mining-current-level {
+    background: #171f24 !important;
+    border: 1px solid rgba(117, 153, 147, .42) !important;
+    color: #b8c5bd !important;
+    border-radius: 9px !important;
+}
+
+#screen-mining-locations .mining-current-level strong,
+#screen-mining-locations .mining-overview-level strong {
+    color: #e4cf9f !important;
+}
+
+#screen-mining-locations .mining-exp-label,
+#screen-mining-locations .mining-cycle-label {
+    color: #a8b8b0 !important;
+}
+
+#screen-mining-locations .mining-exp-label strong,
+#screen-mining-locations .mining-cycle-label strong {
+    color: #e1d3b1 !important;
+}
+
+#screen-mining-locations .mining-exp-bar,
+#screen-mining-locations .mining-cycle-bar,
+#screen-mining-locations .mining-overview-exp-bar {
+    background: #11191d !important;
+    border: 1px solid rgba(117, 153, 147, .34) !important;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,.48) !important;
+}
+
+#screen-mining-locations .mining-exp-fill {
+    background: linear-gradient(90deg, #8e7547, #c2a265) !important;
+}
+
+#screen-mining-locations .mining-cycle-fill {
+    background: linear-gradient(90deg, #527d70, #83b49a) !important;
+}
+
+#screen-mining-locations .mining-overview-exp-fill {
+    background: linear-gradient(90deg, #527d70, #83b49a) !important;
+}
+
+/* Przyciski kopania: patyna dla głównej akcji, stonowana czerwień
+   wyłącznie dla zatrzymania/przerwania. */
+#screen-mining-locations .mining-toggle-button,
+#screen-mining-locations .mining-select-button {
+    background: linear-gradient(145deg, #527d70, #35584f) !important;
+    border: 1px solid rgba(137, 183, 162, .58) !important;
+    border-radius: 9px !important;
+    box-shadow: none !important;
+    color: #f0eee3 !important;
+}
+
+#screen-mining-locations .mining-toggle-button:hover:not(:disabled),
+#screen-mining-locations .mining-select-button:hover:not(:disabled) {
+    background: linear-gradient(145deg, #5f927f, #3f695c) !important;
+    border-color: rgba(160, 205, 182, .78) !important;
+}
+
+#screen-mining-locations .mining-stop-button {
+    background: linear-gradient(145deg, #513235, #352328) !important;
+    border-color: rgba(174, 91, 87, .65) !important;
+    color: #e6b2aa !important;
+}
+
+#screen-mining-locations .mining-stop-button:hover:not(:disabled) {
+    background: linear-gradient(145deg, #633b3d, #40292d) !important;
+}
+
+#screen-mining-locations .mining-toggle-button:disabled,
+#screen-mining-locations .mining-select-button:disabled {
+    background: #20282d !important;
+    border-color: rgba(117, 153, 147, .20) !important;
+    color: #7d8984 !important;
+    box-shadow: none !important;
+}
+
+/* Ostatnie wydobycie i zdobyte surowce. */
+#screen-mining-locations .mining-last-result {
+    border-top: 1px solid rgba(117, 153, 147, .28) !important;
+}
+
+#screen-mining-locations .mining-last-result h4 {
+    color: #d6c49b !important;
+}
+
+#screen-mining-locations .mining-empty-result {
+    color: #92a39c !important;
+}
+
+#screen-mining-locations .mining-result-row {
+    background: #1b252a !important;
+    border: 1px solid rgba(117, 153, 147, .26) !important;
+    border-left: 3px solid #71857c !important;
+    border-radius: 8px !important;
+    color: #d5ddd7 !important;
+}
+
+#screen-mining-locations .mining-result-row strong {
+    color: #e1d4b7 !important;
+}
+
+#screen-mining-locations .mining-result-row small {
+    color: #9baca4 !important;
+}
+
+#screen-mining-locations .mining-result-rare {
+    border-left-color: #5d93b0 !important;
+}
+
+#screen-mining-locations .mining-result-exceptional {
+    border-left-color: #9476ad !important;
+}
+
+#screen-mining-locations .mining-result-total {
+    border-top-color: rgba(117, 153, 147, .24) !important;
+    color: #9caaa3 !important;
+}
+
+#screen-mining-locations .mining-result-total strong {
+    color: #d7c49a !important;
+}
+
+/* Karty szybów: grafit zamiast drewna, układ pozostaje bez zmian. */
+#screen-mining-locations .mining-area-card {
+    background: linear-gradient(155deg, #27343a, #1a2429) !important;
+    border: 1px solid rgba(117, 153, 147, .38) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255,255,255,.035) !important;
+    color: #d8ded8 !important;
+}
+
+#screen-mining-locations .mining-area-card:hover {
+    border-color: rgba(117, 170, 154, .68) !important;
+    outline-color: rgba(117, 170, 154, .35) !important;
+    filter: brightness(1.05) !important;
+}
+
+#screen-mining-locations .mining-area-card.mining-area-selected {
+    background: linear-gradient(155deg, #2b3d3a, #1b2b2b) !important;
+    border-color: rgba(177, 138, 80, .82) !important;
+    box-shadow: inset 0 0 0 1px rgba(177, 138, 80, .20), 0 6px 16px rgba(0,0,0,.22) !important;
+}
+
+#screen-mining-locations .mining-area-card h3 {
+    color: #e5d8b8 !important;
+}
+
+#screen-mining-locations .mining-area-card p {
+    color: #aebbb4 !important;
+}
+
+#screen-mining-locations .mining-area-status {
+    color: #9eb5ad !important;
+}
+
+#screen-mining-locations .mining-level-badge {
+    background: #171f24 !important;
+    border-color: rgba(177, 138, 80, .45) !important;
+    color: #d8c49b !important;
+}
+
+#screen-mining-locations .mining-area-info,
+#screen-mining-locations .mining-drop-groups {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+#screen-mining-locations .mining-area-info span {
+    background: #192328 !important;
+    border: 1px solid rgba(117, 153, 147, .28) !important;
+    color: #9eaea7 !important;
+}
+
+#screen-mining-locations .mining-area-info strong {
+    color: #d8d2bb !important;
+}
+
+#screen-mining-locations .mining-drop-group {
+    background: #182126 !important;
+    border: 1px solid rgba(117, 153, 147, .24) !important;
+    border-left: 3px solid #71857c !important;
+    border-radius: 7px !important;
+    color: #d3dbd5 !important;
+}
+
+#screen-mining-locations .mining-drop-group span {
+    color: #9aaba3 !important;
+}
+
+#screen-mining-locations .mining-drop-group strong {
+    color: #e0d9c5 !important;
+}
+
+#screen-mining-locations .mining-drop-rare {
+    border-left-color: #5d93b0 !important;
+}
+
+#screen-mining-locations .mining-drop-exceptional {
+    border-left-color: #9476ad !important;
+}
+
+/* Podsumowanie poziomu kopania. */
+#screen-mining-locations .mining-overview-card {
+    background: linear-gradient(145deg, #263238, #1a2328) !important;
+    border: 1px solid rgba(117, 153, 147, .38) !important;
+    border-radius: 11px !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.03) !important;
+}
+
+#screen-mining-locations .mining-overview-level {
+    color: #aab8b1 !important;
+}
+
+#screen-mining-locations .mining-overview-level strong {
+    background: #171f24 !important;
+    border: 1px solid rgba(177, 138, 80, .46) !important;
+}
+
+#screen-mining-locations .mining-overview-exp-label {
+    color: #aab8b1 !important;
+}
+
+#screen-mining-locations .mining-overview-exp-label strong {
+    color: #e1d4b7 !important;
+}
+
+@media (max-width: 768px) {
+    #screen-mining-locations .mining-activity-card,
+    #screen-mining-locations .mining-area-card,
+    #screen-mining-locations .mining-overview-card {
+        border-radius: 10px !important;
+    }
+
+    #screen-mining-locations .mining-area-info span {
+        font-size: 10px !important;
+    }
+}

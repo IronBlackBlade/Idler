@@ -1,7 +1,7 @@
 const ice = {
     id: "ice",
 
-    name: "❄️ Lodowa Kraina",
+    name: "❄️ Kraina Szronu Pamięci",
 
     description:
         "Skuta lodem kraina zamieszkana przez mroźne duchy, olbrzymy i żywiołaki.",

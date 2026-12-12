@@ -1,0 +1,109 @@
+/* ============================================================================
+   VELMORA – DZIENNIK: OSTATECZNE USUNIĘCIE BRĄZOWYCH POWIERZCHNI BESTIARIUSZA
+   Arkusz ładowany po wszystkich pozostałych stylach. Tylko CSS – bez zmian logiki.
+   ============================================================================ */
+
+/* Kontener listy nie może prześwitywać starym drewnianym tłem. */
+html body #screen-journal #journal-bestiary-list,
+html body #screen-journal #journal-bestiary-list.journal-bestiary-content,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-summary {
+  background: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Główne powierzchnie Bestiariusza – także globalne podsumowanie (dodatkowy kafel). */
+html body #screen-journal #journal-bestiary-list .journal-bestiary-summary > div,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-location,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-card,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-card.discovered,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-card.locked {
+  border: 1px solid rgba(117, 153, 147, .34) !important;
+  border-radius: 10px !important;
+  background: linear-gradient(145deg, #263a40 0%, #1a2b31 100%) !important;
+  background-image: linear-gradient(145deg, #263a40 0%, #1a2b31 100%) !important;
+  color: #dce5df !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025), 0 4px 12px rgba(0,0,0,.14) !important;
+}
+
+/* Nieodkryte wpisy zachowują przygaszenie, ale nie wracają do brązu. */
+html body #screen-journal #journal-bestiary-list .journal-bestiary-card.locked {
+  background: linear-gradient(145deg, #202f35 0%, #17252b 100%) !important;
+  background-image: linear-gradient(145deg, #202f35 0%, #17252b 100%) !important;
+}
+
+/* Nagłówki kart stworzeń – usuń osobne brązowe prostokąty za nazwą i liczbą pokonań. */
+html body #screen-journal #journal-bestiary-list .journal-bestiary-card-header,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-card-header > div,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-card-header > div > strong,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-card-header > div > span,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-location-header,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-location-header > strong,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-location-header > span {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+html body #screen-journal #journal-bestiary-list .journal-bestiary-card-header > div {
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 2px 0 !important;
+}
+
+/* Ikony, progi wiedzy, liczniki i łupy – ciemne powierzchnie z turkusową ramką. */
+html body #screen-journal #journal-bestiary-list .journal-bestiary-icon,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-counters > div,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-loot-item {
+  border: 1px solid rgba(117, 153, 147, .30) !important;
+  background: #192b31 !important;
+  background-image: none !important;
+  color: #cbd8d0 !important;
+  box-shadow: none !important;
+}
+
+html body #screen-journal #journal-bestiary-list .journal-bestiary-loot,
+html body #screen-journal #journal-bestiary-list .bestiary-tier {
+  border-color: rgba(117, 153, 147, .25) !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #9eb4ab !important;
+}
+
+html body #screen-journal #journal-bestiary-list .journal-bestiary-summary span,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-location-header span,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-card-header span,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-counters span,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-loot-header span,
+html body #screen-journal #journal-bestiary-list .bestiary-location-bonus {
+  color: #a4b8af !important;
+}
+
+html body #screen-journal #journal-bestiary-list .journal-bestiary-summary strong,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-location-header strong,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-card-header strong,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-counters strong,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-loot-header strong {
+  color: #e2cfa5 !important;
+}
+
+html body #screen-journal #journal-bestiary-list .journal-bestiary-loot-item.discovered {
+  color: #dfc99e !important;
+}
+
+html body #screen-journal #journal-bestiary-list .bestiary-stars {
+  color: #d9b96d !important;
+  background: transparent !important;
+}
+
+@media (max-width: 650px) {
+  html body #screen-journal #journal-bestiary-list .journal-bestiary-summary > div {
+    min-width: 0;
+  }
+  html body #screen-journal #journal-bestiary-list .journal-bestiary-card-header > div {
+    min-width: 0;
+  }
+}

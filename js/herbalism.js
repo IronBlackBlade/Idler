@@ -929,6 +929,35 @@ function rollHerbalismSeedDrop(ingredient) {
 }
 
 
+/*
+ * Losuje roślinę ogrodową, której nasiono wypada przy zbieraniu ziół.
+ * Losujemy tylko spośród roślin, które da się już posadzić na obecnym poziomie
+ * ogrodu - inaczej nowy gracz dostawał rzadkie nasiona (poz. 5+) i nie miał czym
+ * zdobywać pierwszych poziomów ogrodu. Używane online (completeHerbalismCycle)
+ * i offline (js/offline/offlineHerbalism.js).
+ */
+function pickGardenSeedPlantId() {
+    if (typeof gardenPlantDefinitions === "undefined" || gardenPlantDefinitions.length === 0) {
+        return null;
+    }
+
+    const gardenLevel = Number(player.garden?.level) || 1;
+
+    const plantablePlants = gardenPlantDefinitions.filter(candidate => {
+        const seed = items[candidate.id + "_seed"];
+
+        return (
+            !seed ||
+            typeof getGardenSeedRequiredLevel !== "function" ||
+            getGardenSeedRequiredLevel(seed) <= gardenLevel
+        );
+    });
+
+    const plantPool = plantablePlants.length > 0 ? plantablePlants : gardenPlantDefinitions;
+
+    return plantPool[Math.floor(Math.random() * plantPool.length)].id;
+}
+
 function completeHerbalismCycle(
     area
 ) {
@@ -1072,37 +1101,7 @@ function completeHerbalismCycle(
         Math.random() * 100 <
         GARDEN_PLANT_SEED_DROP_CHANCE_PERCENT
     ) {
-        /*
-         * Losujemy tylko spośród roślin, które da się już posadzić na obecnym
-         * poziomie ogrodu - inaczej nowy gracz dostawał rzadkie nasiona (poz. 5+)
-         * i nie miał czym zdobywać pierwszych poziomów ogrodu.
-         */
-        const gardenLevel =
-            Number(player.garden?.level) || 1;
-
-        const plantablePlants =
-            gardenPlantDefinitions.filter(candidate => {
-                const seed = items[candidate.id + "_seed"];
-
-                return (
-                    !seed ||
-                    typeof getGardenSeedRequiredLevel !== "function" ||
-                    getGardenSeedRequiredLevel(seed) <= gardenLevel
-                );
-            });
-
-        const plantPool =
-            plantablePlants.length > 0
-                ? plantablePlants
-                : gardenPlantDefinitions;
-
-        const plant =
-            plantPool[
-                Math.floor(
-                    Math.random() *
-                    plantPool.length
-                )
-            ];
+        const plant = { id: pickGardenSeedPlantId() };
 
         const gardenSeedId = plant.id + "_seed";
 

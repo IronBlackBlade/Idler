@@ -1,0 +1,144 @@
+/* =====================================================================
+   VELMORA – KODEKS: OSTATNIE BRĄZOWE POWIERZCHNIE
+   Końcowe nadpisanie starego motywu dla Kronik, Atlasu i Bestiariusza.
+   Wyłącznie wygląd; bez zmian mechaniki, danych i odkryć.
+   ===================================================================== */
+
+/* Powierzchnie głównej nawigacji Kodeksu. */
+html body #screen-codex #codex-content .codex-tabs {
+  border: 1px solid rgba(117, 153, 147, .30) !important;
+  background: linear-gradient(145deg, #121f25, #17262c) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .025) !important;
+}
+
+html body #screen-codex #codex-content .codex-tabs button,
+html body #screen-codex #codex-content .codex-tabs button:not(.active) {
+  border: 1px solid rgba(117, 153, 147, .20) !important;
+  background: linear-gradient(145deg, #223239, #19282e) !important;
+  color: #b7c8c0 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .025) !important;
+}
+
+html body #screen-codex #codex-content .codex-tabs button:hover {
+  border-color: rgba(117, 190, 169, .48) !important;
+  background: linear-gradient(145deg, #2b4549, #20363b) !important;
+  color: #e4e9df !important;
+}
+
+html body #screen-codex #codex-content .codex-tabs button.active,
+html body #screen-codex #codex-content .codex-tabs button[aria-selected="true"] {
+  border-color: rgba(117, 190, 169, .56) !important;
+  background: linear-gradient(145deg, #345b54, #244144) !important;
+  color: #f0d7a1 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 3px 10px rgba(0, 0, 0, .18) !important;
+}
+
+/* Zewnętrzna karta Kronik i regionów + wnętrze karty.
+   Stary theme.css celował także w .codex-card-body przez [class*="-card"]. */
+html body #screen-codex #codex-content .codex-card,
+html body #screen-codex #codex-content .codex-card[open],
+html body #screen-codex #codex-content .codex-card:hover {
+  border-color: rgba(117, 153, 147, .36) !important;
+  background: linear-gradient(145deg, #263940 0%, #1d2d33 56%, #18262c 100%) !important;
+  color: #dce5df !important;
+  box-shadow: 0 6px 17px rgba(0, 0, 0, .20), inset 0 1px 0 rgba(255, 255, 255, .035) !important;
+}
+
+html body #screen-codex #codex-content .codex-card > .codex-card-body {
+  border-top: 1px solid rgba(117, 153, 147, .22) !important;
+  background: linear-gradient(150deg, #203139 0%, #1a2a30 100%) !important;
+  color: #c9d4cd !important;
+  box-shadow: none !important;
+}
+
+html body #screen-codex #codex-content .codex-card:not(.codex-region-entry) > .codex-card-title {
+  border: 0 !important;
+  background: transparent !important;
+  color: #e3e8df !important;
+}
+
+/* Nie usuwamy zdjęć z Atlasu; zmieniamy wyłącznie ich kolor bazowy. */
+html body #screen-codex #codex-content .codex-region-entry > .codex-card-title {
+  background-color: #14262c !important;
+}
+
+html body #screen-codex #codex-content .codex-card-title > span:not(.codex-card-icon) {
+  color: #e3e8df !important;
+}
+
+html body #screen-codex #codex-content .codex-card-icon {
+  border-color: rgba(117, 153, 147, .38) !important;
+  background: linear-gradient(145deg, #1d3037, #14242a) !important;
+  color: #d8c29a !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035) !important;
+}
+
+/* Wewnętrzne sekcje Kronik: Materia, Przepływ, Echo, epoki itd. */
+html body #screen-codex #codex-content .codex-card-body .codex-sub {
+  border: 1px solid rgba(117, 153, 147, .22) !important;
+  border-left: 2px solid rgba(92, 169, 148, .82) !important;
+  border-radius: 0 8px 8px 0 !important;
+  background: linear-gradient(145deg, #192a30, #17252b) !important;
+  color: #c6d3cc !important;
+  box-shadow: none !important;
+}
+
+html body #screen-codex #codex-content .codex-card-body .codex-sub > strong {
+  display: block !important;
+  margin: 0 0 5px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #85bdb1 !important;
+  box-shadow: none !important;
+}
+
+html body #screen-codex #codex-content .codex-card-body > strong {
+  display: block !important;
+  margin: 13px 0 5px !important;
+  padding: 4px 0 4px 9px !important;
+  border: 0 !important;
+  border-left: 2px solid #5ca994 !important;
+  border-bottom: 1px solid rgba(117, 153, 147, .18) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #e2c68d !important;
+  box-shadow: none !important;
+}
+
+html body #screen-codex #codex-content .codex-card-body p {
+  background: transparent !important;
+  color: #c9d4cd !important;
+  box-shadow: none !important;
+}
+
+html body #screen-codex #codex-content .codex-card-body .codex-region-name,
+html body #screen-codex #codex-content .codex-card-body .codex-fact strong {
+  color: #85bdb1 !important;
+}
+
+/* Cytaty i nastroje regionów – ciemna patyna zamiast brązowej deski. */
+html body #screen-codex #codex-content .codex-card-body .codex-atmosphere {
+  border: 1px solid rgba(92, 169, 148, .20) !important;
+  border-left: 2px solid #5ca994 !important;
+  border-radius: 0 8px 8px 0 !important;
+  background: linear-gradient(145deg, rgba(44, 80, 78, .38), rgba(22, 43, 48, .92)) !important;
+  color: #cbd9d0 !important;
+  box-shadow: none !important;
+}
+
+/* Delikatniejszy kolor ramki otwartej karty; stare złoto tylko jako tekstowy akcent. */
+html body #screen-codex #codex-content .codex-card[open] {
+  border-color: rgba(117, 190, 169, .46) !important;
+}
+
+html body #screen-codex #codex-content .codex-card[open] > .codex-card-title::after {
+  border-color: rgba(117, 190, 169, .48) !important;
+  color: #e2c68d !important;
+}
+
+@media (max-width: 650px) {
+  html body #screen-codex #codex-content .codex-card > .codex-card-body {
+    background: linear-gradient(150deg, #203139 0%, #1a2a30 100%) !important;
+  }
+}
