@@ -1,0 +1,73 @@
+/* Velmora – hotfix 4.5: gotowanie i przywrócenie ciemniejszej palety łowienia */
+[data-profession-tool-panel="cookingTools"] {
+    --tool-accent: #d5ad47 !important;
+    --tool-accent-rgb: 213, 173, 71 !important;
+    --tool-border: rgba(145, 183, 161, .30) !important;
+    --tool-surface: rgba(31, 45, 49, .96) !important;
+    --tool-icon-surface: #26383d !important;
+}
+#screen-cooking [data-profession-tool-panel="cookingTools"],
+#screen-cooking [data-profession-tool-panel="cookingTools"] .profession-tool-context-current,
+#screen-cooking [data-profession-tool-panel="cookingTools"] .profession-tool-context-upgrade,
+#screen-cooking [data-profession-tool-panel="cookingTools"] .profession-tool-context-master {
+    background: linear-gradient(145deg, #26383d, #1b292e) !important;
+    border-color: rgba(145, 183, 161, .30) !important;
+    box-shadow: none !important;
+}
+#screen-cooking [data-profession-tool-panel="cookingTools"] .profession-tool-context-ranks > span {
+    background: #1b292e !important;
+    border-color: rgba(145, 183, 161, .35) !important;
+}
+#screen-cooking [data-profession-tool-panel="cookingTools"] .profession-tool-context-ranks::before {
+    background: #40504d !important;
+}
+#screen-cooking [data-profession-tool-panel="cookingTools"] .profession-tool-context-title > span {
+    background: #26383d !important;
+    border-color: rgba(145, 183, 161, .38) !important;
+}
+
+/* Łowienie: powrót do wcześniejszego, ciemniejszego granatu i stalowego błękitu.
+   Zachowujemy uproszczone obramowania i układ z poprzedniej poprawki. */
+html body #screen-fishing-locations {
+    --fishing-main: #527D70;
+    --fishing-light: #91B7A1;
+    --fishing-dark: #263A33;
+}
+html body #screen-fishing-locations .fishing-area-card,
+html body #screen-fishing-locations .fishing-activity-card,
+html body #screen-fishing-locations .fishing-statistics > *,
+html body #screen-fishing-locations .fishing-progress-block,
+html body #screen-fishing-locations .fishing-exp-bar,
+html body #screen-fishing-locations .fishing-cycle-bar,
+html body #screen-fishing-locations .fishing-baits,
+html body #screen-fishing-locations .fishing-bait-card,
+html body #screen-fishing-locations .fishing-order-card,
+html body #screen-fishing-locations .fishing-record-row,
+html body #screen-fishing-locations .fishing-result-row {
+    background: linear-gradient(145deg, #202c32, #172126) !important;
+    border-color: rgba(91, 126, 139, .38) !important;
+    box-shadow: none !important;
+}
+html body #screen-fishing-locations .fishing-area-info > span,
+html body #screen-fishing-locations .fishing-drop-group,
+html body #screen-fishing-locations .fishing-order-requirement,
+html body #screen-fishing-locations .fishing-order-rewards span {
+    background: #19252b !important;
+    border-color: rgba(91, 126, 139, .30) !important;
+}
+html body #screen-fishing-locations .profession-tool-context-current,
+html body #screen-fishing-locations .profession-tool-context-upgrade,
+html body #screen-fishing-locations .profession-tool-context-master,
+html body #screen-fishing-locations .profession-tool-context-ranks {
+    background: #1b292f !important;
+    border-color: rgba(91, 126, 139, .38) !important;
+    box-shadow: none !important;
+}
+html body #screen-fishing-locations .fishing-bait-selected,
+html body #screen-fishing-locations .fishing-bait-active,
+html body #screen-fishing-locations .fishing-area-selected,
+html body #screen-fishing-locations .fishing-area-active,
+html body #screen-fishing-locations .fishing-order-ready {
+    background: linear-gradient(145deg, #29463f, #203a35) !important;
+    border-color: #668f7e !important;
+}

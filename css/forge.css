@@ -111,3 +111,90 @@ color: var(--vm-text, #e8e3d5); box-shadow: var(--vm-surface-shadow, 0 5px 14px 
   opacity: 1;
   cursor: not-allowed;
 }
+
+
+
+/* =====================================================================
+   VELMORA – KUŹNIA: usunięcie zbędnego wrappera i korekta typografii
+   Wyłącznie wygląd. Logika ulepszania pozostaje bez zmian.
+   ===================================================================== */
+
+/* Zewnętrzny game-card tylko opakowuje ekran – nie powinien tworzyć
+   kolejnego kafelka wokół właściwego panelu Kuźni. */
+html body #screen-forge > .game-card {
+    color: var(--vm-text, #e8e3d5) !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+html body #screen-forge > .game-card > .card-header {
+    color: var(--vm-gold-bright, #dfc58e) !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(130, 170, 160, .24) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 0 12px !important;
+    margin: 0 0 16px !important;
+}
+
+/* Teksty Kuźni korzystają z aktualnej palety Velmory, a nie
+   z odziedziczonych, przygaszonych/brązowych kolorów. */
+html body #screen-forge .forge-layout,
+html body #screen-forge .forge-detail,
+html body #screen-forge .forge-sidebar,
+html body #screen-forge .forge-head,
+html body #screen-forge .forge-stat-row,
+html body #screen-forge .forge-tile,
+html body #screen-forge .forge-maxed,
+html body #screen-forge .forge-stone {
+    color: var(--vm-text, #e8e3d5);
+}
+
+html body #screen-forge .forge-head h3,
+html body #screen-forge .forge-item-name,
+html body #screen-forge .forge-tile-value {
+    color: var(--vm-text-strong, #f3eee2) !important;
+}
+
+html body #screen-forge .forge-head-meta,
+html body #screen-forge .forge-item-meta,
+html body #screen-forge .forge-section-title,
+html body #screen-forge .forge-stat-header,
+html body #screen-forge .forge-tile-label,
+html body #screen-forge .forge-tile-detail,
+html body #screen-forge .forge-stone span,
+html body #screen-forge .forge-empty {
+    color: var(--vm-muted, #aab8b2) !important;
+    opacity: 1;
+}
+
+html body #screen-forge .forge-stat-after {
+    color: var(--vm-success, #91c9a7) !important;
+}
+
+html body #screen-forge .forge-risk {
+    color: var(--vm-muted, #aab8b2) !important;
+}
+
+html body #screen-forge .forge-hint,
+html body #screen-forge .forge-tile.bad .forge-tile-detail {
+    color: var(--vm-danger-text, #e39b94) !important;
+}
+
+/* Neutralne powierzchnie zamiast starych ciemno-brązowych teł. */
+html body #screen-forge .forge-tile {
+    background: rgba(25, 39, 44, .72) !important;
+    border-color: var(--vm-control-border, rgba(130,170,160,.28)) !important;
+}
+html body #screen-forge .forge-tile.chance {
+    border-color: var(--vm-gold-border, rgba(205,174,103,.65)) !important;
+}
+html body #screen-forge .forge-tile.ok,
+html body #screen-forge .forge-maxed {
+    border-color: var(--vm-success-border, rgba(112,170,135,.6)) !important;
+}

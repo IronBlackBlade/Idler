@@ -763,5 +763,10 @@ document.addEventListener("click", function (event) {
         typeof openAlchemyScreen === "function"
     ) {
         openAlchemyScreen();
+    } else if (
+        workRow.dataset.workType === "cooking" &&
+        typeof openCookingScreen === "function"
+    ) {
+        openCookingScreen();
     }
 });

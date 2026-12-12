@@ -124,6 +124,19 @@ function renderTutorial() {
     const last = tutorialStep === TUTORIAL_STEPS.length - 1;
     tutorialNode.replaceChildren();
 
+    const progress = document.createElement("div");
+    progress.className = "tutorial-progress";
+    progress.setAttribute("role", "progressbar");
+    progress.setAttribute("aria-label", "Postęp samouczka");
+    progress.setAttribute("aria-valuemin", "1");
+    progress.setAttribute("aria-valuemax", String(TUTORIAL_STEPS.length));
+    progress.setAttribute("aria-valuenow", String(tutorialStep + 1));
+    const progressFill = document.createElement("span");
+    progressFill.className = "tutorial-progress-fill";
+    progressFill.style.width = ((tutorialStep + 1) / TUTORIAL_STEPS.length * 100) + "%";
+    progress.appendChild(progressFill);
+    tutorialNode.appendChild(progress);
+
     const header = document.createElement("div");
     header.className = "tutorial-header";
     const title = document.createElement("strong");
@@ -239,32 +252,55 @@ function startTutorialIfNeeded() {
  */
 const TUTORIAL_NEW_ACCOUNT_WINDOW_MS = 15 * 60 * 1000;
 
-function onTutorialAccountState(state) {
+let pendingTutorialAccount = null;
+
+function tryStartTutorialForAccount(user) {
+    if (!user || !user.id) {
+        return false;
+    }
+
+    const key = "idler_tutorial_account_" + user.id;
+
     try {
-        const user = state && state.status === "signedIn" ? state.user : null;
-        const createdAt = user && Date.parse(user.created_at);
-
-        if (!user || !Number.isFinite(createdAt)) {
-            return;
-        }
-        if (Date.now() - createdAt > TUTORIAL_NEW_ACCOUNT_WINDOW_MS) {
-            return;
-        }
-
-        const key = "idler_tutorial_account_" + user.id;
-
         if (localStorage.getItem(key)) {
-            return;
-        }
-
-        localStorage.setItem(key, "1");
-
-        if (!isTutorialOpen()) {
-            openTutorial();
+            pendingTutorialAccount = null;
+            return true;
         }
     } catch (error) {
-        // localStorage może być niedostępny; samouczek wtedy startuje zwykłą drogą.
+        // Gdy localStorage jest niedostępny, nie blokujemy uruchomienia samouczka.
     }
+
+    // Nie oznaczamy konta jako obsłużonego, dopóki samouczek faktycznie
+    // nie zostanie pokazany. Dzięki temu okno logowania/inny dialog nie
+    // powoduje utraty samouczka dla nowego konta.
+    if (document.querySelector(".game-dialog-overlay") || isTutorialOpen()) {
+        pendingTutorialAccount = user;
+        return false;
+    }
+
+    openTutorial();
+    pendingTutorialAccount = null;
+
+    try {
+        localStorage.setItem(key, "1");
+    } catch (error) {
+        // Samouczek został pokazany; brak localStorage nie powinien go blokować.
+    }
+    return true;
+}
+
+function onTutorialAccountState(state) {
+    const user = state && state.status === "signedIn" ? state.user : null;
+    const createdAt = user && Date.parse(user.created_at);
+
+    if (!user || !Number.isFinite(createdAt)) {
+        return;
+    }
+    if (Date.now() - createdAt > TUTORIAL_NEW_ACCOUNT_WINDOW_MS) {
+        return;
+    }
+
+    tryStartTutorialForAccount(user);
 }
 
 window.IdlerTutorial = { open: openTutorial, close: () => finishTutorial(true), isOpen: isTutorialOpen };
@@ -273,6 +309,13 @@ window.IdlerTutorial = { open: openTutorial, close: () => finishTutorial(true), 
     let attempts = 0;
     const timer = window.setInterval(() => {
         attempts += 1;
+
+        // Najpierw ponawiamy start samouczka dla nowego konta. Oczekujący
+        // start nie jest kasowany przez aktywne okno dialogowe.
+        if (pendingTutorialAccount) {
+            tryStartTutorialForAccount(pendingTutorialAccount);
+            return;
+        }
 
         if (startTutorialIfNeeded() || attempts >= 120) {
             window.clearInterval(timer);

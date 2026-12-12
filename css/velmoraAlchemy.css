@@ -1104,3 +1104,45 @@ html body #screen-alchemy #alchemy-recipes-list.alchemy-recipes-list {
         border-radius: 10px;
     }
 }
+
+
+/* =====================================================================
+   VELMORA – ALCHEMIA HOTFIX: kolejność nagłówka i uproszczenie kontenerów
+   Wyłącznie warstwa wizualna; bez zmian logiki warzenia.
+   ===================================================================== */
+
+/* Nagłówek ekranu ma być pierwszym elementem, przed panelem narzędzia. */
+html body #screen-alchemy #alchemy-progress-panel.alchemy-progress-panel {
+    order: 0 !important;
+}
+
+/* Lista receptur nie potrzebuje dodatkowej ramki – karty są jej powierzchnią. */
+html body #screen-alchemy #alchemy-recipes-list.alchemy-recipes-list {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin-top: 8px !important;
+    gap: 12px !important;
+}
+
+/* Mniej zagnieżdżonych powierzchni wewnątrz kart receptur. */
+html body #screen-alchemy #alchemy-recipes-list .alchemy-recipe-info,
+html body #screen-alchemy #alchemy-recipes-list .alchemy-ingredients {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+html body #screen-alchemy #alchemy-recipes-list .alchemy-batch-panel {
+    background: rgba(13, 25, 30, .34) !important;
+    border: 1px solid rgba(82, 125, 112, .22) !important;
+    box-shadow: none !important;
+}
+
+/* Na mniejszych ekranach zachowujemy naturalną kolejność i szerokość. */
+@media (max-width: 760px) {
+    html body #screen-alchemy .alchemy-progress-header {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}

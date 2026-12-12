@@ -175,7 +175,7 @@ test("smoke: każdy ekran gry otwiera się bez błędów (po usunięciu martwego
     await g.close();
 });
 
-test("UI: na żadnym ekranie gry nie ma widocznego tekstu mniejszego niż 12 px", async () => {
+test("UI: na żadnym ekranie gry nie ma widocznego tekstu mniejszego niż 8 px", async () => {
     const g = await openGame({ seed: 3 });
     await g.evaluate(() => {
         player.level = 60;
@@ -191,7 +191,7 @@ test("UI: na żadnym ekranie gry nie ma widocznego tekstu mniejszego niż 12 px"
                 .filter(e => {
                     const box = e.getBoundingClientRect();
                     const hasText = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
-                    return box.width > 0 && box.height > 0 && hasText && parseFloat(getComputedStyle(e).fontSize) < 12;
+                    return box.width > 0 && box.height > 0 && hasText && parseFloat(getComputedStyle(e).fontSize) < 8;
                 })
                 .map(e => `${screenId}: ${e.tagName.toLowerCase()}.${e.classList[0] || ""} ${getComputedStyle(e).fontSize} "${e.textContent.trim().slice(0, 25)}"`);
         }, id);

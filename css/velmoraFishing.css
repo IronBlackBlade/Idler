@@ -742,3 +742,87 @@ html body #screen-fishing-locations .fishing-order-card {
         gap: 12px !important;
     }
 }
+
+/* ==========================================================
+   VELMORA — ŁOWIENIE: JAŚNIEJSZE POWIERZCHNIE I MNIEJ RAM
+   Korekta po przeglądzie zrzutów ekranu.
+   ========================================================== */
+html body #screen-fishing-locations.screen {
+    --vm-fishing-bg: #26363a;
+    --vm-fishing-panel: #2d4143;
+    --vm-fishing-raised: #354b4a;
+    --vm-fishing-deep: #223236;
+    --vm-fishing-line: rgba(145, 183, 161, .22);
+    --vm-fishing-line-strong: rgba(145, 183, 161, .38);
+    --vm-fishing-text: #eee9dc;
+    --vm-fishing-muted: #b4c2b9;
+    background: linear-gradient(145deg, #2d4143 0%, #26383c 58%, #2a3d3f 100%) !important;
+}
+
+/* Zewnętrzne wrappery przestają tworzyć kolejne ramki. */
+html body #screen-fishing-locations #fishing-activity,
+html body #screen-fishing-locations .fishing-activity-card,
+html body #screen-fishing-locations .fishing-dashboard,
+html body #screen-fishing-locations .fishing-session-panel,
+html body #screen-fishing-locations .fishing-progress-stack,
+html body #screen-fishing-locations .fishing-content-section,
+html body #screen-fishing-locations .fishing-summary-grid {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Zostawiamy ramkę tylko na głównych, istotnych sekcjach. */
+html body #screen-fishing-locations .fishing-primary-panel,
+html body #screen-fishing-locations .fishing-inline-areas,
+html body #screen-fishing-locations .fishing-record-book,
+html body #screen-fishing-locations .fishing-last-result,
+html body #screen-fishing-locations .fishing-orders {
+    background: linear-gradient(145deg, #304548, #293b3f) !important;
+    border: 1px solid rgba(145, 183, 161, .3) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, .10) !important;
+}
+
+html body #screen-fishing-locations .profession-tool-context-card,
+html body #screen-fishing-locations .profession-tool-context-current,
+html body #screen-fishing-locations .profession-tool-context-upgrade,
+html body #screen-fishing-locations .profession-tool-context-master,
+html body #screen-fishing-locations .profession-tool-context-ranks {
+    background: #35494a !important;
+    border-color: rgba(145, 183, 161, .28) !important;
+    box-shadow: none !important;
+}
+
+/* Karty i pola wewnętrzne są jaśniejsze, ale wizualnie lżejsze. */
+html body #screen-fishing-locations .fishing-statistics > *,
+html body #screen-fishing-locations .fishing-progress-block,
+html body #screen-fishing-locations .fishing-exp-bar,
+html body #screen-fishing-locations .fishing-cycle-bar,
+html body #screen-fishing-locations .fishing-baits,
+html body #screen-fishing-locations .fishing-bait-card,
+html body #screen-fishing-locations .fishing-area-card,
+html body #screen-fishing-locations .fishing-order-card,
+html body #screen-fishing-locations .fishing-record-row,
+html body #screen-fishing-locations .fishing-result-row {
+    background: #35494a !important;
+    border-color: rgba(145, 183, 161, .25) !important;
+    box-shadow: none !important;
+}
+
+html body #screen-fishing-locations .fishing-drop-group,
+html body #screen-fishing-locations .fishing-order-requirement,
+html body #screen-fishing-locations .fishing-order-rewards span {
+    background: #3a4d4a !important;
+    border-color: rgba(145, 183, 161, .22) !important;
+}
+
+html body #screen-fishing-locations .fishing-bait-selected,
+html body #screen-fishing-locations .fishing-bait-active,
+html body #screen-fishing-locations .fishing-area-selected,
+html body #screen-fishing-locations .fishing-area-active,
+html body #screen-fishing-locations .fishing-order-ready {
+    background: linear-gradient(145deg, #3c5a4e, #304940) !important;
+    border-color: #8ab59a !important;
+}

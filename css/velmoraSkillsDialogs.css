@@ -1,0 +1,133 @@
+/* Velmora – ujednolicenie okien szczegółów i zatwierdzania umiejętności.
+   Wyłącznie warstwa wizualna; logika planowania i rozwijania umiejętności bez zmian. */
+
+/* Przyciemnienie tła i okno szczegółów umiejętności. */
+#skill-sheet-overlay.skill-sheet-overlay {
+  background: rgba(7, 14, 17, .78) !important;
+  backdrop-filter: blur(4px);
+}
+#skill-sheet-overlay .skill-sheet {
+  background: linear-gradient(145deg, #26383d, #172329) !important;
+  background-color: #202f35 !important;
+  border: 1px solid rgba(117, 153, 147, .58) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 16px 42px rgba(0,0,0,.62), inset 0 1px 0 rgba(255,255,255,.045) !important;
+  color: #e2e7dc !important;
+}
+#skill-sheet-overlay .skill-sheet-card,
+#skill-sheet-overlay .skill-sheet-card:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #e2e7dc !important;
+}
+#skill-sheet-overlay .skill-sheet-card h3,
+#skill-sheet-overlay .skill-sheet-card h4,
+#skill-sheet-overlay .skill-sheet-card .skill-name,
+#skill-sheet-overlay .skill-sheet-card strong {
+  color: #e5cf98 !important;
+}
+#skill-sheet-overlay .skill-sheet-card p,
+#skill-sheet-overlay .skill-sheet-card .skill-description,
+#skill-sheet-overlay .skill-sheet-card .skill-requirements,
+#skill-sheet-overlay .skill-sheet-card .skill-type,
+#skill-sheet-overlay .skill-sheet-card small {
+  color: #b7c3bd !important;
+}
+#skill-sheet-overlay .skill-sheet-card .skill-layer-chip,
+#skill-sheet-overlay .skill-sheet-card .skill-role,
+#skill-sheet-overlay .skill-sheet-card .skill-build-detail,
+#skill-sheet-overlay .skill-sheet-card .skill-build-chip {
+  background: #1b2b30 !important;
+  border-color: rgba(117, 153, 147, .38) !important;
+  color: #d3ded5 !important;
+}
+#skill-sheet-overlay .skill-sheet-card .skill-upgrade-button {
+  background: linear-gradient(180deg, #527d70, #315c55) !important;
+  border: 1px solid rgba(130, 190, 174, .68) !important;
+  border-radius: 9px !important;
+  color: #f0eee3 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12) !important;
+}
+#skill-sheet-overlay .skill-sheet-card .skill-upgrade-button:disabled {
+  background: #202d32 !important;
+  border-color: rgba(117,153,147,.25) !important;
+  color: #82918b !important;
+}
+#skill-sheet-overlay .skill-sheet-close {
+  margin-top: 12px !important;
+  padding: 11px 14px !important;
+  background: linear-gradient(145deg, #30464a, #1d3035) !important;
+  border: 1px solid rgba(117, 153, 147, .55) !important;
+  border-radius: 9px !important;
+  color: #e2e7dc !important;
+  box-shadow: none !important;
+  font-weight: 700;
+}
+#skill-sheet-overlay .skill-sheet-close:hover {
+  background: linear-gradient(145deg, #3a5557, #243b40) !important;
+  border-color: rgba(140, 184, 169, .78) !important;
+}
+
+/* Dolny panel planowania i zatwierdzania punktów. */
+#skill-plan-panel.skill-plan-panel {
+  background: linear-gradient(145deg, #26383d, #172329) !important;
+  border: 1px solid rgba(117, 153, 147, .58) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 -8px 26px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.04) !important;
+  color: #dce5dc !important;
+}
+#skill-plan-panel .skill-plan-title { color: #e5cf98 !important; }
+#skill-plan-panel .skill-plan-item,
+#skill-plan-panel .skill-plan-note,
+#skill-plan-panel .skill-plan-changes { color: #b9c7bf !important; }
+#skill-plan-panel .skill-plan-item {
+  background: #1b2b30 !important;
+  border-color: rgba(117,153,147,.4) !important;
+  border-radius: 999px !important;
+}
+#skill-plan-panel .skill-plan-actions button,
+#skill-plan-panel .skill-plan-toggle {
+  min-height: 38px !important;
+  padding: 7px 13px !important;
+  border: 1px solid rgba(117,153,147,.48) !important;
+  border-radius: 9px !important;
+  background: linear-gradient(145deg, #30464a, #1d3035) !important;
+  color: #e2e7dc !important;
+  box-shadow: none !important;
+}
+#skill-plan-panel .skill-plan-actions .skill-plan-confirm {
+  background: linear-gradient(180deg, #527d70, #315c55) !important;
+  border-color: rgba(130,190,174,.72) !important;
+  color: #f0eee3 !important;
+}
+#skill-plan-panel .skill-plan-actions .skill-plan-undo {
+  background: linear-gradient(145deg, #34464a, #243238) !important;
+  border-color: rgba(177,166,91,.58) !important;
+}
+#skill-plan-panel .skill-plan-actions .skill-plan-cancel {
+  background: linear-gradient(145deg, #493536, #302528) !important;
+  border-color: rgba(190,112,98,.58) !important;
+  color: #e7c2b9 !important;
+}
+#skill-plan-panel .skill-plan-actions button:hover,
+#skill-plan-panel .skill-plan-toggle:hover {
+  filter: brightness(1.12);
+}
+
+@media (max-width: 700px) {
+  #skill-sheet-overlay .skill-sheet {
+    width: min(440px, calc(100vw - 24px)) !important;
+    max-height: 84vh !important;
+    padding: 14px !important;
+  }
+  #skill-plan-panel.skill-plan-panel {
+    right: 8px !important;
+    bottom: 58px !important;
+    width: calc(100vw - 16px) !important;
+    max-height: 46vh !important;
+    padding: 10px !important;
+  }
+  #skill-plan-panel .skill-plan-actions button { flex: 1 1 auto; }
+}

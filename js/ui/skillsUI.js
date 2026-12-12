@@ -3648,7 +3648,7 @@ function renderSkills() {
             ? getSkillPlannedLevels()
             : {};
 
-    renderSkillBuildHints(descriptionContainer);
+    renderSkillBuildHints(tabsContainer);
 
     renderSkillPlanPanel(skillsContainer);
 

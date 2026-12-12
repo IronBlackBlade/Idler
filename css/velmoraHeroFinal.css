@@ -206,3 +206,31 @@
   background-color: transparent;
   box-shadow: none;
 }
+
+
+/* VELMORA – PODKLASY: usuń starą brązowo-czarną powierzchnię sekcji */
+#screen-hero #hero-character-class-section > .hero-subclass-section,
+#screen-hero #hero-character-class-section .hero-subclass-section {
+    background: transparent !important;
+    background-color: transparent !important;
+    border-color: rgba(117,153,147,.24) !important;
+    box-shadow: none !important;
+}
+#screen-hero #hero-character-class-section .hero-subclass-card {
+    background: linear-gradient(145deg, #26383d, #19262c) !important;
+    border-color: rgba(117,153,147,.42) !important;
+    color: #e8e3d5 !important;
+    box-shadow: none !important;
+}
+#screen-hero #hero-character-class-section .hero-subclass-card.is-current {
+    background: linear-gradient(145deg, #304b46, #1b302e) !important;
+    border-color: rgba(177,166,91,.82) !important;
+}
+#screen-hero #hero-character-class-section .hero-subclass-card h3,
+#screen-hero #hero-character-class-section .hero-subclass-card .hero-subclass-name {
+    color: #dfc58e !important;
+}
+#screen-hero #hero-character-class-section .hero-subclass-card p,
+#screen-hero #hero-character-class-section .hero-subclass-card .hero-subclass-text {
+    color: #c0cbc3 !important;
+}

@@ -185,6 +185,14 @@ function simulateOfflineProgress(
                 offlineFinishedAt
             )
             : null;
+    const cookingSummary =
+        typeof processOfflineCookingProgress ===
+            "function"
+            ? processOfflineCookingProgress(
+                offlineStartedAt,
+                offlineFinishedAt
+            )
+            : null;
     const craftingSummary =
         typeof processOfflineCraftingProgress ===
             "function"
@@ -222,6 +230,7 @@ function simulateOfflineProgress(
         dungeonSummary,
         activitySummary,
         alchemySummary,
+        cookingSummary,
         craftingSummary,
         gardenSummary,
         tavernSummary

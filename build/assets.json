@@ -47,7 +47,8 @@
     "css/velmoraComponents.css",
     "css/velmoraScreenHeaders.css",
     "css/velmoraDialogs.css",
-    "css/companions.css"
+    "css/companions.css",
+    "css/velmoraCookingQueue.css"
   ],
   "js": [
     "js/online/testConfig.js",
@@ -165,6 +166,7 @@
     "js/offline/offlineGarden.js",
     "js/offline/offlineFishing.js",
     "js/offline/offlineAlchemy.js",
+    "js/offline/offlineCooking.js",
     "js/offline/offlineCrafting.js",
     "js/offline/offlineCombat.js",
     "js/offline/offlineDungeons.js",

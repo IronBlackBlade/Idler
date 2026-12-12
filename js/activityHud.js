@@ -252,6 +252,30 @@ function getCurrentBackgroundWorks() {
         });
     }
 
+    /*
+     * GOTOWANIE
+     */
+    if (
+        player.cooking?.queue?.length > 0 &&
+        typeof getCookingRecipe === "function"
+    ) {
+        const cookingJob = player.cooking.queue[0];
+        const cookingRecipe = getCookingRecipe(cookingJob.recipeId);
+        const cookingMeal = cookingRecipe
+            ? items[cookingRecipe.resultItemId]
+            : null;
+
+        backgroundWorks.push({
+            type: "cooking",
+            icon: "🍳",
+            name: "Gotowanie",
+            details: cookingMeal?.name || cookingRecipe?.name || "Gotowanie potrawy",
+            queueCount: player.cooking.queue.length,
+            progress: Math.max(0, Math.min(100, getCookingActiveProgressPercent())),
+            remainingSeconds: Math.ceil(getCookingQueueRemainingMs() / 1000)
+        });
+    }
+
     return backgroundWorks;
 }
 

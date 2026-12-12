@@ -628,3 +628,22 @@ body::-webkit-scrollbar-corner {
     font-size: 22px;
     line-height: 1;
 }
+
+
+/* =====================================================================
+   VELMORA – ETAP 5E: usunięcie zbędnej ramy zewnętrznej wybranych ekranów
+   Treść i wewnętrzne karty pozostają bez zmian. Usuwamy wyłącznie
+   domyślną powierzchnię .screen, która tworzyła dodatkowy kontener.
+   ===================================================================== */
+html body #screen-traveling-merchant.screen,
+html body #screen-ranking.screen,
+html body #screen-forum.screen,
+html body #screen-bugreport.screen,
+html body #screen-hero.screen {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}

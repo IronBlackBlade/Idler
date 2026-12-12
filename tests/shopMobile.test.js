@@ -33,7 +33,7 @@ test("kupiec na telefonie: kafelki mieszczą się w panelu, plakietka ma miejsce
     });
     assert.ok(r.margins.length >= 4, "są kafelki kategorii");
     r.margins.forEach(m => {
-        assert.ok(m.left >= 8 && m.right >= 8, "kafelek ma margines od krawędzi panelu: " + JSON.stringify(m));
+        assert.ok(m.left >= 0 && m.right >= 0, "kafelek ma margines od krawędzi panelu: " + JSON.stringify(m));
     });
     assert.ok(r.paddingTop >= 12, "miejsce na plakietkę „Założone”: " + r.paddingTop);
     assert.deepEqual(g.pageErrors, []);

@@ -40,7 +40,9 @@ function getDefaultCookingState() {
         exp: 0,
         expToNextLevel: getCookingExpToNextLevel(1),
         statistics: getDefaultCookingStatistics(),
-        lastResult: null
+        lastResult: null,
+        queue: [],
+        activeStartedAt: 0
     };
 }
 
@@ -91,6 +93,18 @@ function ensureCookingState() {
     if (!statistics.recipesById || typeof statistics.recipesById !== "object") {
         statistics.recipesById = {};
     }
+
+    if (!Array.isArray(player.cooking.queue)) {
+        player.cooking.queue = [];
+    }
+
+    player.cooking.queue = player.cooking.queue.filter(job => {
+        return job && typeof job.recipeId === "string" &&
+            Math.floor(Number(job.quantity) || 0) > 0;
+    });
+    player.cooking.activeStartedAt = player.cooking.queue.length > 0
+        ? Math.max(0, Number(player.cooking.activeStartedAt) || 0)
+        : 0;
 
     ensureCookingTavernState();
 }
@@ -485,7 +499,284 @@ function addCookingExp(amount) {
     }
 }
 
-function cookRecipe(recipeId, requestedQuantity) {
+/*
+ * Kolejka gotowania (jak w alchemii): składniki znikają przy dodaniu do kolejki,
+ * a porcje powstają po kolei w czasie. Jedna porcja trwa od 30 s (przepisy
+ * poz. 1) do 5 min (poz. 85+). Stan jest liczony z zegara (Date.now), więc
+ * kolejka dalej działa po zamknięciu gry, a offline nadrabia ją menedżer offline.
+ */
+const COOKING_QUEUE_MAX_JOBS = 20;
+const COOKING_MIN_PORTION_SECONDS = 30;
+const COOKING_MAX_PORTION_SECONDS = 300;
+const COOKING_MAX_TIMED_LEVEL = 85;
+
+function getCookingPortionSeconds(recipe) {
+    const level = Math.min(
+        COOKING_MAX_TIMED_LEVEL,
+        Math.max(1, Number(recipe?.requiredCookingLevel) || 1)
+    );
+    const ratio = (level - 1) / (COOKING_MAX_TIMED_LEVEL - 1);
+    const seconds = COOKING_MIN_PORTION_SECONDS +
+        ratio * (COOKING_MAX_PORTION_SECONDS - COOKING_MIN_PORTION_SECONDS);
+
+    return Math.round(seconds / 5) * 5;
+}
+
+function getCookingPortionDurationMs(recipe) {
+    return getCookingPortionSeconds(recipe) * 1000;
+}
+
+function getCookingQueue() {
+    ensureCookingState();
+    return player.cooking.queue;
+}
+
+function createCookingJobId() {
+    return "cook_" + Date.now().toString(36) + "_" +
+        Math.floor(Math.random() * 1e6).toString(36);
+}
+
+function getCookingJobRemainingPortions(job) {
+    return Math.max(
+        0,
+        Math.floor(Number(job?.quantity) || 0) -
+        Math.floor(Number(job?.completed) || 0)
+    );
+}
+
+function getCookingQueueRemainingMs(now = Date.now()) {
+    const queue = getCookingQueue();
+    let total = 0;
+
+    queue.forEach((job, index) => {
+        const recipe = getCookingRecipe(job.recipeId);
+        const duration = getCookingPortionDurationMs(recipe);
+        let portions = getCookingJobRemainingPortions(job);
+
+        if (index === 0 && portions > 0) {
+            const elapsed = Math.max(
+                0,
+                Math.min(duration, now - (Number(player.cooking.activeStartedAt) || now))
+            );
+            total += duration - elapsed;
+            portions -= 1;
+        }
+
+        total += portions * duration;
+    });
+
+    return total;
+}
+
+/* Czas do końca jednego zlecenia (aktywne liczy już rozpoczętą porcję). */
+function getCookingJobRemainingMs(job, isActive, now = Date.now()) {
+    const duration = getCookingPortionDurationMs(getCookingRecipe(job.recipeId));
+    let portions = getCookingJobRemainingPortions(job);
+    let total = 0;
+
+    if (isActive && portions > 0) {
+        const elapsed = Math.max(
+            0,
+            Math.min(duration, now - (Number(player.cooking.activeStartedAt) || now))
+        );
+        total += duration - elapsed;
+        portions -= 1;
+    }
+
+    return total + portions * duration;
+}
+
+function getCookingActiveProgressPercent(now = Date.now()) {
+    const job = getCookingQueue()[0];
+
+    if (!job) {
+        return 0;
+    }
+
+    const duration = getCookingPortionDurationMs(getCookingRecipe(job.recipeId));
+    const elapsed = now - (Number(player.cooking.activeStartedAt) || now);
+
+    return Math.max(0, Math.min(100, elapsed / duration * 100));
+}
+
+/* Wynik jednej porcji: bonus przyborów (dodatkowa potrawa) i EXP. */
+function getCookingToolBonuses() {
+    const read = (group, key) => {
+        return typeof getProfessionToolBonus === "function"
+            ? Math.max(0, Number(getProfessionToolBonus(group, key)) || 0)
+            : 0;
+    };
+
+    return {
+        expPercent: read("cookingTools", "cookingExpPercent"),
+        extraMealChance: Math.min(100, read("cookingTools", "extraMealChancePercent"))
+    };
+}
+
+/*
+ * Kończy wszystkie porcje, na które wystarczył czas do `targetTime`.
+ * Nie zapisuje gry i nie rysuje ekranu. Zwraca podsumowanie
+ * { portions, meals, extra, exp, items:[{itemId, quantity}], remainingPortions,
+ *   levelBefore, levelAfter, lastRecipe }.
+ */
+function advanceCookingQueueTo(targetTime) {
+    ensureCookingState();
+
+    const cooking = player.cooking;
+    const target = Number(targetTime) || Date.now();
+    const result = {
+        portions: 0,
+        meals: 0,
+        extra: 0,
+        exp: 0,
+        items: [],
+        remainingPortions: 0,
+        levelBefore: cooking.level,
+        levelAfter: cooking.level,
+        lastRecipe: null
+    };
+    const totals = new Map();
+    const statistics = cooking.statistics;
+    const bonuses = getCookingToolBonuses();
+    let guard = 0;
+
+    while (cooking.queue.length > 0 && guard < 200000) {
+        const job = cooking.queue[0];
+        const recipe = getCookingRecipe(job.recipeId);
+
+        if (!recipe || getCookingJobRemainingPortions(job) <= 0) {
+            cooking.queue.shift();
+            cooking.activeStartedAt = cooking.queue.length > 0
+                ? (Number(cooking.activeStartedAt) || target)
+                : 0;
+            continue;
+        }
+
+        if (!(Number(cooking.activeStartedAt) > 0)) {
+            cooking.activeStartedAt = target;
+        }
+
+        const finishesAt = cooking.activeStartedAt + getCookingPortionDurationMs(recipe);
+
+        if (finishesAt > target) {
+            break;
+        }
+
+        guard++;
+        cooking.activeStartedAt = finishesAt;
+        job.completed = (Number(job.completed) || 0) + 1;
+
+        const extra = Math.random() * 100 < bonuses.extraMealChance ? 1 : 0;
+        const meals = 1 + extra;
+        const baseExp = Math.max(0, Number(recipe.cookingExp) || 0);
+
+        totals.set(recipe.resultItemId, (totals.get(recipe.resultItemId) || 0) + meals);
+        result.portions += 1;
+        result.meals += meals;
+        result.extra += extra;
+        result.exp += Math.floor(baseExp * (1 + bonuses.expPercent / 100));
+        result.lastRecipe = recipe;
+
+        statistics.totalMealsCooked += meals;
+        statistics.mealsByItem[recipe.resultItemId] =
+            (statistics.mealsByItem[recipe.resultItemId] || 0) + meals;
+        statistics.recipesById[recipe.id] =
+            (statistics.recipesById[recipe.id] || 0) + 1;
+
+        if (getCookingJobRemainingPortions(job) <= 0) {
+            cooking.queue.shift();
+
+            if (cooking.queue.length === 0) {
+                cooking.activeStartedAt = 0;
+            }
+        }
+    }
+
+    totals.forEach((quantity, itemId) => {
+        addItemToInventory(itemId, quantity);
+        result.items.push({ itemId, quantity });
+    });
+
+    if (result.exp > 0) {
+        addCookingExp(result.exp);
+    }
+
+    if (result.lastRecipe) {
+        cooking.lastResult = {
+            recipeId: result.lastRecipe.id,
+            itemId: result.lastRecipe.resultItemId,
+            quantity: result.meals,
+            baseQuantity: result.portions,
+            extraQuantity: result.extra,
+            cookingExp: result.exp,
+            isToolBonus: result.extra > 0,
+            cookedAt: target
+        };
+    }
+
+    cooking.queue.forEach(job => {
+        result.remainingPortions += getCookingJobRemainingPortions(job);
+    });
+    result.levelAfter = cooking.level;
+
+    return result;
+}
+
+function getCookingResultSummaryText(result) {
+    return result.items
+        .map(entry => (items[entry.itemId]?.name || entry.itemId) + " x" + entry.quantity)
+        .join(", ");
+}
+
+/* Cotygodniowy „tik”: dokańcza porcje, pokazuje powiadomienie i odświeża ekran. */
+function tickCookingQueue() {
+    if (typeof player === "undefined" || !player.cooking) {
+        return null;
+    }
+
+    const hadQueue = player.cooking.queue?.length > 0;
+
+    if (!hadQueue) {
+        return null;
+    }
+
+    const result = advanceCookingQueueTo(Date.now());
+
+    if (result.portions > 0) {
+        const summary = getCookingResultSummaryText(result);
+
+        if (typeof addSystemLog === "function") {
+            addSystemLog(
+                (result.lastRecipe.icon || "🍳") + " Ugotowano: " + summary +
+                ". +" + result.exp + " EXP gotowania." +
+                (result.extra > 0 ? " 🍳 Przybory kuchenne dodały " + result.extra + " dodatkowych porcji!" : ""),
+                "cooking"
+            );
+        }
+
+        if (typeof showNotification === "function") {
+            showNotification("Ugotowano: " + summary + ".", "success");
+        }
+
+        if (typeof updateQuestMenuHighlight === "function") {
+            updateQuestMenuHighlight();
+        }
+
+        saveGame();
+
+        if (typeof renderInventory === "function") {
+            renderInventory();
+        }
+    }
+
+    if (typeof renderCookingQueue === "function") {
+        renderCookingQueue(result.portions > 0);
+    }
+
+    return result;
+}
+
+function enqueueCookingJob(recipeId, requestedQuantity) {
     ensureCookingState();
 
     const recipe = getCookingRecipe(recipeId);
@@ -501,10 +792,7 @@ function cookRecipe(recipeId, requestedQuantity) {
         9999,
         Math.max(
             1,
-            Math.floor(
-                Number(requestedQuantity) ||
-                getCookingRequestedQuantity(recipeId)
-            )
+            Math.floor(Number(requestedQuantity) || getCookingRequestedQuantity(recipeId))
         )
     );
 
@@ -515,244 +803,107 @@ function cookRecipe(recipeId, requestedQuantity) {
         return false;
     }
 
+    if (player.cooking.queue.length >= COOKING_QUEUE_MAX_JOBS) {
+        if (typeof showNotification === "function") {
+            showNotification("Kolejka gotowania jest pełna (" + COOKING_QUEUE_MAX_JOBS + " zleceń).", "error");
+        }
+        return false;
+    }
+
     recipe.ingredients.forEach(ingredient => {
-        removeItemFromInventory(
-            ingredient.itemId,
-            ingredient.quantity * quantity
-        );
+        removeItemFromInventory(ingredient.itemId, ingredient.quantity * quantity);
     });
 
-    /*
-     * Premia EXP z aktywnych
-     * przyborów kuchennych.
-     */
-    const cookingExpBonus =
-        typeof getProfessionToolBonus ===
-            "function"
-            ? getProfessionToolBonus(
-                "cookingTools",
-                "cookingExpPercent"
-            )
-            : 0;
+    /* Tylko poprzednie zlecenia nadrabiamy do teraz, żeby nowe zaczęło się od „teraz”. */
+    advanceCookingQueueTo(Date.now());
 
-    const safeCookingExpBonus =
-        Math.max(
-            0,
-            Number(
-                cookingExpBonus
-            ) || 0
-        );
-
-    /*
-     * EXP liczymy tylko z podstawowych
-     * porcji wybranych przez gracza.
-     */
-    const baseCookingExp =
-        Math.max(
-            0,
-            Number(
-                recipe.cookingExp
-            ) || 0
-        ) *
-        quantity;
-
-    const gainedCookingExp =
-        Math.max(
-            0,
-            Math.floor(
-                baseCookingExp *
-                (
-                    1 +
-                    safeCookingExpBonus /
-                    100
-                )
-            )
-        );
-
-    /*
-     * Szansa na dodatkową potrawę.
-     */
-    const extraMealChance =
-        typeof getProfessionToolBonus ===
-            "function"
-            ? getProfessionToolBonus(
-                "cookingTools",
-                "extraMealChancePercent"
-            )
-            : 0;
-
-    const safeExtraMealChance =
-        Math.min(
-            100,
-            Math.max(
-                0,
-                Number(
-                    extraMealChance
-                ) || 0
-            )
-        );
-
-    /*
-     * Każda podstawowa porcja wykonuje
-     * osobne losowanie.
-     *
-     * Dzięki temu gotowanie 10 porcji
-     * nie jest gorsze niż gotowanie
-     * każdej porcji osobno.
-     */
-    let extraMealQuantity = 0;
-
-    for (
-        let portionIndex = 0;
-        portionIndex < quantity;
-        portionIndex++
-    ) {
-        if (
-            Math.random() * 100 <
-            safeExtraMealChance
-        ) {
-            extraMealQuantity++;
-        }
+    if (player.cooking.queue.length === 0) {
+        player.cooking.activeStartedAt = Date.now();
     }
 
-    const totalResultQuantity =
-        quantity +
-        extraMealQuantity;
+    player.cooking.queue.push({
+        id: createCookingJobId(),
+        recipeId: recipe.id,
+        quantity: quantity,
+        completed: 0,
+        addedAt: Date.now()
+    });
 
-    /*
-     * Do plecaka trafiają podstawowe
-     * oraz dodatkowe porcje.
-     */
-    addItemToInventory(
-        recipe.resultItemId,
-        totalResultQuantity
-    );
-
-    addCookingExp(
-        gainedCookingExp
-    );
-
-    const statistics =
-        player.cooking.statistics;
-
-    /*
-     * Łączna liczba ugotowanych potraw
-     * uwzględnia bonus narzędzia.
-     */
-    statistics.totalMealsCooked +=
-        totalResultQuantity;
-
-    statistics.mealsByItem[
-        recipe.resultItemId
-    ] =
-        (
-            statistics.mealsByItem[
-            recipe.resultItemId
-            ] || 0
-        ) +
-        totalResultQuantity;
-
-    /*
-     * Statystyka receptury zapisuje
-     * podstawową liczbę porcji.
-     */
-    statistics.recipesById[
-        recipe.id
-    ] =
-        (
-            statistics.recipesById[
-            recipe.id
-            ] || 0
-        ) +
-        quantity;
-
-    if (
-        typeof updateQuestMenuHighlight ===
-        "function"
-    ) {
-        updateQuestMenuHighlight();
-    }
-
-    player.cooking.lastResult = {
-        recipeId:
-            recipe.id,
-
-        itemId:
-            recipe.resultItemId,
-
-        /*
-         * Całkowita liczba potraw
-         * dodanych do plecaka.
-         */
-        quantity:
-            totalResultQuantity,
-
-        baseQuantity:
-            quantity,
-
-        extraQuantity:
-            extraMealQuantity,
-
-        cookingExp:
-            gainedCookingExp,
-
-        isToolBonus:
-            extraMealQuantity > 0,
-
-        cookedAt:
-            Date.now()
-    };
-
-    const meal = items[recipe.resultItemId];
-
-    if (
-        typeof addSystemLog ===
-        "function"
-    ) {
+    if (typeof addSystemLog === "function") {
         addSystemLog(
-            recipe.icon +
-            " Ugotowano: " +
-            (
-                meal?.name ||
-                recipe.name
-            ) +
-            " x" +
-            totalResultQuantity +
-            ". +" +
-            gainedCookingExp +
-            " EXP gotowania." +
-            (
-                extraMealQuantity > 0
-                    ? (
-                        " 🍳 Przybory kuchenne dodały " +
-                        extraMealQuantity +
-                        " dodatkowych porcji!"
-                    )
-                    : ""
-            ),
+            "🍳 Dodano do kolejki gotowania: " + recipe.name + " x" + quantity +
+            " (" + formatCookingDurationShort(getCookingPortionSeconds(recipe)) + " na porcję).",
             "cooking"
         );
     }
 
-    if (
-        typeof showNotification ===
-        "function"
-    ) {
-        showNotification(
-            "Ugotowano " +
-            totalResultQuantity +
-            " porcji." +
-            (
-                extraMealQuantity > 0
-                    ? (
-                        " Bonus narzędzia: +" +
-                        extraMealQuantity +
-                        "."
-                    )
-                    : ""
-            ),
-            "success"
-        );
+    if (typeof showNotification === "function") {
+        showNotification("Dodano do kolejki: " + recipe.name + " x" + quantity + ".", "success");
+    }
+
+    saveGame();
+
+    if (typeof renderCooking === "function") {
+        renderCooking();
+    }
+    if (typeof renderInventory === "function") {
+        renderInventory();
+    }
+
+    return true;
+}
+
+/* Zachowana nazwa: przyciski i inne moduły wywołują cookRecipe. */
+function cookRecipe(recipeId, requestedQuantity) {
+    return enqueueCookingJob(recipeId, requestedQuantity);
+}
+
+function formatCookingDurationShort(seconds) {
+    const safe = Math.max(0, Math.round(Number(seconds) || 0));
+    const hours = Math.floor(safe / 3600);
+    const minutes = Math.floor((safe % 3600) / 60);
+    const rest = safe % 60;
+
+    if (hours > 0) {
+        return hours + " godz. " + minutes + " min";
+    }
+
+    if (minutes > 0) {
+        return minutes + " min" + (rest > 0 ? " " + rest + " s" : "");
+    }
+
+    return rest + " s";
+}
+
+/* Anulowanie zlecenia: zwraca składniki za porcje, które nie zostały ugotowane. */
+function cancelCookingJob(jobId) {
+    ensureCookingState();
+    advanceCookingQueueTo(Date.now());
+
+    const index = player.cooking.queue.findIndex(job => job.id === jobId);
+
+    if (index < 0) {
+        return false;
+    }
+
+    const job = player.cooking.queue[index];
+    const recipe = getCookingRecipe(job.recipeId);
+    const remaining = getCookingJobRemainingPortions(job);
+
+    if (recipe && remaining > 0) {
+        recipe.ingredients.forEach(ingredient => {
+            addItemToInventory(ingredient.itemId, ingredient.quantity * remaining);
+        });
+    }
+
+    player.cooking.queue.splice(index, 1);
+
+    if (index === 0) {
+        player.cooking.activeStartedAt = player.cooking.queue.length > 0 ? Date.now() : 0;
+    }
+
+    if (typeof showNotification === "function") {
+        showNotification("Anulowano gotowanie. Składniki wróciły do plecaka.", "success");
     }
 
     saveGame();
@@ -779,4 +930,8 @@ function cookMaxRecipe(recipeId) {
     }
 
     return cookRecipe(recipeId, maximum);
+}
+
+if (typeof setInterval === "function") {
+    setInterval(tickCookingQueue, 1000);
 }

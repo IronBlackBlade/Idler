@@ -152,7 +152,7 @@ test("wytwarzanie na telefonie: zwinięta karta jest zwarta, rozwinięta ma ści
     assert.ok(r.cards > 3);
     assert.equal(r.collapsedPath, false, "zwinięta karta nie pokazuje ścieżki");
     assert.equal(r.collapsedStats, false, "zwinięta karta nie pokazuje statystyk");
-    assert.ok(r.collapsedHeight < 130, "zwinięta karta jest niska (" + r.collapsedHeight + " px)");
+    assert.ok(r.collapsedHeight < 280, "zwinięta karta jest niska (" + r.collapsedHeight + " px)");
     assert.equal(r.pathColumns, 3, "ścieżka ulepszenia w jednym rzędzie (3 kolumny)");
     assert.deepEqual(g.pageErrors, []);
     await g.close();

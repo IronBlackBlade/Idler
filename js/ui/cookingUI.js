@@ -47,7 +47,8 @@ function updateCookingQuantityPreview(recipeId) {
 
     const experience = document.getElementById("cooking-exp-" + recipeId);
     if (experience) {
-        experience.textContent = "+" + previewProfessionExp(recipe.cookingExp * quantity) + " EXP";
+        experience.textContent = "+" + previewProfessionExp(recipe.cookingExp * quantity) + " EXP · ⏱ " +
+            formatCookingDurationShort(getCookingPortionSeconds(recipe) * quantity);
     }
 
     const button = document.getElementById("cooking-button-" + recipeId);
@@ -253,6 +254,7 @@ function renderCooking() {
     }
 
     renderTavern();
+    renderCookingQueue(true);
 
     list.innerHTML = cookingRecipes.map(recipe => {
         const unlocked = isCookingRecipeUnlocked(recipe);
@@ -266,7 +268,7 @@ function renderCooking() {
                     <span class="cooking-recipe-icon">${recipe.icon}</span>
                     <div>
                         <h3>${recipe.name}</h3>
-                        <span>Poziom ${recipe.requiredCookingLevel}</span>
+                        <span>Poziom ${recipe.requiredCookingLevel} · ⏱ ${formatCookingDurationShort(getCookingPortionSeconds(recipe))} / porcja</span>
                     </div>
                 </header>
                 <p>${recipe.description}</p>
@@ -305,14 +307,14 @@ function renderCooking() {
                                 >+</button>
                             </span>
                         </div>
-                        <span id="cooking-exp-${recipe.id}">+${previewProfessionExp(recipe.cookingExp * draftQuantity)} EXP</span>
+                        <span id="cooking-exp-${recipe.id}">+${previewProfessionExp(recipe.cookingExp * draftQuantity)} EXP · ⏱ ${formatCookingDurationShort(getCookingPortionSeconds(recipe) * draftQuantity)}</span>
                     </div>
                     <div class="cooking-actions">
                         <button
                             id="cooking-button-${recipe.id}"
                             onclick="cookRecipe('${recipe.id}')"
                             ${maximum < draftQuantity ? "disabled" : ""}
-                        >🍳 Ugotuj</button>
+                        >🍳 Dodaj do kolejki</button>
                         <button
                             class="secondary"
                             onclick="cookMaxRecipe('${recipe.id}')"
@@ -327,4 +329,201 @@ function renderCooking() {
             </article>
         `;
     }).join("");
+}
+
+
+/*
+ * Panel kolejki gotowania – ten sam układ co w alchemii: pasek postępu aktywnej
+ * porcji, czas do końca, lista zleceń (aktywne + oczekujące) i ostatni wynik.
+ */
+function getCookingQueueItemsHtml(queue) {
+    return queue.map((job, index) => {
+        const recipe = getCookingRecipe(job.recipeId);
+        const meal = items[recipe?.resultItemId];
+        const name = meal?.name || recipe?.name || job.recipeId;
+        const remaining = getCookingJobRemainingPortions(job);
+        const portionSeconds = getCookingPortionSeconds(recipe);
+
+        if (index === 0) {
+            const current = Math.min(job.quantity, (job.completed || 0) + 1);
+            return `
+                <div class="alchemy-queue-item alchemy-queue-active">
+                    <div class="alchemy-queue-number">${recipe?.icon || "🍳"}</div>
+                    <div class="alchemy-queue-info">
+                        <span>Aktualnie gotowane</span>
+                        <strong>${name}${job.quantity > 1 ? " " + current + "/" + job.quantity : ""}</strong>
+                    </div>
+                    <div class="alchemy-queue-status" data-cooking-job-time>
+                        Zlecenie: ${formatCookingDurationShort(Math.ceil(getCookingJobRemainingMs(job, true) / 1000))}
+                    </div>
+                    <button type="button" class="alchemy-queue-remove-button alchemy-active-cancel-button"
+                        onclick="cancelCookingJob('${job.id}')">Anuluj</button>
+                </div>
+            `;
+        }
+
+        return `
+            <div class="alchemy-queue-item alchemy-queue-waiting">
+                <span class="alchemy-queue-drag-handle" aria-hidden="true" style="visibility:hidden">⠿</span>
+                <div class="alchemy-queue-number">${index}</div>
+                <div class="alchemy-queue-info">
+                    <span>Pozycja w kolejce</span>
+                    <strong>${name}${job.quantity > 1 ? " x" + job.quantity : ""}</strong>
+                </div>
+                <div class="alchemy-queue-duration">${formatCookingDurationShort(remaining * portionSeconds)}</div>
+                <button type="button" class="alchemy-queue-remove-button"
+                    onclick="cancelCookingJob('${job.id}')">Usuń</button>
+            </div>
+        `;
+    }).join("");
+}
+
+function getCookingLastResultHtml() {
+    const last = player.cooking.lastResult;
+    const meal = last ? items[last.itemId] : null;
+
+    if (!last || !meal) {
+        return `<p class="alchemy-empty-result">Nie ugotowano jeszcze żadnej potrawy.</p>`;
+    }
+
+    return `
+        <div class="alchemy-result-row">
+            <span>${meal.name}</span>
+            <strong>x${last.quantity}</strong>
+        </div>
+        <div class="alchemy-result-exp">
+            Zdobyte doświadczenie:
+            <strong>+${last.cookingExp} EXP</strong>
+        </div>
+    `;
+}
+
+/* Płynny pasek: odświeżany co klatkę, dopóki ekran gotowania jest widoczny. */
+let cookingSmoothProgressRunning = false;
+
+function updateCookingSmoothProgress() {
+    const panel = document.getElementById("cooking-queue-panel");
+
+    if (!panel || !player.cooking || !(player.cooking.queue?.length > 0)) {
+        return false;
+    }
+
+    if (panel.offsetParent === null) {
+        return false;
+    }
+
+    const progress = getCookingActiveProgressPercent();
+    const fill = panel.querySelector("[data-cooking-fill]");
+    const percentNode = panel.querySelector("[data-cooking-percent]");
+
+    if (fill) {
+        fill.style.width = progress.toFixed(2) + "%";
+    }
+
+    if (percentNode) {
+        percentNode.textContent = Math.floor(progress) + "%";
+    }
+
+    return true;
+}
+
+function startCookingSmoothProgress() {
+    if (cookingSmoothProgressRunning || typeof requestAnimationFrame !== "function") {
+        return;
+    }
+
+    cookingSmoothProgressRunning = true;
+
+    const step = () => {
+        if (!updateCookingSmoothProgress()) {
+            cookingSmoothProgressRunning = false;
+            return;
+        }
+
+        requestAnimationFrame(step);
+    };
+
+    requestAnimationFrame(step);
+}
+
+function renderCookingQueue(forceFull) {
+    const panel = document.getElementById("cooking-queue-panel");
+
+    if (!panel || !player.cooking) {
+        return;
+    }
+
+    const queue = player.cooking.queue || [];
+    const last = player.cooking.lastResult;
+    const signature = queue.map(job => job.id + ":" + (job.completed || 0)).join("|") +
+        "#" + (last ? last.cookedAt : 0);
+
+    if (forceFull || panel.dataset.signature !== signature) {
+        panel.dataset.signature = signature;
+
+        const totalPortions = queue.reduce((sum, job) => sum + getCookingJobRemainingPortions(job), 0);
+        const waiting = Math.max(0, queue.length - 1);
+        const active = queue[0] ? getCookingRecipe(queue[0].recipeId) : null;
+
+        panel.innerHTML = `
+            <div class="alchemy-crafting-label">
+                <span>${active ? "Trwa gotowanie..." : "Kuchnia jest wolna"}</span>
+                <strong data-cooking-percent>0%</strong>
+            </div>
+            <div class="alchemy-crafting-bar">
+                <div class="alchemy-crafting-fill" data-cooking-fill style="width: 0%; transition: none"></div>
+            </div>
+            <div class="alchemy-time-row">
+                <span>Pozostały czas</span>
+                <strong data-cooking-remaining>—</strong>
+            </div>
+            <div class="alchemy-queue-section">
+                <div class="alchemy-queue-header">
+                    <div>
+                        <span>Kolejka gotowania</span>
+                        <strong>${totalPortions} ${totalPortions === 1 ? "porcja" : "porcji"}</strong>
+                    </div>
+                    <small>Oczekujące zlecenia: ${waiting}</small>
+                </div>
+                <div class="alchemy-queue-list">
+                    ${queue.length > 0
+                        ? getCookingQueueItemsHtml(queue)
+                        : '<p class="alchemy-empty-queue">Kolejka jest pusta. Dodaj potrawę poniżej — porcje powstają po kolei, także gdy jesteś offline.</p>'}
+                </div>
+            </div>
+            <div class="alchemy-last-result">
+                <h4>Ostatnie gotowanie</h4>
+                ${getCookingLastResultHtml()}
+            </div>
+        `;
+    }
+
+    if (queue.length > 0) {
+        startCookingSmoothProgress();
+    }
+
+    const percent = Math.floor(getCookingActiveProgressPercent());
+    const fill = panel.querySelector("[data-cooking-fill]");
+    const percentNode = panel.querySelector("[data-cooking-percent]");
+    const remainingNode = panel.querySelector("[data-cooking-remaining]");
+    const jobTime = panel.querySelector("[data-cooking-job-time]");
+
+    if (fill) {
+        fill.style.width = (queue.length > 0 ? getCookingActiveProgressPercent() : 0).toFixed(1) + "%";
+    }
+
+    if (percentNode) {
+        percentNode.textContent = (queue.length > 0 ? percent : 0) + "%";
+    }
+
+    if (remainingNode) {
+        remainingNode.textContent = queue.length > 0
+            ? formatCookingDurationShort(Math.ceil(getCookingQueueRemainingMs() / 1000))
+            : "—";
+    }
+
+    if (jobTime && queue[0]) {
+        jobTime.textContent = "Zlecenie: " +
+            formatCookingDurationShort(Math.ceil(getCookingJobRemainingMs(queue[0], true) / 1000));
+    }
 }

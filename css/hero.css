@@ -2408,3 +2408,87 @@
 .hero-class-card button {
     margin-top: 2px !important;
 }
+
+
+/* =====================================================================
+   VELMORA – ETAP 5F: spójny wygląd sekcji Podklasa w Atrybutach
+   Usunięcie starej brązowej powierzchni i przywrócenie palety teal.
+   Złoto pozostaje wyłącznie akcentem statusu/wyboru.
+   ===================================================================== */
+
+#hero-character-class-section,
+#hero-character-class-section.has-selected-class {
+    background: linear-gradient(145deg, #1d2b30, #1a272c) !important;
+    border: 1px solid #405354 !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+}
+
+#hero-character-class-section h3,
+#hero-character-class-section .hero-class-header strong,
+#hero-character-class-section .hero-class-compact-header strong {
+    color: #e7dfc7 !important;
+}
+
+#hero-character-class-section .hero-class-header span,
+#hero-character-class-section .hero-class-compact-header span,
+#hero-character-class-section .hero-class-compact-info p {
+    color: #aeb9b5 !important;
+}
+
+#hero-character-class-section .hero-class-status,
+#hero-character-class-section .hero-class-selected-label,
+#hero-character-class-section .hero-class-compact-header small {
+    border-color: #53635a !important;
+    background: #24352f !important;
+    color: #d7c58b !important;
+}
+
+#hero-character-class-section .hero-class-compact-icon,
+#hero-character-class-section .hero-class-progression-icon {
+    border-color: #405456 !important;
+    background: #172328 !important;
+}
+
+#hero-character-class-section .hero-class-compact-progress {
+    border-left-color: #405456 !important;
+}
+
+#hero-character-class-section .hero-class-compact-progress > strong,
+#hero-character-class-section .hero-class-progression-title,
+#hero-character-class-section .hero-class-progression-card b {
+    color: #d8c98e !important;
+}
+
+#hero-character-class-section .hero-class-compact-progress small,
+#hero-character-class-section .hero-class-progress-bonus,
+#hero-character-class-section .hero-class-progression-card small {
+    color: #aeb9b5 !important;
+}
+
+#hero-character-class-section .hero-class-bonus-chip,
+#hero-character-class-section .hero-class-bonus-list span {
+    border-color: #53635a !important;
+    background: #24352f !important;
+    color: #d9c98e !important;
+}
+
+#hero-character-class-section .hero-class-progression-preview,
+#hero-character-class-section .hero-class-growth-preview,
+#hero-character-class-section .hero-class-progression-card {
+    border-color: #405456 !important;
+    background: #1b292e !important;
+    color: #c0c9c3 !important;
+}
+
+#hero-character-class-section .hero-class-progression-preview strong,
+#hero-character-class-section .hero-class-progression-card strong {
+    color: #e7dfc7 !important;
+}
+
+@media (max-width: 760px) {
+    #hero-character-class-section.has-selected-class
+    .hero-class-compact-progress {
+        border-top-color: #405456 !important;
+    }
+}

@@ -1,0 +1,173 @@
+/* =====================================================================
+   VELMORA – ETAP 4.5: UJEDNOLICENIE POZOSTAŁYCH SEKCJI PANELU BOHATERA
+   Wyłącznie warstwa wizualna. Bez zmian mechaniki, kosztów i danych.
+   ===================================================================== */
+
+#screen-hero {
+  color: var(--vm-text, #e8e3d5);
+}
+
+/* Klasy i podklasy – usuń starą czarną/brązową powierzchnię nadrzędną. */
+#screen-hero .hero-class-section,
+#screen-hero .hero-class-section.has-selected-class,
+#screen-hero .hero-subclass-section {
+  background: linear-gradient(145deg, #202f35, #172329) !important;
+  border: 1px solid var(--vm-line, rgba(130,170,160,.28)) !important;
+  border-radius: var(--vm-radius-card, 10px) !important;
+  box-shadow: none !important;
+}
+#screen-hero .hero-class-section [class*="header"],
+#screen-hero .hero-class-section [class*="content"],
+#screen-hero .hero-subclass-section > p {
+  color: var(--vm-muted, #aab8b2);
+}
+
+/* Narzędzia profesji – stare czarne kafelki, etykiety i selecty. */
+#screen-hero .profession-tools-introduction,
+#screen-hero .profession-tool-card,
+#screen-hero .profession-tool-card-empty {
+  background: linear-gradient(145deg, #26383d, #19262c) !important;
+  border: 1px solid var(--vm-line, rgba(130,170,160,.28)) !important;
+  border-radius: var(--vm-radius-card, 10px) !important;
+  color: var(--vm-text, #e8e3d5) !important;
+  box-shadow: none !important;
+}
+#screen-hero .profession-tools-introduction strong,
+#screen-hero .profession-tool-title strong,
+#screen-hero .profession-tool-card > strong {
+  color: var(--vm-gold-bright, #dfc58e) !important;
+}
+#screen-hero .profession-tools-introduction p,
+#screen-hero .profession-tool-title > span,
+#screen-hero .profession-tool-description,
+#screen-hero .profession-tool-level,
+#screen-hero .profession-tool-empty-content span {
+  color: var(--vm-muted, #aab8b2) !important;
+}
+#screen-hero .profession-tool-card-header {
+  border-bottom-color: var(--vm-line, rgba(130,170,160,.28)) !important;
+}
+#screen-hero .profession-tool-icon,
+#screen-hero .profession-tool-status,
+#screen-hero .profession-tool-level,
+#screen-hero .profession-tool-tags > span,
+#screen-hero .profession-tool-bonus-row,
+#screen-hero .profession-tool-no-bonus {
+  background: #1b2b30 !important;
+  border-color: rgba(117,153,147,.34) !important;
+  color: var(--vm-muted, #aab8b2) !important;
+}
+#screen-hero .profession-tool-status.active {
+  background: rgba(68,119,83,.2) !important;
+  border-color: rgba(117,190,154,.55) !important;
+  color: #a9d6ad !important;
+}
+#screen-hero .profession-tool-tier-badge,
+#screen-hero .profession-tool-bonus-row strong {
+  color: var(--vm-gold-bright, #dfc58e) !important;
+}
+#screen-hero .profession-tool-selector {
+  background: rgba(17,27,31,.55) !important;
+  border-color: rgba(117,153,147,.3) !important;
+}
+#screen-hero .profession-tool-selector label {
+  color: var(--vm-muted, #aab8b2) !important;
+}
+#screen-hero .profession-tool-selector select {
+  background: #17262b !important;
+  border: 1px solid var(--vm-line, rgba(130,170,160,.28)) !important;
+  color: var(--vm-text, #e8e3d5) !important;
+}
+#screen-hero .profession-tool-card:hover {
+  border-color: rgba(117,170,154,.58) !important;
+  transform: translateY(-1px);
+}
+
+/* Drzewko umiejętności – ujednolicenie paneli, filtrów i węzłów. */
+#screen-hero .skills-panel,
+#screen-hero .skills-points-info,
+#screen-hero .skill-tree-description,
+#screen-hero .skill-plan-panel,
+#screen-hero .skill-build-hints,
+#screen-hero .skill-role-filter {
+  background: linear-gradient(145deg, #26383d, #19262c) !important;
+  border: 1px solid var(--vm-line, rgba(130,170,160,.28)) !important;
+  border-radius: var(--vm-radius-card, 10px) !important;
+  color: var(--vm-text, #e8e3d5) !important;
+  box-shadow: none !important;
+}
+#screen-hero .skills-points-info span,
+#screen-hero .skill-tree-description span,
+#screen-hero .skill-plan-note,
+#screen-hero .skill-build-intro {
+  color: var(--vm-muted, #aab8b2) !important;
+}
+#screen-hero .skills-points-info strong,
+#screen-hero .skill-tree-description strong,
+#screen-hero .skill-plan-title {
+  color: var(--vm-gold-bright, #dfc58e) !important;
+}
+#screen-hero .skill-tree-tabs button,
+#screen-hero .magic-category-tabs button,
+#screen-hero .skill-role-filter-button,
+#screen-hero .skill-build-toggle,
+#screen-hero .skill-build-chip {
+  background: #1b2b30 !important;
+  border: 1px solid var(--vm-line, rgba(130,170,160,.28)) !important;
+  color: var(--vm-text, #e8e3d5) !important;
+  border-radius: var(--vm-radius-control, 7px) !important;
+}
+#screen-hero .skill-tree-tabs button.active,
+#screen-hero .magic-category-tabs button.active,
+#screen-hero .skill-role-filter-button.is-active,
+#screen-hero .skill-build-chip.is-active {
+  background: rgba(82,125,112,.25) !important;
+  border-color: rgba(130,190,174,.62) !important;
+  color: var(--vm-gold-bright, #dfc58e) !important;
+}
+#screen-hero .skills-panel .skill-card,
+#screen-hero .skills-panel .skill-root-card {
+  background: linear-gradient(145deg, #26383d, #19262c) !important;
+  border-color: rgba(117,153,147,.34) !important;
+  color: var(--vm-text, #e8e3d5) !important;
+  box-shadow: none !important;
+}
+#screen-hero .skills-panel .skill-card h4,
+#screen-hero .skills-panel .skill-card .skill-name {
+  color: var(--vm-gold-bright, #dfc58e) !important;
+}
+#screen-hero .skills-panel .skill-card .skill-description,
+#screen-hero .skills-panel .skill-card .skill-requirements,
+#screen-hero .skills-panel .skill-card .skill-type {
+  color: var(--vm-muted, #aab8b2) !important;
+}
+#screen-hero .skills-panel .skill-card.skill-locked {
+  background: #1b282d !important;
+  border-color: rgba(130,145,140,.22) !important;
+}
+#screen-hero .skills-panel .skill-card.skill-can-upgrade {
+  border-color: rgba(130,190,174,.62) !important;
+}
+#screen-hero .skills-panel .skill-card.skill-max-level {
+  border-color: rgba(177,166,91,.62) !important;
+}
+#screen-hero .skill-sheet {
+  background: linear-gradient(145deg, #26383d, #172329) !important;
+  border: 1px solid var(--vm-line-gold, rgba(177,138,80,.48)) !important;
+  color: var(--vm-text, #e8e3d5) !important;
+}
+#screen-hero .skill-sheet .skill-sheet-card {
+  background: transparent !important;
+}
+#screen-hero .skill-sheet-close {
+  background: var(--vm-button-bg, #26383d) !important;
+  border: 1px solid var(--vm-line, rgba(130,170,160,.28)) !important;
+  color: var(--vm-text, #e8e3d5) !important;
+}
+
+@media (max-width: 700px) {
+  #screen-hero .profession-tools-grid { grid-template-columns: 1fr !important; }
+  #screen-hero .profession-tool-card { min-height: 0; }
+  #screen-hero .hero-class-section,
+  #screen-hero .hero-subclass-section { padding: 11px !important; }
+}

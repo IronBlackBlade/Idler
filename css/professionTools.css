@@ -571,3 +571,75 @@
         0 0 18px rgba(255, 170, 32, 0.16);
     color: #ffd36a;
 }
+
+
+/* VELMORA – NARZĘDZIA PROFESJI W PANELU BOHATERA: nowa powierzchnia */
+#screen-hero .profession-tools-introduction {
+    background: linear-gradient(145deg, #26383d, #19262c) !important;
+    border-color: rgba(130,170,160,.28) !important;
+    color: #e8e3d5 !important;
+}
+#screen-hero .profession-tools-introduction strong {
+    color: #dfc58e !important;
+}
+#screen-hero .profession-tools-introduction p {
+    color: #aab8b2 !important;
+}
+#screen-hero .profession-tool-card,
+#screen-hero .profession-tool-card-empty {
+    background: linear-gradient(145deg, #26383d, #19262c) !important;
+    border-color: rgba(117,153,147,.38) !important;
+    box-shadow: none !important;
+}
+#screen-hero .profession-tool-card:hover {
+    border-color: rgba(130,190,174,.65) !important;
+    transform: translateY(-1px);
+}
+#screen-hero .profession-tool-card-header {
+    border-bottom-color: rgba(130,170,160,.22) !important;
+}
+#screen-hero .profession-tool-icon {
+    background: linear-gradient(145deg, #20343a, #17282e) !important;
+    border-color: rgba(117,153,147,.38) !important;
+}
+#screen-hero .profession-tool-title span,
+#screen-hero .profession-tool-level,
+#screen-hero .profession-tool-description,
+#screen-hero .profession-tool-bonus-row span,
+#screen-hero .profession-tool-selector label {
+    color: #aab8b2 !important;
+}
+#screen-hero .profession-tool-title strong,
+#screen-hero .profession-tool-level strong,
+#screen-hero .profession-tool-bonus-row strong {
+    color: #dfc58e !important;
+}
+#screen-hero .profession-tool-status {
+    background: #1b2b30 !important;
+    border-color: rgba(130,170,160,.3) !important;
+    color: #aab8b2 !important;
+}
+#screen-hero .profession-tool-status.active {
+    background: rgba(82,125,112,.2) !important;
+    border-color: rgba(130,190,174,.55) !important;
+    color: #a8d2b5 !important;
+}
+#screen-hero .profession-tool-level,
+#screen-hero .profession-tool-tags span,
+#screen-hero .profession-tool-bonus-row,
+#screen-hero .profession-tool-selector {
+    background: rgba(17,29,34,.48) !important;
+    border-color: rgba(130,170,160,.24) !important;
+}
+#screen-hero .profession-tool-selector select {
+    background: #17282e !important;
+    border-color: rgba(130,170,160,.38) !important;
+    color: #e8e3d5 !important;
+}
+#screen-hero .profession-tool-selector option {
+    background: #17282e !important;
+    color: #e8e3d5 !important;
+}
+#screen-hero .profession-tool-tags span {
+    color: #c4cfc5 !important;
+}

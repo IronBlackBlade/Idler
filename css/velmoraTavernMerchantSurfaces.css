@@ -191,3 +191,71 @@ html body #traveling-merchant .traveling-merchant-card button:disabled {
     opacity: 1;
     cursor: not-allowed;
 }
+
+
+
+/* =====================================================================
+   VELMORA – KUPIEC: mniej zagnieżdżonych kontenerów + paleta Polowania
+   Wyłącznie wygląd. Bez zmian zakupów, cen, filtrów i ekwipunku.
+   ===================================================================== */
+
+/* Tło ekranu nawiązuje do panelu walki/polowania: chłodny grafit,
+   lekki morski odcień i głębszy środek. */
+html body #screen-shop.screen {
+    color: var(--vm-text, #e8e3d5);
+    background: linear-gradient(145deg, rgba(28, 39, 45, .97), rgba(17, 24, 29, .98)) !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Usunięcie dodatkowego dużego kafelka obejmującego cały sklep.
+   Nagłówek i lista produktów pozostają bezpośrednio na tle ekranu. */
+html body #screen-shop > .game-card {
+    color: var(--vm-text, #e8e3d5) !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+html body #screen-shop > .game-card > .card-header {
+    color: var(--vm-gold-bright, #dfc58e) !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(130, 170, 160, .24) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 0 12px !important;
+    margin: 0 0 16px !important;
+}
+
+/* Kategorie i podkategorie są grupami na tle ekranu, nie kolejnymi
+   dużymi kartami. Zachowujemy osobne obramowania produktów. */
+html body #screen-shop .shop-category-panel,
+html body #screen-shop .shop-subcategory-panel,
+html body #screen-shop .shop-type-panel {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/* Karty produktów zachowują własną powierzchnię, ale dostają
+   chłodniejszy odcień zgodny z panelem Polowania. */
+html body #screen-shop .shop-rpg-card,
+html body #screen-shop .shop-item:not(.shop-rpg-card) {
+    background: linear-gradient(145deg, rgba(34, 47, 53, .98), rgba(17, 26, 31, .99)) !important;
+    border-color: rgba(130, 170, 160, .28) !important;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, .12) !important;
+}
+
+@media (max-width: 760px) {
+    html body #screen-shop > .game-card > .card-header {
+        padding-bottom: 10px !important;
+    }
+}

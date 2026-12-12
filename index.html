@@ -14,21 +14,21 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <title>Velmora</title>
     <!-- ASSETS:CSS:BEGIN -->
-    <link rel="stylesheet" href="css/style.css?v=ce1fd84c">
+    <link rel="stylesheet" href="css/style.css?v=136a7c8e">
     <link rel="stylesheet" href="css/tablet.css?v=de3c04b8">
     <link rel="stylesheet" href="css/theme.css?v=3c9a6c7a">
     <link rel="stylesheet" href="css/quickPotions.css?v=09bb0682">
     <link rel="stylesheet" href="css/mobileMenu.css?v=1995e8a8">
     <link rel="stylesheet" href="css/dailyQuests.css?v=c8f0f783">
-    <link rel="stylesheet" href="css/forge.css?v=6f4bc9bf">
+    <link rel="stylesheet" href="css/forge.css?v=6e2ba0a3">
     <link rel="stylesheet" href="css/account.css?v=1dfd7e0d">
     <link rel="stylesheet" href="css/ranking.css?v=8e987f1f">
     <link rel="stylesheet" href="css/bugReport.css?v=e19b52a9">
     <link rel="stylesheet" href="css/chat.css?v=f2ddfbd0">
     <link rel="stylesheet" href="css/dm.css?v=8b7cb872">
     <link rel="stylesheet" href="css/bottomBar.css?v=f153e882">
-    <link rel="stylesheet" href="css/avatars.css?v=c5c64c32">
-    <link rel="stylesheet" href="css/tutorial.css?v=6bb33008">
+    <link rel="stylesheet" href="css/avatars.css?v=5df72e19">
+    <link rel="stylesheet" href="css/tutorial.css?v=2f4bf803">
     <link rel="stylesheet" href="css/mobileCompact.css?v=46eb41f5">
     <link rel="stylesheet" href="css/nextGoal.css?v=578bb2fd">
     <link rel="stylesheet" href="css/dungeons.css?v=3241b873">
@@ -51,17 +51,20 @@
     <link rel="stylesheet" href="css/velmoraHerbalismFinal.css?v=83bf7d98">
     <link rel="stylesheet" href="css/velmoraHuntingSpellbookRedesign.css?v=848223f3">
     <link rel="stylesheet" href="css/velmoraGarden.css?v=a2b30f33">
-    <link rel="stylesheet" href="css/velmoraFishing.css?v=be440816">
+    <link rel="stylesheet" href="css/velmoraFishing.css?v=d2f4af27">
     <link rel="stylesheet" href="css/velmoraGardenCraftingSurfaces.css?v=7fe85d2d">
-    <link rel="stylesheet" href="css/velmoraAlchemy.css?v=c0295e1e">
-    <link rel="stylesheet" href="css/velmoraTavernMerchantSurfaces.css?v=6805e64c">
+    <link rel="stylesheet" href="css/velmoraAlchemy.css?v=93bb3a4d">
+    <link rel="stylesheet" href="css/velmoraTavernMerchantSurfaces.css?v=d1281da7">
     <link rel="stylesheet" href="css/velmoraDungeonsQuestsSurfaces.css?v=26547515">
     <link rel="stylesheet" href="css/velmoraCombat.css?v=a9f99fb2">
     <link rel="stylesheet" href="css/velmoraComponents.css?v=d9b173ba">
-    <link rel="stylesheet" href="css/velmoraScreenHeaders.css?v=b27c26a1">
+    <link rel="stylesheet" href="css/velmoraScreenHeaders.css?v=3b951aa8">
     <link rel="stylesheet" href="css/velmoraDialogs.css?v=ca1fd7bc">
     <link rel="stylesheet" href="css/companions.css?v=1e128c3e">
+    <link rel="stylesheet" href="css/velmoraCookingQueue.css?v=42b0de45">
     <!-- ASSETS:CSS:END -->
+    <link rel="stylesheet" href="css/velmoraCookingFishingHotfix.css?v=20261212c">
+    <link rel="stylesheet" href="css/velmoraSkillsDialogs.css?v=20261212a">
 </head>
 
 
@@ -810,6 +813,8 @@
                 </div>
 
                 <div id="cooking-overview" class="cooking-overview"></div>
+
+                <div id="cooking-queue-panel" class="cooking-queue-panel"></div>
 
                 <div class="cooking-section-heading">
                     <div>
@@ -1821,7 +1826,7 @@
     <!-- ASSETS:JS:BEGIN -->
     <script src="js/online/testConfig.js?v=02c866a5"></script>
     <script src="js/online/onlineEnvironment.js?v=e029f035"></script>
-    <script src="js/version.js?v=f9c87d80"></script>
+    <script src="js/version.js?v=40ac8a93"></script>
     <script src="js/data/locations/forest.js?v=29520caf"></script>
     <script src="js/data/locations/cave.js?v=bd89f2a2"></script>
     <script src="js/data/locations/ruins.js?v=981a666e"></script>
@@ -1911,7 +1916,7 @@
     <script src="js/timedEffects.js?v=b2d37de5"></script>
     <script src="js/potions.js?v=161aa1d5"></script>
     <script src="js/food.js?v=21202594"></script>
-    <script src="js/activityHud.js?v=15f5b172"></script>
+    <script src="js/activityHud.js?v=346b9b71"></script>
     <script src="js/inventory.js?v=6f03049b"></script>
     <script src="js/crafting.js?v=70e1154c"></script>
     <script src="js/loot.js?v=fa69e4a5"></script>
@@ -1925,7 +1930,7 @@
     <script src="js/herbalism.js?v=4d16977e"></script>
     <script src="js/fishing.js?v=df268f6b"></script>
     <script src="js/alchemy.js?v=09c472d2"></script>
-    <script src="js/cooking.js?v=fd10d10c"></script>
+    <script src="js/cooking.js?v=1089ffb2"></script>
     <script src="js/tavern.js?v=754ef4d2"></script>
     <script src="js/garden.js?v=96067096"></script>
     <script src="js/core/offlineCore.js?v=3cd20d95"></script>
@@ -1934,13 +1939,14 @@
     <script src="js/offline/offlineGarden.js?v=fdbd0069"></script>
     <script src="js/offline/offlineFishing.js?v=c343de11"></script>
     <script src="js/offline/offlineAlchemy.js?v=e8924cf3"></script>
+    <script src="js/offline/offlineCooking.js?v=4231f4de"></script>
     <script src="js/offline/offlineCrafting.js?v=e0750396"></script>
     <script src="js/offline/offlineCombat.js?v=c0b78592"></script>
     <script src="js/offline/offlineDungeons.js?v=7c5f92e4"></script>
-    <script src="js/offline/offlineManager.js?v=1d2d5fd7"></script>
+    <script src="js/offline/offlineManager.js?v=99546bf2"></script>
     <script src="js/numberFormat.js?v=1878594b"></script>
     <script src="js/ui/hudUI.js?v=41fe16f4"></script>
-    <script src="js/ui/activityHudUI.js?v=d44e057a"></script>
+    <script src="js/ui/activityHudUI.js?v=32cfa7d4"></script>
     <script src="js/ui/nextGoalUI.js?v=16b96efa"></script>
     <script src="js/ui/systemLogUI.js?v=fff9847e"></script>
     <script src="js/ui/combatUI.js?v=7a629b64"></script>
@@ -1965,13 +1971,13 @@
     <script src="js/ui/craftingUI.js?v=be17f862"></script>
     <script src="js/ui/craftingBatchUI.js?v=43806ca9"></script>
     <script src="js/ui/craftingQueueUI.js?v=5f53486a"></script>
-    <script src="js/ui/skillsUI.js?v=3ad2da5b"></script>
+    <script src="js/ui/skillsUI.js?v=8ec31fc9"></script>
     <script src="js/activityExpEstimate.js?v=1d4b60b4"></script>
     <script src="js/ui/miningUI.js?v=0352f684"></script>
     <script src="js/ui/herbalismUI.js?v=0f77e39a"></script>
     <script src="js/ui/fishingUI.js?v=65317b53"></script>
     <script src="js/ui/alchemyUI.js?v=8e68d153"></script>
-    <script src="js/ui/cookingUI.js?v=968162e4"></script>
+    <script src="js/ui/cookingUI.js?v=cfb016bb"></script>
     <script src="js/ui/tavernUI.js?v=d5e3667c"></script>
     <script src="js/ui/gardenUI.js?v=082c5370"></script>
     <script src="js/ui/gameDialog.js?v=ff5d2401"></script>
@@ -1980,8 +1986,8 @@
     <script src="js/ui/journalBestiaryUI.js?v=0cbe0d96"></script>
     <script src="js/ui/journalAchievementsUI.js?v=3c60ccb4"></script>
     <script src="js/titles.js?v=47830aa5"></script>
-    <script src="js/avatars.js?v=2f953ad9"></script>
-    <script src="js/tutorial.js?v=dc2710eb"></script>
+    <script src="js/avatars.js?v=f9276be6"></script>
+    <script src="js/tutorial.js?v=899e7d94"></script>
     <script src="js/ui/attributeCompact.js?v=11afa989"></script>
     <script src="js/saveTransfer.js?v=76d38680"></script>
     <script src="js/core/backupReminderCore.js?v=3816b5e6"></script>

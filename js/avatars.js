@@ -151,6 +151,12 @@ function openAvatarPicker() {
     title.textContent = "Wybierz avatar";
     dialog.appendChild(title);
 
+    const unlockedCount = AVATARS.filter(isAvatarUnlocked).length;
+    const summary = document.createElement("p");
+    summary.className = "avatar-picker-summary";
+    summary.textContent = "Wybierz portret swojego bohatera. Dostępne: " + unlockedCount + " z " + AVATARS.length + ".";
+    dialog.appendChild(summary);
+
     const current = getPlayerAvatarId();
     const grid = document.createElement("div");
     grid.className = "avatar-grid";
@@ -173,6 +179,13 @@ function openAvatarPicker() {
         label.textContent = avatar.name;
         button.appendChild(icon);
         button.appendChild(label);
+
+        if (avatar.id === current) {
+            const selected = document.createElement("span");
+            selected.className = "avatar-option-selected";
+            selected.textContent = "Wybrany";
+            button.appendChild(selected);
+        }
 
         if (!unlocked) {
             const hint = document.createElement("span");
