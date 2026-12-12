@@ -992,3 +992,115 @@ html body #screen-alchemy #alchemy-recipes-list.alchemy-recipes-list {
         padding: 7px !important;
     }
 }
+
+
+/* ===== Scalona warstwa powierzchni: velmoraAlchemyCookingSurfaces.css ===== */
+
+/* =====================================================================
+   VELMORA – wspólne powierzchnie Alchemii i Gotowania
+   Etap 11.2.6 – warstwa prezentacji; bez zmian w mechanice i danych.
+   Zachowujemy osobne akcenty: śliwkowy dla Alchemii, bursztynowy dla Gotowania.
+   ===================================================================== */
+
+/* ALCHEMIA – kamienna powierzchnia, śliwkowy akcent pozostaje w detalach. */
+#screen-alchemy .alchemy-progress-panel,
+#screen-alchemy .alchemy-recipe-card {
+    box-sizing: border-box;
+    border: 1px solid var(--vm-line-gold, rgba(177, 138, 80, .42));
+    border-radius: 12px;
+    background: linear-gradient(145deg, var(--vm-panel-raised, #26383d), var(--vm-panel-deep, #121a1f));
+    color: var(--vm-text, #e8e3d5);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035), 0 8px 20px rgba(0, 0, 0, .16);
+}
+
+#screen-alchemy .alchemy-recipe-card {
+    padding: 12px;
+    transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+
+#screen-alchemy .alchemy-recipe-card:hover {
+    border-color: rgba(177, 138, 80, .62);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04), 0 10px 24px rgba(0, 0, 0, .22);
+}
+
+#screen-alchemy .alchemy-recipe-card.alchemy-recipe-active {
+    border-color: rgba(177, 138, 160, .72);
+    box-shadow: inset 0 0 0 1px rgba(177, 138, 160, .16), 0 8px 20px rgba(0, 0, 0, .18);
+}
+
+#screen-alchemy .alchemy-recipe-header h3,
+#screen-alchemy .alchemy-progress-header h3 {
+    color: var(--vm-gold-bright, #dfc58e);
+}
+
+#screen-alchemy .alchemy-recipe-description,
+#screen-alchemy .alchemy-recipe-status {
+    color: var(--vm-muted, #aab8b2);
+}
+
+#screen-alchemy .alchemy-level-badge,
+#screen-alchemy .alchemy-current-level,
+#screen-alchemy .alchemy-recipe-info span,
+#screen-alchemy .alchemy-ingredient-row {
+    border-color: var(--vm-line, rgba(130, 170, 160, .28));
+    background: rgba(16, 23, 27, .58);
+}
+
+#screen-alchemy .alchemy-level-badge,
+#screen-alchemy .alchemy-current-level,
+#screen-alchemy .alchemy-recipe-info strong {
+    color: var(--vm-gold-bright, #dfc58e);
+}
+
+/* GOTOWANIE – ta sama głębia i ramy, bursztyn zostaje kolorem profesji. */
+#screen-cooking .cooking-level-card,
+#screen-cooking .cooking-active-meal,
+#screen-cooking .cooking-recipe-card {
+    box-sizing: border-box;
+    border: 1px solid var(--vm-line-gold, rgba(177, 138, 80, .42));
+    border-radius: 12px;
+    background: linear-gradient(145deg, var(--vm-panel-raised, #26383d), var(--vm-panel-deep, #121a1f));
+    color: var(--vm-text, #e8e3d5);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035), 0 8px 20px rgba(0, 0, 0, .16);
+}
+
+#screen-cooking .cooking-level-card,
+#screen-cooking .cooking-active-meal {
+    padding: 14px;
+}
+
+#screen-cooking .cooking-level-card strong,
+#screen-cooking .cooking-section-heading h3 {
+    color: var(--vm-gold-bright, #dfc58e);
+}
+
+#screen-cooking .cooking-eyebrow,
+#screen-cooking .cooking-progress-copy {
+    color: var(--vm-muted, #aab8b2);
+}
+
+#screen-cooking .cooking-active-meal.is-active {
+    border-color: rgba(117, 170, 154, .62);
+}
+
+#screen-cooking .cooking-progress-track {
+    border: 1px solid rgba(130, 170, 160, .18);
+    background: var(--vm-bg-deep, #10171b);
+}
+
+#screen-cooking .cooking-progress-track span {
+    background: linear-gradient(90deg, #527d70, #b18a50);
+}
+
+@media (max-width: 760px) {
+    #screen-cooking .cooking-overview {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    #screen-alchemy .alchemy-recipe-card,
+    #screen-cooking .cooking-level-card,
+    #screen-cooking .cooking-active-meal {
+        border-radius: 10px;
+    }
+}

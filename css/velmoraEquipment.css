@@ -485,3 +485,98 @@
     margin-top: 0;
   }
 }
+
+
+/* ==========================================================
+   VELMORA 0.4.4 — KARTY CZĘŚCI ZESTAWÓW
+   Ujednolicenie starego, brązowego panelu zestawów z paletą
+   ciemnego kamienia, patyny i starego złota.
+   Wyłącznie prezentacja.
+========================================================== */
+.equipment-set-card {
+  background: linear-gradient(145deg, #26383d, #172329 72%) !important;
+  border-color: color-mix(in srgb, var(--equipment-set-accent, #b18a50) 48%, rgba(117,153,147,.42)) !important;
+  color: #e8e3d5 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 8px 18px rgba(0,0,0,.14) !important;
+}
+.equipment-set-card header,
+.equipment-set-card header > div,
+.equipment-set-card .equipment-set-part-info,
+.equipment-set-card .equipment-set-thresholds > * {
+  background-color: transparent !important;
+}
+.equipment-set-icon,
+.equipment-set-count,
+.equipment-set-progress > span,
+.equipment-set-part-icon {
+  background: #121d22 !important;
+  border-color: color-mix(in srgb, var(--equipment-set-accent, #b18a50) 45%, rgba(117,153,147,.4)) !important;
+}
+.equipment-set-card header strong,
+.equipment-set-part-info strong,
+.equipment-set-threshold strong {
+  color: #e8e3d5 !important;
+}
+.equipment-set-bulk-action,
+.equipment-set-part,
+.equipment-set-threshold,
+.equipment-set-unique-effect {
+  background: linear-gradient(145deg, rgba(20,31,36,.94), rgba(24,36,40,.94)) !important;
+  border-color: rgba(117,153,147,.32) !important;
+  color: #d8d5c9 !important;
+}
+.equipment-set-bulk-action > span,
+.equipment-set-part-info span,
+.equipment-set-threshold span {
+  color: #a9b8b1;
+}
+.equipment-set-bulk-action button,
+.equipment-set-part-action {
+  color: #172329 !important;
+  background: linear-gradient(180deg, #91b7a1, #527d70) !important;
+  border: 1px solid rgba(145,183,161,.65) !important;
+  border-radius: 7px !important;
+  box-shadow: none !important;
+}
+.equipment-set-bulk-action button:disabled,
+.equipment-set-part-action:disabled {
+  color: #89958f !important;
+  background: #202b30 !important;
+  border-color: rgba(117,153,147,.2) !important;
+}
+.equipment-set-thresholds {
+  border-top-color: rgba(117,153,147,.25) !important;
+}
+.equipment-set-threshold.is-locked {
+  background: rgba(15,24,29,.58) !important;
+  border-color: rgba(117,153,147,.18) !important;
+}
+
+
+/* ==========================================================
+   VELMORA 0.4.4 — CZYTELNE LICZNIKI CZĘŚCI ZESTAWU
+   Aktywne segmenty muszą zachować wypełnienie i kontrast numerów.
+========================================================== */
+.equipment-set-card .equipment-set-progress > span {
+  display: grid !important;
+  place-items: center !important;
+  min-width: 0 !important;
+  height: 24px !important;
+  padding: 0 !important;
+  color: #d8c8a8 !important;
+  background: #10191e !important;
+  border: 1px solid rgba(177, 138, 80, .48) !important;
+  border-radius: 6px !important;
+  font-size: 11px !important;
+  line-height: 1 !important;
+  font-weight: 900 !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.65) !important;
+  opacity: 1 !important;
+}
+.equipment-set-card .equipment-set-progress > span.is-active {
+  color: #172329 !important;
+  background: linear-gradient(180deg, #e0bd68, #b88d3d) !important;
+  border-color: #e2c477 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 0 9px rgba(210,169,76,.32) !important;
+  text-shadow: none !important;
+}

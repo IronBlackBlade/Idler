@@ -9,8 +9,10 @@
 :root {
   --font-head: "Almendra", "Georgia", serif;
   --font-body: "Alegreya", "Georgia", serif;
+  --vm-font-display: var(--font-head);
+  --vm-font-interface: var(--font-body);
 }
-body { font-family: var(--font-body); font-size: 17px; }
-button, input, select, textarea { font-family: var(--font-body); }
-h1, h2, h3, .card-header, #menu h2 { font-family: var(--font-head); font-weight: 400; letter-spacing: .02em; }
-[class*="-name"], [class*="-title"] { font-family: var(--font-head); font-weight: 400; }
+body { font-family: var(--vm-font-interface); font-size: 17px; }
+button, input, select, textarea { font-family: var(--vm-font-interface); }
+h1, h2, h3, .card-header, #menu h2 { font-family: var(--vm-font-display); font-weight: 400; letter-spacing: .02em; }
+[class*="-name"], [class*="-title"] { font-family: var(--vm-font-display); font-weight: 400; }

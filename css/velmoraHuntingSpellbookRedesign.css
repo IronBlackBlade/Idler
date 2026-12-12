@@ -708,3 +708,57 @@
 #screen-hunting > .quick-potions {
   margin-top: 0 !important;
 }
+
+/* =====================================================================
+   VELMORA – Etap 11.2.3: Polowanie – wspólne powierzchnie lokacji
+   Zakres wyłącznie #screen-hunting; bez zmian w lochach i walce.
+   ===================================================================== */
+#screen-hunting .location-card {
+  background: var(--vm-surface-bg);
+  border: 1px solid var(--vm-surface-border);
+  border-radius: var(--vm-radius-card);
+  box-shadow: var(--vm-surface-shadow);
+}
+#screen-hunting .location-card:hover {
+  border-color: rgba(117, 170, 154, .62);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .24);
+}
+#screen-hunting .location-current {
+  border-color: var(--vm-teal-bright);
+  box-shadow: inset 0 0 0 1px rgba(117, 170, 154, .18), 0 0 16px rgba(82, 125, 112, .12);
+}
+#screen-hunting .location-card h3,
+#screen-hunting .location-info-box strong,
+#screen-hunting .location-mastery-header strong {
+  color: var(--vm-gold-bright);
+}
+#screen-hunting .location-status,
+#screen-hunting .location-description,
+#screen-hunting .location-info-box span,
+#screen-hunting .location-mastery-header span,
+#screen-hunting .location-mastery-footer {
+  color: var(--vm-muted);
+}
+#screen-hunting .location-level-badge,
+#screen-hunting .location-info-box,
+#screen-hunting .location-mastery-panel,
+#screen-hunting .location-mastery-milestone,
+#screen-hunting .location-boss-panel,
+#screen-hunting .location-first-reward-list,
+#screen-hunting .location-boss-loot-item {
+  background: var(--vm-surface-deep-bg);
+  border-color: var(--vm-surface-border);
+  border-radius: var(--vm-radius-panel);
+}
+#screen-hunting .location-current .location-status,
+#screen-hunting .location-mastery-percent,
+#screen-hunting .location-mastery-milestone.unlocked {
+  color: var(--vm-teal-bright);
+}
+#screen-hunting .location-mastery-track {
+  background: var(--vm-bg-deep);
+  border-color: var(--vm-line);
+}
+#screen-hunting .location-mastery-fill {
+  background: linear-gradient(90deg, #396b63, var(--vm-teal-bright));
+}

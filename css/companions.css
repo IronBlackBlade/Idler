@@ -1,19 +1,236 @@
+/* =====================================================================
+   VELMORA – TOWARZYSZE
+   Spójny układ kolekcji, kart, przycisków i opisów.
+   Wyłącznie prezentacja – bez zmian mechaniki i danych.
+   ===================================================================== */
 
-.companion-feed-cook {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 10px;
-    margin: 6px 0;
+#screen-companions #companions-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
 }
 
-.companion-feed-cook-text {
-    flex: 1 1 200px;
-    font-size: 13px;
+#screen-companions .companion-intro,
+#screen-companions .companion-empty {
+  margin: 0;
+  padding: 11px 14px;
+  border: 1px solid var(--vm-line, rgba(130,170,160,.28));
+  border-radius: var(--vm-radius-panel, 8px);
+  background: var(--vm-surface-deep-bg, #121a1f);
+  color: var(--vm-muted, #aab8b2);
+  line-height: 1.5;
 }
 
-.companion-feed-cook-ingredients {
-    flex: 1 0 100%;
-    font-size: 12px;
-    color: #c9b98a;
+#screen-companions .companion-section {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--vm-line-gold, rgba(177,138,80,.42));
+  border-radius: var(--vm-radius-card, 10px);
+  background: var(--vm-surface-bg, #1b272c);
+  box-shadow: var(--vm-surface-shadow, none);
+}
+
+#screen-companions .companion-section > h2 {
+  margin: 0 0 12px;
+  padding: 0 0 9px;
+  border-bottom: 1px solid var(--vm-line, rgba(130,170,160,.28));
+  color: var(--vm-gold-bright, #dfc58e);
+  font-size: 1.2rem;
+}
+
+#screen-companions .companion-egg {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 7px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--vm-line, rgba(130,170,160,.28));
+  border-radius: 7px;
+  background: var(--vm-surface-raised-bg, #26383d);
+}
+#screen-companions .companion-egg.is-rare { border-color: var(--vm-border-strong, #80633d); }
+#screen-companions .companion-egg-progress { color: var(--vm-muted, #aab8b2); }
+
+#screen-companions .companion-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 12px;
+  /* Karty mają własną wysokość – długi opis jednej nie rozciąga całego rzędu. */
+  align-items: start;
+}
+
+#screen-companions .companion-card {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  height: fit-content;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+  padding: 13px;
+  border: 1px solid var(--vm-line, rgba(130,170,160,.28));
+  border-radius: var(--vm-radius-card, 10px);
+  background: var(--vm-surface-raised-bg, #26383d);
+  color: var(--vm-text, #e8e3d5);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+}
+#screen-companions .companion-card.is-active {
+  border-color: var(--vm-primary-border, rgba(130,190,174,.58));
+  background: linear-gradient(145deg, rgba(45,76,72,.72), rgba(20,31,36,.98));
+}
+#screen-companions .companion-card.is-rare { border-color: var(--vm-border-strong, rgba(177,138,80,.48)); }
+#screen-companions .companion-card.is-locked { min-height: 110px; opacity: .78; }
+
+#screen-companions .companion-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+#screen-companions .companion-icon {
+  display: grid;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--vm-line, rgba(130,170,160,.28));
+  border-radius: 10px;
+  background: var(--vm-panel-deep, #121a1f);
+  font-size: 25px;
+}
+#screen-companions .companion-title { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; min-width: 0; }
+#screen-companions .companion-title h3,
+#screen-companions .companion-card > h3 {
+  margin: 0;
+  color: var(--vm-gold-bright, #dfc58e);
+  font-size: 1rem;
+  font-weight: 600;
+}
+#screen-companions .companion-badge {
+  display: inline-flex;
+  padding: 2px 7px;
+  border: 1px solid var(--vm-primary-border, rgba(130,190,174,.58));
+  border-radius: 999px;
+  background: var(--vm-teal-soft, rgba(82,125,112,.18));
+  color: var(--vm-teal-bright, #75aa9a);
+  font-size: 11px;
+}
+#screen-companions .companion-badge.is-rare { border-color: var(--vm-border-strong); color: var(--vm-gold-bright); }
+#screen-companions .companion-badge.is-talent { color: #e6c77e; }
+
+#screen-companions .companion-exp { display: flex; flex-direction: column; gap: 5px; }
+#screen-companions .companion-exp-bar {
+  height: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,.35);
+  border-radius: 999px;
+  background: #10191d;
+}
+#screen-companions .companion-exp-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #527d70, #8fc4ae);
+  box-shadow: 0 0 8px rgba(117,170,154,.25);
+}
+#screen-companions .companion-exp-text { margin: 0; color: var(--vm-muted, #aab8b2); font-size: .78rem; }
+#screen-companions .companion-desc { margin: 2px 0; color: var(--vm-text, #e8e3d5); font-size: .86rem; line-height: 1.45; }
+#screen-companions .companion-bonus { margin: 0; padding: 7px 9px; border-radius: 6px; background: rgba(0,0,0,.16); color: var(--vm-muted, #aab8b2); font-size: .82rem; }
+#screen-companions .companion-mood { margin: 0; padding: 8px 9px; border: 1px solid var(--vm-line); border-radius: 6px; color: var(--vm-muted); font-size: .8rem; }
+#screen-companions .companion-mood.is-on { border-color: var(--vm-primary-border); color: var(--vm-teal-bright); }
+
+#screen-companions .companion-talents { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px; }
+#screen-companions .companion-talent-chip {
+  display: inline-flex;
+  padding: 5px 8px;
+  border: 1px solid var(--vm-line);
+  border-radius: 6px;
+  background: var(--vm-control-bg, #172329);
+  color: var(--vm-muted);
+  font-size: .76rem;
+}
+#screen-companions .companion-talent-chip.is-chosen { border-color: var(--vm-primary-border); color: var(--vm-text); }
+#screen-companions .companion-talent-chip.is-pending { border-color: var(--vm-border-strong); color: var(--vm-gold-bright); }
+#screen-companions .companion-talent-detail {
+  flex: 1 0 100%;
+  margin: 0 0 4px;
+  padding: 7px 9px;
+  border-left: 2px solid var(--vm-teal-bright, #75aa9a);
+  border-radius: 0 6px 6px 0;
+  background: rgba(0,0,0,.16);
+  color: var(--vm-muted, #aab8b2);
+  font-size: .78rem;
+  line-height: 1.4;
+}
+
+#screen-companions .companion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 9px;
+  border-top: 1px solid var(--vm-line, rgba(130,170,160,.28));
+}
+/* Przyciski tworzone bez klasy również otrzymują wspólny wygląd Velmory. */
+#screen-companions .companion-actions button,
+#screen-companions .companion-small-button,
+#screen-companions .companion-talent-option,
+#screen-companions .companion-modal button {
+  min-height: 36px;
+  padding: 7px 12px;
+  border: 1px solid var(--vm-control-border, rgba(130,170,160,.32));
+  border-radius: var(--vm-radius-control, 7px);
+  background: var(--vm-button-bg, linear-gradient(145deg,#344b50,#22343a));
+  color: var(--vm-text, #e8e3d5);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,.16);
+  transition: background .16s ease, border-color .16s ease, filter .16s ease;
+}
+#screen-companions .companion-actions button:hover:not(:disabled),
+#screen-companions .companion-small-button:hover:not(:disabled),
+#screen-companions .companion-modal button:hover:not(:disabled) {
+  background: var(--vm-button-bg-hover, #3a5557);
+  border-color: var(--vm-control-hover-border, #75aa9a);
+}
+#screen-companions .companion-actions button:disabled,
+#screen-companions .companion-modal button:disabled { background: var(--vm-button-disabled, #202a2e); color: var(--vm-text-disabled, #788782); cursor: not-allowed; opacity: .7; }
+#screen-companions .companion-actions button.is-highlight { border-color: var(--vm-border-strong); color: var(--vm-gold-bright); }
+
+#screen-companions .companion-feed-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; padding: 7px 0; border-bottom: 1px solid var(--vm-line); }
+#screen-companions .companion-feed-name { flex: 1 1 130px; }
+#screen-companions .companion-feed-exp,
+#screen-companions .companion-feed-hint { color: var(--vm-muted); font-size: .8rem; }
+#screen-companions .companion-feed-cook { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 6px 0; }
+#screen-companions .companion-feed-cook-text { flex: 1 1 200px; font-size: 13px; }
+#screen-companions .companion-feed-cook-ingredients { flex: 1 0 100%; color: var(--vm-muted); font-size: 12px; }
+
+#screen-companions .companion-modal-backdrop {
+  position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center;
+  padding: 18px; background: rgba(5,10,12,.78); backdrop-filter: blur(3px);
+}
+#screen-companions .companion-modal {
+  width: min(760px, 100%); max-height: min(86vh, 900px); overflow: auto; padding: 18px;
+  border: 1px solid var(--vm-line-gold); border-radius: var(--vm-radius-card);
+  background: var(--vm-surface-bg); color: var(--vm-text); box-shadow: 0 18px 55px rgba(0,0,0,.5);
+}
+#screen-companions .companion-modal h3 { margin: 0 0 10px; color: var(--vm-gold-bright); }
+#screen-companions .companion-modal-tier { margin-top: 12px; padding: 12px; border: 1px solid var(--vm-line); border-radius: 8px; background: rgba(0,0,0,.12); }
+#screen-companions .companion-modal-tier h4 { margin: 0 0 9px; color: var(--vm-gold-bright); }
+#screen-companions .companion-modal-options { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+#screen-companions .companion-talent-option { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; }
+#screen-companions .companion-talent-desc,
+#screen-companions .companion-talent-effect { color: var(--vm-muted); font-size: .8rem; font-weight: 400; line-height: 1.4; }
+#screen-companions .companion-talent-option.is-chosen { border-color: var(--vm-primary-border); }
+#screen-companions .companion-modal .companion-actions { margin-top: 12px; }
+
+@media (max-width: 650px) {
+  #screen-companions .companion-section { padding: 10px; }
+  #screen-companions .companion-grid { grid-template-columns: minmax(0,1fr); }
+  #screen-companions .companion-card { min-height: 0; padding: 11px; }
+  #screen-companions .companion-actions button { flex: 1 1 auto; }
+  #screen-companions .companion-modal-options { grid-template-columns: minmax(0,1fr); }
 }

@@ -93,3 +93,106 @@
 .shot-viewer-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; max-width: 1200px; color: #f6e8cc; font-size: 14px; }
 .shot-viewer-close { padding: 6px 14px; font-size: 14px; color: #f6e8cc; background: #5a1f14; border: 1px solid #a8743c; border-radius: 6px; cursor: pointer; }
 .shot-viewer-img { display: block; max-width: 100%; max-height: calc(100vh - 80px); object-fit: contain; box-shadow: 0 0 0 2px #6a4a30; background: #000; }
+
+/* ===== Velmora – Etap 4.4: forum, zgłoszenia i panel administratora ===== */
+.bugreport-intro,
+.bugreport-counter,
+.forum-meta,
+.forum-error,
+.admin-ua {
+  color: var(--vm-muted);
+  opacity: 1;
+}
+.bugreport-ok { color: #91c9a8; }
+.bugreport-error,
+.forum-error { color: #e6a49a; }
+
+.forum-filter { gap: var(--vm-space-2); }
+.forum-card,
+.forum-comment,
+.admin-card,
+.admin-logrow {
+  color: var(--vm-text);
+  background: var(--vm-surface-raised-bg);
+  border: 1px solid var(--vm-line);
+  border-radius: var(--vm-radius-panel);
+  box-shadow: none;
+}
+.forum-card { transition: border-color var(--vm-motion-fast), background var(--vm-motion-fast); }
+.forum-card:hover,
+.forum-card:focus {
+  background: var(--vm-panel-hover);
+  border-color: var(--vm-control-hover-border);
+  box-shadow: var(--vm-focus-ring);
+}
+.forum-title,
+.forum-heading,
+.forum-subheading,
+.admin-card > strong,
+.admin-card h4 {
+  color: var(--vm-gold-bright);
+}
+.forum-body,
+.forum-comment-body,
+.admin-quote,
+.admin-logrow {
+  color: var(--vm-text);
+}
+.forum-badge {
+  color: var(--vm-text);
+  background: var(--vm-surface-deep-bg);
+  border: 1px solid var(--vm-line);
+  border-radius: var(--vm-radius-small);
+  box-shadow: none;
+}
+.forum-badge-planned { color: var(--vm-gold-bright); border-color: var(--vm-line-gold); }
+.forum-badge-done { color: #91c9a8; border-color: rgba(100, 170, 130, .45); }
+.forum-badge-rejected { color: #e6a49a; border-color: var(--vm-danger-border); }
+.forum-note {
+  color: var(--vm-text);
+  background: var(--vm-teal-soft);
+  border: 1px solid var(--vm-primary-border);
+  border-radius: var(--vm-radius-small);
+  box-shadow: none;
+}
+.forum-comment.mine {
+  border-color: var(--vm-primary-border);
+  box-shadow: inset 0 0 0 1px var(--vm-primary-border);
+}
+.forum-admin {
+  color: var(--vm-text);
+  background: rgba(145, 63, 56, .12);
+  border: 1px solid var(--vm-danger-border);
+  border-radius: var(--vm-radius-panel);
+  box-shadow: none;
+}
+.admin-quote {
+  background: var(--vm-surface-deep-bg);
+  border: 1px solid var(--vm-line);
+  border-radius: var(--vm-radius-small);
+}
+.admin-dm-reported { color: #e6a49a; }
+.admin-dm-other { color: var(--vm-text); }
+.admin-badge {
+  border-radius: var(--vm-radius-small);
+  background: var(--vm-surface-deep-bg);
+}
+.admin-badge.ok { color: #91c9a8; }
+.admin-badge.warn { color: var(--vm-gold-bright); }
+.admin-badge.bad { color: #e6a49a; }
+.bugreport-preview img,
+.admin-shot-img,
+.shot-viewer-img {
+  border: 1px solid var(--vm-line);
+  border-radius: var(--vm-radius-small);
+  box-shadow: var(--vm-surface-shadow);
+}
+.shot-viewer-overlay { background: rgba(7, 12, 15, .92); }
+.shot-viewer-bar { color: var(--vm-text-strong); }
+.shot-viewer-close {
+  font: inherit;
+  color: var(--vm-text);
+  background: var(--vm-button-bg);
+  border: 1px solid var(--vm-control-border);
+  border-radius: var(--vm-radius-control);
+}

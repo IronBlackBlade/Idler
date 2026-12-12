@@ -913,6 +913,23 @@ function renderCombat() {
     const bossLabel = document.getElementById("boss-label");
     const enemyCard = document.getElementById("enemy-card");
 
+    // Stan wyszukiwania synchronizujemy przy każdym renderowaniu walki.
+    // Dzięki temu panel nie zależy od osobnego timera odpytywanego co 100 ms.
+    if (enemyCard) {
+        const isSearchingForNextEnemy =
+            typeof isFighting !== "undefined" &&
+            isFighting === true &&
+            typeof isRespawning !== "undefined" &&
+            isRespawning !== true &&
+            typeof nextFightAllowedAt !== "undefined" &&
+            Date.now() < Number(nextFightAllowedAt || 0);
+
+        enemyCard.classList.toggle(
+            "enemy-searching",
+            isSearchingForNextEnemy
+        );
+    }
+
     const fightButton = document.getElementById("fight-btn");
     const respawnTimer = document.getElementById("respawn-timer");
 
@@ -1063,6 +1080,14 @@ function renderCombat() {
             );
 
     if (bossLabel) {
+        const hasEncounterLabel =
+            encounterType === "boss" ||
+            encounterType === "elite" ||
+            encounterType === "strong" ||
+            encounterType === "rare";
+
+        bossLabel.hidden = !hasEncounterLabel;
+
         if (encounterType === "boss") {
             bossLabel.textContent =
                 "👑 BOSS";
@@ -1219,29 +1244,3 @@ function renderCombat() {
     renderAutoHealingPanel();
     renderCombatFoodPanel();
 }
-/*
- * Animacja "Bohater szuka kolejnego przeciwnika" – widoczna w czasie
- * krótkiej przerwy po pokonaniu potwora (nextFightAllowedAt z battle.js).
- */
-(function () {
-    function updateEnemySearching() {
-        const card = document.getElementById("enemy-card");
-        if (!card) return;
-
-        const searching =
-            typeof isFighting !== "undefined" &&
-            isFighting &&
-            typeof nextFightAllowedAt !== "undefined" &&
-            Date.now() < nextFightAllowedAt;
-
-        if (searching !== card.classList.contains("enemy-searching")) {
-            card.classList.toggle("enemy-searching", searching);
-
-            if (typeof renderActivityHud === "function") {
-                renderActivityHud();
-            }
-        }
-    }
-
-    setInterval(updateEnemySearching, 100);
-})();

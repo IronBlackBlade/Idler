@@ -1,0 +1,68 @@
+/* =====================================================================
+   VELMORA – ETAP 11.2.4: WSPÓLNE POWIERZCHNIE PROFESJI
+   Zielarstwo i Łowienie korzystają z centralnych tokenów powierzchni.
+   Kolory akcentów profesji, stany aktywności i mechanika pozostają własne.
+   ===================================================================== */
+
+/* Wspólna rama ekranu – osobne akcenty zielarstwa i łowienia. */
+html body #screen-herbalism-locations.screen,
+html body #screen-fishing-locations.screen {
+    background: var(--vm-surface-deep-bg) !important;
+    border-color: var(--vm-surface-border) !important;
+    border-radius: var(--vm-radius-card) !important;
+    box-shadow: var(--vm-surface-shadow) !important;
+}
+
+/* Główne panele aktywności. */
+html body #screen-herbalism-locations .herbalism-activity-card,
+html body #screen-fishing-locations .fishing-activity-card,
+html body #screen-fishing-locations .fishing-primary-panel,
+html body #screen-fishing-locations .fishing-session-panel {
+    background: var(--vm-surface-raised-bg) !important;
+    border-color: var(--vm-surface-border) !important;
+    border-radius: var(--vm-radius-panel) !important;
+    box-shadow: var(--vm-surface-shadow) !important;
+}
+
+/* Karty lokacji, przynęt i podsumowań – jednolita baza wizualna. */
+html body #screen-herbalism-locations .herbalism-area-card,
+html body #screen-herbalism-locations .herbalism-overview-card,
+html body #screen-herbalism-locations .herbalism-last-result,
+html body #screen-herbalism-locations .herbalism-result-row,
+html body #screen-fishing-locations .fishing-area-card,
+html body #screen-fishing-locations .fishing-bait-card,
+html body #screen-fishing-locations .fishing-order-card,
+html body #screen-fishing-locations .fishing-record-row,
+html body #screen-fishing-locations .fishing-result-row {
+    background: var(--vm-surface-bg) !important;
+    border-color: var(--vm-surface-border) !important;
+    border-radius: var(--vm-radius-card) !important;
+    box-shadow: var(--vm-surface-shadow) !important;
+}
+
+/* Wnętrza kart pozostają głębsze, aby zachować czytelną hierarchię. */
+html body #screen-herbalism-locations .herbalism-area-info,
+html body #screen-herbalism-locations .herbalism-drop-group,
+html body #screen-fishing-locations .fishing-area-info > span,
+html body #screen-fishing-locations .fishing-progress-block,
+html body #screen-fishing-locations .fishing-statistics > * {
+    background: var(--vm-surface-deep-bg) !important;
+    border-color: var(--vm-surface-border) !important;
+    border-radius: 7px !important;
+}
+
+/* Zachowujemy czytelny feedback interakcji bez zmiany kolorów stanów. */
+html body #screen-herbalism-locations .herbalism-area-card:hover,
+html body #screen-fishing-locations .fishing-area-card:hover,
+html body #screen-fishing-locations .fishing-bait-card:hover:not(:disabled),
+html body #screen-fishing-locations .fishing-order-card:hover {
+    filter: brightness(1.08);
+}
+
+@media (max-width: 760px) {
+    html body #screen-herbalism-locations.screen,
+    html body #screen-fishing-locations.screen {
+        border-radius: 9px !important;
+        box-shadow: none !important;
+    }
+}

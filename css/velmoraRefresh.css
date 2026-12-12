@@ -2,18 +2,7 @@
    VELMORA REFRESH – etap 1: ekran lokacji
    Warstwa wizualna. Nie zmienia mechaniki, danych ani logiki odblokowań.
    ===================================================================== */
-:root {
-  --vm-bg: #171d22;
-  --vm-panel: #202a30;
-  --vm-panel-deep: #12191e;
-  --vm-line: rgba(190, 160, 105, .48);
-  --vm-gold: #c4a36a;
-  --vm-gold-bright: #e2c68d;
-  --vm-text: #eee4d0;
-  --vm-muted: #b6b5aa;
-  --vm-teal: #4b9b91;
-  --vm-teal-soft: rgba(75, 155, 145, .18);
-}
+/* Kolory globalne są centralizowane w velmoraPalette.css. */
 
 /* Ekran lokacji: spokojniejszy, bardziej nowoczesny kamień zamiast desek. */
 #screen-hunting {
@@ -253,18 +242,7 @@
    ===================================================================== */
 
 /* ---------- wspólny język wizualny ---------- */
-:root {
-  --vm-bg: #171d22;
-  --vm-panel: #202a30;
-  --vm-panel-deep: #12191e;
-  --vm-line: rgba(190, 160, 105, .48);
-  --vm-gold: #c4a36a;
-  --vm-gold-bright: #e2c68d;
-  --vm-text: #eee4d0;
-  --vm-muted: #b6b5aa;
-  --vm-teal: #4b9b91;
-  --vm-teal-soft: rgba(75, 155, 145, .18);
-}
+/* Kolory globalne są centralizowane w velmoraPalette.css. */
 
 /* ---------- HUD aktywności: mniej wysokości, bez ukrywania informacji ---------- */
 #activity-hud {

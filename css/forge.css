@@ -1,16 +1,31 @@
 #screen-forge .forge-layout { display: grid; grid-template-columns: 300px 1fr; gap: 16px; align-items: start; padding: 4px; }
 #screen-forge .forge-sidebar { display: flex; flex-direction: column; gap: 8px; }
-#screen-forge .forge-filter-select { width: 100%; padding: 8px; font-size: 1em; }
+#screen-forge .forge-filter-select {
+  width: 100%; min-height: 40px; padding: 8px 10px; font-size: 1em;
+  color: var(--vm-text, #e8e3d5);
+  background: var(--vm-control-bg, #151f24);
+  border: 1px solid var(--vm-control-border, rgba(130,170,160,.28));
+  border-radius: var(--vm-radius-control, 8px);
+}
 #screen-forge .forge-list { display: flex; flex-direction: column; gap: 6px; max-height: 65vh; overflow-y: auto; padding-right: 4px; }
-#screen-forge .forge-item { flex-shrink: 0; display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; text-align: left; padding: 8px 10px; border: 1px solid #8a7355; border-left: 5px solid #8a8174; border-radius: 6px; background: #120d09 !important; background-image: none !important; color: #f1e3c6; box-shadow: none; }
-#screen-forge .forge-item:hover { background: #2b1e14 !important; border-color: #c8a96a; }
+#screen-forge .forge-item { flex-shrink: 0; display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; text-align: left; padding: 8px 10px; border: 1px solid #8a7355; border-left: 5px solid #8a8174; border-radius: 6px; background: var(--vm-surface-deep-bg, #151f24) !important; background-image: none !important;
+color: var(--vm-text, #e8e3d5); box-shadow: var(--vm-surface-shadow, 0 5px 14px rgba(0,0,0,.12)); }
+#screen-forge .forge-item:hover {
+  background: var(--vm-surface-raised-bg, #202f35) !important;
+  border-color: var(--vm-control-hover-border, rgba(129,177,164,.55));
+}
 #screen-forge .forge-item[data-rarity="uncommon"] { border-left-color: #5fbf6a; }
 #screen-forge .forge-item[data-rarity="rare"] { border-left-color: #4a90e2; }
 #screen-forge .forge-item[data-rarity="epic"] { border-left-color: #b565e0; }
 #screen-forge .forge-item[data-rarity="legendary"] { border-left-color: #f0a830; }
-#screen-forge .forge-item.selected { outline: 2px solid #e6c04a; background: #4a3822 !important; border-color: #e6c04a; }
-#screen-forge .forge-item.selected .forge-item-name { color: #ffe9a8; }
-#screen-forge .forge-item-meta { color: #cdb893; opacity: 1; }
+#screen-forge .forge-item.selected {
+  outline: 2px solid var(--vm-primary-border, #7ba99a);
+  outline-offset: 1px;
+  background: var(--vm-teal-soft, rgba(73,119,108,.28)) !important;
+  border-color: var(--vm-primary-border, #7ba99a);
+}
+#screen-forge .forge-item.selected .forge-item-name { color: var(--vm-text-strong, #f3eee2); }
+#screen-forge .forge-item-meta { color: var(--vm-muted, #aab8b2); opacity: 1; }
 #screen-forge .forge-item-name { font-weight: bold; }
 #screen-forge .forge-item-badge { opacity: .6; font-weight: bold; background: #000; padding: 0 6px; border-radius: 4px; }
 #screen-forge .forge-item-badge.has-level { opacity: 1; color: #e6c04a; }
@@ -71,3 +86,28 @@
 .weapon-main-stat-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 4px 0; }
 .weapon-main-stat-picker select { max-width: 100%; }
 .weapon-main-stat-picker small { flex-basis: 100%; opacity: .75; }
+
+/* Drugi przycisk akcji nie ma klasy, dlatego nie obejmuje go
+   globalny zestaw reguł button[class]. */
+#screen-forge .forge-actions button:not(.forge-primary) {
+  min-height: 44px;
+  padding: 10px 14px;
+  color: var(--vm-text, #e8e3d5);
+  background: var(--vm-button-bg, #26383d);
+  border: 1px solid var(--vm-control-border, rgba(130,170,160,.38));
+  border-radius: var(--vm-radius-control, 8px);
+  font: inherit;
+  font-weight: 700;
+  transition: background var(--vm-motion-fast, .16s), border-color var(--vm-motion-fast, .16s), filter var(--vm-motion-fast, .16s);
+}
+#screen-forge .forge-actions button:not(.forge-primary):not(:disabled):hover {
+  background: var(--vm-button-bg-hover, #30464b);
+  border-color: var(--vm-control-hover-border, rgba(129,177,164,.65));
+}
+#screen-forge .forge-actions button:not(.forge-primary):disabled {
+  color: var(--vm-text-disabled, #9aa7a2);
+  background: var(--vm-button-disabled, #293236);
+  border-color: var(--vm-control-border, rgba(130,170,160,.28));
+  opacity: 1;
+  cursor: not-allowed;
+}

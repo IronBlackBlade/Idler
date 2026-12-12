@@ -229,3 +229,378 @@
   max-height: 70vh;
   overflow-y: auto;
 }
+
+
+/* =====================================================================
+   VELMORA – konto i zarządzanie zapisem
+   Etap 4.3: wspólny ciemny styl konta, formularzy i kopii zapasowych.
+   Wyłącznie prezentacja – bez zmian w logowaniu i synchronizacji.
+   ===================================================================== */
+
+/* Karta konta w Ustawieniach */
+#account-card-body {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+#account-card-body .account-card-status {
+  margin: 0;
+  padding: 11px 13px !important;
+  color: var(--vm-text, #e8e3d5);
+  background: var(--vm-surface-deep-bg, #121a1f) !important;
+  border: 1px solid var(--vm-line, rgba(130,170,160,.28));
+  border-radius: var(--vm-radius-control, 7px);
+  line-height: 1.5;
+}
+
+#account-card-body .account-card-status strong {
+  color: var(--vm-gold-bright, #dfc58e);
+}
+
+#account-card-body .account-card-hint {
+  margin: 0;
+  color: var(--vm-muted, #aab8b2);
+  font-size: .9em;
+  line-height: 1.5;
+}
+
+.account-card-actions {
+  gap: 8px;
+}
+
+.account-card-actions button {
+  min-height: 38px;
+}
+
+/* Okno logowania, rejestracji i odzyskiwania hasła */
+.game-dialog.account-dialog {
+  width: min(560px, calc(100vw - 28px));
+  max-width: 560px;
+  max-height: min(86vh, 760px);
+  overflow-y: auto;
+  padding: clamp(16px, 3vw, 24px);
+  color: var(--vm-text, #e8e3d5);
+  background: var(--vm-surface-bg, linear-gradient(145deg, #223036, #131c21));
+  border: 1px solid var(--vm-line-gold, rgba(177,138,80,.42));
+  border-radius: var(--vm-radius-card, 10px);
+  box-shadow: var(--vm-surface-shadow, 0 12px 36px #0009);
+}
+
+.account-dialog .game-dialog-title {
+  margin: 0 0 14px;
+  color: var(--vm-gold-bright, #dfc58e);
+}
+
+.account-tabs {
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.account-dialog .account-tab {
+  min-height: 40px;
+  padding: 9px 12px;
+  color: var(--vm-text, #e8e3d5);
+  background: var(--vm-button-bg, #26383d);
+  border: 1px solid var(--vm-control-border, #526a67);
+  border-radius: var(--vm-radius-control, 7px);
+  box-shadow: none;
+  font: inherit;
+  font-size: .95em;
+  transition: background .16s ease, border-color .16s ease;
+}
+
+.account-dialog .account-tab:hover {
+  background: var(--vm-button-bg-hover, #30464a);
+  border-color: var(--vm-control-hover-border, #75aa9a);
+}
+
+.account-dialog .account-tab[aria-selected="true"] {
+  color: var(--vm-text-strong, #f0eee3);
+  background: var(--vm-button-primary, #315c55);
+  border-color: var(--vm-primary-border, #75aa9a);
+  box-shadow: inset 0 0 0 1px rgba(117,170,154,.12);
+}
+
+.account-form {
+  gap: 13px;
+  padding: 15px;
+  color: var(--vm-text, #e8e3d5);
+  background: var(--vm-surface-deep-bg, #121a1f);
+  border: 1px solid var(--vm-line, rgba(130,170,160,.28));
+  border-radius: var(--vm-radius-panel, 8px);
+  box-shadow: none;
+}
+
+.account-intro {
+  color: var(--vm-muted, #aab8b2);
+  font-size: .94em;
+}
+
+.account-field {
+  gap: 6px;
+}
+
+.account-field label {
+  color: var(--vm-gold-bright, #dfc58e);
+  font-size: .92em;
+}
+
+.account-dialog .account-field input[type="text"],
+.account-dialog .account-field input[type="email"],
+.account-dialog .account-field input[type="password"] {
+  min-height: 42px;
+  padding: 10px 12px;
+  color: var(--vm-text, #e8e3d5);
+  background: var(--vm-control-bg, #172329);
+  border: 1px solid var(--vm-control-border, rgba(130,170,160,.32));
+  border-radius: var(--vm-radius-control, 7px);
+  box-shadow: none;
+}
+
+.account-dialog .account-field input:focus-visible {
+  outline: none;
+  border-color: var(--vm-teal-bright, #75aa9a);
+  box-shadow: var(--vm-focus-ring, 0 0 0 2px rgba(117,170,154,.28));
+}
+
+.account-field-hint {
+  color: var(--vm-muted, #aab8b2);
+  line-height: 1.4;
+}
+
+.account-show-password {
+  color: var(--vm-text, #e8e3d5);
+}
+
+.account-message {
+  color: var(--vm-muted, #aab8b2);
+}
+
+.account-message.error {
+  color: #e5a39a;
+}
+
+.account-message.ok {
+  color: #91c9ad;
+}
+
+.account-form .account-link-button {
+  color: var(--vm-teal-bright, #75aa9a);
+}
+
+.account-dialog .game-dialog-actions {
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* Synchronizacja chmurowa i wybór między wersjami zapisu */
+.cloud-save-block {
+  margin-top: 14px;
+  padding-top: 13px;
+  border-top: 1px solid var(--vm-line, rgba(130,170,160,.28));
+}
+
+.cloud-options {
+  gap: 10px;
+}
+
+.cloud-option {
+  gap: 8px;
+  padding: 12px;
+  color: var(--vm-text, #e8e3d5);
+  background: var(--vm-surface-raised-bg, #26383d);
+  border: 1px solid var(--vm-line, rgba(130,170,160,.28));
+  border-radius: var(--vm-radius-panel, 8px);
+  box-shadow: none;
+}
+
+.cloud-option .cloud-option-title,
+.cloud-option .cloud-option-details {
+  color: var(--vm-text, #e8e3d5) !important;
+  line-height: 1.45;
+}
+
+.cloud-option-note {
+  color: #a9d2bf;
+  background: rgba(82,125,112,.2);
+  border: 1px solid rgba(117,170,154,.25);
+  border-radius: 999px;
+}
+
+.cloud-option button {
+  min-height: 38px;
+}
+
+/* Zarządzanie zapisem lokalnym */
+#screen-settings .save-transfer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+#screen-settings .save-transfer-actions button {
+  min-height: 40px;
+}
+
+#screen-settings .save-transfer-hint {
+  color: var(--vm-muted, #aab8b2);
+  line-height: 1.5;
+}
+
+#screen-settings .save-transfer-status {
+  min-height: 1.4em;
+  margin: 8px 0;
+  padding: 9px 11px;
+  color: var(--vm-muted, #aab8b2);
+  background: var(--vm-surface-deep-bg, #121a1f);
+  border: 1px solid var(--vm-line, rgba(130,170,160,.28));
+  border-radius: var(--vm-radius-control, 7px);
+  overflow-wrap: anywhere;
+}
+
+#screen-settings .save-transfer-status:empty {
+  display: none;
+}
+
+#screen-settings .save-transfer-status.ok {
+  color: #a9d2bf;
+  border-color: rgba(117,170,154,.42);
+}
+
+#screen-settings .save-transfer-status.error {
+  color: #e5a39a;
+  border-color: rgba(190,112,98,.5);
+}
+
+#screen-settings .backup-reminder-toggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 10px 0;
+  color: var(--vm-text, #e8e3d5);
+  line-height: 1.4;
+}
+
+#screen-settings .save-transfer-separator {
+  border: 0;
+  border-top: 1px solid var(--vm-line, rgba(130,170,160,.28));
+  margin: 14px 0;
+}
+
+@media (max-width: 600px) {
+  .account-tabs {
+    flex-direction: column;
+  }
+
+  .account-dialog .account-tab {
+    width: 100%;
+  }
+
+  #screen-settings .save-transfer-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  #screen-settings .save-transfer-actions button {
+    width: 100%;
+  }
+}
+
+
+/* VELMORA – USTAWIENIA: wspólny styl przycisków */
+#screen-settings button {
+  min-height: 40px;
+  padding: 9px 14px;
+  color: var(--vm-text, #e8e3d5);
+  background: var(--vm-button-bg, #26383d);
+  border: 1px solid var(--vm-control-border, #526a67);
+  border-radius: var(--vm-radius-control, 7px);
+  box-shadow: var(--vm-surface-shadow, 0 3px 8px rgba(0,0,0,.2));
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .16s ease, border-color .16s ease, color .16s ease, filter .16s ease;
+}
+#screen-settings button:hover:not(:disabled) {
+  color: var(--vm-text-strong, #f0eee3);
+  background: var(--vm-button-bg-hover, #30464a);
+  border-color: var(--vm-control-hover-border, #75aa9a);
+}
+#screen-settings button:focus-visible {
+  outline: none;
+  box-shadow: var(--vm-focus-ring, 0 0 0 2px rgba(117,170,154,.28));
+}
+#screen-settings button:disabled {
+  color: var(--vm-text-disabled, #84918d);
+  background: var(--vm-button-disabled, #202b2f);
+  border-color: var(--vm-control-border, #526a67);
+  cursor: not-allowed;
+  filter: none;
+}
+#screen-settings button[onclick*="resetGame"] {
+  color: #f5e8dc;
+  background: var(--vm-button-danger, #713c38);
+  border-color: var(--vm-danger-border, #bd786c);
+}
+#screen-settings button[onclick*="resetGame"]:hover:not(:disabled) {
+  background: #824740;
+  border-color: #d18b7e;
+}
+#screen-settings #account-card-body button { min-height: 38px; }
+
+/* =====================================================================
+   VELMORA – USTAWIENIA: ujednolicenie typografii i kolorów tekstu
+   Zakres wyłącznie #screen-settings; wygląd przycisków pozostaje bez zmian.
+   ===================================================================== */
+#screen-settings {
+  color: var(--vm-text, #e8e3d5);
+  font-family: var(--vm-font-interface, "Alegreya", Georgia, serif);
+}
+
+#screen-settings h1,
+#screen-settings h2,
+#screen-settings h3,
+#screen-settings .card-header {
+  color: var(--vm-gold-bright, #dfc58e);
+  font-family: var(--vm-font-display, "Almendra", Georgia, serif);
+}
+
+#screen-settings p,
+#screen-settings label,
+#screen-settings .account-card-status,
+#screen-settings .save-transfer-status,
+#screen-settings .save-transfer-hint,
+#screen-settings .backup-reminder-toggle {
+  font-family: var(--vm-font-interface, "Alegreya", Georgia, serif);
+}
+
+#screen-settings p,
+#screen-settings .save-transfer-hint,
+#screen-settings .account-card-hint {
+  color: var(--vm-muted, #aab8b2);
+}
+
+#screen-settings .account-card-status,
+#screen-settings .save-transfer-status,
+#screen-settings .backup-reminder-toggle {
+  color: var(--vm-text, #e8e3d5);
+}
+
+#screen-settings .account-card-status strong {
+  color: var(--vm-gold-bright, #dfc58e);
+}
+
+#screen-settings button {
+  font-family: var(--vm-font-interface, "Alegreya", Georgia, serif);
+  color: var(--vm-text-strong, #f0eee3);
+}
+
+#screen-settings .save-transfer-status.ok {
+  color: #a9d2bf;
+}
+
+#screen-settings .save-transfer-status.error {
+  color: #e5a39a;
+}

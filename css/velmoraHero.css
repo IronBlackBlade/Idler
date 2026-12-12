@@ -256,3 +256,208 @@
   background: linear-gradient(145deg, #26383d, #172329) !important;
   border-color: var(--vm-line) !important;
 }
+
+
+/* =====================================================================
+   VELMORA – ETAP 8: HUD i panel bohatera
+   Reguły przeniesione z dawnego velmoraHeroFinal.css do arkusza domenowego.
+   ===================================================================== */
+
+/* HUD bohatera – wspólna kamienno-turkusowa powierzchnia. */
+#menu .side-hero-card {
+  background: var(--vm-surface-raised-bg);
+  border: 1px solid var(--vm-line-gold);
+  border-radius: var(--vm-radius-card);
+  box-shadow: var(--vm-surface-shadow);
+  color: var(--vm-text);
+}
+
+#menu .side-hero-avatar {
+  background: var(--vm-surface-deep-bg);
+  border-color: var(--vm-line-gold);
+}
+
+#menu .side-hero-title,
+#menu .side-hero-subtitle strong {
+  color: var(--vm-gold-bright);
+}
+
+#menu .side-hero-subtitle,
+#menu .side-hero-bar-label,
+#menu .side-hero-bar-label > span {
+  color: var(--vm-muted);
+}
+
+#menu .side-hero-gold,
+#menu .side-hero-point {
+  background: rgba(16, 25, 30, .58);
+  border-color: var(--vm-line);
+  color: var(--vm-muted);
+}
+
+#menu .side-hero-gold strong,
+#menu .side-hero-point strong {
+  color: var(--vm-gold-bright);
+}
+
+#menu .side-hero-point.points-available {
+  background: var(--vm-teal-soft);
+  border-color: var(--vm-line-gold);
+  box-shadow: inset 0 0 0 1px rgba(177, 138, 80, .08);
+}
+
+#menu .side-hero-bar-group,
+#menu .side-hero-bar-label,
+#menu .side-hero-bar-label > span,
+#menu .side-hero-bar-label > strong {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+#menu .side-hero-bar {
+  background: var(--vm-surface-deep-bg) !important;
+  border: 1px solid rgba(117, 153, 147, .48) !important;
+  border-radius: 5px !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .38) !important;
+}
+
+#menu .side-hero-bar-label > strong {
+  color: var(--vm-gold-bright) !important;
+}
+
+/* Ekran bohatera – bazowe sekcje i kafle statystyk. */
+#screen-hero .hero-stats-section {
+  background: var(--vm-surface-bg);
+  border: 1px solid var(--vm-line);
+  border-radius: var(--vm-radius-card);
+  box-shadow: var(--vm-surface-shadow);
+}
+
+#screen-hero .hero-stats-section h3 {
+  color: var(--vm-gold-bright);
+}
+
+#screen-hero .hero-stat-box {
+  min-width: 0;
+  background: var(--vm-surface-raised-bg);
+  border: 1px solid var(--vm-line);
+  border-radius: var(--vm-radius-card);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .025);
+}
+
+#screen-hero .hero-stat-box span,
+#screen-hero .hero-attribute-main span {
+  color: var(--vm-muted);
+}
+
+#screen-hero .hero-stat-box strong,
+#screen-hero .hero-attribute-main strong {
+  color: var(--vm-gold-bright);
+}
+
+#screen-hero .hero-attribute-card,
+#screen-hero .hero-class-card,
+#screen-hero .hero-subclass-card,
+#screen-hero .hero-class-growth-preview {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+#screen-hero .hero-attribute-card {
+  background: var(--vm-surface-raised-bg);
+  border-color: var(--vm-line);
+  border-radius: var(--vm-radius-card);
+}
+
+#screen-hero .hero-attribute-effects {
+  border-top-color: var(--vm-line);
+}
+
+#screen-hero .hero-attribute-effects span {
+  background: rgba(16, 25, 30, .72);
+  border-color: var(--vm-line);
+  color: var(--vm-text);
+}
+
+#screen-hero .hero-attribute-effects strong {
+  color: var(--vm-gold-bright);
+}
+
+/* Wybrana klasa i podklasy – zachowujemy stany oraz ich znaczenie. */
+#screen-hero #hero-character-class-section .hero-class-compact-card {
+  background: var(--vm-surface-raised-bg) !important;
+  border: 1px solid rgba(117, 153, 147, .42) !important;
+  border-radius: var(--vm-radius-card) !important;
+  box-shadow: none !important;
+}
+
+#screen-hero #hero-character-class-section .hero-class-compact-info,
+#screen-hero #hero-character-class-section .hero-class-compact-info > strong,
+#screen-hero #hero-character-class-section .hero-class-compact-info p,
+#screen-hero #hero-character-class-section .hero-class-compact-progress,
+#screen-hero #hero-character-class-section .hero-class-compact-progress > strong,
+#screen-hero #hero-character-class-section .hero-class-compact-progress small,
+#screen-hero #hero-character-class-section .hero-class-compact-progress > span,
+#screen-hero #hero-character-class-section .hero-class-bonus-list,
+#screen-hero #hero-character-class-section .hero-class-header,
+#screen-hero #hero-character-class-section .hero-class-header > div,
+#screen-hero #hero-character-class-section .hero-subclass-top,
+#screen-hero #hero-character-class-section .hero-subclass-name,
+#screen-hero #hero-character-class-section .hero-subclass-text,
+#screen-hero #hero-character-class-section .hero-subclass-bonuses {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+#screen-hero #hero-character-class-section .hero-class-compact-info > strong {
+  color: var(--vm-gold-bright) !important;
+}
+
+#screen-hero #hero-character-class-section .hero-class-compact-info p,
+#screen-hero #hero-character-class-section .hero-class-compact-progress small {
+  color: var(--vm-muted) !important;
+}
+
+#screen-hero #hero-character-class-section .hero-class-compact-progress {
+  border-left-color: rgba(117, 153, 147, .36) !important;
+}
+
+#screen-hero #hero-character-class-section .hero-class-bonus-list > span,
+#screen-hero #hero-character-class-section .hero-class-bonus-chip {
+  background: var(--vm-surface-raised-bg) !important;
+  border: 1px solid var(--vm-line-gold) !important;
+  color: var(--vm-gold-bright) !important;
+}
+
+#screen-hero #hero-character-class-section .hero-class-compact-icon {
+  background: var(--vm-button-bg) !important;
+  border-color: var(--vm-line) !important;
+}
+
+#screen-hero #hero-character-class-section .hero-subclass-card {
+  background: var(--vm-surface-raised-bg) !important;
+  border-color: rgba(117, 153, 147, .42) !important;
+}
+
+#screen-hero #hero-character-class-section .hero-subclass-card.is-current,
+#screen-hero .hero-subclass-card.is-current {
+  background: linear-gradient(145deg, #304b46, #1b302e) !important;
+  border-color: rgba(177, 166, 91, .9) !important;
+  box-shadow: 0 0 12px rgba(117, 170, 154, .16) !important;
+}
+
+@media (max-width: 700px) {
+  #menu .side-hero-card {
+    border-radius: var(--vm-radius-panel);
+  }
+
+  #screen-hero .hero-stats-section {
+    padding: 11px;
+  }
+
+  #screen-hero #hero-character-class-section .hero-class-compact-card {
+    background: var(--vm-surface-raised-bg) !important;
+  }
+}

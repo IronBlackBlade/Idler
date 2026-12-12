@@ -1,0 +1,193 @@
+/* =====================================================================
+   VELMORA – ETAP 11.2.7: KARCZMA I KUPIEC
+   Wspólne powierzchnie paneli i kart. Bez zmian mechaniki, danych i cen.
+   ===================================================================== */
+
+/* KARCZMA – wspólna kamienna baza, bursztyn zostaje akcentem nagłówków. */
+html body #screen-tavern.screen {
+    color: var(--vm-text, #e8e3d5);
+    background: var(--vm-surface-deep-bg, #151f24);
+    border: 1px solid var(--vm-surface-border, rgba(130, 170, 160, .28));
+    border-radius: var(--vm-radius-card, 12px);
+    box-shadow: var(--vm-surface-shadow, 0 8px 20px rgba(0, 0, 0, .16));
+}
+
+html body #screen-tavern .tavern-dashboard-card,
+html body #screen-tavern #tavern-panel,
+html body #screen-tavern #tavern-adventurers-panel {
+    background: var(--vm-surface-raised-bg, #202f35);
+    border-color: var(--vm-surface-border, rgba(130, 170, 160, .28));
+    border-radius: var(--vm-radius-panel, 12px);
+    box-shadow: var(--vm-surface-shadow, 0 8px 20px rgba(0, 0, 0, .16));
+}
+
+html body #screen-tavern .tavern-dashboard-section,
+html body #screen-tavern .tavern-card,
+html body #screen-tavern .tavern-adventurer-card,
+html body #screen-tavern .tavern-active-card,
+html body #screen-tavern .tavern-last-return-card,
+html body #screen-tavern .tavern-keeper-card,
+html body #screen-tavern .tavern-order-card {
+    color: var(--vm-text, #e8e3d5);
+    background: var(--vm-surface-bg, #1b292e);
+    border: 1px solid var(--vm-surface-border, rgba(130, 170, 160, .28));
+    border-radius: var(--vm-radius-card, 10px);
+    box-shadow: var(--vm-surface-shadow, 0 6px 16px rgba(0, 0, 0, .14));
+}
+
+html body #screen-tavern .tavern-order-card.is-ready,
+html body #screen-tavern .tavern-active-card.is-active {
+    border-color: rgba(117, 190, 154, .62);
+}
+
+html body #screen-tavern .tavern-dashboard-header,
+html body #screen-tavern .tavern-section-header {
+    border-color: var(--vm-surface-border, rgba(130, 170, 160, .28));
+}
+
+html body #screen-tavern .tavern-dashboard-title strong,
+html body #screen-tavern .tavern-section-header strong,
+html body #screen-tavern .tavern-title h3,
+html body #screen-tavern .tavern-order-card h4 {
+    color: var(--vm-gold-bright, #dfc58e);
+}
+
+html body #screen-tavern .tavern-dashboard-title p,
+html body #screen-tavern .tavern-muted-text,
+html body #screen-tavern .tavern-title p {
+    color: var(--vm-muted, #aab8b2);
+}
+
+/* KUPIEC – ujednolicamy karty i panele, nie ruszając kolorów rzadkości,
+   porównania statystyk, stanu wyposażenia ani przycisków zakupu. */
+html body #screen-shop.screen {
+    color: var(--vm-text, #e8e3d5);
+    background: var(--vm-surface-deep-bg, #151f24);
+    border: 1px solid var(--vm-surface-border, rgba(130, 170, 160, .28));
+    border-radius: var(--vm-radius-card, 12px);
+    box-shadow: var(--vm-surface-shadow, 0 8px 20px rgba(0, 0, 0, .16));
+}
+
+html body #screen-shop > .game-card,
+html body #screen-shop .shop-category-panel,
+html body #screen-shop .shop-subcategory-panel,
+html body #screen-shop .shop-type-panel {
+    background: var(--vm-surface-raised-bg, #202f35);
+    border-color: var(--vm-surface-border, rgba(130, 170, 160, .28));
+    border-radius: var(--vm-radius-panel, 12px);
+    box-shadow: var(--vm-surface-shadow, 0 8px 20px rgba(0, 0, 0, .16));
+}
+
+html body #screen-shop .shop-rpg-card,
+html body #screen-shop .shop-item:not(.shop-rpg-card) {
+    color: var(--vm-text, #e8e3d5);
+    background: var(--vm-surface-bg, #1b292e);
+    border-color: var(--vm-surface-border, rgba(130, 170, 160, .28));
+    border-radius: var(--vm-radius-card, 10px);
+    box-shadow: var(--vm-surface-shadow, 0 6px 16px rgba(0, 0, 0, .14));
+}
+
+html body #screen-shop .shop-rpg-card:hover,
+html body #screen-shop .shop-item:hover {
+    border-color: var(--vm-line-gold, rgba(177, 138, 80, .62));
+}
+
+html body #screen-shop .shop-quantity-purchase,
+html body #screen-shop .shop-comparison-stat,
+html body #screen-shop .shop-stat-box {
+    border-radius: 8px;
+}
+
+@media (max-width: 760px) {
+    html body #screen-tavern.screen,
+    html body #screen-shop.screen {
+        border-radius: 9px;
+        box-shadow: none;
+    }
+
+    html body #screen-tavern .tavern-dashboard-card,
+    html body #screen-shop .shop-rpg-card {
+        border-radius: 9px;
+    }
+}
+
+
+/* WĘDROWNY KUPIEC – karty i akcje korzystają ze wspólnej palety.
+   Złoty akcent oferty dnia pozostaje wyróżnikiem, bez zmiany cen ani zapasów. */
+html body #traveling-merchant .traveling-merchant {
+    color: var(--vm-text, #e8e3d5);
+    background: var(--vm-surface-bg, #1b292e);
+    border: 1px solid var(--vm-surface-border, rgba(130,170,160,.28));
+    border-radius: var(--vm-radius-panel, 12px);
+    box-shadow: var(--vm-surface-shadow, 0 8px 20px rgba(0,0,0,.16));
+}
+
+html body #traveling-merchant .traveling-merchant .card-header {
+    color: var(--vm-gold-bright, #dfc58e);
+    border-color: var(--vm-surface-border, rgba(130,170,160,.28));
+}
+
+html body #traveling-merchant .traveling-merchant .card-header small {
+    color: var(--vm-muted, #aab8b2);
+}
+
+html body #traveling-merchant .traveling-merchant-card {
+    min-width: 0;
+    color: var(--vm-text, #e8e3d5);
+    background: var(--vm-surface-deep-bg, #151f24);
+    border: 1px solid var(--vm-surface-border, rgba(130,170,160,.28));
+    border-radius: var(--vm-radius-card, 10px);
+    box-shadow: var(--vm-surface-shadow, 0 5px 14px rgba(0,0,0,.12));
+}
+
+html body #traveling-merchant .traveling-merchant-card.featured {
+    border-color: var(--vm-line-gold, rgba(177,138,80,.62));
+    box-shadow: inset 0 0 0 1px rgba(177,138,80,.12),
+                var(--vm-surface-shadow, 0 5px 14px rgba(0,0,0,.12));
+}
+
+html body #traveling-merchant .traveling-merchant-card.sold-out {
+    opacity: .62;
+}
+
+html body #traveling-merchant .traveling-merchant-name {
+    color: var(--vm-text-strong, #f3eee2);
+}
+
+html body #traveling-merchant .traveling-merchant-card button {
+    min-height: 38px;
+    border-radius: var(--vm-radius-control, 8px);
+}
+
+@media (max-width: 760px) {
+    html body #traveling-merchant .traveling-merchant-card {
+        border-radius: 9px;
+    }
+}
+
+/* Przyciski Wędrownego kupca nie mają własnych klas, więc wspólne
+   komponenty button[class] ich nie obejmują. Stylujemy je lokalnie. */
+html body #traveling-merchant .traveling-merchant-card button {
+    min-height: 38px;
+    padding: 8px 12px;
+    color: var(--vm-text, #e8e3d5);
+    background: var(--vm-button-bg, #26383d);
+    border: 1px solid var(--vm-control-border, rgba(130,170,160,.38));
+    border-radius: var(--vm-radius-control, 8px);
+    font: inherit;
+    font-weight: 700;
+    transition: background var(--vm-motion-fast, .16s), border-color var(--vm-motion-fast, .16s), filter var(--vm-motion-fast, .16s);
+}
+
+html body #traveling-merchant .traveling-merchant-card button:not(:disabled):hover {
+    background: var(--vm-button-bg-hover, #30464b);
+    border-color: var(--vm-control-hover-border, rgba(129,177,164,.65));
+}
+
+html body #traveling-merchant .traveling-merchant-card button:disabled {
+    color: var(--vm-text-disabled, #9aa7a2);
+    background: var(--vm-button-disabled, #293236);
+    border-color: var(--vm-control-border, rgba(130,170,160,.28));
+    opacity: 1;
+    cursor: not-allowed;
+}

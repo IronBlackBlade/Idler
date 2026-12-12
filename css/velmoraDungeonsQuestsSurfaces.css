@@ -1,0 +1,226 @@
+/* =====================================================================
+   VELMORA – ETAP 11.2.8: LOCHY I ZADANIA
+   Wspólne powierzchnie kart i paneli. Bez zmian mechaniki, postępu i nagród.
+   ===================================================================== */
+
+/* LOCHY – kamienna rama, bursztynowy status i złote akcenty nagród. */
+html body #screen-dungeons.screen {
+    color: var(--vm-text, #e8e3d5);
+    background: var(--vm-surface-deep-bg, #151f24);
+    border: 1px solid var(--vm-surface-border, rgba(130, 170, 160, .28));
+    border-radius: var(--vm-radius-card, 12px);
+    box-shadow: var(--vm-surface-shadow, 0 8px 20px rgba(0, 0, 0, .16));
+}
+
+html body #screen-dungeons .dng-card {
+    color: var(--vm-text, #e8e3d5);
+    background: var(--vm-surface-bg, #1b292e);
+    border: 1px solid var(--vm-surface-border, rgba(130, 170, 160, .28));
+    border-radius: var(--vm-radius-card, 12px);
+    box-shadow: var(--vm-surface-shadow, 0 6px 16px rgba(0, 0, 0, .14));
+    transition: border-color .16s ease, background .16s ease, box-shadow .16s ease;
+}
+
+html body #screen-dungeons .dng-card.discovered {
+    border-color: rgba(177, 138, 80, .42);
+}
+
+html body #screen-dungeons .dng-card.locked {
+    background: var(--vm-surface-deep-bg, #151f24);
+    border-color: rgba(130, 170, 160, .18);
+}
+
+html body #screen-dungeons .dng-icon {
+    background: var(--vm-surface-deep-bg, #151f24);
+    border-color: var(--vm-line-gold, rgba(177, 138, 80, .42));
+    border-radius: var(--vm-radius-panel, 12px);
+}
+
+html body #screen-dungeons .dng-title strong,
+html body #screen-dungeons .dng-boss strong {
+    color: var(--vm-gold-bright, #dfc58e);
+}
+
+html body #screen-dungeons .dng-title span,
+html body #screen-dungeons .dng-desc,
+html body #screen-dungeons .dng-boss {
+    color: var(--vm-muted, #aab8b2);
+}
+
+html body #screen-dungeons .dng-stat,
+html body #screen-dungeons .dng-progress {
+    background: var(--vm-surface-deep-bg, #151f24);
+    border-color: var(--vm-surface-border, rgba(130, 170, 160, .28));
+    border-radius: var(--vm-radius-card, 10px);
+}
+
+html body #screen-dungeons .dng-stat span {
+    color: var(--vm-muted, #aab8b2);
+}
+
+html body #screen-dungeons .dng-stat strong,
+html body #screen-dungeons .dng-progress-row strong {
+    color: var(--vm-gold-bright, #dfc58e);
+}
+
+html body #screen-dungeons .dng-status {
+    background: var(--vm-surface-raised-bg, #202f35);
+    border-color: var(--vm-surface-border, rgba(130, 170, 160, .28));
+    color: var(--vm-muted, #aab8b2);
+}
+
+html body #screen-dungeons .dng-status.ready {
+    background: rgba(49, 92, 75, .28);
+    border-color: rgba(117, 190, 154, .55);
+    color: #b9dfc5;
+}
+
+html body #screen-dungeons .dng-status.active {
+    background: rgba(177, 138, 80, .14);
+    border-color: rgba(196, 163, 106, .58);
+    color: var(--vm-gold-bright, #dfc58e);
+}
+
+html body #screen-dungeons .dng-status.missing {
+    background: rgba(145, 63, 56, .16);
+    border-color: rgba(190, 100, 88, .5);
+    color: #e6aaa0;
+}
+
+html body #screen-dungeons .dng-bar {
+    background: var(--vm-bg-deep, #10171b);
+    border-color: var(--vm-surface-border, rgba(130, 170, 160, .28));
+}
+
+html body #screen-dungeons .dng-bar > i {
+    background: linear-gradient(90deg, #9b7745, #dfc58e);
+}
+
+html body #screen-dungeons .dng-progress.done {
+    background: rgba(49, 92, 75, .18);
+    border-color: rgba(117, 190, 154, .42);
+}
+
+html body #screen-dungeons .dng-button {
+    border-radius: var(--vm-radius-control, 8px);
+}
+
+/* ZADANIA – ekran korzysta z tej samej ramy co pozostałe aktywności.
+   Kolory ukończenia, nagród i pasków postępu pozostają semantyczne. */
+html body #screen-quests.screen {
+    color: var(--vm-text, #e8e3d5);
+    background: var(--vm-surface-deep-bg, #151f24);
+    border: 1px solid var(--vm-surface-border, rgba(130, 170, 160, .28));
+    border-radius: var(--vm-radius-card, 12px);
+    box-shadow: var(--vm-surface-shadow, 0 8px 20px rgba(0, 0, 0, .16));
+}
+
+html body #screen-quests #daily-quests .daily-quests-section,
+html body #screen-quests #quests > .quest-completion-summary,
+html body #screen-quests #quests > .quest-category-tabs,
+html body #screen-quests #quests > .quest-location-subtabs {
+    border-color: var(--vm-surface-border, rgba(130, 170, 160, .28));
+    border-radius: var(--vm-radius-panel, 12px);
+    box-shadow: var(--vm-surface-shadow, 0 6px 16px rgba(0, 0, 0, .14));
+}
+
+html body #screen-quests #daily-quests .daily-quests-section {
+    background: var(--vm-surface-raised-bg, #202f35);
+}
+
+html body #screen-quests #daily-quests .daily-quest-card,
+html body #screen-quests #quests > .quest {
+    min-width: 0;
+    color: var(--vm-text, #e8e3d5);
+    background: var(--vm-surface-bg, #1b292e);
+    border-color: var(--vm-surface-border, rgba(130, 170, 160, .28));
+    border-radius: var(--vm-radius-card, 10px);
+    box-shadow: var(--vm-surface-shadow, 0 5px 14px rgba(0, 0, 0, .12));
+}
+
+html body #screen-quests #daily-quests .daily-quest-card:hover,
+html body #screen-quests #quests > .quest:hover {
+    border-color: rgba(129, 177, 164, .55);
+}
+
+html body #screen-quests #quests > .quest.quest-completed {
+    border-color: rgba(196, 163, 106, .55);
+}
+
+html body #screen-quests #quests > .quest.quest-claimed {
+    background: var(--vm-surface-deep-bg, #151f24);
+    border-color: rgba(130, 170, 160, .18);
+}
+
+html body #screen-quests #quests .quest h3,
+html body #screen-quests #daily-quests .daily-quests-section h3 {
+    color: var(--vm-gold-bright, #dfc58e);
+}
+
+html body #screen-quests #quests .quest p,
+html body #screen-quests #quests .quest-progress-text {
+    color: var(--vm-muted, #aab8b2);
+}
+
+html body #screen-quests #quests .quest-progress-bar,
+html body #screen-quests #quests .quest-completion-summary-track {
+    background: var(--vm-bg-deep, #10171b);
+    border-color: var(--vm-surface-border, rgba(130, 170, 160, .28));
+}
+
+html body #screen-quests #quests .quest-reward span {
+    background: var(--vm-surface-deep-bg, #151f24);
+    border-color: var(--vm-line-gold, rgba(177, 138, 80, .42));
+    color: var(--vm-gold-bright, #dfc58e);
+}
+
+@media (max-width: 760px) {
+    html body #screen-dungeons.screen,
+    html body #screen-quests.screen {
+        border-radius: 9px;
+        box-shadow: none;
+    }
+
+    html body #screen-dungeons .dng-card,
+    html body #screen-quests #daily-quests .daily-quest-card,
+    html body #screen-quests #quests > .quest {
+        border-radius: 9px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html body #screen-dungeons .dng-card {
+        transition: none;
+    }
+}
+
+
+/* Lochy – czytelne stany przycisku wejścia, zgodne ze wspólnymi kontrolkami. */
+html body #screen-dungeons .dng-button {
+    min-height: 46px;
+    color: var(--vm-text-strong, #f3eee2);
+    background: var(--vm-button-primary, #315b55);
+    border: 1px solid var(--vm-primary-border, #6e9b8e);
+    border-radius: var(--vm-radius-control, 8px);
+    box-shadow: var(--vm-surface-shadow, 0 5px 14px rgba(0,0,0,.12));
+    font-weight: 700;
+    transition: filter var(--vm-motion-fast, 140ms ease),
+                border-color var(--vm-motion-fast, 140ms ease);
+}
+
+html body #screen-dungeons .dng-button:hover:not(:disabled) {
+    filter: brightness(1.1);
+    border-color: var(--vm-control-hover-border, rgba(129,177,164,.65));
+}
+
+html body #screen-dungeons .dng-button:disabled {
+    color: var(--vm-text-disabled, #77847f);
+    background: var(--vm-button-disabled, #263238);
+    border-color: var(--vm-surface-border, rgba(130,170,160,.28));
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html body #screen-dungeons .dng-button { transition: none; }
+}

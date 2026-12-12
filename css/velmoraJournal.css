@@ -1,3 +1,5 @@
+/* ===== Scalona warstwa: velmoraJournal.css ===== */
+
 /* ==========================================================================
    VELMORA – ETAP 7B: DZIENNIK POSTACI I LOG WYDARZEŃ
    Wyłącznie warstwa prezentacji. Bez zmian mechaniki, danych, filtrów
@@ -955,5 +957,966 @@
 
   .system-log-filters {
     background: transparent;
+  }
+}
+
+
+/* ===== Scalona warstwa: velmoraJournalFinal.css ===== */
+
+/* ============================================================================
+   VELMORA – DZIENNIK: WARSTWA KOŃCOWA PALETY
+   Naprawia miejsca, w których stare, bardziej szczegółowe reguły theme.css
+   przywracały brązowe powierzchnie. Wyłącznie wygląd – bez zmian logiki.
+   ============================================================================ */
+
+/* Ekran bazowy */
+html body #screen-journal {
+  color: #dce5df;
+  background:
+    radial-gradient(ellipse at 86% 0%, rgba(57, 125, 155, .13), transparent 36%),
+    radial-gradient(ellipse at 4% 100%, rgba(82, 125, 112, .09), transparent 42%),
+    linear-gradient(145deg, #202a30 0%, #171f24 72%, #141c21 100%) !important;
+  border-color: rgba(117, 153, 147, .34) !important;
+}
+
+html body #screen-journal > .screen-header {
+  background: transparent !important;
+  border-color: rgba(117, 153, 147, .26) !important;
+  box-shadow: none !important;
+}
+
+html body #screen-journal > .screen-header h2 {
+  color: #e2c68d !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .35);
+}
+
+html body #screen-journal > .screen-header p {
+  color: #aebbb7 !important;
+}
+
+/* Główne zakładki – jawnie nadpisujemy #screen-journal .journal-tabs button:not(.active). */
+html body #screen-journal .journal-tabs {
+  border: 1px solid rgba(117, 153, 147, .32) !important;
+  border-radius: 11px !important;
+  background: rgba(12, 20, 25, .88) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .025) !important;
+}
+
+html body #screen-journal .journal-tabs button,
+html body #screen-journal .journal-tabs button:not(.active) {
+  border: 1px solid rgba(117, 153, 147, .25) !important;
+  border-radius: 8px !important;
+  background: linear-gradient(145deg, #26373d, #1a282e) !important;
+  color: #b7c5bd !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .025) !important;
+}
+
+html body #screen-journal .journal-tabs button:hover,
+html body #screen-journal .journal-tabs button:not(.active):hover {
+  border-color: rgba(117, 190, 169, .55) !important;
+  background: linear-gradient(145deg, #304a4c, #20383d) !important;
+  color: #e4ece4 !important;
+}
+
+html body #screen-journal .journal-tabs button.active {
+  border-color: rgba(196, 163, 106, .58) !important;
+  background: linear-gradient(145deg, #385c53, #203b3d) !important;
+  color: #f0d7a1 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 4px 12px rgba(0, 0, 0, .2) !important;
+}
+
+/* Wspólne nagłówki, panele i puste stany. */
+html body #screen-journal .journal-panel-header,
+html body #screen-journal .journal-empty-card,
+html body #screen-journal .journal-material-empty {
+  border: 1px solid rgba(117, 153, 147, .30) !important;
+  border-radius: 10px !important;
+  background: linear-gradient(145deg, #273940, #1b292f) !important;
+  color: #aebbb4 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .025) !important;
+}
+
+html body #screen-journal .journal-panel-header strong,
+html body #screen-journal .journal-empty-card strong,
+html body #screen-journal .journal-material-empty strong {
+  color: #e2d4b8 !important;
+}
+
+html body #screen-journal .journal-panel-header span,
+html body #screen-journal .journal-empty-card p,
+html body #screen-journal .journal-material-empty p {
+  color: #9eaea8 !important;
+}
+
+/* Bestiariusz – podsumowanie, regiony, karty stworzeń i łupy. */
+html body #screen-journal .journal-bestiary-summary > div,
+html body #screen-journal .journal-bestiary-counters > div {
+  border: 1px solid rgba(117, 153, 147, .28) !important;
+  border-radius: 9px !important;
+  background: linear-gradient(145deg, #26383e, #1a292f) !important;
+  color: #dce5df !important;
+}
+
+html body #screen-journal .journal-bestiary-summary span,
+html body #screen-journal .journal-bestiary-counters span {
+  color: #a3b4ac !important;
+}
+
+html body #screen-journal .journal-bestiary-summary strong,
+html body #screen-journal .journal-bestiary-counters strong {
+  color: #e0c99b !important;
+}
+
+html body #screen-journal .journal-bestiary-location {
+  border: 1px solid rgba(117, 153, 147, .34) !important;
+  border-radius: 11px !important;
+  background: linear-gradient(145deg, #23343a, #19272d) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .025) !important;
+}
+
+html body #screen-journal .journal-bestiary-location-header strong,
+html body #screen-journal .journal-bestiary-card-header strong {
+  color: #e4d7bd !important;
+}
+
+html body #screen-journal .journal-bestiary-location-header span,
+html body #screen-journal .journal-bestiary-card-header span,
+html body #screen-journal .bestiary-location-bonus {
+  color: #9eb4ab !important;
+}
+
+html body #screen-journal .journal-bestiary-card,
+html body #screen-journal .journal-bestiary-card.discovered,
+html body #screen-journal .journal-bestiary-card.locked {
+  border: 1px solid rgba(117, 153, 147, .30) !important;
+  border-radius: 10px !important;
+  background: linear-gradient(150deg, #273a40, #1b2a30) !important;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, .13), inset 0 1px 0 rgba(255, 255, 255, .025) !important;
+}
+
+html body #screen-journal .journal-bestiary-card.discovered {
+  border-color: rgba(105, 166, 145, .48) !important;
+}
+
+/* Tytuł stworzenia był osobnym brązowym paskiem – ma być częścią karty. */
+html body #screen-journal .journal-bestiary-card-header > div {
+  min-width: 0;
+  padding: 2px 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html body #screen-journal .journal-bestiary-icon,
+html body #screen-journal .journal-bestiary-counters > div {
+  border-color: rgba(117, 153, 147, .30) !important;
+  background: #1a2a30 !important;
+}
+
+html body #screen-journal .journal-bestiary-card p,
+html body #screen-journal .journal-bestiary-locked-summary {
+  color: #a6b5ad !important;
+}
+
+html body #screen-journal .journal-bestiary-loot {
+  border-top-color: rgba(117, 153, 147, .25) !important;
+}
+
+html body #screen-journal .journal-bestiary-loot-header span {
+  color: #9eafa7 !important;
+}
+
+html body #screen-journal .journal-bestiary-loot-header strong,
+html body #screen-journal .journal-bestiary-loot-item.discovered {
+  color: #ddc99e !important;
+}
+
+html body #screen-journal .journal-bestiary-loot-item {
+  border-color: rgba(117, 153, 147, .28) !important;
+  background: #17262c !important;
+  color: #bfcec5 !important;
+}
+
+html body #screen-journal .journal-bestiary-loot-item.locked {
+  color: #83958d !important;
+}
+
+/* Bossowie i lokacje. */
+html body #screen-journal .journal-boss-summary > div,
+html body #screen-journal .journal-boss-stats > div,
+html body #screen-journal .journal-location-stats > div,
+html body #screen-journal .journal-location-mastery,
+html body #screen-journal .journal-location-chests span {
+  border-color: rgba(117, 153, 147, .27) !important;
+  background: #1a2a30 !important;
+  color: #dce5df !important;
+}
+
+html body #screen-journal .journal-boss-card,
+html body #screen-journal .journal-location-card {
+  border-color: rgba(117, 153, 147, .30) !important;
+  border-radius: 10px !important;
+  background: linear-gradient(150deg, #273940, #1a292f) !important;
+  color: #dce5df !important;
+}
+
+html body #screen-journal .journal-boss-card.defeated,
+html body #screen-journal .journal-location-card.current {
+  border-color: rgba(105, 166, 145, .55) !important;
+  box-shadow: inset 3px 0 0 rgba(105, 166, 145, .44) !important;
+}
+
+html body #screen-journal .journal-boss-icon,
+html body #screen-journal .journal-location-status {
+  border-color: rgba(117, 153, 147, .30) !important;
+  background: #1a2a30 !important;
+}
+
+html body #screen-journal .journal-boss-header strong,
+html body #screen-journal .journal-location-header strong,
+html body #screen-journal .journal-boss-summary strong,
+html body #screen-journal .journal-boss-stats strong,
+html body #screen-journal .journal-location-stats strong {
+  color: #e0c99b !important;
+}
+
+html body #screen-journal .journal-boss-header span,
+html body #screen-journal .journal-location-header span,
+html body #screen-journal .journal-boss-card > p,
+html body #screen-journal .journal-location-card > p,
+html body #screen-journal .journal-boss-summary span,
+html body #screen-journal .journal-boss-stats span,
+html body #screen-journal .journal-location-stats span {
+  color: #9eafa7 !important;
+}
+
+html body #screen-journal .journal-boss-first-reward,
+html body #screen-journal .journal-boss-first-reward-details,
+html body #screen-journal .journal-location-reward {
+  border-color: rgba(117, 153, 147, .27) !important;
+  background: #1a2a30 !important;
+  color: #c4d2c9 !important;
+}
+
+html body #screen-journal .journal-boss-first-reward strong,
+html body #screen-journal .journal-location-reward strong {
+  color: #dfc99e !important;
+}
+
+html body #screen-journal .journal-location-mastery-track,
+html body #screen-journal .journal-boss-loot {
+  background: #121d22 !important;
+}
+
+html body #screen-journal .journal-location-mastery-fill {
+  background: linear-gradient(90deg, #397d9b, #5ca994) !important;
+}
+
+/* Profesje. */
+html body #screen-journal .journal-profession-tabs {
+  border-color: rgba(117, 153, 147, .29) !important;
+  background: #17252b !important;
+}
+
+html body #screen-journal .journal-profession-tab,
+html body #screen-journal .journal-profession-tab:not(.active) {
+  border-color: rgba(117, 153, 147, .25) !important;
+  background: linear-gradient(145deg, #26373d, #1a282e) !important;
+  color: #b7c5bd !important;
+}
+
+html body #screen-journal .journal-profession-tab.active {
+  border-color: rgba(117, 190, 169, .52) !important;
+  background: linear-gradient(145deg, #385c53, #203b3d) !important;
+  color: #f0d7a1 !important;
+}
+
+html body #screen-journal .journal-profession-overview,
+html body #screen-journal .journal-profession-section,
+html body #screen-journal .journal-profession-area,
+html body #screen-journal .journal-profession-discovery,
+html body #screen-journal .journal-profession-discovery.discovered,
+html body #screen-journal .journal-profession-special {
+  border-color: rgba(117, 153, 147, .29) !important;
+  background: linear-gradient(145deg, #26383e, #1a292f) !important;
+  color: #dce5df !important;
+}
+
+html body #screen-journal .journal-profession-main-icon,
+html body #screen-journal .journal-profession-level,
+html body #screen-journal .journal-profession-stat,
+html body #screen-journal .journal-profession-discovery-icon,
+html body #screen-journal .journal-profession-special-stats > span {
+  border-color: rgba(117, 153, 147, .27) !important;
+  background: #192930 !important;
+}
+
+html body #screen-journal .journal-profession-exp-track {
+  border-color: rgba(117, 153, 147, .26) !important;
+  background: #111d22 !important;
+}
+
+html body #screen-journal .journal-profession-exp-fill {
+  background: linear-gradient(90deg, #397d9b, #5ca994) !important;
+}
+
+html body #screen-journal .journal-profession-overview strong,
+html body #screen-journal .journal-profession-section-title strong,
+html body #screen-journal .journal-profession-area strong,
+html body #screen-journal .journal-profession-discovery strong,
+html body #screen-journal .journal-profession-stat strong {
+  color: #e0c99b !important;
+}
+
+html body #screen-journal .journal-profession-overview span,
+html body #screen-journal .journal-profession-section-title span,
+html body #screen-journal .journal-profession-area span,
+html body #screen-journal .journal-profession-discovery span,
+html body #screen-journal .journal-profession-stat span,
+html body #screen-journal .journal-profession-special span {
+  color: #9eafa7 !important;
+}
+
+/* Osiągnięcia. */
+html body #screen-journal .journal-achievement-summary,
+html body #screen-journal .journal-achievement-card {
+  border-color: rgba(117, 153, 147, .29) !important;
+  background: linear-gradient(145deg, #26383e, #1a292f) !important;
+  color: #dce5df !important;
+}
+
+html body #screen-journal .journal-achievement-card.completed {
+  border-color: rgba(105, 166, 145, .52) !important;
+  box-shadow: inset 3px 0 0 rgba(105, 166, 145, .44) !important;
+}
+
+html body #screen-journal .journal-achievement-icon,
+html body #screen-journal .journal-achievement-tab small {
+  border-color: rgba(117, 153, 147, .27) !important;
+  background: #192930 !important;
+}
+
+html body #screen-journal .journal-achievement-tab,
+html body #screen-journal .journal-achievement-tab:not(.active) {
+  border-color: rgba(117, 153, 147, .25) !important;
+  background: #1d2c32 !important;
+  color: #b7c5bd !important;
+}
+
+html body #screen-journal .journal-achievement-tab.active {
+  border-color: rgba(117, 190, 169, .52) !important;
+  background: #31564f !important;
+  color: #f0d7a1 !important;
+}
+
+html body #screen-journal .journal-achievement-track {
+  background: #111d22 !important;
+}
+
+html body #screen-journal .journal-achievement-fill {
+  background: linear-gradient(90deg, #397d9b, #5ca994) !important;
+}
+
+html body #screen-journal .journal-achievement-header strong,
+html body #screen-journal .journal-achievement-summary strong,
+html body #screen-journal .journal-achievement-progress-info strong {
+  color: #e0c99b !important;
+}
+
+html body #screen-journal .journal-achievement-header span,
+html body #screen-journal .journal-achievement-card > p,
+html body #screen-journal .journal-achievement-summary span,
+html body #screen-journal .journal-achievement-progress-info span {
+  color: #9eafa7 !important;
+}
+
+/* Materiały – przyciski filtrów, wyszukiwarka, karty i etykiety. */
+html body #screen-journal .journal-material-summary,
+html body #screen-journal .journal-material-controls,
+html body #screen-journal .journal-material-card,
+html body #screen-journal .journal-material-empty {
+  border-color: rgba(117, 153, 147, .29) !important;
+  background: linear-gradient(145deg, #26383e, #1a292f) !important;
+  color: #dce5df !important;
+}
+
+html body #screen-journal .journal-material-search,
+html body #screen-journal .journal-material-icon,
+html body #screen-journal .journal-material-quantity,
+html body #screen-journal .journal-material-use {
+  border-color: rgba(117, 153, 147, .25) !important;
+  background: #192930 !important;
+  color: #c6d3cb !important;
+}
+
+html body #screen-journal .journal-material-filter,
+html body #screen-journal .journal-material-filter:not(.active) {
+  border-color: rgba(117, 153, 147, .25) !important;
+  background: #1d2c32 !important;
+  color: #b7c5bd !important;
+}
+
+html body #screen-journal .journal-material-filter.active,
+html body #screen-journal .journal-material-filter:hover {
+  border-color: rgba(117, 190, 169, .52) !important;
+  background: #31564f !important;
+  color: #f0d7a1 !important;
+}
+
+html body #screen-journal .journal-material-search input,
+html body #screen-journal .journal-material-search-input {
+  border-color: rgba(117, 153, 147, .27) !important;
+  background: #17262c !important;
+  color: #e2e8e2 !important;
+}
+
+html body #screen-journal .journal-material-search input::placeholder,
+html body #screen-journal .journal-material-locked-text,
+html body #screen-journal .journal-material-no-data {
+  color: #8fa198 !important;
+}
+
+html body #screen-journal .journal-material-progress-track {
+  background: #111d22 !important;
+}
+
+html body #screen-journal .journal-material-progress-fill {
+  background: linear-gradient(90deg, #397d9b, #5ca994) !important;
+}
+
+html body #screen-journal .journal-material-header strong,
+html body #screen-journal .journal-material-quantity strong,
+html body #screen-journal .journal-material-section-title strong {
+  color: #e0c99b !important;
+}
+
+html body #screen-journal .journal-material-header span,
+html body #screen-journal .journal-material-section-title span,
+html body #screen-journal .journal-material-source-list,
+html body #screen-journal .journal-material-use-list {
+  color: #9eafa7 !important;
+}
+
+/* Wszystkie wskaźniki i interakcje pozostają czytelne. */
+html body #screen-journal button:focus-visible,
+html body #screen-journal input:focus-visible,
+html body #screen-journal select:focus-visible {
+  outline: 2px solid #78b9ad !important;
+  outline-offset: 2px;
+}
+
+html body #screen-journal select,
+html body #screen-journal input {
+  border-color: rgba(117, 153, 147, .28) !important;
+  background-color: #17262c !important;
+  color: #e2e8e2 !important;
+}
+
+@media (max-width: 650px) {
+  html body #screen-journal .journal-bestiary-summary,
+  html body #screen-journal .journal-boss-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html body #screen-journal .journal-bestiary-grid,
+  html body #screen-journal .journal-boss-grid,
+  html body #screen-journal .journal-location-grid,
+  html body #screen-journal .journal-achievement-grid,
+  html body #screen-journal .journal-material-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 380px) {
+  html body #screen-journal .journal-bestiary-summary,
+  html body #screen-journal .journal-boss-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* ===== Scalona warstwa: velmoraJournalSurfaceFix.css ===== */
+
+/* ============================================================================
+   VELMORA – DZIENNIK: OSTATECZNE USUNIĘCIE BRĄZOWYCH POWIERZCHNI BESTIARIUSZA
+   Arkusz ładowany po wszystkich pozostałych stylach. Tylko CSS – bez zmian logiki.
+   ============================================================================ */
+
+/* Kontener listy nie może prześwitywać starym drewnianym tłem. */
+html body #screen-journal #journal-bestiary-list,
+html body #screen-journal #journal-bestiary-list.journal-bestiary-content,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-summary {
+  background: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Główne powierzchnie Bestiariusza – także globalne podsumowanie (dodatkowy kafel). */
+html body #screen-journal #journal-bestiary-list .journal-bestiary-summary > div,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-location,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-card,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-card.discovered,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-card.locked {
+  border: 1px solid rgba(117, 153, 147, .34) !important;
+  border-radius: 10px !important;
+  background: linear-gradient(145deg, #263a40 0%, #1a2b31 100%) !important;
+  background-image: linear-gradient(145deg, #263a40 0%, #1a2b31 100%) !important;
+  color: #dce5df !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025), 0 4px 12px rgba(0,0,0,.14) !important;
+}
+
+/* Nieodkryte wpisy zachowują przygaszenie, ale nie wracają do brązu. */
+html body #screen-journal #journal-bestiary-list .journal-bestiary-card.locked {
+  background: linear-gradient(145deg, #202f35 0%, #17252b 100%) !important;
+  background-image: linear-gradient(145deg, #202f35 0%, #17252b 100%) !important;
+}
+
+/* Nagłówki kart stworzeń – usuń osobne brązowe prostokąty za nazwą i liczbą pokonań. */
+html body #screen-journal #journal-bestiary-list .journal-bestiary-card-header,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-card-header > div,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-card-header > div > strong,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-card-header > div > span,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-location-header,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-location-header > strong,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-location-header > span {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+html body #screen-journal #journal-bestiary-list .journal-bestiary-card-header > div {
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 2px 0 !important;
+}
+
+/* Ikony, progi wiedzy, liczniki i łupy – ciemne powierzchnie z turkusową ramką. */
+html body #screen-journal #journal-bestiary-list .journal-bestiary-icon,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-counters > div,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-loot-item {
+  border: 1px solid rgba(117, 153, 147, .30) !important;
+  background: #192b31 !important;
+  background-image: none !important;
+  color: #cbd8d0 !important;
+  box-shadow: none !important;
+}
+
+html body #screen-journal #journal-bestiary-list .journal-bestiary-loot,
+html body #screen-journal #journal-bestiary-list .bestiary-tier {
+  border-color: rgba(117, 153, 147, .25) !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #9eb4ab !important;
+}
+
+html body #screen-journal #journal-bestiary-list .journal-bestiary-summary span,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-location-header span,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-card-header span,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-counters span,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-loot-header span,
+html body #screen-journal #journal-bestiary-list .bestiary-location-bonus {
+  color: #a4b8af !important;
+}
+
+html body #screen-journal #journal-bestiary-list .journal-bestiary-summary strong,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-location-header strong,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-card-header strong,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-counters strong,
+html body #screen-journal #journal-bestiary-list .journal-bestiary-loot-header strong {
+  color: #e2cfa5 !important;
+}
+
+html body #screen-journal #journal-bestiary-list .journal-bestiary-loot-item.discovered {
+  color: #dfc99e !important;
+}
+
+html body #screen-journal #journal-bestiary-list .bestiary-stars {
+  color: #d9b96d !important;
+  background: transparent !important;
+}
+
+@media (max-width: 650px) {
+  html body #screen-journal #journal-bestiary-list .journal-bestiary-summary > div {
+    min-width: 0;
+  }
+  html body #screen-journal #journal-bestiary-list .journal-bestiary-card-header > div {
+    min-width: 0;
+  }
+}
+
+
+/* ===== Scalona warstwa: velmoraJournalSurfaceFinal.css ===== */
+
+/* ============================================================================
+   VELMORA – DZIENNIK: CAŁKOWITE WYŁĄCZENIE BRĄZOWYCH POWIERZCHNI
+   Końcowa warstwa palety dla wszystkich sześciu działów Dziennika.
+   Nadpisuje ogólne selektory theme.css, które barwią klasy *-panel,
+   *-summary, *-section, *-card i podobne na kolor starego dębu.
+   Wyłącznie wygląd. Bez zmian HTML renderowanego przez JS, mechaniki i zapisów.
+   ============================================================================ */
+
+:root {
+  --velmora-journal-surface: #203239;
+  --velmora-journal-surface-deep: #18272d;
+  --velmora-journal-surface-raised: #263b42;
+  --velmora-journal-surface-inset: #142229;
+  --velmora-journal-line: rgba(117, 153, 147, .34);
+  --velmora-journal-line-strong: rgba(117, 190, 169, .52);
+}
+
+/* 1. Główny kontener aktualnie wybranej zakładki.
+   To on pozostawiał duże brązowe pasy pomiędzy kartami. */
+html body #screen-journal .journal-panel {
+  background: linear-gradient(145deg, #1d2d33 0%, #17262c 100%) !important;
+  background-image: linear-gradient(145deg, #1d2d33 0%, #17262c 100%) !important;
+  border: 1px solid var(--velmora-journal-line) !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025), 0 5px 16px rgba(0,0,0,.14) !important;
+  padding: 10px !important;
+  color: #dce5df !important;
+}
+
+/* Wewnętrzne kontenery renderujące treść nie mają już własnego dębowego tła. */
+html body #screen-journal .journal-bestiary-content,
+html body #screen-journal .journal-location-content,
+html body #screen-journal .journal-boss-content,
+html body #screen-journal .journal-achievement-content,
+html body #screen-journal .journal-profession-content,
+html body #screen-journal .journal-material-content,
+html body #screen-journal .journal-bestiary-grid,
+html body #screen-journal .journal-location-grid,
+html body #screen-journal .journal-boss-grid,
+html body #screen-journal .journal-achievement-grid,
+html body #screen-journal .journal-material-grid {
+  background: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* 2. Ogólna reguła awaryjna: theme.css nakładał drewno na każdą klasę,
+   której nazwa zawiera -summary / -section / -card / -detail itd.
+   Dla wszystkich takich elementów wewnątrz Dziennika wymuszamy chłodną paletę. */
+html body #screen-journal [class*="journal-"][class*="-panel"],
+html body #screen-journal [class*="journal-"][class*="-summary"],
+html body #screen-journal [class*="journal-"][class*="-section"],
+html body #screen-journal [class*="journal-"][class*="-card"],
+html body #screen-journal [class*="journal-"][class*="-detail"],
+html body #screen-journal [class*="journal-"][class*="-group"],
+html body #screen-journal [class*="journal-"][class*="-block"],
+html body #screen-journal [class*="journal-"][class*="-row"],
+html body #screen-journal [class*="journal-"][class*="-slot"],
+html body #screen-journal [class*="journal-"][class*="-plot"],
+html body #screen-journal [class*="journal-"][class*="-sign"] {
+  background: linear-gradient(145deg, #233840 0%, #1a2b31 100%) !important;
+  background-image: linear-gradient(145deg, #233840 0%, #1a2b31 100%) !important;
+  border-color: var(--velmora-journal-line) !important;
+  color: #dce5df !important;
+}
+
+/* Karty główne – odrobinę jaśniejsze od tła panelu. */
+html body #screen-journal .journal-bestiary-location,
+html body #screen-journal .journal-bestiary-card,
+html body #screen-journal .journal-boss-card,
+html body #screen-journal .journal-location-card,
+html body #screen-journal .journal-achievement-card,
+html body #screen-journal .journal-material-card,
+html body #screen-journal .journal-material-section,
+html body #screen-journal .journal-profession-overview,
+html body #screen-journal .journal-profession-section,
+html body #screen-journal .journal-profession-area,
+html body #screen-journal .journal-profession-discovery,
+html body #screen-journal .journal-profession-special {
+  background: linear-gradient(150deg, #253a41 0%, #1a2b31 100%) !important;
+  background-image: linear-gradient(150deg, #253a41 0%, #1a2b31 100%) !important;
+  border-color: var(--velmora-journal-line) !important;
+  color: #dce5df !important;
+}
+
+/* 3. Bestiariusz – cały pasek statystyk, listy regionów i nagłówki kart. */
+html body #screen-journal .journal-bestiary-summary,
+html body #screen-journal .journal-bestiary-counters,
+html body #screen-journal .journal-bestiary-location-header,
+html body #screen-journal .journal-bestiary-card-header,
+html body #screen-journal .journal-bestiary-loot-header {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+html body #screen-journal .journal-bestiary-summary > div,
+html body #screen-journal .journal-bestiary-counters > div,
+html body #screen-journal .journal-bestiary-loot-item {
+  background: linear-gradient(145deg, #1b2c33, #14242a) !important;
+  background-image: linear-gradient(145deg, #1b2c33, #14242a) !important;
+  border-color: var(--velmora-journal-line) !important;
+}
+
+/* 4. Lokacje i bossowie – również statystyki, nagrody i mastery. */
+html body #screen-journal .journal-location-stats > div,
+html body #screen-journal .journal-boss-stats > div,
+html body #screen-journal .journal-boss-summary > div,
+html body #screen-journal .journal-location-mastery,
+html body #screen-journal .journal-boss-first-reward,
+html body #screen-journal .journal-boss-first-reward-details,
+html body #screen-journal .journal-location-chests span,
+html body #screen-journal .journal-location-reward {
+  background: linear-gradient(145deg, #1b2d33, #14242a) !important;
+  background-image: linear-gradient(145deg, #1b2d33, #14242a) !important;
+  border-color: var(--velmora-journal-line) !important;
+  color: #cbd9d1 !important;
+}
+
+/* 5. Osiągnięcia – pas kategorii nie może prześwitywać brązem spod kafelków. */
+html body #screen-journal .journal-achievement-tabs {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html body #screen-journal .journal-achievement-tab,
+html body #screen-journal .journal-achievement-tab:not(.active) {
+  background: linear-gradient(145deg, #263a41, #1a2b31) !important;
+  background-image: linear-gradient(145deg, #263a41, #1a2b31) !important;
+  border-color: var(--velmora-journal-line) !important;
+  color: #b7c8c0 !important;
+}
+
+html body #screen-journal .journal-achievement-tab.active {
+  background: linear-gradient(145deg, #345b54, #244144) !important;
+  background-image: linear-gradient(145deg, #345b54, #244144) !important;
+  border-color: var(--velmora-journal-line-strong) !important;
+  color: #f0d7a1 !important;
+}
+
+/* 6. Materiały – nagłówki kompendium i paski sekcji "Skąd zdobyć" /
+   "Wykorzystywany w" były trafiane przez ogólny selektor *-summary/*-section. */
+html body #screen-journal .journal-material-summary,
+html body #screen-journal .journal-material-controls,
+html body #screen-journal .journal-material-card,
+html body #screen-journal .journal-material-section,
+html body #screen-journal .journal-material-no-data {
+  background: linear-gradient(145deg, #233840, #192a30) !important;
+  background-image: linear-gradient(145deg, #233840, #192a30) !important;
+  border-color: var(--velmora-journal-line) !important;
+}
+
+html body #screen-journal .journal-material-summary-header,
+html body #screen-journal .journal-material-section-title {
+  background: transparent !important;
+  background-image: none !important;
+  border-color: rgba(117, 153, 147, .22) !important;
+  box-shadow: none !important;
+}
+
+html body #screen-journal .journal-material-source-list li,
+html body #screen-journal .journal-material-source-button,
+html body #screen-journal .journal-material-quantity,
+html body #screen-journal .journal-material-use {
+  background: linear-gradient(145deg, #1b2d33, #14242a) !important;
+  background-image: linear-gradient(145deg, #1b2d33, #14242a) !important;
+  border-color: rgba(117, 153, 147, .26) !important;
+  color: #cbd9d1 !important;
+}
+
+html body #screen-journal .journal-material-use.enough {
+  background: rgba(43, 82, 69, .30) !important;
+  border-color: rgba(105, 166, 145, .42) !important;
+}
+
+html body #screen-journal .journal-material-use.missing {
+  background: rgba(78, 42, 42, .30) !important;
+  border-color: rgba(145, 63, 56, .38) !important;
+}
+
+/* 7. Profesje i panel mistrzostwa – ostatnie klasy *-section / *-panel. */
+html body #screen-journal .journal-profession-tabs,
+html body #screen-journal .journal-profession-tab,
+html body #screen-journal .journal-profession-level,
+html body #screen-journal .journal-profession-stat,
+html body #screen-journal .journal-mastery-panel,
+html body #screen-journal .journal-mastery-bonuses,
+html body #screen-journal .journal-mastery-next {
+  background: linear-gradient(145deg, #21363d, #17282e) !important;
+  background-image: linear-gradient(145deg, #21363d, #17282e) !important;
+  border-color: var(--velmora-journal-line) !important;
+  color: #d5e0d9 !important;
+}
+
+html body #screen-journal .journal-profession-section-title,
+html body #screen-journal .journal-profession-overview-header {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+html body #screen-journal .journal-mastery-track,
+html body #screen-journal .journal-profession-exp-track,
+html body #screen-journal .journal-achievement-track,
+html body #screen-journal .journal-location-mastery-track,
+html body #screen-journal .journal-material-progress-track {
+  background: #111a1f !important;
+  border-color: rgba(117, 153, 147, .25) !important;
+}
+
+html body #screen-journal .journal-mastery-fill,
+html body #screen-journal .journal-profession-exp-fill,
+html body #screen-journal .journal-achievement-fill,
+html body #screen-journal .journal-location-mastery-fill,
+html body #screen-journal .journal-material-progress-fill {
+  background: linear-gradient(90deg, #397d9b, #5ca994) !important;
+}
+
+/* Ikony, liczniki i statusy – grafit zamiast czarno-brązowych wgłębień. */
+html body #screen-journal [class*="journal-"][class*="-icon"],
+html body #screen-journal [class*="journal-"][class*="-quantity"],
+html body #screen-journal [class*="journal-"][class*="-status"],
+html body #screen-journal [class*="journal-"][class*="-badge"] {
+  background-color: #1a2a30 !important;
+  border-color: rgba(117, 153, 147, .28) !important;
+}
+
+html body #screen-journal .journal-boss-status.defeated,
+html body #screen-journal .journal-location-status.current {
+  background: rgba(56, 103, 87, .28) !important;
+  border-color: rgba(105, 166, 145, .52) !important;
+  color: #a9d2bd !important;
+}
+
+/* Zachowujemy obecny wygląd nagłówków i głównej nawigacji z poprzednich etapów. */
+html body #screen-journal .journal-tabs,
+html body #screen-journal .journal-tabs button,
+html body #screen-journal .journal-panel-header {
+  background-image: initial;
+}
+
+
+/* --------------------------------------------------------------------------
+   OSIĄGNIĘCIA I TYTUŁY – dopracowanie wspólnego wyglądu
+   -------------------------------------------------------------------------- */
+
+#screen-journal .journal-achievement-grid {
+  align-items: start;
+  grid-auto-rows: auto;
+}
+
+#screen-journal .journal-achievement-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .025), 0 3px 10px rgba(0, 0, 0, .12);
+  transition: border-color .16s ease, background .16s ease, transform .16s ease;
+}
+
+#screen-journal .journal-achievement-card.completed {
+  background: linear-gradient(145deg, rgba(42, 64, 61, .97), rgba(23, 39, 42, .99));
+}
+
+#screen-journal .journal-achievement-header {
+  min-width: 0;
+}
+
+#screen-journal .journal-achievement-header strong {
+  line-height: 1.35;
+  font-size: 13px;
+}
+
+#screen-journal .journal-achievement-header span {
+  font-size: 10px;
+}
+
+#screen-journal .journal-achievement-card > p {
+  min-height: 0;
+  margin: 3px 0;
+  color: #b0beb6;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+#screen-journal .journal-achievement-progress-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  font-size: 10px;
+}
+
+#screen-journal .journal-achievement-track {
+  overflow: hidden;
+  height: 7px;
+  border-radius: 999px;
+  background: #111a1f;
+}
+
+#screen-journal .journal-achievement-fill {
+  height: 100%;
+  border-radius: inherit;
+  transition: width .2s ease;
+}
+
+#screen-journal .achievement-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 7px 9px;
+  border: 1px solid rgba(117, 153, 147, .22);
+  border-radius: 8px;
+  background: rgba(15, 26, 30, .58);
+  color: #c6d2c9;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+#screen-journal .achievement-title-button {
+  min-height: 27px;
+  padding: 4px 10px;
+  border: 1px solid rgba(117, 190, 169, .38);
+  border-radius: 7px;
+  background: linear-gradient(145deg, #304a4c, #22383e);
+  color: #e4d8bd;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .16s ease, border-color .16s ease, transform .16s ease;
+}
+
+#screen-journal .achievement-title-button:hover {
+  border-color: rgba(117, 190, 169, .65);
+  background: linear-gradient(145deg, #3b625b, #29494b);
+}
+
+#screen-journal .achievement-title-button:active {
+  transform: translateY(1px);
+}
+
+#side-hero-player-title {
+  display: block;
+  margin-top: 3px;
+  color: #c8d8c8;
+  font-size: 11px;
+  font-style: italic;
+  line-height: 1.3;
+}
+
+#side-hero-player-title[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 700px) {
+  #screen-journal .journal-achievement-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #screen-journal .journal-achievement-card {
+    padding: 10px;
   }
 }

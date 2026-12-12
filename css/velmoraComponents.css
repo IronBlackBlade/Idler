@@ -1,7 +1,8 @@
 /* =====================================================================
    VELMORA – WSPÓLNE KOMPONENTY
-   Etap 11.2: centralne przyciski, pola formularzy i focus.
-   Nie styluje kart ekranowych ani elementów o własnej semantyce.
+   Etap 7: fundament wspólnych kontrolek i stanów interakcji.
+   Wygląd oparty na tokenach z velmoraPalette.css.
+   Nie zmienia logiki gry ani struktury ekranów.
    ===================================================================== */
 
 /* Przyciski standardowe – neutralny kamień. */
@@ -12,9 +13,33 @@ button[class]:not(:disabled):not(.menu-active):not(.active)
   border-color: var(--vm-control-border);
   color: var(--vm-text);
 }
-button[class]:not(:disabled):hover {
+
+button[class]:not(:disabled):not([class*="primary"]):not([class*="confirm"])
+:not([class*="enter"]):not([class*="start"]):not([class*="craft-button"])
+:not([class*="stop"]):not([class*="delete"]):not([class*="remove"])
+:not([class*="cancel"]):not([class*="danger"]):not(.fight-active):hover {
   background: var(--vm-button-bg-hover);
-  border-color: rgba(117, 170, 154, .72);
+  border-color: var(--vm-control-hover-border);
+}
+
+/* Hover nie może zmieniać semantycznego koloru akcji głównych. */
+button[class*="primary"]:not(:disabled):hover,
+button[class*="confirm"]:not(:disabled):hover,
+button[class*="enter"]:not(:disabled):hover,
+button[class*="start"]:not(:disabled):hover,
+button[class*="craft-button"]:not(:disabled):hover,
+#screen-combat .combat-fight-button:not(.fight-active):not(:disabled):hover {
+  filter: brightness(1.12);
+}
+
+/* Akcje destrukcyjne zachowują czerwony kolor również po najechaniu. */
+button[class*="stop"]:not(:disabled):hover,
+button[class*="delete"]:not(:disabled):hover,
+button[class*="remove"]:not(:disabled):hover,
+button[class*="cancel"]:not(:disabled):hover,
+button[class*="danger"]:not(:disabled):hover,
+#screen-combat .combat-fight-button.fight-active:not(:disabled):hover {
+  filter: brightness(1.10);
 }
 
 /* Akcje główne i potwierdzające. */
@@ -22,8 +47,8 @@ button[class*="primary"], button[class*="confirm"], button[class*="enter"],
 button[class*="start"], button[class*="craft-button"],
 #screen-combat .combat-fight-button:not(.fight-active) {
   background: var(--vm-button-primary);
-  border-color: rgba(130, 190, 174, .58);
-  color: #f0eee3;
+  border-color: var(--vm-primary-border);
+  color: var(--vm-text-strong);
 }
 
 /* Akcje destrukcyjne i zatrzymywanie. */
@@ -31,12 +56,19 @@ button[class*="stop"], button[class*="delete"], button[class*="remove"],
 button[class*="cancel"], button[class*="danger"],
 #screen-combat .combat-fight-button.fight-active {
   background: var(--vm-button-danger);
-  border-color: rgba(190, 112, 98, .58);
+  border-color: var(--vm-danger-border);
   color: #f5e8dc;
 }
+
+button[class] {
+  transition: background var(--vm-motion-fast), border-color var(--vm-motion-fast),
+    color var(--vm-motion-fast), filter var(--vm-motion-fast);
+}
+
 button[class]:disabled {
   background: var(--vm-button-disabled);
-  color: #788782;
+  color: var(--vm-text-disabled);
+  cursor: not-allowed;
 }
 
 /* Pola formularzy – wspólna powierzchnia i stan fokusu. */
@@ -46,8 +78,124 @@ select, textarea {
   background-color: var(--vm-control-bg);
   border-color: var(--vm-control-border);
 }
+
+input:not([type="checkbox"]):not([type="radio"]):hover,
+select:hover, textarea:hover {
+  border-color: var(--vm-control-hover-border);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--vm-muted);
+  opacity: .78;
+}
+
 input:focus-visible, select:focus-visible, textarea:focus-visible,
 button:focus-visible {
   outline: none;
   box-shadow: var(--vm-focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button[class] { transition: none; }
+}
+
+/* =====================================================================
+   VELMORA – ETAP REDESIGN 1
+   Wspólne kontrolki legacy: zakładki, filtry, głosowania i akcje paneli.
+   Reguły są umieszczone na końcu kolejności CSS, aby stare arkusze ekranów
+   nie przywracały brązowo-czerwonej stylistyki.
+   ===================================================================== */
+
+/* Standardowe kontrolki ekranów społeczności, rankingu i konta. */
+.ranking-tab,
+.account-tab,
+.forum-chip,
+.forum-vote,
+.admin-btn,
+.shot-viewer-close {
+  color: var(--vm-text) !important;
+  background: var(--vm-button-bg) !important;
+  border: 1px solid var(--vm-control-border) !important;
+  border-radius: var(--vm-radius-control) !important;
+  box-shadow: var(--vm-surface-shadow) !important;
+  transition: background var(--vm-motion-fast), border-color var(--vm-motion-fast),
+    color var(--vm-motion-fast), filter var(--vm-motion-fast);
+}
+
+.ranking-tab:hover,
+.account-tab:hover,
+.forum-chip:hover,
+.forum-vote:hover,
+.admin-btn:hover,
+.shot-viewer-close:hover {
+  background: var(--vm-button-bg-hover) !important;
+  border-color: var(--vm-control-hover-border) !important;
+  color: var(--vm-text-strong) !important;
+}
+
+/* Aktywne zakładki i filtry używają turkusowego akcentu Velmory. */
+.ranking-tab[aria-selected="true"],
+.account-tab[aria-selected="true"],
+.forum-chip.active {
+  color: var(--vm-text-strong) !important;
+  background: var(--vm-button-primary) !important;
+  border-color: var(--vm-primary-border) !important;
+  box-shadow: var(--vm-focus-ring) !important;
+}
+
+/* Głosy i akcje administracyjne zachowują semantykę stanu. */
+.forum-vote.voted,
+.forum-vote.up.voted {
+  color: var(--vm-text-strong) !important;
+  background: var(--vm-teal-soft) !important;
+  border-color: var(--vm-primary-border) !important;
+}
+
+.admin-btn.danger,
+.admin-btn[class*="danger"] {
+  color: #f5e8dc !important;
+  background: var(--vm-button-danger) !important;
+  border-color: var(--vm-danger-border) !important;
+}
+
+.admin-select {
+  color: var(--vm-text) !important;
+  background: var(--vm-control-bg) !important;
+  border: 1px solid var(--vm-control-border) !important;
+  border-radius: var(--vm-radius-control) !important;
+}
+
+/* Pola formularzy społeczności i panelu administratora. */
+.bugreport-text,
+.forum-input {
+  color: var(--vm-text) !important;
+  background: var(--vm-control-bg) !important;
+  border: 1px solid var(--vm-control-border) !important;
+  border-radius: var(--vm-radius-control) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .18) !important;
+}
+
+.bugreport-text:focus,
+.forum-input:focus {
+  border-color: var(--vm-control-hover-border) !important;
+  box-shadow: var(--vm-focus-ring) !important;
+}
+
+/* Checkboxy: spójny akcent, bez zmiany ich zachowania. */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--vm-teal-bright);
+}
+
+/* Wyłączone kontrolki pozostają wyraźnie nieaktywne. */
+.ranking-tab:disabled,
+.account-tab:disabled,
+.forum-chip:disabled,
+.forum-vote:disabled,
+.admin-btn:disabled {
+  color: var(--vm-text-disabled) !important;
+  background: var(--vm-button-disabled) !important;
+  border-color: var(--vm-control-border) !important;
+  cursor: not-allowed;
+  filter: none;
 }

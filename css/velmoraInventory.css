@@ -487,3 +487,76 @@
 #screen-hero .inventory-panel .inventory-item-equipment .equipment-quick-comparison-row em {
   background: transparent !important;
 }
+
+/* =====================================================================
+   VELMORA – ETAP 5C: karty jedzenia w plecaku
+   Ujednolicenie pól efektu i czasu działania z turkusową paletą kart.
+   Zachowujemy czytelność, treść oraz wszystkie funkcje przedmiotów.
+   ===================================================================== */
+#screen-hero .inventory-item-food .inventory-item-stats span {
+  background: linear-gradient(145deg, #20343a, #17282e) !important;
+  background-color: #20343a !important;
+  border-color: rgba(117, 153, 147, .34) !important;
+  color: var(--vm-text, #d6e0d9) !important;
+}
+
+/* =====================================================================
+   VELMORA – ETAP 5D: karty mikstur i stabilny efekt hover w plecaku
+   Usuwa pozostałości fioletowego motywu mikstur. Hover zmienia wyłącznie
+   delikatnie obramowanie całej karty, bez przefarbowywania jej wnętrza.
+   ===================================================================== */
+#screen-hero .inventory-item-potion,
+#screen-hero .inventory-item-potion:hover {
+  background: linear-gradient(145deg, #20343a, #17282e) !important;
+  background-color: #20343a !important;
+  border-color: rgba(117, 153, 147, .48) !important;
+  box-shadow: none !important;
+}
+
+#screen-hero .inventory-item-potion .inventory-potion-duration-tag,
+#screen-hero .inventory-item-potion .inventory-potion-effect {
+  background: linear-gradient(145deg, #263d42, #1b3035) !important;
+  background-color: #20343a !important;
+  border-color: rgba(117, 153, 147, .38) !important;
+  color: var(--vm-text, #d6e0d9) !important;
+  box-shadow: none !important;
+}
+
+#screen-hero .inventory-item-potion .inventory-item-tags span,
+#screen-hero .inventory-item-potion .inventory-rarity-tag,
+#screen-hero .inventory-item-potion .inventory-purpose-tag,
+#screen-hero .inventory-item-potion .inventory-value-tag {
+  background: #17282e !important;
+  background-color: #17282e !important;
+  border-color: rgba(117, 153, 147, .3) !important;
+  color: var(--vm-muted, #aab8b2) !important;
+  box-shadow: none !important;
+}
+
+#screen-hero .inventory-item-potion .inventory-potion-description {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--vm-text, #d6e0d9) !important;
+  box-shadow: none !important;
+}
+
+/* Kafelki plecaka zachowują jeden kolor również podczas najechania.
+   Rzadkość nadal może być sygnalizowana kolorem obramowania. */
+#screen-hero .inventory-items-grid > .inventory-item,
+#screen-hero .inventory-items-grid > .inventory-item:hover {
+  background-color: #1c2d33;
+  box-shadow: none;
+}
+
+#screen-hero .inventory-items-grid > .inventory-item:hover {
+  border-color: rgba(117, 153, 147, .62);
+}
+
+#screen-hero .inventory-items-grid > .inventory-item:hover .inventory-item-header,
+#screen-hero .inventory-items-grid > .inventory-item:hover .inventory-item-header strong,
+#screen-hero .inventory-items-grid > .inventory-item:hover .inventory-item-tags,
+#screen-hero .inventory-items-grid > .inventory-item:hover .inventory-item-stats,
+#screen-hero .inventory-items-grid > .inventory-item:hover .inventory-potion-description {
+  background-color: transparent;
+  box-shadow: none;
+}

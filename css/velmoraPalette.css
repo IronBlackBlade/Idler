@@ -6,8 +6,7 @@
    ===================================================================== */
 
 :root {
-  --font-head: "Almendra", "Georgia", serif;
-  --font-body: "Alegreya", "Georgia", serif;
+
   /* Semantyczne tokeny wspólnych komponentów – jedyne źródło kolorów. */
   --vm-button-bg: linear-gradient(145deg, #344b50, #22343a);
   --vm-button-bg-hover: linear-gradient(145deg, #3a5557, #263d42);
@@ -17,7 +16,31 @@
   --vm-control-bg: #172329;
   --vm-control-border: rgba(130, 170, 160, .32);
   --vm-surface-border: rgba(130, 170, 160, .28);
+  --vm-surface-bg: linear-gradient(145deg, rgba(34, 48, 54, .98), rgba(19, 28, 33, .99));
+  --vm-surface-raised-bg: linear-gradient(145deg, rgba(38, 56, 61, .96), rgba(20, 31, 36, .98));
+  --vm-surface-deep-bg: linear-gradient(145deg, rgba(18, 27, 32, .98), rgba(14, 21, 25, .99));
+  --vm-surface-shadow: inset 0 1px 0 rgba(255, 255, 255, .035), 0 5px 14px rgba(0, 0, 0, .18);
+  --vm-radius-card: 10px;
+  --vm-radius-panel: 8px;
   --vm-focus-ring: 0 0 0 2px rgba(117, 170, 154, .28);
+
+  /* Wspólne parametry komponentów – bez lokalnych, konkurencyjnych wartości. */
+  --vm-radius-control: 7px;
+  --vm-radius-small: 5px;
+  --vm-space-1: 4px;
+  --vm-space-2: 8px;
+  --vm-space-3: 12px;
+  --vm-space-4: 16px;
+  --vm-space-5: 20px;
+  --vm-border-width: 1px;
+  --vm-border-strong: rgba(177, 138, 80, .48);
+  --vm-text-strong: #f0eee3;
+  --vm-text-disabled: #788782;
+  --vm-danger-border: rgba(190, 112, 98, .58);
+  --vm-primary-border: rgba(130, 190, 174, .58);
+  --vm-control-hover-border: rgba(117, 170, 154, .72);
+  --vm-motion-fast: .16s ease;
+  --vm-motion-normal: .2s ease;
 
   --vm-bg: #171d22;
   --vm-bg-deep: #10171b;
@@ -69,9 +92,19 @@ body::before {
 #content > section,
 #screen-combat,
 #screen-hunting {
-  background: linear-gradient(145deg, rgba(34, 48, 54, .98), rgba(19, 28, 33, .99));
+  background: var(--vm-surface-bg);
   border-color: var(--vm-line-gold);
+  border-radius: var(--vm-radius-card);
   color: var(--vm-text);
+  box-shadow: var(--vm-surface-shadow);
+}
+
+
+/* Wspólne powierzchnie paneli: tylko klasy o jednoznacznym znaczeniu. */
+.game-card,
+#content > section {
+  background-color: transparent;
+  box-shadow: var(--vm-surface-shadow);
 }
 
 /* Brak globalnego kolorowania kart po fragmentach nazw klas.
@@ -83,8 +116,9 @@ body::before {
 #screen-combat .enemy-stat-box,
 #screen-combat .boss-chance-panel,
 #screen-combat .combat-food-active-effect {
-  background: linear-gradient(145deg, rgba(38, 56, 61, .96), rgba(20, 31, 36, .98));
+  background: var(--vm-surface-raised-bg);
   border-color: var(--vm-line);
+  border-radius: var(--vm-radius-panel);
 }
 #screen-combat .enemy-card-top h3,
 #screen-combat .combat-spell-slot strong,

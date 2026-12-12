@@ -1,0 +1,115 @@
+/* =====================================================================
+   VELMORA – ETAP 11.2.5: OGRÓD I WYTWARZANIE
+   Ujednolicenie powierzchni bez zmiany mechaniki, akcentów i stanów.
+   ===================================================================== */
+
+/* OGRÓD – wspólna rama i karty. Zielony pozostaje kolorem profesji. */
+html body #screen-garden.screen {
+    color: var(--vm-text);
+    background: var(--vm-surface-deep-bg);
+    border: 1px solid var(--vm-surface-border);
+    border-radius: var(--vm-radius-card);
+    box-shadow: var(--vm-surface-shadow);
+}
+
+html body #screen-garden .garden-card,
+html body #screen-garden .garden-level-panel,
+html body #screen-garden .garden-upgrade-panel {
+    background: var(--vm-surface-raised-bg);
+    border: 1px solid var(--vm-surface-border);
+    border-radius: var(--vm-radius-panel);
+    box-shadow: var(--vm-surface-shadow);
+}
+
+html body #screen-garden .garden-plot,
+html body #screen-garden .garden-upgrade-card,
+html body #screen-garden .garden-greenhouse-upgrade {
+    border-radius: var(--vm-radius-card);
+    box-shadow: var(--vm-surface-shadow);
+}
+
+html body #screen-garden .garden-plot {
+    background: var(--vm-surface-bg);
+    border-color: rgba(105, 151, 105, .42);
+}
+
+html body #screen-garden .garden-plot:hover {
+    background: var(--vm-surface-raised-bg);
+    border-color: rgba(130, 184, 125, .72);
+}
+
+html body #screen-garden .garden-plot-ready {
+    background: linear-gradient(145deg, rgba(28, 57, 37, .98), rgba(17, 35, 25, .99));
+    border-color: rgba(105, 177, 105, .72);
+}
+
+html body #screen-garden .garden-growing-info,
+html body #screen-garden .garden-bulk-actions,
+html body #screen-garden .garden-upgrades-grid {
+    border-radius: 8px;
+}
+
+html body #screen-garden .garden-seed-select {
+    background: var(--vm-control-bg);
+    border-color: var(--vm-control-border, var(--vm-surface-border));
+    color: var(--vm-text);
+}
+
+/* WYTWARZANIE – jedna hierarchia paneli, receptur i kolejek. */
+html body #screen-crafting.screen > .game-card,
+html body #screen-crafting #crafting-list .crafting-overview,
+html body #screen-crafting #crafting-list .crafting-activity,
+html body #screen-crafting #crafting-list .crafting-batch-panel,
+html body #screen-crafting #crafting-list .crafting-queue {
+    background: var(--vm-surface-raised-bg);
+    border: 1px solid var(--vm-surface-border);
+    border-radius: var(--vm-radius-panel);
+    box-shadow: var(--vm-surface-shadow);
+}
+
+html body #screen-crafting #crafting-list .crafting-category {
+    background: var(--vm-surface-deep-bg);
+    border-color: var(--vm-surface-border);
+    border-radius: var(--vm-radius-card);
+}
+
+html body #screen-crafting #crafting-list .crafting-category summary {
+    background: var(--vm-surface-bg);
+    border-radius: var(--vm-radius-card);
+}
+
+html body #screen-crafting #crafting-list .crafting-item,
+html body #screen-crafting #crafting-list .crafting-queue-item,
+html body #screen-crafting #crafting-list .crafting-set-context,
+html body #screen-crafting #crafting-list .crafting-material-source-box {
+    background: var(--vm-surface-bg);
+    border-color: var(--vm-surface-border);
+    border-radius: var(--vm-radius-card);
+    box-shadow: var(--vm-surface-shadow);
+}
+
+html body #screen-crafting #crafting-list .crafting-activity-progress,
+html body #screen-crafting #crafting-list .crafting-overview-exp-bar {
+    background: var(--vm-surface-deep-bg);
+    border-color: var(--vm-surface-border);
+}
+
+html body #screen-crafting #crafting-list .crafting-tab-button,
+html body #screen-crafting #crafting-list .crafting-subcategory-button {
+    border-radius: 8px;
+}
+
+@media (max-width: 760px) {
+    html body #screen-garden.screen,
+    html body #screen-crafting.screen > .game-card {
+        border-radius: 9px;
+        box-shadow: none;
+    }
+
+    html body #screen-crafting #crafting-list .crafting-overview,
+    html body #screen-crafting #crafting-list .crafting-activity,
+    html body #screen-crafting #crafting-list .crafting-batch-panel,
+    html body #screen-crafting #crafting-list .crafting-queue {
+        padding: 10px;
+    }
+}

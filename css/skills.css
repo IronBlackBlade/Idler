@@ -2892,3 +2892,153 @@
 .skill-plan-toggle{display:block}
 .skill-plan-panel.is-collapsed .skill-plan-items,.skill-plan-panel.is-collapsed .skill-plan-changes,.skill-plan-panel.is-collapsed .skill-plan-note{display:none}
 }
+
+/* =====================================================================
+   VELMORA – ETAP 13: drzewka umiejętności
+   Ujednolicenie aktywnego widoku z paletą i komponentami Velmory.
+   Bez zmian w strukturze drzewek, wymaganiach i mechanice umiejętności.
+   ===================================================================== */
+
+.skills-panel {
+    color: var(--vm-text, #e8e3d5);
+}
+
+.skills-points-info,
+.skill-tree-description,
+.skills-panel .skill-card,
+.skills-panel .skill-root-card {
+    background: var(--vm-surface-bg, linear-gradient(145deg, #223036, #131c21));
+    border: 1px solid var(--vm-surface-border, rgba(130, 170, 160, .28));
+    border-radius: var(--vm-radius-card, 10px);
+    box-shadow: var(--vm-surface-shadow, inset 0 1px 0 rgba(255,255,255,.035), 0 5px 14px rgba(0,0,0,.18));
+}
+
+.skills-points-info {
+    padding: 10px 12px;
+}
+
+.skills-points-info span,
+.skill-tree-description span {
+    color: var(--vm-muted, #aab8b2);
+}
+
+.skills-points-info strong,
+.skill-tree-description strong {
+    color: var(--vm-gold-bright, #dfc58e);
+}
+
+.skill-tree-tabs button,
+.magic-category-tabs button {
+    border: 1px solid var(--vm-line, rgba(130, 170, 160, .28));
+    border-radius: var(--vm-radius-control, 7px);
+    background: var(--vm-surface-deep-bg, #121a1f);
+    color: var(--vm-text, #e8e3d5);
+    transition: background var(--vm-motion-fast, .16s ease),
+                border-color var(--vm-motion-fast, .16s ease),
+                color var(--vm-motion-fast, .16s ease);
+}
+
+.skill-tree-tabs button:hover,
+.magic-category-tabs button:hover {
+    border-color: var(--vm-control-hover-border, rgba(117, 170, 154, .72));
+    color: var(--vm-gold-bright, #dfc58e);
+}
+
+.skill-tree-tabs button.active,
+.magic-category-tabs button.active {
+    border-color: var(--vm-primary-border, rgba(130, 190, 174, .58));
+    background: var(--vm-teal-soft, rgba(82, 125, 112, .18));
+    color: var(--vm-gold-bright, #dfc58e);
+    box-shadow: inset 0 -2px 0 rgba(117, 170, 154, .2);
+}
+
+.skills-panel .skill-card {
+    color: var(--vm-text, #e8e3d5);
+    transition: border-color var(--vm-motion-fast, .16s ease),
+                background var(--vm-motion-fast, .16s ease),
+                box-shadow var(--vm-motion-fast, .16s ease);
+}
+
+.skills-panel .skill-card:hover {
+    border-color: var(--vm-control-hover-border, rgba(117, 170, 154, .72));
+}
+
+.skills-panel .skill-card h4,
+.skills-panel .skill-card .skill-name {
+    color: var(--vm-gold-bright, #dfc58e);
+}
+
+.skills-panel .skill-card .skill-description,
+.skills-panel .skill-card .skill-requirements,
+.skills-panel .skill-card .skill-type {
+    color: var(--vm-muted, #aab8b2);
+}
+
+.skills-panel .skill-card.skill-locked {
+    border-color: rgba(130, 145, 140, .2);
+    background: var(--vm-surface-deep-bg, #121a1f);
+}
+
+.skills-panel .skill-card.skill-max-level {
+    border-color: var(--vm-border-strong, rgba(177, 138, 80, .48));
+}
+
+.skills-panel .skill-card.skill-can-upgrade {
+    border-color: var(--vm-primary-border, rgba(130, 190, 174, .58));
+}
+
+.skills-panel .skills-cost-inflation {
+    color: var(--vm-gold-bright, #dfc58e);
+}
+
+.skills-panel .skill-upgrade-button,
+.skills-panel .skills-reset-button,
+.skill-sheet .skill-sheet-close {
+    border-radius: var(--vm-radius-control, 7px);
+    font-family: inherit;
+}
+
+.skills-panel .skill-upgrade-button:not(:disabled) {
+    border-color: var(--vm-primary-border, rgba(130, 190, 174, .58));
+    background: var(--vm-button-primary, linear-gradient(180deg, #527d70, #315c55));
+    color: #f0eee3;
+}
+
+.skills-panel .skill-upgrade-button:disabled {
+    border-color: var(--vm-line, rgba(130, 170, 160, .28));
+    background: var(--vm-button-disabled, #202a2e);
+    color: var(--vm-text-disabled, #788782);
+}
+
+.skills-panel .skills-reset-button {
+    border-color: var(--vm-danger-border, rgba(190, 112, 98, .58));
+    background: rgba(145, 63, 56, .16);
+    color: #e6b8ad;
+}
+
+.skill-sheet-overlay {
+    background: rgba(7, 13, 16, .78);
+    backdrop-filter: blur(3px);
+}
+
+.skill-sheet {
+    background: var(--vm-surface-raised-bg, linear-gradient(145deg, #26383d, #141f24));
+    border: 1px solid var(--vm-border-strong, rgba(177, 138, 80, .48));
+    border-radius: var(--vm-radius-panel, 8px);
+    box-shadow: var(--vm-surface-shadow, 0 12px 34px rgba(0,0,0,.7));
+    color: var(--vm-text, #e8e3d5);
+}
+
+.skill-sheet-close {
+    background: var(--vm-button-bg, linear-gradient(145deg, #344b50, #22343a));
+    border: 1px solid var(--vm-line, rgba(130, 170, 160, .28));
+    color: var(--vm-text, #e8e3d5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skill-tree-tabs button,
+    .magic-category-tabs button,
+    .skills-panel .skill-card {
+        transition: none;
+    }
+}

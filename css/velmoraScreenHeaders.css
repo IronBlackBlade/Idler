@@ -1,0 +1,87 @@
+/* =====================================================================
+   VELMORA – wspólny styl nagłówków ekranów
+   Ujednolica tytuły głównych widoków, bez ingerencji w nagłówki kart.
+   Warstwa prezentacji – bez zmian w mechanice, danych i zapisie.
+   ===================================================================== */
+
+/* Główne nagłówki ekranów korzystają z jednego, spokojnego wzorca. */
+html body .screen > .screen-header {
+  display: block;
+  width: 100%;
+  margin: 0 0 14px;
+  padding: 2px 4px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--vm-line, rgba(130, 170, 160, .28));
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+}
+
+html body .screen > .screen-header h1,
+html body .screen > .screen-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--vm-gold-bright, #dfc58e);
+  font-family: var(--vm-font-display, Georgia, serif);
+  font-size: clamp(21px, 1.8vw, 26px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: .01em;
+  text-align: left;
+  text-shadow: none;
+}
+
+html body .screen > .screen-header p {
+  margin: 0;
+  color: var(--vm-muted, #aab8b2);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+/* Niektóre ekrany społeczności i postaci używają nagłówka karty
+   jako tytułu całego widoku – ujednolicamy tylko te konkretne miejsca. */
+html body #screen-admin > .game-card > .card-header,
+html body #screen-bugreport > .game-card > .card-header,
+html body #screen-ranking > .game-card > .card-header,
+html body #screen-forum > .game-card > .card-header,
+html body #screen-attributes > .game-card > .card-header,
+html body #screen-tools > .game-card > .card-header,
+html body #screen-companions > .screen-header h1 {
+  color: var(--vm-gold-bright, #dfc58e);
+  font-family: var(--vm-font-display, Georgia, serif);
+  font-size: clamp(21px, 1.8vw, 26px);
+  font-weight: 500;
+  letter-spacing: .01em;
+  line-height: 1.2;
+  text-shadow: none;
+}
+
+@media (max-width: 700px) {
+  html body .screen > .screen-header {
+    margin-bottom: 10px;
+    padding: 2px 2px 10px;
+  }
+
+  html body .screen > .screen-header h1,
+  html body .screen > .screen-header h2,
+  html body #screen-admin > .game-card > .card-header,
+  html body #screen-bugreport > .game-card > .card-header,
+  html body #screen-ranking > .game-card > .card-header,
+  html body #screen-forum > .game-card > .card-header,
+  html body #screen-attributes > .game-card > .card-header,
+  html body #screen-tools > .game-card > .card-header,
+  html body #screen-companions > .screen-header h1 {
+    font-size: 21px;
+  }
+}

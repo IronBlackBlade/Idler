@@ -216,6 +216,12 @@ function buildCompanionTalentChips(def, entry) {
             className += " is-locked";
         }
         row.appendChild(companionEl("span", className, text));
+        if (talent) {
+            const detail = companionEl("p", "companion-talent-detail",
+                talent.description + " Efekt: " + describeTalentEffects(talent) + ".");
+            detail.dataset.talentLevel = String(tierLevel);
+            row.appendChild(detail);
+        }
     });
     return row;
 }
@@ -366,8 +372,11 @@ function buildCompanionCard(def, state) {
         progress.isMax ? 0 : progress.expToNext
     ));
 
+    // Krótki opis towarzysza i wybrane talenty są widoczne na każdej odkrytej karcie.
+    card.appendChild(companionEl("p", "companion-desc", def.description));
+    card.appendChild(buildCompanionTalentChips(def, owned));
+
     if (expanded) {
-        card.appendChild(companionEl("p", "companion-desc", def.description));
         buildCompanionBonusLines(def, owned).forEach(line => {
             card.appendChild(companionEl("p", "companion-bonus", line));
         });
@@ -382,7 +391,6 @@ function buildCompanionCard(def, state) {
             card.appendChild(mood);
         }
 
-        card.appendChild(buildCompanionTalentChips(def, owned));
         const nextTalent = getNextTalentLevel(owned);
         card.appendChild(companionEl(
             "p",

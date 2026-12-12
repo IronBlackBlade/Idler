@@ -55,3 +55,60 @@ html body #screen-mining-locations .mining-area-card-header .mining-level-badge 
         margin-bottom: 6px !important;
     }
 }
+
+/* =====================================================================
+   VELMORA – Etap 11.2.3: Kopalnia – wspólne powierzchnie szybów
+   Zakres wyłącznie komponentów .mining-*.
+   ===================================================================== */
+.mining-area-card,
+.mining-activity-card,
+.mining-overview-card {
+  background: var(--vm-surface-bg);
+  border: 1px solid var(--vm-surface-border);
+  border-radius: var(--vm-radius-card);
+  box-shadow: var(--vm-surface-shadow);
+}
+.mining-area-card:hover {
+  border-color: rgba(117, 170, 154, .58);
+}
+.mining-area-selected {
+  border-color: var(--vm-teal-bright);
+  box-shadow: inset 0 0 0 1px rgba(117, 170, 154, .18), 0 0 14px rgba(82, 125, 112, .12);
+}
+.mining-area-card h3,
+.mining-activity-header h3,
+.mining-overview-level strong {
+  color: var(--vm-gold-bright);
+}
+.mining-area-card p,
+.mining-area-status,
+.mining-overview-level,
+.mining-exp-label,
+.mining-cycle-label {
+  color: var(--vm-muted);
+}
+.mining-level-badge,
+.mining-current-level,
+.mining-area-info span,
+.mining-drop-group,
+.mining-overview-level strong {
+  background: var(--vm-surface-deep-bg);
+  border-color: var(--vm-surface-border);
+  color: var(--vm-text);
+}
+.mining-area-info strong,
+.mining-drop-group strong,
+.mining-overview-exp-label strong {
+  color: var(--vm-gold-bright);
+}
+.mining-drop-group span,
+.mining-area-info span {
+  color: var(--vm-muted);
+}
+.mining-overview-exp-bar {
+  background: var(--vm-bg-deep);
+  border-color: var(--vm-line);
+}
+.mining-overview-exp-fill {
+  background: linear-gradient(90deg, #396b63, var(--vm-teal-bright));
+}
