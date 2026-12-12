@@ -918,6 +918,43 @@ function cancelCookingJob(jobId) {
     return true;
 }
 
+/*
+ * Zmiana kolejności oczekujących zleceń. Pierwsze zlecenie (aktualnie gotowane)
+ * zostaje na miejscu; `orderedIds` to nowa kolejność reszty.
+ */
+function reorderCookingWaitingJobs(orderedIds) {
+    ensureCookingState();
+
+    const queue = player.cooking.queue;
+
+    if (queue.length < 3 || !Array.isArray(orderedIds)) {
+        return false;
+    }
+
+    const waiting = queue.slice(1);
+    const byId = new Map(waiting.map(job => [job.id, job]));
+    const reordered = orderedIds
+        .filter((id, index) => byId.has(id) && orderedIds.indexOf(id) === index)
+        .map(id => byId.get(id));
+
+    waiting.forEach(job => {
+        if (!reordered.includes(job)) {
+            reordered.push(job);
+        }
+    });
+
+    const changed = reordered.some((job, index) => job !== waiting[index]);
+
+    if (!changed) {
+        return false;
+    }
+
+    player.cooking.queue = [queue[0], ...reordered];
+    saveGame();
+
+    return true;
+}
+
 function cookMaxRecipe(recipeId) {
     const recipe = getCookingRecipe(recipeId);
     const maximum = getMaxCookableQuantity(recipe);

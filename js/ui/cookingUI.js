@@ -363,8 +363,9 @@ function getCookingQueueItemsHtml(queue) {
         }
 
         return `
-            <div class="alchemy-queue-item alchemy-queue-waiting">
-                <span class="alchemy-queue-drag-handle" aria-hidden="true" style="visibility:hidden">⠿</span>
+            <div class="alchemy-queue-item alchemy-queue-waiting" data-cooking-job-id="${job.id}">
+                <button type="button" class="alchemy-queue-drag-handle" data-cooking-drag-handle="true"
+                    title="Przytrzymaj i przeciągnij" aria-label="Przeciągnij ${name}">⠿</button>
                 <div class="alchemy-queue-number">${index}</div>
                 <div class="alchemy-queue-info">
                     <span>Pozycja w kolejce</span>
@@ -408,20 +409,34 @@ function updateCookingSmoothProgress() {
         return false;
     }
 
-    if (panel.offsetParent === null) {
+    const hudFill = document.querySelector(
+        '.activity-hud-work-row[data-work-type="cooking"] .activity-hud-work-progress-fill'
+    );
+    const panelVisible = panel.offsetParent !== null;
+    const hudVisible = Boolean(hudFill && hudFill.offsetParent !== null);
+
+    if (!panelVisible && !hudVisible) {
         return false;
     }
 
     const progress = getCookingActiveProgressPercent();
-    const fill = panel.querySelector("[data-cooking-fill]");
-    const percentNode = panel.querySelector("[data-cooking-percent]");
 
-    if (fill) {
-        fill.style.width = progress.toFixed(2) + "%";
+    if (panelVisible) {
+        const fill = panel.querySelector("[data-cooking-fill]");
+        const percentNode = panel.querySelector("[data-cooking-percent]");
+
+        if (fill) {
+            fill.style.width = progress.toFixed(2) + "%";
+        }
+
+        if (percentNode) {
+            percentNode.textContent = Math.floor(progress) + "%";
+        }
     }
 
-    if (percentNode) {
-        percentNode.textContent = Math.floor(progress) + "%";
+    if (hudVisible) {
+        hudFill.style.transition = "none";
+        hudFill.style.width = progress.toFixed(2) + "%";
     }
 
     return true;
@@ -527,3 +542,95 @@ function renderCookingQueue(forceFull) {
             formatCookingDurationShort(Math.ceil(getCookingJobRemainingMs(queue[0], true) / 1000));
     }
 }
+
+
+/* Przeciąganie oczekujących zleceń (uchwyt ⠿), jak w kolejce alchemii. */
+let cookingDragRow = null;
+let cookingDragHandle = null;
+let cookingDragPointerId = null;
+
+function cookingDragFinish(commit) {
+    const row = cookingDragRow;
+    const handle = cookingDragHandle;
+    const pointerId = cookingDragPointerId;
+
+    cookingDragRow = null;
+    cookingDragHandle = null;
+    cookingDragPointerId = null;
+
+    if (!row) {
+        return;
+    }
+
+    row.classList.remove("is-dragging");
+
+    if (handle && pointerId !== null && handle.hasPointerCapture(pointerId)) {
+        handle.releasePointerCapture(pointerId);
+    }
+
+    const list = row.parentElement;
+
+    if (commit && list) {
+        const ids = [...list.querySelectorAll(".alchemy-queue-waiting[data-cooking-job-id]")]
+            .map(node => node.dataset.cookingJobId);
+
+        reorderCookingWaitingJobs(ids);
+    }
+
+    renderCookingQueue(true);
+}
+
+document.addEventListener("pointerdown", event => {
+    const handle = event.target.closest?.("[data-cooking-drag-handle]");
+
+    if (!handle || event.button !== 0) {
+        return;
+    }
+
+    const row = handle.closest("[data-cooking-job-id]");
+
+    if (!row) {
+        return;
+    }
+
+    event.preventDefault();
+    cookingDragRow = row;
+    cookingDragHandle = handle;
+    cookingDragPointerId = event.pointerId;
+    row.classList.add("is-dragging");
+    handle.setPointerCapture(event.pointerId);
+});
+
+document.addEventListener("pointermove", event => {
+    if (!cookingDragRow || event.pointerId !== cookingDragPointerId) {
+        return;
+    }
+
+    event.preventDefault();
+
+    const list = cookingDragRow.parentElement;
+    const others = [...list.querySelectorAll(".alchemy-queue-waiting")]
+        .filter(node => node !== cookingDragRow);
+    const target = others.find(node => {
+        const rect = node.getBoundingClientRect();
+        return event.clientY < rect.top + rect.height / 2;
+    });
+
+    if (target) {
+        list.insertBefore(cookingDragRow, target);
+    } else if (others.length > 0) {
+        others[others.length - 1].after(cookingDragRow);
+    }
+});
+
+document.addEventListener("pointerup", event => {
+    if (cookingDragRow && event.pointerId === cookingDragPointerId) {
+        cookingDragFinish(true);
+    }
+});
+
+document.addEventListener("pointercancel", event => {
+    if (cookingDragRow && event.pointerId === cookingDragPointerId) {
+        cookingDragFinish(false);
+    }
+});

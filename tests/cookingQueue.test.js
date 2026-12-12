@@ -184,3 +184,69 @@ test("gotowanie: pasek postępu przesuwa się płynnie, a nie tylko co sekundę"
     assert.ok(widths[1] > widths[0] && widths[2] > widths[1] && widths[3] > widths[2], "rośnie co 100 ms: " + widths);
     await g.close();
 });
+
+test("gotowanie: oczekujące zlecenia można przestawiać, aktywne zostaje na miejscu", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        const a = cookingRecipes[0];
+        a.ingredients.forEach(i => addItemToInventory(i.itemId, i.quantity * 6));
+        cookRecipe(a.id, 1); cookRecipe(a.id, 2); cookRecipe(a.id, 3);
+        const ids = player.cooking.queue.map(j => j.id);
+        const changed = reorderCookingWaitingJobs([ids[2], ids[1]]);
+        const after = player.cooking.queue.map(j => j.id);
+        const noChange = reorderCookingWaitingJobs([ids[2], ids[1]]);
+        const withActive = reorderCookingWaitingJobs([ids[0], ids[1], ids[2]]);
+        return { changed, noChange, withActive, same: after[0] === ids[0], swapped: after[1] === ids[2] && after[2] === ids[1], len: after.length };
+    });
+    assert.equal(r.changed, true);
+    assert.equal(r.same, true, "aktywne zostaje pierwsze");
+    assert.equal(r.swapped, true);
+    assert.equal(r.noChange, false);
+    assert.equal(r.len, 3);
+    await g.close();
+});
+
+test("gotowanie: przeciągnięcie uchwytem zmienia kolejność w interfejsie", async () => {
+    const g = await openGame();
+    await g.evaluate(() => {
+        const a = cookingRecipes[0];
+        a.ingredients.forEach(i => addItemToInventory(i.itemId, i.quantity * 6));
+        cookRecipe(a.id, 1); cookRecipe(a.id, 2); cookRecipe(a.id, 3);
+        window.__ids = player.cooking.queue.map(j => j.id);
+        openCookingScreen();
+        document.querySelectorAll(".tutorial-overlay,[id*=tutorial],.game-dialog-overlay").forEach(e => e.remove());
+    });
+    await g.evaluate(() => document.getElementById("cooking-queue-panel").scrollIntoView({ block: "center" }));
+    const rows = await g.page.$$(".alchemy-queue-waiting");
+    const h0 = await (await g.page.$$("[data-cooking-drag-handle]"))[0].boundingBox();
+    const b1 = await rows[1].boundingBox();
+    await g.page.mouse.move(h0.x + h0.width / 2, h0.y + h0.height / 2);
+    await g.page.mouse.down();
+    await g.page.mouse.move(h0.x + h0.width / 2, b1.y + b1.height - 2, { steps: 4 });
+    await g.page.mouse.up();
+    const r = await g.evaluate(() => ({ order: player.cooking.queue.map(j => j.id), ids: window.__ids }));
+    assert.equal(r.order[0], r.ids[0]);
+    assert.equal(r.order[1], r.ids[2]);
+    assert.equal(r.order[2], r.ids[1]);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
+test("gotowanie: pasek w aktywnościach w tle też rusza się płynnie", async () => {
+    const g = await openGame();
+    await g.evaluate(() => {
+        const a = cookingRecipes[0];
+        a.ingredients.forEach(i => addItemToInventory(i.itemId, i.quantity));
+        cookRecipe(a.id, 1);
+        renderActivityHud();
+    });
+    await g.advance(5000);
+    const widths = [];
+    for (let i = 0; i < 4; i++) {
+        await g.advance(100);
+        widths.push(await g.evaluate(() => parseFloat(document.querySelector('.activity-hud-work-row[data-work-type="cooking"] .activity-hud-work-progress-fill').style.width)));
+    }
+    assert.ok(widths[3] > widths[0] && widths[1] >= widths[0], "pasek HUD rośnie: " + widths);
+    assert.ok(new Set(widths.map(w => w.toFixed(1))).size >= 3, "kilka różnych wartości w ciągu sekundy: " + widths);
+    await g.close();
+});

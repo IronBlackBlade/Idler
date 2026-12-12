@@ -271,19 +271,23 @@ html body #screen-cooking .cooking-queue-panel {
 /* Telefon: oczekujące zlecenie ma 4 kolumny (miejsce na uchwyt, numer, opis, przycisk). */
 @media (max-width: 700px) {
     html body #screen-cooking .alchemy-queue-item.alchemy-queue-waiting {
-        grid-template-columns: 8px 24px minmax(0, 1fr) auto !important;
+        grid-template-columns: 34px 24px minmax(0, 1fr) auto !important;
         grid-template-areas:
             "handle number info remove"
             ". . time time" !important;
-    }
-
-    html body #screen-cooking .alchemy-queue-waiting .alchemy-queue-drag-handle {
-        width: 8px;
-        overflow: hidden;
     }
 
     html body #screen-cooking .alchemy-queue-waiting .alchemy-queue-duration {
         display: block !important;
         font-size: 13px !important;
     }
+}
+
+html body #screen-cooking .alchemy-queue-item.is-dragging {
+    opacity: .85;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .4);
+}
+
+html body #screen-cooking .alchemy-queue-drag-handle {
+    touch-action: none;
 }
