@@ -2,6 +2,8 @@ let manaRegenerationIntervalId = null;
 let manaRegenerationAccumulator = 0;
 
 const baseManaRegenerationPerSecond = 1;
+// Globalne spowolnienie regeneracji many (0.6 = 40% wolniej), także offline.
+const MANA_REGENERATION_GLOBAL_MULTIPLIER = 0.6;
 
 const warriorCombatState = {
     momentumCharges: 0,
@@ -158,8 +160,10 @@ function getManaRegenerationPerSecond() {
 
     return Math.max(
         0,
-        regularRegeneration +
-        mageClassRegeneration
+        (
+            regularRegeneration +
+            mageClassRegeneration
+        ) * MANA_REGENERATION_GLOBAL_MULTIPLIER
     );
 }
 
@@ -3560,14 +3564,18 @@ function getFreeSkillResetGoldRefund() {
 function applyAllSkillsReset(
     spentPoints,
     resetCost,
-    currentGold
+    currentGold,
+    options = {}
 ) {
 
     /*
      * Pobieramy opłatę za reset. W darmowym oknie (do poz. FREE_SKILL_RESET_MAX_LEVEL)
      * oddajemy też całe złoto wydane na rozwój umiejętności.
      */
-    const goldRefund = getFreeSkillResetGoldRefund();
+    const goldRefund =
+        options.goldRefund !== undefined
+            ? Math.max(0, Math.floor(Number(options.goldRefund) || 0))
+            : getFreeSkillResetGoldRefund();
 
     player.gold =
         currentGold -
@@ -3663,7 +3671,7 @@ function applyAllSkillsReset(
      * Zwiększamy licznik dopiero po rzeczywistym wykonaniu płatnego resetu.
      * Darmowe resety z początku gry nie podnoszą kosztu późniejszych.
      */
-    if (resetCost > 0) {
+    if (resetCost > 0 && options.countAsSkillReset !== false) {
         player.skillResetCount =
             Math.max(
                 0,

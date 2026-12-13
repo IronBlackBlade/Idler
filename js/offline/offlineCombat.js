@@ -1274,9 +1274,16 @@ function getOfflineDefensiveSpellData(
             : 0;
 
     const totalBaseManaRegeneration =
-        baseManaRegeneration +
-        wandManaRegenerationBonus +
-        mageClassManaRegeneration;
+        (
+            baseManaRegeneration +
+            wandManaRegenerationBonus +
+            mageClassManaRegeneration
+        ) *
+        (
+            typeof MANA_REGENERATION_GLOBAL_MULTIPLIER !== "undefined"
+                ? MANA_REGENERATION_GLOBAL_MULTIPLIER
+                : 1
+        );
 
     const manaEffect =
         player.activeEffects
@@ -2008,9 +2015,16 @@ function getOfflineOffensiveSpellData(
             : 0;
 
     const totalBaseManaRegeneration =
-        baseManaRegeneration +
-        wandManaRegenerationBonus +
-        mageClassManaRegeneration;
+        (
+            baseManaRegeneration +
+            wandManaRegenerationBonus +
+            mageClassManaRegeneration
+        ) *
+        (
+            typeof MANA_REGENERATION_GLOBAL_MULTIPLIER !== "undefined"
+                ? MANA_REGENERATION_GLOBAL_MULTIPLIER
+                : 1
+        );
 
     const manaEffect =
         player.activeEffects

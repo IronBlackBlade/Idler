@@ -163,7 +163,7 @@ function updateSaleUndoButton() {
 
     const count = ensureSaleHistory().length;
 
-    button.textContent = "↩️ Cofnij sprzedaż (" + count + ")";
+    button.textContent = "↩️ Cofnij (" + count + ")";
     button.disabled = count === 0;
 }
 

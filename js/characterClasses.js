@@ -512,8 +512,8 @@ function getClassSubclasses(classId) {
 }
 
 /*
- * Pierwszy wybór jest darmowy, każda zmiana kosztuje złoto
- * i jest o połowę droższa od poprzedniej.
+ * Pierwszy wybór jest darmowy. Pierwsza zmiana też (zwraca punkty i złoto
+ * z umiejętności), kolejne: 200 000 + 1000 x poziom (zwracają tylko punkty).
  */
 function getSubclassChangeCost() {
     if (!player.subclassId) {
@@ -525,10 +525,20 @@ function getSubclassChangeCost() {
         Math.floor(Number(player.subclassChangeCount) || 0)
     );
 
-    return Math.round(
-        SUBCLASS_CHANGE_BASE_COST *
-        Math.pow(SUBCLASS_CHANGE_COST_GROWTH, changes)
+    if (changes === 0) {
+        return 0;
+    }
+
+    return (
+        SUBCLASS_CHANGE_BASE_COST +
+        SUBCLASS_CHANGE_COST_PER_LEVEL *
+        Math.max(1, Math.floor(Number(player.level) || 1))
     );
+}
+
+function isFirstSubclassChangeFree() {
+    return Boolean(player.subclassId) &&
+        !(Math.floor(Number(player.subclassChangeCount) || 0) > 0);
 }
 
 function chooseCharacterSubclass(subclassId) {
@@ -567,12 +577,15 @@ function chooseCharacterSubclass(subclassId) {
     showGameConfirm(
         (isChange
             ? "Zmienić podklasę na " + subclass.name + "?\n\n" +
-              "Koszt: " + formatFullNumber(cost) + " złota.\n"
+              "Koszt: " + (cost > 0 ? formatFullNumber(cost) + " złota" : "za darmo (pierwsza zmiana)") + ".\n"
             : "Wybierasz podklasę " + subclass.name + "?\n\n") +
         "Premie: " + bonusSummary + "\n\n" +
         (isChange
-            ? "Zmiana jest płatna, a każda kolejna będzie droższa."
-            : "Pierwszy wybór jest darmowy. Późniejsza zmiana kosztuje złoto."),
+            ? "Zmiana resetuje umiejętności: odzyskasz wszystkie wydane punkty" +
+              (cost === 0
+                  ? " oraz złoto wydane na umiejętności."
+                  : " (złoto wydane na umiejętności nie wraca). Kolejne zmiany kosztują tyle samo.")
+            : "Pierwszy wybór jest darmowy. Pierwsza zmiana też; kolejne kosztują 200 000 + 1000 x poziom."),
         { title: "Wybór podklasy", confirmText: isChange ? "Zmieniam" : "Wybieram" }
     ).then(confirmed => {
         if (!confirmed) {
@@ -584,7 +597,27 @@ function chooseCharacterSubclass(subclassId) {
                 return;
             }
 
-            player.gold -= cost;
+            const refundGold = cost === 0
+                ? Math.max(0, Math.floor(Number(player.skillGoldSpent) || 0))
+                : 0;
+            const spentPoints =
+                typeof getSpentSkillPoints === "function"
+                    ? getSpentSkillPoints()
+                    : 0;
+
+            if (typeof cancelSkillPlan === "function") {
+                cancelSkillPlan(false);
+            }
+
+            if (spentPoints > 0 && typeof applyAllSkillsReset === "function") {
+                applyAllSkillsReset(spentPoints, cost, player.gold, {
+                    goldRefund: refundGold,
+                    countAsSkillReset: false
+                });
+            } else {
+                player.gold -= cost;
+            }
+
             player.subclassChangeCount =
                 (Number(player.subclassChangeCount) || 0) + 1;
         }

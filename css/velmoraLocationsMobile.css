@@ -1,0 +1,62 @@
+/* VELMORA — lokacje na telefonie: zwijane i kompaktowe karty */
+@media (max-width: 700px) {
+    html body #locations-list .location-card .location-card-top {
+        cursor: pointer;
+        position: relative;
+        padding-right: 26px !important;
+    }
+    html body #locations-list .location-card .location-card-top::after {
+        content: "▾";
+        position: absolute;
+        right: 4px;
+        top: 6px;
+        color: #b18a50;
+        transition: transform .15s;
+    }
+    html body #locations-list .location-card.location-collapsed .location-card-top::after {
+        transform: rotate(-90deg);
+    }
+
+    /* zwinięta: tylko nagłówek i przycisk wejścia */
+    html body #locations-list .location-card.location-collapsed > *:not(.location-card-top):not(.location-enter-btn) {
+        display: none !important;
+    }
+    html body #locations-list .location-card.location-collapsed.location-locked > .location-enter-btn {
+        display: none !important;
+    }
+    html body #locations-list .location-card.location-collapsed {
+        min-height: 0 !important;
+        height: auto !important;
+        gap: 8px;
+    }
+    html body #locations-list .location-card.location-collapsed .location-card-top h3 {
+        margin: 2px 0 0;
+        font-size: 17px;
+    }
+
+    /* rozwinięta: mniejszy obrazek, siatka 3 kolumn zamiast jednej pod drugą */
+    html body #locations-list .location-card .location-art {
+        height: 110px !important;
+        min-height: 0 !important;
+    }
+    html body #locations-list .location-card .location-info-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+    }
+    html body #locations-list .location-card .location-info-box {
+        padding: 6px 4px !important;
+        min-height: 0 !important;
+        text-align: center;
+    }
+    html body #locations-list .location-card .location-info-box span {
+        font-size: 12px !important;
+    }
+    html body #locations-list .location-card .location-info-box strong {
+        font-size: 15px !important;
+    }
+    html body #locations-list .location-card .location-description {
+        margin: 6px 0 !important;
+        font-size: 14px;
+    }
+}

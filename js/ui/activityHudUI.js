@@ -725,7 +725,8 @@ function openCurrentActivityScreen() {
         mining: "openMiningScreen",
         herbalism: "openHerbalismScreen",
         fishing: "openFishingScreen",
-        combat: "openHuntingScreen"
+        combat: "openHuntingScreen",
+        dungeon: "openDungeonRunScreen"
     };
 
     const openerName = openers[activity && activity.type];
@@ -770,3 +771,8 @@ document.addEventListener("click", function (event) {
         openCookingScreen();
     }
 });
+
+/* Kliknięcie w aktywność „Loch” wraca do trwającej wyprawy. */
+function openDungeonRunScreen() {
+    showScreen("screen-combat");
+}

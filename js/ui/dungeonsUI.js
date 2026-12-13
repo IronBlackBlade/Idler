@@ -43,7 +43,15 @@ function renderDungeonCard(dungeonId, index) {
     let buttonAction = "";
     let buttonDisabled = true;
 
-    if (progress.active) {
+    const otherDungeonRunning =
+        typeof getActiveDungeonId === "function" &&
+        getActiveDungeonId() &&
+        getActiveDungeonId() !== dungeonId;
+
+    if (otherDungeonRunning) {
+        statusText = "Zablokowany";
+        buttonText = "🔒 Trwa inna wyprawa";
+    } else if (progress.active) {
         statusText = "W trakcie";
         buttonText = "⚔️ Wróć do wyprawy";
         buttonAction = "startDungeonRun('" + dungeonId + "')";

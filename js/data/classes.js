@@ -86,8 +86,10 @@ const characterClasses = {
  * Premie do atrybutów dodają się do premii klasy.
  */
 const SUBCLASS_UNLOCK_LEVEL = 50;
-const SUBCLASS_CHANGE_BASE_COST = 50000;
-const SUBCLASS_CHANGE_COST_GROWTH = 1.5;
+// Pierwsza zmiana jest darmowa (zwraca punkty i złoto z umiejętności),
+// kolejne: stała opłata + koszt za poziom (zwracają tylko punkty).
+const SUBCLASS_CHANGE_BASE_COST = 200000;
+const SUBCLASS_CHANGE_COST_PER_LEVEL = 1000;
 
 const characterSubclasses = {
     warrior_berserker: {

@@ -469,6 +469,10 @@ function renderLocations() {
 
         const hourlyEstimate = estimateLocationHourlyRewards(location.id);
 
+        const dungeonLocksHunting =
+            typeof isDungeonRunActive === "function" &&
+            isDungeonRunActive();
+
         const div =
             document.createElement(
                 "div"
@@ -656,9 +660,9 @@ ${getLocationBossPanelHtml(
             <button 
                 class="location-enter-btn"
                 onclick="enterLocation('${location.id}')"
-                ${isUnlocked ? "" : "disabled"}
+                ${isUnlocked && !dungeonLocksHunting ? "" : "disabled"}
             >
-                ${isUnlocked ? "Wejdź do lokacji" : "Wymaga poziomu " + requiredLevel}
+                ${dungeonLocksHunting ? "🔒 Trwa wyprawa do lochu" : isUnlocked ? "Wejdź do lokacji" : "Wymaga poziomu " + requiredLevel}
             </button>
         `;
 
@@ -1003,6 +1007,20 @@ function enterLocation(
 
     const requiredLevel =
         location.requiredLevel || 1;
+
+    if (
+        typeof isDungeonRunActive === "function" &&
+        isDungeonRunActive()
+    ) {
+        if (typeof showNotification === "function") {
+            showNotification(
+                "Podczas wyprawy do lochu nie możesz zmieniać lokacji ani polować.",
+                "error"
+            );
+        }
+
+        return;
+    }
 
     if (
         player.level <

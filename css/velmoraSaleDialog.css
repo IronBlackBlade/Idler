@@ -1,0 +1,70 @@
+/* VELMORA — okna sprzedaży (ilość, cofanie) i nagłówek plecaka na telefonie */
+
+html body .sale-dialog {
+    background: linear-gradient(160deg, #1d2a30, #172329) !important;
+    border: 1px solid rgba(177, 138, 80, .5) !important;
+    border-radius: 14px !important;
+    color: #e8d99d !important;
+}
+html body .sale-dialog-info { color: #b9c4bd !important; }
+html body .sale-quantity-input {
+    background: #131d22 !important;
+    color: #f1e6c2 !important;
+    border: 1px solid rgba(177, 138, 80, .4) !important;
+    border-radius: 9px !important;
+}
+html body .sale-dialog button,
+html body .sale-quantity-presets button,
+html body .sale-dialog-actions button {
+    min-height: 40px;
+    padding: 8px 10px !important;
+    border: 1px solid rgba(177, 138, 80, .48) !important;
+    border-radius: 9px !important;
+    background: linear-gradient(145deg, #29423f, #1b302f) !important;
+    color: #f1d98a !important;
+    box-shadow: none !important;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+}
+html body .sale-dialog button:hover:not(:disabled) {
+    background: linear-gradient(145deg, #34554d, #223b38) !important;
+    border-color: rgba(177, 138, 80, .78) !important;
+}
+html body .sale-dialog button:disabled { opacity: .5; }
+html body .sale-dialog .sale-confirm {
+    background: linear-gradient(145deg, #3f7a6a, #2b5a4e) !important;
+    color: #fff !important;
+}
+html body .sale-dialog-close {
+    min-height: 36px !important;
+    padding: 4px 12px !important;
+}
+html body .sale-undo-row { border-top-color: rgba(177, 138, 80, .25) !important; }
+html body .sale-undo-row span { color: #b9c4bd !important; }
+
+@media (max-width: 760px) {
+    html body .inventory-panel > .inventory-panel-header {
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 6px;
+    }
+    html body .inventory-panel-header > span {
+        flex: 0 0 auto;
+        margin-right: 0;
+        font-size: 18px !important;
+        white-space: nowrap;
+    }
+    html body .inventory-panel-header .inventory-sell-all-button {
+        flex: 1 1 auto;
+        min-width: 0;
+        padding: 6px 7px !important;
+        font-size: 12px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    html body .inventory-panel-header #inventory-undo-sale-button {
+        flex: 0 0 auto;
+    }
+}

@@ -1,0 +1,56 @@
+/* VELMORA — wytwarzanie na telefonie: zwijane karty receptur i kolejka bez nakładania */
+
+@media (max-width: 700px) {
+    /* przyciski Przypnij/Ukryj nie zasłaniają znaczników pod nazwą */
+    html body #screen-crafting #crafting-list .crafting-item .crafting-recipe-pref-bar button {
+        min-width: 34px;
+        min-height: 34px;
+        height: 34px;
+        padding: 0 6px !important;
+        font-size: 15px;
+    }
+    html body #screen-crafting #crafting-list .crafting-item[data-crafting-recipe-id] .crafting-item-title-row {
+        min-height: 46px;
+        align-items: flex-start;
+    }
+
+    /* zwinięta karta: tylko nagłówek (nazwa + znaczniki), reszta pod dotknięciem */
+    html body #screen-crafting #crafting-list .crafting-item.crafting-collapsed > *:not(.crafting-recipe-pref-bar):not(.crafting-item-header):not(.crafting-level-lock-message) {
+        display: none !important;
+    }
+    html body #screen-crafting #crafting-list .crafting-item.crafting-collapsed .crafting-item-header {
+        cursor: pointer;
+    }
+    html body #screen-crafting #crafting-list .crafting-item.crafting-collapsed .crafting-item-name::after {
+        content: " ▾";
+        color: #b18a50;
+    }
+    html body #screen-crafting #crafting-list .crafting-item:not(.crafting-collapsed) .crafting-item-name::after {
+        content: " ▴";
+        color: #b18a50;
+    }
+
+    /* kolejka: napisy w osobnych wierszach */
+    html body #screen-crafting #crafting-list .crafting-queue-item {
+        flex-wrap: wrap !important;
+        position: static;
+    }
+    html body #screen-crafting #crafting-list .crafting-queue-item .crafting-queue-side-status,
+    html body #screen-crafting #crafting-list .crafting-queue-item.is-active .crafting-queue-side-status {
+        position: static !important;
+        flex: 1 0 100% !important;
+        order: 10;
+        width: 100%;
+        margin: 0 !important;
+        transform: none !important;
+        text-align: left;
+    }
+    html body #screen-crafting #crafting-list .crafting-queue-item.is-active .crafting-queue-cancel {
+        order: 11;
+        flex: 1 0 100% !important;
+    }
+    html body #screen-crafting #crafting-list .crafting-queue-item .crafting-queue-item-info {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+    }
+}

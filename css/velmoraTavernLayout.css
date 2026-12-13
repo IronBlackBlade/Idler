@@ -1,0 +1,172 @@
+/* =====================================================================
+   VELMORA — KARCZMA: UKŁAD
+   Bez dużego nagłówka ekranu (nazwa karczmy jest w karcie), bez
+   zagnieżdżonych ramek i z wygodniejszymi kafelkami. Tylko wygląd.
+   ===================================================================== */
+
+html body #screen-tavern > .screen-header {
+    display: none !important;
+}
+
+html body #screen-tavern.screen {
+    padding: 12px !important;
+}
+
+/* Jedna ramka: kontenery pośrednie są niewidoczne. */
+html body #screen-tavern .tavern-unified,
+html body #screen-tavern .tavern-unified .tavern-panel,
+html body #screen-tavern .tavern-unified #tavern-adventurers-panel {
+    padding: 0 !important;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+html body #screen-tavern .tavern-unified {
+    display: flex;
+    flex-direction: column;
+    gap: 14px !important;
+}
+
+html body #screen-tavern .tavern-unified .tavern-card,
+html body #screen-tavern .tavern-unified .tavern-dashboard-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    padding: 16px !important;
+}
+
+html body #screen-tavern .tavern-card * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Nagłówek karczmy: nazwa po lewej, statystyki w jednym rzędzie. */
+html body #screen-tavern .tavern-header {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 12px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+html body #screen-tavern .tavern-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+html body #screen-tavern .tavern-title p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+html body #screen-tavern .tavern-summary {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100% !important;
+}
+
+html body #screen-tavern .tavern-summary > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4px;
+    min-height: 0 !important;
+    padding: 9px 10px !important;
+}
+
+html body #screen-tavern .tavern-summary span {
+    font-size: 12px !important;
+    line-height: 1.25;
+}
+
+html body #screen-tavern .tavern-summary strong {
+    font-size: 17px !important;
+    line-height: 1.1;
+}
+
+/* Renoma. */
+html body #screen-tavern .tavern-reputation-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+html body #screen-tavern .tavern-reputation-track {
+    margin: 0 !important;
+}
+
+/* Zamówienia: karty wypełniają szerokość bez ciasnych marginesów. */
+html body #screen-tavern .tavern-orders-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)) !important;
+    gap: 10px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+html body #screen-tavern .tavern-order-card {
+    display: flex !important;
+    flex-direction: column;
+    gap: 9px !important;
+    padding: 12px !important;
+}
+
+html body #screen-tavern .tavern-order-card > header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+html body #screen-tavern .tavern-order-card > header strong {
+    font-size: 16px;
+    line-height: 1.25;
+}
+
+html body #screen-tavern .tavern-order-card > p {
+    margin: 0 !important;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+html body #screen-tavern .tavern-order-requirements {
+    display: flex !important;
+    flex-direction: column;
+    gap: 4px;
+}
+
+html body #screen-tavern .tavern-order-rewards {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 6px 14px !important;
+}
+
+html body #screen-tavern .tavern-order-card button {
+    width: 100%;
+    min-height: 44px;
+    margin-top: auto;
+}
+
+@media (max-width: 520px) {
+    html body #screen-tavern.screen {
+        padding: 8px !important;
+    }
+
+    html body #screen-tavern .tavern-unified .tavern-card,
+    html body #screen-tavern .tavern-unified .tavern-dashboard-card {
+        padding: 12px !important;
+    }
+
+    html body #screen-tavern .tavern-orders-grid {
+        grid-template-columns: 1fr !important;
+    }
+}

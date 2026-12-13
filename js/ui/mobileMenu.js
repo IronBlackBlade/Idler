@@ -52,6 +52,7 @@
             '<small>Poz. <span data-mt="level">1</span></small>' +
             "</div>" +
             "</div>" +
+            '<button type="button" class="mobile-topbar-class" data-mt-class hidden>⭐</button>' +
             '<div class="mobile-topbar-bars">' +
             '<div class="mobile-topbar-bar">' +
             "<span>❤️</span>" +
@@ -117,6 +118,15 @@
             (parseInt(text("player-attribute-points"), 10) || 0) +
             (parseInt(text("player-skill-points"), 10) || 0);
 
+        const sideClassButton = document.getElementById("side-hero-class-button");
+        const topClassButton = topbar.querySelector("[data-mt-class]");
+
+        if (topClassButton && sideClassButton) {
+            topClassButton.hidden = sideClassButton.hidden;
+            topClassButton.title = sideClassButton.title || "";
+            topClassButton.setAttribute("aria-label", sideClassButton.textContent.trim());
+        }
+
         const dot = topbar.querySelector(".mobile-topbar-dot");
 
         if (dot) {
@@ -170,6 +180,12 @@
 
         buildTopbar();
         document.body.classList.add("has-mobile-menu");
+
+        topbar.querySelector("[data-mt-class]").addEventListener("click", function () {
+            if (typeof openCharacterClassSelection === "function") {
+                openCharacterClassSelection();
+            }
+        });
 
         menuButton.addEventListener("click", function () {
             if (isOpen()) {

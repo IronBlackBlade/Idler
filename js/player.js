@@ -689,6 +689,7 @@ function getExpToNextLevel(level) {
 }
 
 function checkLevelUp() {
+    const levelBeforeLevelUp = Number(player.level) || 1;
     let didLevelUp = false;
     let totalGainedAttributePoints = 0;
     let totalGainedSkillPoints = 0;
@@ -778,6 +779,30 @@ function checkLevelUp() {
                     : "") +
                 ".",
                 "level"
+            );
+        }
+    }
+
+    if (
+        didLevelUp &&
+        typeof SUBCLASS_UNLOCK_LEVEL !== "undefined" &&
+        levelBeforeLevelUp < SUBCLASS_UNLOCK_LEVEL &&
+        player.level >= SUBCLASS_UNLOCK_LEVEL &&
+        player.classId &&
+        !player.subclassId
+    ) {
+        if (typeof showNotification === "function") {
+            showNotification(
+                "🌟 Możesz wybrać podklasę! Kliknij przycisk obok portretu bohatera.",
+                "success"
+            );
+        }
+
+        if (typeof addSystemLog === "function") {
+            addSystemLog(
+                "🌟 Osiągnięto poziom " + SUBCLASS_UNLOCK_LEVEL +
+                ": dostępny jest wybór podklasy.",
+                "class"
             );
         }
     }

@@ -251,6 +251,17 @@ function startDungeonRun(dungeonId) {
     }
 
     const progress = ensureDungeonProgress(dungeonId);
+    const runningDungeonId = getActiveDungeonId();
+
+    if (runningDungeonId && runningDungeonId !== dungeonId) {
+        showNotification(
+            "Trwa już wyprawa: " + getDungeonDefinition(runningDungeonId).name +
+            ". Skończ ją, zanim wejdziesz do innego lochu.",
+            "error"
+        );
+
+        return false;
+    }
 
     if (progress.active) {
         showScreen("screen-combat");

@@ -280,6 +280,30 @@ function getCurrentBackgroundWorks() {
 }
 
 function getCurrentActivity() {
+    /* Loch to osobna aktywność: ma pierwszeństwo przed walką. */
+    if (
+        typeof getActiveDungeonState === "function" &&
+        getActiveDungeonState()
+    ) {
+        const dungeonState = getActiveDungeonState();
+
+        return {
+            type: "dungeon",
+            icon: dungeonState.dungeon.icon || "🏰",
+            name: "Loch",
+            details:
+                dungeonState.dungeon.name +
+                " — pomieszczenie " +
+                dungeonState.roomNumber +
+                "/" +
+                dungeonState.roomCount,
+            timeText:
+                dungeonState.roomNumber +
+                "/" +
+                dungeonState.roomCount
+        };
+    }
+
     if (
         player.mining &&
         player.mining.isMining

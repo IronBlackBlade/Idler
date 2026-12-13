@@ -1,0 +1,21 @@
+/* =====================================================================
+   VELMORA — TŁO STRONY
+   Jedno, morsko-grafitowe tło pod wszystkimi ekranami (zamiast neutralnej
+   szarości #181818), żeby przerwy między kafelkami nie odcinały się kolorem.
+   ===================================================================== */
+
+html {
+    background: #171d22 !important;
+}
+
+html body,
+html body.has-mobile-menu {
+    background: #171d22 !important;
+    background-image: linear-gradient(180deg, #1a2127 0%, #151b20 100%) !important;
+    background-attachment: fixed !important;
+}
+
+html body #layout,
+html body #content {
+    background-color: transparent !important;
+}

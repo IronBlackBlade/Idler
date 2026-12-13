@@ -1,0 +1,56 @@
+/* VELMORA — kopanie, zielarstwo, łowienie na telefonie: jedna kolumna, zwarte narzędzie */
+@media (max-width: 700px) {
+    html body #screen-mining-locations .mining-activity-header.has-profession-tool-context,
+    html body #screen-herbalism-locations .herbalism-activity-header.has-profession-tool-context,
+    html body #screen-fishing .fishing-activity-header.has-profession-tool-context,
+    html body .fishing-activity-header.has-profession-tool-context {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 8px !important;
+    }
+    html body .has-profession-tool-context > .profession-tool-context-slot {
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+        min-width: 0;
+    }
+    html body .has-profession-tool-context > :first-child {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+    }
+    html body .mining-activity-header > .mining-current-level,
+    html body .herbalism-activity-header > .herbalism-current-level,
+    html body .fishing-activity-header > .fishing-current-level {
+        grid-column: 1 !important;
+        grid-row: 3 !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center;
+        justify-content: space-between !important;
+        padding: 8px 12px !important;
+    }
+
+    /* panel narzędzia: ciaśniej, bez zbędnych odstępów */
+    html body .has-profession-tool-context .profession-tool-context,
+    html body .has-profession-tool-context .profession-tool-context-slot > * {
+        padding: 9px !important;
+        gap: 6px !important;
+    }
+    html body .has-profession-tool-context .profession-tool-context-body {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 6px !important;
+        padding: 8px !important;
+    }
+    html body .has-profession-tool-context .profession-tool-context-body p,
+    html body .has-profession-tool-context .profession-tool-context-body strong {
+        line-height: 1.35 !important;
+        margin: 0 !important;
+    }
+    html body .has-profession-tool-context .profession-tool-context-slot [class*="mastery"],
+    html body .has-profession-tool-context .profession-tool-context-slot [class*="bonus"] {
+        line-height: 1.35 !important;
+    }
+    html body .has-profession-tool-context .profession-tool-context-button {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 38px;
+    }
+}

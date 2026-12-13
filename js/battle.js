@@ -113,10 +113,12 @@ function startCombatReentryCooldown() {
 var combatLogMessages = window.combatLogMessages || [];
 window.combatLogMessages = combatLogMessages;
 
+const COMBAT_LOG_MAX_ENTRIES = 50;
+
 function addCombatLog(message) {
   combatLogMessages.push(message);
 
-  if (combatLogMessages.length > 30) {
+  if (combatLogMessages.length > COMBAT_LOG_MAX_ENTRIES) {
     combatLogMessages.shift();
   }
 
@@ -984,6 +986,16 @@ function autoEnemyAttack() {
   refreshCombatInterface();
 }
 
+const BOSS_MINIMUM_DAMAGE = 10;
+
+function isCurrentEnemyBoss() {
+  return (
+    player.isBossFight === true ||
+    enemy?.encounterType === "boss" ||
+    enemy?.encounterType === "dungeon_boss"
+  );
+}
+
 function enemyAttackPlayer() {
   const derived = getDerivedStats();
 
@@ -1208,7 +1220,11 @@ function enemyAttackPlayer() {
   }
   
   // Minimalne obrażenia nie mogą niwelować wartości pełnego pancerza.
-  reducedDamage = Math.max(1, reducedDamage);
+  // Bossy (lokacji i lochów) zadają zawsze co najmniej BOSS_MINIMUM_DAMAGE.
+  reducedDamage = Math.max(
+    isCurrentEnemyBoss() ? BOSS_MINIMUM_DAMAGE : 1,
+    reducedDamage,
+  );
 
   if (typeof applySignatureIncomingDamage === "function") {
     const signatureIncoming = applySignatureIncomingDamage(reducedDamage);

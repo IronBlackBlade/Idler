@@ -1,0 +1,205 @@
+/* =====================================================================
+   VELMORA — GOTOWANIE: ZWARTY UKŁAD
+   Jedno okno zamiast kilku (poziom, aktywny posiłek, kolejka), krótsze
+   karty przepisów. Tylko wygląd.
+   ===================================================================== */
+
+/* Jedno okno: poziom + aktywny posiłek + kolejka. */
+html body #screen-cooking .cooking-hub {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    margin-bottom: 14px;
+    border: 1px solid rgba(117, 153, 147, .34);
+    border-radius: 12px;
+    background: linear-gradient(145deg, #26383d, #1b292e);
+}
+
+html body #screen-cooking .cooking-hub .cooking-overview {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px !important;
+    margin: 0 !important;
+    padding: 12px;
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+}
+
+html body #screen-cooking .cooking-hub .cooking-level-card,
+html body #screen-cooking .cooking-hub .cooking-active-meal {
+    min-width: 0;
+    padding: 10px 12px !important;
+    border-radius: 10px !important;
+}
+
+html body #screen-cooking .cooking-hub .cooking-level-card {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+}
+
+html body #screen-cooking .cooking-hub .cooking-active-meal {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+}
+
+html body #screen-cooking .cooking-hub .cooking-tool-context-slot {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+}
+
+html body #screen-cooking .cooking-hub .cooking-active-meal p {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 4px 0 0;
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+html body #screen-cooking .cooking-hub .cooking-queue-panel {
+    margin: 0 !important;
+    padding: 12px !important;
+    border: 0 !important;
+    border-top: 1px solid rgba(117, 153, 147, .28) !important;
+    border-radius: 0 !important;
+    background: rgba(12, 20, 24, .28) !important;
+    box-shadow: none !important;
+    gap: 8px !important;
+}
+
+html body #screen-cooking .cooking-hub .alchemy-last-result {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    padding: 8px 10px !important;
+}
+
+html body #screen-cooking .cooking-hub .alchemy-last-result h4 {
+    margin: 0 !important;
+    font-size: 13px !important;
+}
+
+html body #screen-cooking .cooking-hub .alchemy-last-result .alchemy-result-row,
+html body #screen-cooking .cooking-hub .alchemy-last-result .alchemy-result-exp,
+html body #screen-cooking .cooking-hub .alchemy-last-result .alchemy-empty-result {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    font-size: 13px !important;
+}
+
+@media (max-width: 700px) {
+    html body #screen-cooking.screen {
+        padding: 10px !important;
+    }
+
+    html body #screen-cooking > .screen-header {
+        margin-bottom: 8px !important;
+        padding-bottom: 8px !important;
+    }
+
+    html body #screen-cooking > .screen-header p {
+        display: none !important;
+    }
+
+    html body #screen-cooking .cooking-hub .cooking-overview {
+        padding: 10px;
+        gap: 8px !important;
+    }
+
+    html body #screen-cooking .cooking-hub .cooking-queue-panel {
+        padding: 10px !important;
+    }
+
+    html body #screen-cooking .cooking-section-heading {
+        margin: 6px 0 8px !important;
+    }
+
+    html body #screen-cooking .cooking-section-heading p {
+        display: none;
+    }
+
+    /* Karty przepisów: bez długich opisów, wszystko w mniejszej liczbie wierszy. */
+    html body #screen-cooking .cooking-recipes-list {
+        gap: 8px !important;
+    }
+
+    html body #screen-cooking .cooking-recipe-card {
+        gap: 7px !important;
+        padding: 10px !important;
+    }
+
+    html body #screen-cooking .cooking-recipe-card > p {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        margin: 0 !important;
+        font-size: 13px;
+        line-height: 1.35;
+    }
+
+    html body #screen-cooking .cooking-recipe-card .cooking-effect {
+        padding: 6px 8px !important;
+        font-size: 13px;
+    }
+
+    html body #screen-cooking .cooking-recipe-card .cooking-batch-row {
+        display: grid !important;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        gap: 6px 10px !important;
+    }
+
+    html body #screen-cooking .cooking-recipe-card .cooking-actions {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+        gap: 6px !important;
+        margin-top: 0 !important;
+    }
+
+    html body #screen-cooking .cooking-recipe-card .cooking-actions button {
+        min-height: 40px;
+        padding: 8px 10px !important;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 350px) {
+    html body #screen-cooking .cooking-hub .cooking-overview {
+        grid-template-columns: 1fr;
+    }
+
+    html body #screen-cooking .cooking-hub .cooking-active-meal {
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+    }
+
+    html body #screen-cooking .cooking-hub .cooking-tool-context-slot {
+        grid-row: 3 !important;
+    }
+}
+
+/* Mniej zagnieżdżonych ramek w jednym oknie. */
+html body #screen-cooking .cooking-hub .cooking-tool-context-slot > *,
+html body #screen-cooking .cooking-hub .cooking-tool-context-slot .profession-tool-context-card {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+}
+
+html body #screen-cooking .cooking-hub .cooking-tool-context-slot .profession-tool-context-card {
+    padding: 10px !important;
+    gap: 8px !important;
+}
+
+html body #screen-cooking .cooking-hub .alchemy-queue-section {
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+}

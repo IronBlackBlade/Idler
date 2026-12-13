@@ -20,7 +20,9 @@ function getHeroSubclassSectionHtml(selectedClass) {
             buttonText = "✔ Wybrana";
             disabled = true;
         } else if (current) {
-            buttonText = "Zmień za " + formatFullNumber(changeCost) + " 💰";
+            buttonText = changeCost > 0
+                ? "Zmień za " + formatFullNumber(changeCost) + " 💰"
+                : "Zmień (pierwszy raz za darmo)";
             disabled = player.gold < changeCost;
         }
 
@@ -47,7 +49,7 @@ function getHeroSubclassSectionHtml(selectedClass) {
             <div class="hero-class-header">
                 <div>
                     <strong>Podklasa</strong>
-                    <span>Odblokowuje się na poziomie ${SUBCLASS_UNLOCK_LEVEL}. Pierwszy wybór jest darmowy, zmiana kosztuje złoto.</span>
+                    <span>Odblokowuje się na poziomie ${SUBCLASS_UNLOCK_LEVEL}. Pierwszy wybór i pierwsza zmiana są darmowe (zmiana resetuje umiejętności), kolejne kosztują 200 000 + 1000 × poziom.</span>
                 </div>
                 <span class="hero-class-status ${unlocked ? "unlocked" : ""}">
                     ${unlocked ? (current ? "Wybrana" : "Dostępna") : "Poziom " + player.level + "/" + SUBCLASS_UNLOCK_LEVEL}
@@ -633,11 +635,28 @@ function renderSideHeroClassHud() {
             "class-available"
         );
 
-        classButton.hidden = true;
+        const subclassAvailable =
+            typeof SUBCLASS_UNLOCK_LEVEL !== "undefined" &&
+            Number(player.level) >= SUBCLASS_UNLOCK_LEVEL &&
+            !player.subclassId &&
+            typeof getClassSubclasses === "function" &&
+            getClassSubclasses(selectedClass.id).length > 0;
+
+        classButton.hidden = !subclassAvailable;
+
+        if (subclassAvailable) {
+            classButton.textContent = "Wybierz podklasę";
+            classButton.title = "Przejdź do wyboru podklasy";
+            classElement.textContent += " · podklasa dostępna";
+        } else {
+            classButton.textContent = "Wybierz klasę";
+            classButton.title = "Przejdź do wyboru klasy";
+        }
 
         return;
     }
 
+    classElement.textContent = classElement.textContent;
     classElement.classList.remove(
         "has-class"
     );

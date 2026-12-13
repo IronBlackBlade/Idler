@@ -49,7 +49,15 @@
     "css/velmoraDialogs.css",
     "css/companions.css",
     "css/velmoraCookingQueue.css",
-    "css/velmoraFishingReadable.css"
+    "css/velmoraFishingReadable.css",
+    "css/velmoraTavernLayout.css",
+    "css/velmoraCookingCompact.css",
+    "css/velmoraPageBackground.css",
+    "css/velmoraSaleDialog.css",
+    "css/velmoraCraftingMobile.css",
+    "css/velmoraLocationsMobile.css",
+    "css/velmoraProfessionMobile.css",
+    "css/velmoraSubclassPrompt.css"
   ],
   "js": [
     "js/online/testConfig.js",

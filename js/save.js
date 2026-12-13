@@ -58,9 +58,7 @@ function saveGame() {
                 Array.isArray(
                     combatLogMessages
                 )
-                ? combatLogMessages.slice(
-                    -30
-                )
+                ? combatLogMessages.slice(-(typeof COMBAT_LOG_MAX_ENTRIES !== "undefined" ? COMBAT_LOG_MAX_ENTRIES : 50))
                 : [],
 
         time: Date.now(),
