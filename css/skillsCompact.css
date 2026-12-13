@@ -68,7 +68,7 @@
 
 .skills-compact .skill-card:not(.skill-root-card) h4 {
     margin: 0;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     line-height: 1.15;
     min-height: 2.2em;
     display: flex;
@@ -85,7 +85,7 @@
 }
 
 .skills-compact .skill-card:not(.skill-root-card) .skill-level {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     padding: 1px 8px;
 }
 

@@ -64,7 +64,7 @@
 
 .activity-hud-label {
     color: #958a6c;
-    font-size: 10px;
+    font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.8px;
 }
@@ -80,7 +80,7 @@
 
 #activity-hud-details {
     color: #aaa;
-    font-size: 11px;
+    font-size: 12px;
 
     overflow: hidden;
     text-overflow: ellipsis;
@@ -114,7 +114,7 @@
 
 .timed-effects-empty {
     color: #777;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .timed-effect {
@@ -129,7 +129,7 @@
 
     background: #151515;
 
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .timed-effect-name {
@@ -229,7 +229,7 @@
 
 .timed-effect-description {
     color: #8e8876;
-    font-size: 9px;
+    font-size: 12px;
 
     overflow: hidden;
     text-overflow: ellipsis;
@@ -373,7 +373,7 @@
     overflow: hidden;
 
     color: #b7a9bf;
-    font-size: 10px;
+    font-size: 12px;
 
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -398,7 +398,7 @@
 
     .potion-effect-time {
         min-width: 38px;
-        font-size: 10px;
+        font-size: 12px;
     }
 }
 
@@ -543,7 +543,7 @@
 .activity-hud-work-label {
     color: #958a6c;
 
-    font-size: 10px;
+    font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.8px;
 }
@@ -562,7 +562,7 @@
     overflow: hidden;
 
     color: #aaa;
-    font-size: 10px;
+    font-size: 12px;
 
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -761,12 +761,12 @@
 
 .activity-hud-background-empty strong {
     color: #928a76;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .activity-hud-background-empty small {
     color: #68645a;
-    font-size: 8px;
+    font-size: 12px;
 }
 
 /* ==================================================
@@ -797,13 +797,13 @@
     }
 
     .activity-hud-work-description {
-        font-size: 9px;
+        font-size: 12px;
     }
 
     .activity-hud-work-time {
         padding: 6px 7px;
 
-        font-size: 10px;
+        font-size: 12px;
     }
 }
 

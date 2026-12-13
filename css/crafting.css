@@ -107,7 +107,7 @@
 
 .crafting-activity-label {
   color: #a98b42;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.12em;
 }
 
@@ -150,7 +150,7 @@
 
 .crafting-activity-footer {
   color: #aaa;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .crafting-activity-footer strong {
@@ -327,7 +327,7 @@
   border-radius: 999px;
 
   color: var(--crafting-set-accent);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.02em;
   line-height: 1.2;
@@ -435,7 +435,7 @@
   border: 1px solid #3e3932;
   border-radius: 999px;
 
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
   line-height: 1.2;
 }
@@ -446,7 +446,7 @@
 
 .crafting-set-progress-label strong {
   color: var(--crafting-set-accent);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .crafting-set-ownership.is-equipped {
@@ -479,20 +479,20 @@
 
 .crafting-set-next-bonus small {
   color: var(--crafting-set-accent);
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: 0.06em;
 }
 
 .crafting-set-next-bonus strong {
   color: #e4ddd2;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.3;
 }
 
 .crafting-set-next-bonus span {
   color: #aaa39a;
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.35;
 }
 
@@ -513,7 +513,7 @@
   );
   border-radius: 5px;
 
-  font-size: 8px;
+  font-size: 12px;
   font-style: normal;
   line-height: 1.4;
 }
@@ -534,7 +534,7 @@
   border: 1px solid #77572a;
   border-radius: 7px;
 
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 1.4;
 }
@@ -591,7 +591,7 @@
   border-radius: 6px;
 
   color: #ccc;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.2;
 }
 
@@ -635,7 +635,7 @@
   border-radius: 7px;
 
   color: #ffaaaa;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.025em;
 }
@@ -747,7 +747,7 @@
   margin: 0;
 
   color: #999;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .crafting-batch-limit strong {
@@ -771,7 +771,7 @@
   border-radius: 7px;
 
   color: #bbb;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .crafting-batch-summary strong {
@@ -881,7 +881,7 @@
   border-radius: 999px;
 
   color: #ffd166;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-align: center;
 }
@@ -937,7 +937,7 @@
 
 .crafting-queue-item-info span {
   color: #929292;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .crafting-queue-cancel {
@@ -950,7 +950,7 @@
   border-radius: 7px;
 
   color: #ff9898;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -965,7 +965,7 @@
   border-radius: 7px;
 
   color: #9be3a5;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -1076,7 +1076,7 @@
 
   .crafting-item-header .crafting-main-btn {
     padding: 0 6px;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .crafting-batch-summary {
@@ -1087,7 +1087,7 @@
   .crafting-item-stats span,
   .crafting-materials span {
     padding: 4px 7px;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .crafting-queue-item {
@@ -1111,7 +1111,7 @@
   border-radius: 7px;
 
   color: #a98b42;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   text-align: center;
 }
@@ -1214,7 +1214,7 @@
     min-height: 24px;
     padding: 3px 8px;
 
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .crafting-batch-panel {
@@ -1235,7 +1235,7 @@
     flex: 1 0 100%;
 
     color: #aaa;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -1271,7 +1271,7 @@
     grid-column: 1 / -1;
 
     color: #aaa;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -1447,7 +1447,7 @@ span:last-child:nth-of-type(odd) {
 
 .equipment-upgrade-path-item small {
   color: var(--equipment-upgrade-accent);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.055em;
   text-transform: uppercase;
@@ -1463,7 +1463,7 @@ span:last-child:nth-of-type(odd) {
 
 .equipment-upgrade-path-item > div > span {
   color: #918b7e;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .equipment-upgrade-path-arrow {
@@ -1588,7 +1588,7 @@ span:last-child:nth-of-type(odd) {
 
 .profession-tool-upgrade-kicker {
   color: #c7a853;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.11em;
 }
@@ -1629,7 +1629,7 @@ span:last-child:nth-of-type(odd) {
   border-radius: 50%;
 
   color: #777;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 800;
 }
 
@@ -1683,7 +1683,7 @@ span:last-child:nth-of-type(odd) {
 
 .profession-tool-upgrade-stage small {
   color: #888;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.08em;
 }
@@ -1702,7 +1702,7 @@ span:last-child:nth-of-type(odd) {
 
 .profession-tool-upgrade-stage > span:last-child {
   color: #aaa;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .profession-tool-upgrade-icon {
@@ -1733,7 +1733,7 @@ span:last-child:nth-of-type(odd) {
   margin: 0 0 7px;
 
   color: #999;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
@@ -1756,7 +1756,7 @@ span:last-child:nth-of-type(odd) {
 
 .profession-tool-upgrade-bonus-row > span {
   color: #bdbdbd;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .profession-tool-upgrade-bonus-row > div {
@@ -1769,7 +1769,7 @@ span:last-child:nth-of-type(odd) {
 
 .profession-tool-upgrade-bonus-row del {
   color: #777;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .profession-tool-upgrade-bonus-row strong {
@@ -1785,7 +1785,7 @@ span:last-child:nth-of-type(odd) {
   border-radius: 999px;
 
   color: #80db90;
-  font-size: 9px;
+  font-size: 12px;
   font-style: normal;
   font-weight: 800;
 }
@@ -1813,7 +1813,7 @@ span:last-child:nth-of-type(odd) {
 
 .profession-tool-upgrade-source small {
   color: #888;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.07em;
 }
@@ -1829,7 +1829,7 @@ span:last-child:nth-of-type(odd) {
 
 .profession-tool-upgrade-source > span {
   flex: 0 0 auto;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -1852,7 +1852,7 @@ span:last-child:nth-of-type(odd) {
   border: 1px solid;
   border-radius: 7px;
 
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .profession-tool-upgrade-materials strong {
@@ -1885,7 +1885,7 @@ span:last-child:nth-of-type(odd) {
   border-radius: 6px;
 
   color: #aaa;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .profession-tool-upgrade-action > div strong {
@@ -2006,17 +2006,17 @@ span:last-child:nth-of-type(odd) {
 
   #screen-crafting .equipment-upgrade-path-item small {
     overflow: hidden;
-    font-size: 8px;
+    font-size: 12px;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   #screen-crafting .equipment-upgrade-path-item strong {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   #screen-crafting .equipment-upgrade-path-item > div > span {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   #screen-crafting .equipment-upgrade-path-arrow {
@@ -2039,13 +2039,13 @@ span:last-child:nth-of-type(odd) {
   #screen-crafting .crafting-item-stats span,
   #screen-crafting .crafting-materials span {
     padding: 2px 6px;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   #screen-crafting .crafting-item-stats::before,
   #screen-crafting .crafting-materials::before {
     flex-basis: 100%;
-    font-size: 9px;
+    font-size: 12px;
   }
 
   #screen-crafting .crafting-category-items {
@@ -2064,12 +2064,12 @@ span:last-child:nth-of-type(odd) {
 
   #screen-crafting .crafting-weapon-damage-header {
     margin-bottom: 3px;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   #screen-crafting .crafting-weapon-damage-row {
     padding: 1px 0;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   #screen-crafting .crafting-materials {
@@ -2088,11 +2088,11 @@ span:last-child:nth-of-type(odd) {
 
   #screen-crafting .weapon-main-stat-picker {
     gap: 3px 8px;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   #screen-crafting .weapon-main-stat-picker small {
-    font-size: 10px;
+    font-size: 12px;
   }
 }
 
@@ -2217,13 +2217,13 @@ span:last-child:nth-of-type(odd) {
 
   #crafting-list .equipment-upgrade-path-item small {
     overflow: hidden;
-    font-size: 8px !important;
+    font-size: 12px !important;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   #crafting-list .equipment-upgrade-path-item strong {
-    font-size: 11px !important;
+    font-size: 12px !important;
   }
 }
 

@@ -100,18 +100,18 @@
   }
 
   .side-hero-subtitle {
-    font-size: 10px !important;
+    font-size: 12px !important;
   }
 
   .side-hero-gold {
     margin-bottom: 7px !important;
     padding: 6px !important;
 
-    font-size: 10px !important;
+    font-size: 12px !important;
   }
 
   .side-hero-gold strong {
-    font-size: 11px !important;
+    font-size: 12px !important;
   }
 
   #menu .side-hero-card .side-hero-point-button {
@@ -121,7 +121,7 @@
   }
 
   #menu .side-hero-card .side-hero-point-button span {
-    font-size: 9px !important;
+    font-size: 12px !important;
   }
 
   #menu .side-hero-card .side-hero-point-button strong {
@@ -661,7 +661,7 @@
 
         border-radius: 999px;
 
-        font-size: 11px;
+        font-size: 12px;
         white-space: nowrap;
     }
 }

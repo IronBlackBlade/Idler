@@ -31,7 +31,7 @@
     font-size: 15px;
     opacity: .55;
   }
-  html body #screen-hero .hero-attribute-card.expanded .hero-attribute-main > div:first-child::after { content: "▲"; font-size: 11px; }
+  html body #screen-hero .hero-attribute-card.expanded .hero-attribute-main > div:first-child::after { content: "▲"; font-size: 12px; }
 
   html body #screen-hero .hero-attribute-buttons {
     flex: 1 1 100%;
@@ -53,7 +53,7 @@
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     gap: 4px !important;
   }
-  html body #screen-hero .hero-attribute-breakdown span { padding: 3px 2px !important; font-size: 10px !important; }
+  html body #screen-hero .hero-attribute-breakdown span { padding: 3px 2px !important; font-size: 12px !important; }
   html body #screen-hero .hero-attribute-breakdown strong { font-size: 12px !important; }
 
   /* opisy działania atrybutu rozwijane kliknięciem w nazwę */
@@ -185,7 +185,7 @@ html body { overflow-x: clip !important; }
   #screen-hero .hero-summary-content span {
     min-width: 0;
     overflow-wrap: anywhere;
-    font-size: 11px;
+    font-size: 12px;
   }
   #screen-journal .journal-profession-stat,
   #screen-journal .journal-profession-stat strong,
@@ -196,6 +196,6 @@ html body { overflow-x: clip !important; }
   }
   #screen-journal .journal-profession-stat strong,
   #screen-journal .journal-achievement-tab small {
-    font-size: 11px;
+    font-size: 12px;
   }
 }

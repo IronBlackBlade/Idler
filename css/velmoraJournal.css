@@ -175,7 +175,7 @@
 
 #screen-journal .journal-panel-header span {
   color: var(--velmora-journal-muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.45;
 }
 
@@ -207,7 +207,7 @@
 #screen-journal .journal-empty-card p,
 #screen-journal .journal-material-empty p {
   color: #a2b0aa;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.55;
 }
 
@@ -735,7 +735,7 @@
   border-radius: 7px;
   background: rgba(20, 31, 36, .92);
   color: #a8b8b0;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .system-log-filter > strong {
@@ -791,13 +791,13 @@
 
 .system-log-time {
   color: #87a49a;
-  font-size: 9px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
 .system-log-message {
   color: #d1dcd4;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -890,7 +890,7 @@
   #screen-journal .journal-tabs button {
     min-height: 40px;
     padding: 8px 6px;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   #screen-journal .journal-panel-header {
@@ -1829,14 +1829,14 @@ html body #screen-journal .journal-panel-header {
 }
 
 #screen-journal .journal-achievement-header span {
-  font-size: 10px;
+  font-size: 12px;
 }
 
 #screen-journal .journal-achievement-card > p {
   min-height: 0;
   margin: 3px 0;
   color: #b0beb6;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -1846,7 +1846,7 @@ html body #screen-journal .journal-panel-header {
   justify-content: space-between;
   gap: 8px;
   margin-top: auto;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 #screen-journal .journal-achievement-track {
@@ -1872,7 +1872,7 @@ html body #screen-journal .journal-panel-header {
   border-radius: 8px;
   background: rgba(15, 26, 30, .58);
   color: #c6d2c9;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.4;
 }
 
@@ -1902,7 +1902,7 @@ html body #screen-journal .journal-panel-header {
   display: block;
   margin-top: 3px;
   color: #c8d8c8;
-  font-size: 11px;
+  font-size: 12px;
   font-style: italic;
   line-height: 1.3;
 }

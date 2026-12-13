@@ -54,7 +54,7 @@
 
 .tavern-dashboard-title span {
     color: #9f9079;
-    font-size: 10px;
+    font-size: 12px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
@@ -101,7 +101,7 @@
 
 .tavern-section-header span {
     color: #8e826f;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .tavern-muted-text {
@@ -133,7 +133,7 @@
 
 .tavern-active-compact span {
     color: #a99d8d;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .tavern-active-time {
@@ -178,7 +178,7 @@
     border-radius: 8px;
     background: rgba(255, 255, 255, 0.06);
     color: #bbaa7a;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .tavern-reward-pill strong {
@@ -245,7 +245,7 @@
     margin-top: 2px;
     overflow: hidden;
     color: #8e826f;
-    font-size: 11px;
+    font-size: 12px;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -662,7 +662,7 @@
         padding: 7px;
     }
     #screen-tavern .tavern-summary span {
-        font-size: 9px;
+        font-size: 12px;
     }
     #screen-tavern .tavern-summary strong {
         font-size: 14px;

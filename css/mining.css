@@ -80,14 +80,14 @@
     margin: 6px 0 8px;
 
     color: #aaa084;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.35;
 }
 
 .mining-area-status {
     color: #9e936f;
 
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -107,7 +107,7 @@
 .mining-level-badge {
     padding: 4px 6px;
 
-    font-size: 9px;
+    font-size: 12px;
     white-space: nowrap;
 }
 
@@ -119,7 +119,7 @@
 
     padding: 6px 8px;
 
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .mining-current-level {
@@ -154,12 +154,12 @@
     border-radius: 6px;
 
     color: #8f876f;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .mining-area-info strong {
     color: #d7cfb0;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .mining-drop-groups {
@@ -184,7 +184,7 @@
     border-left: 2px solid #686868;
     border-radius: 5px;
 
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.25;
 }
 
@@ -193,7 +193,7 @@
     margin-top: auto;
     padding: 6px 9px;
 
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .mining-drop-group span {
@@ -242,7 +242,7 @@
     margin: 10px 0 4px;
 
     color: #a79d7f;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .mining-exp-label strong,
@@ -278,7 +278,7 @@
     margin-top: 11px;
     min-height: 38px;
 
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .mining-stop-button {
@@ -331,7 +331,7 @@
 
 .mining-result-row small {
     color: #77715f;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .mining-result-rare {
@@ -349,7 +349,7 @@
     padding-top: 9px;
     border-top: 1px solid #332d1d;
     color: #8f876f;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .mining-result-total strong {
@@ -437,7 +437,7 @@
     margin-bottom: 5px;
 
     color: #8f876f;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .mining-overview-exp-label strong {

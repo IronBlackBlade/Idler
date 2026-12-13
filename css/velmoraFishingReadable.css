@@ -1,0 +1,114 @@
+/* =====================================================================
+   VELMORA — ŁOWIENIE: CZYTELNOŚĆ PRZYNĘT I KAFELKÓW ŁOWISK
+   Wyłącznie wygląd. Teksty przynęt bez „pasków” w tle, przynęty w dwóch
+   kolumnach, a ryby / rzadkie / skarby trzy obok siebie.
+   ===================================================================== */
+
+/* Przynęty: tekst leży na karcie, bez osobnych podświetlonych pasków. */
+html body #screen-fishing-locations .fishing-bait-details,
+html body #screen-fishing-locations .fishing-bait-details > * {
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+}
+
+html body #screen-fishing-locations .fishing-bait-details {
+    display: flex !important;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+html body #screen-fishing-locations .fishing-bait-details strong {
+    font-size: 15px !important;
+    line-height: 1.25;
+}
+
+html body #screen-fishing-locations .fishing-bait-details small {
+    font-size: 13px !important;
+    line-height: 1.3;
+}
+
+html body #screen-fishing-locations .fishing-bait-details em {
+    font-size: 12px !important;
+    font-style: normal;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #91b7a1 !important;
+}
+
+html body #screen-fishing-locations .fishing-bait-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+}
+
+html body #screen-fishing-locations .fishing-bait-card {
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    position: relative;
+    min-width: 0;
+    padding: 10px !important;
+}
+
+html body #screen-fishing-locations .fishing-bait-card .fishing-bait-icon {
+    font-size: 26px;
+    line-height: 1;
+}
+
+html body #screen-fishing-locations .fishing-bait-quantity {
+    position: absolute !important;
+    top: 8px;
+    right: 8px;
+}
+
+@media (max-width: 340px) {
+    html body #screen-fishing-locations .fishing-bait-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Ryby / rzadkie / skarby: trzy kafelki obok siebie. */
+html body #screen-fishing-locations .fishing-drop-groups {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin-bottom: 8px;
+}
+
+html body #screen-fishing-locations .fishing-drop-group {
+    display: flex !important;
+    flex-direction: column;
+    gap: 5px !important;
+    min-width: 0;
+    padding: 8px 9px !important;
+}
+
+html body #screen-fishing-locations .fishing-drop-group span {
+    font-size: 12px !important;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+}
+
+html body #screen-fishing-locations .fishing-drop-group strong {
+    font-size: 13px !important;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 520px) {
+    html body #screen-fishing-locations .fishing-drop-groups {
+        gap: 6px !important;
+    }
+
+    html body #screen-fishing-locations .fishing-drop-group {
+        padding: 7px !important;
+    }
+}

@@ -89,7 +89,7 @@
 }
 
 .inventory-item-compact .inventory-item-tags span {
-    font-size: 11px;
+    font-size: 12px;
     padding: 3px 6px;
 }
 
@@ -103,7 +103,7 @@
 }
 
 .inventory-item-compact .inventory-actions button {
-    font-size: 11px;
+    font-size: 12px;
     padding: 4px 6px;
     min-height: 26px;
 }
@@ -224,7 +224,7 @@
     border: 1px solid #302716;
 
     color: #f1d98a;
-    font-size: 11px;
+    font-size: 12px;
     white-space: nowrap;
 }
 
@@ -244,7 +244,7 @@
     border: 1px solid #2e291c;
 
     color: #d8c98f;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .inventory-item-stats {
@@ -257,7 +257,7 @@
 
 .inventory-item-stats span {
     color: #c8bc8e;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .inventory-actions {
@@ -275,7 +275,7 @@
     padding: 6px 8px;
     border-radius: 8px;
 
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .inventory-empty {
@@ -373,7 +373,7 @@ button[data-filter="crafting_material"].active {
     background: #101010;
     color: #d8c98f;
 
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 400;
     line-height: 1.2;
 }
@@ -401,7 +401,7 @@ button[data-filter="crafting_material"].active {
 .inventory-item-tags
 .inventory-value-tag {
     padding: 3px 6px;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .inventory-item-tags {
@@ -428,7 +428,7 @@ button[data-filter="crafting_material"].active {
     background: #111111;
     color: #d9cc96;
 
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 400;
     line-height: 1;
 }
@@ -497,7 +497,7 @@ button[data-filter="potion"].active {
     background: #21182a;
     color: #cdb5df;
 
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .inventory-potion-description {
@@ -518,7 +518,7 @@ button[data-filter="potion"].active {
     background: #18121e;
     color: #d5b9e8;
 
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
 }
 
@@ -563,7 +563,7 @@ button[data-filter="potion"].active {
     background: #282112;
 
     color: #e2bf62;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
 }
 
@@ -620,7 +620,7 @@ button[data-filter="potion"].active {
     margin-right: 3px;
 
     color: #9f936d;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
 }
 
@@ -637,7 +637,7 @@ button[data-filter="potion"].active {
     background: #181818;
     color: #bfb48d;
 
-    font-size: 10px;
+    font-size: 12px;
 
     box-shadow: none;
 }
@@ -699,7 +699,7 @@ button[data-filter="potion"].active {
 
 .inventory-quantity {
     padding: 2px 6px;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 
@@ -721,7 +721,7 @@ button[data-filter="potion"].active {
 .inventory-value-tag {
     padding: 3px 6px;
 
-    font-size: 9px;
+    font-size: 12px;
 }
 
 
@@ -755,7 +755,7 @@ button[data-filter="potion"].active {
     background: #181818;
     color: #d9c788;
 
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.2;
 
     box-sizing: border-box;
@@ -785,7 +785,7 @@ button[data-filter="potion"].active {
 
     padding: 4px 5px;
 
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.15;
 }
 
@@ -851,7 +851,7 @@ button[data-filter="monster_material"].active {
     .inventory-sell-all-button {
         min-width: 0;
         padding: 7px 9px;
-        font-size: 11px;
+        font-size: 12px;
         white-space: nowrap;
     }
 }
@@ -884,7 +884,7 @@ button[data-filter="monster_material"].active {
 
 .inventory-value-bonus del {
     color: #878787;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .inventory-value-bonus strong {

@@ -37,7 +37,7 @@
     margin: 0;
 
     color: #9d957f;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.5;
 }
 
@@ -156,7 +156,7 @@
 
 .profession-tool-title span {
     color: #8f8773;
-    font-size: 9px;
+    font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.4px;
 }
@@ -183,7 +183,7 @@
     background: #171717;
     color: #99948a;
 
-    font-size: 8px;
+    font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
     white-space: nowrap;
@@ -217,7 +217,7 @@
     background: #111111;
 
     color: #918a78;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .profession-tool-level strong {
@@ -241,14 +241,14 @@
     background: #111111;
     color: #c8bb8b;
 
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .profession-tool-description {
     margin: 0 0 10px;
 
     color: #a59e8e;
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.45;
 }
 
@@ -289,13 +289,13 @@
 
 .profession-tool-bonus-row span {
     color: #b2aa91;
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.25;
 }
 
 .profession-tool-bonus-row strong {
     color: #e5ca73;
-    font-size: 11px;
+    font-size: 12px;
     white-space: nowrap;
 }
 
@@ -306,7 +306,7 @@
     border-radius: 7px;
 
     color: #827d73;
-    font-size: 10px;
+    font-size: 12px;
     text-align: center;
 }
 
@@ -336,14 +336,14 @@
 
 .profession-tool-empty-content strong {
     color: #aaa38f;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .profession-tool-empty-content span {
     max-width: 220px;
 
     color: #77736b;
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.45;
 }
 
@@ -369,7 +369,7 @@
 
     border-radius: 8px;
 
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .profession-tool-remove-button {
@@ -498,7 +498,7 @@
 .profession-tool-selector label {
     color: #a99f82;
 
-    font-size: 9px;
+    font-size: 12px;
     font-weight: 700;
 
     text-transform: uppercase;
@@ -518,7 +518,7 @@
     background: #111111;
     color: #e4cf8d;
 
-    font-size: 11px;
+    font-size: 12px;
 
     box-sizing: border-box;
 }
@@ -548,7 +548,7 @@
 
 .profession-tool-selector-empty {
     color: #777269;
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.4;
 }
 

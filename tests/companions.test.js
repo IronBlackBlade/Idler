@@ -539,7 +539,7 @@ test("karta towarzysza na telefonie nie jest przeładowana tekstem", async () =>
     });
     r.inactiveHeights.forEach(h => assert.ok(h < 300, "zwinięta karta: " + h));
     assert.equal(r.overflow, false);
-    assert.ok(r.minFont >= 10, "czcionka " + r.minFont);
+    assert.ok(r.minFont >= 12, "czcionka " + r.minFont);
     await g.close();
 });
 

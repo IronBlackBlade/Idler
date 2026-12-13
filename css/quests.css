@@ -33,7 +33,7 @@
     align-items: center;
     gap: 8px;
     margin-top: 8px;
-    font-size: 11px;
+    font-size: 12px;
     color: #b9aa7a;
 }
 
@@ -67,7 +67,7 @@
     background: #211d13;
     border: 1px solid #4a3f25;
     color: #e8d99d;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .quest button {
@@ -170,7 +170,7 @@
     background: #191815;
     color: #bcb18d;
 
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     text-align: left;
 
@@ -190,7 +190,7 @@
     border-radius: 999px;
 
     color: #8f8669;
-    font-size: 9px;
+    font-size: 12px;
     font-weight: 700;
 }
 
@@ -245,7 +245,7 @@
     padding: 0 3px;
 
     color: #847a5e;
-    font-size: 9px;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.45px;
     text-transform: uppercase;
@@ -265,7 +265,7 @@
     background: #191813;
     color: #aaa080;
 
-    font-size: 10px;
+    font-size: 12px;
     box-shadow: none;
 }
 
@@ -321,7 +321,7 @@
 
 .quest-completion-summary-header span {
     color: #958c73;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .quest-completion-summary-result {
@@ -339,7 +339,7 @@
 
 .quest-completion-summary-result span {
     color: #aaa17e;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .quest-completion-summary-track {
@@ -382,7 +382,7 @@
     .quest-category-tab-button {
         min-height: 40px;
         padding: 7px 8px;
-        font-size: 10px;
+        font-size: 12px;
     }
 
     .quest-location-subtabs::before {
@@ -420,7 +420,7 @@
 .quest-empty-state p {
     max-width: 430px;
     margin: 0;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.45;
 }
 
@@ -443,7 +443,7 @@
 
 .quest-gold-reward-bonus del {
     color: #898989;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .quest-gold-reward-bonus strong {

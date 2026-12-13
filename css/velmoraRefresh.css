@@ -70,7 +70,7 @@
 .location-screen-eyebrow {
   margin-bottom: 2px;
   color: #82b8ac;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .17em;
 }
@@ -327,12 +327,12 @@
 
 .activity-hud-background-empty strong {
   color: #a9c2bc;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .activity-hud-background-empty small {
   color: #82938f;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .activity-hud-work-row {
@@ -361,7 +361,7 @@
 
 .timed-effects-empty {
   color: #81938e;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 /* ---------- menu boczne: kamień, metal i turkusowe aktywne elementy ---------- */
@@ -521,7 +521,7 @@ html body #system-log-panel {
 
   .activity-hud-label,
   .activity-hud-work-label {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .activity-hud-info strong,
@@ -531,7 +531,7 @@ html body #system-log-panel {
 
   #activity-hud-details,
   .activity-hud-work-description {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .activity-hud-background-list {

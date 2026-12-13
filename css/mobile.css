@@ -238,7 +238,7 @@
   }
 
   .equipment-slot button {
-    font-size: 11px;
+    font-size: 12px;
     padding: 5px;
   }
 
@@ -302,7 +302,7 @@
   }
 
   .equipment-slot>span {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .equipment-item-name {
@@ -310,7 +310,7 @@
   }
 
   .equipment-item-tags span {
-    font-size: 11px;
+    font-size: 12px;
     padding: 3px 6px;
   }
 
@@ -503,7 +503,7 @@
   }
 
   .system-log-header span {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .system-log-header-actions {
@@ -572,11 +572,11 @@
   }
 
   .system-log-message {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .system-log-time {
-    font-size: 9px;
+    font-size: 12px;
   }
 }
 
@@ -879,7 +879,7 @@
   }
 
   .side-hero-subtitle {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .side-hero-gold {
@@ -1216,7 +1216,7 @@
   .activity-hud-time {
     padding: 5px 7px;
 
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .equipment-item-content {

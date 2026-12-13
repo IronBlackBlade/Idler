@@ -183,7 +183,7 @@
 
 .tavern-summary span {
     color: #9f9079;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .tavern-summary strong {
@@ -201,7 +201,7 @@
     margin-top: 14px;
 
     color: #d8bf82;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .tavern-reputation-row small {
@@ -275,7 +275,7 @@
 
 .tavern-order-card header span:not(.tavern-order-icon) {
     color: #8e826f;
-    font-size: 9px;
+    font-size: 12px;
     text-transform: uppercase;
 }
 
@@ -293,7 +293,7 @@
 
 .tavern-order-card > p {
     color: #a99d8d;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.4;
 }
 
@@ -314,7 +314,7 @@
 
     background: rgba(255, 255, 255, 0.06);
 
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .tavern-order-requirement.has-enough {
@@ -341,7 +341,7 @@
     border-radius: 7px;
 
     color: #bbaa7a;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .tavern-order-rewards strong {
@@ -662,7 +662,7 @@
     background: transparent !important;
     background-color: transparent !important;
     box-shadow: none !important;
-    font-size: 11px;
+    font-size: 12px;
 }
 #screen-cooking #tavern-panel .tavern-order-requirement.has-enough {
     color: #8bd6a0 !important;
@@ -794,7 +794,7 @@
     display: inline-block;
     margin-top: 3px;
     color: var(--cooking-muted) !important;
-    font-size: 11px;
+    font-size: 12px;
 }
 #screen-cooking .cooking-recipe-card > p {
     color: #b7c2bd !important;
@@ -814,7 +814,7 @@
 }
 #screen-cooking .cooking-effect span {
     color: #c4c9b8 !important;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.45;
 }
 #screen-cooking .cooking-ingredients {
@@ -829,7 +829,7 @@
     border: 1px solid rgba(130,170,160,.17);
     border-radius: 7px;
     background: rgba(19, 31, 35, .72) !important;
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.35;
 }
 #screen-cooking .cooking-ingredient.has-enough {
@@ -848,7 +848,7 @@
 #screen-cooking .cooking-batch-row label,
 #screen-cooking .cooking-batch-row .cooking-quantity-field {
     color: #c5cec8 !important;
-    font-size: 11px;
+    font-size: 12px;
 }
 #screen-cooking .cooking-batch-row > span {
     color: var(--cooking-gold) !important;
@@ -920,7 +920,7 @@
 #screen-cooking .cooking-locked-message {
     padding-top: 3px;
     color: #d6bd82 !important;
-    font-size: 11px;
+    font-size: 12px;
 }
 #screen-cooking .cooking-recipes-list {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));

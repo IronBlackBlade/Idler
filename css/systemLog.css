@@ -47,7 +47,7 @@
 
 .system-log-header span {
     color: #8f8565;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .system-log-clear-button {
@@ -94,7 +94,7 @@
     background: #161616;
     color: #9d947b;
 
-    font-size: 9px;
+    font-size: 12px;
     text-align: left;
 }
 
@@ -118,7 +118,7 @@
     color: #b9a96f;
 
     box-sizing: border-box;
-    font-size: 8px;
+    font-size: 12px;
 }
 
 .system-log-filter:hover {
@@ -201,12 +201,12 @@
 
 .system-log-time {
     color: #736b54;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .system-log-message {
     color: #c8bc8e;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.4;
 }
 
@@ -217,7 +217,7 @@
     border-radius: 9px;
 
     color: #80775c;
-    font-size: 11px;
+    font-size: 12px;
     text-align: center;
 }
 

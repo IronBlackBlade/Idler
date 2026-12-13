@@ -123,7 +123,7 @@
     border-top: 1px solid #303030;
 
     color: #888;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .shop-comparison-target strong {
@@ -167,7 +167,7 @@
     overflow: hidden;
 
     color: #aaa;
-    font-size: 10px;
+    font-size: 12px;
 
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -175,7 +175,7 @@
 
 .shop-comparison-value {
     color: #e0d7c0;
-    font-size: 10px;
+    font-size: 12px;
 
     font-variant-numeric:
         tabular-nums;
@@ -184,7 +184,7 @@
 .shop-comparison-difference {
     min-width: 35px;
 
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     text-align: right;
 
@@ -225,7 +225,7 @@
     border-radius: 7px;
 
     color: #777;
-    font-size: 10px;
+    font-size: 12px;
     text-align: center;
 }
 
@@ -311,7 +311,7 @@
 
     padding: 6px 9px;
 
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .shop-item-actions .shop-buy-equip-btn {
@@ -415,7 +415,7 @@
     border: 1px solid #4a463b;
     border-radius: 999px;
 
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     line-height: 1;
 
@@ -498,7 +498,7 @@
 
     background: #202020;
 
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     line-height: 1;
 
@@ -597,7 +597,7 @@
 
     padding: 2px 6px;
 
-    font-size: 9px;
+    font-size: 12px;
 }
 
 /* Przyciski */
@@ -612,7 +612,7 @@
 
     padding: 4px 7px;
 
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .shop-item-actions .shop-buy-equip-btn {
@@ -632,7 +632,7 @@
 
     padding: 2px 6px;
 
-    font-size: 9px;
+    font-size: 12px;
 }
 
 /* Podstawowe informacje */
@@ -646,7 +646,7 @@
 .shop-item-tags span {
     padding: 3px 6px;
 
-    font-size: 10px;
+    font-size: 12px;
 }
 
 /* Porównanie */
@@ -655,7 +655,7 @@
     margin-top: 8px;
     padding-top: 6px;
 
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .shop-item-stats {
@@ -673,7 +673,7 @@
 .shop-comparison-label,
 .shop-comparison-value,
 .shop-comparison-difference {
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .shop-comparison-difference {
@@ -745,7 +745,7 @@
     min-height: 22px;
     padding: 3px 8px;
 
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .shop-item-actions {
@@ -771,14 +771,14 @@
 .shop-item-tags span {
     padding: 4px 8px;
 
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .shop-comparison-target {
     margin-top: 12px;
     padding-top: 9px;
 
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .shop-item-stats {
@@ -836,7 +836,7 @@
     flex-direction: column;
     gap: 4px;
     color: #9db4ba;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .shop-quantity-purchase input {
@@ -929,12 +929,12 @@
 
 .shop-price-discounted del {
     color: #8b8b8b;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .shop-price-discounted strong {
     color: #8fdb7f;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .shop-trade-discount {
@@ -1015,7 +1015,7 @@
     color: #aaa;
 
 
-    font-size: 11px;
+    font-size: 12px;
 
 }
 
@@ -1477,7 +1477,7 @@
     color: #aaa;
 
 
-    font-size: 11px;
+    font-size: 12px;
 
 }
 
@@ -2259,7 +2259,7 @@
   gap: 5px;
   min-width: 0;
   color: #aebdb6 !important;
-  font-size: 11px;
+  font-size: 12px;
 }
 #screen-shop .shop-quantity-purchase input {
   width: 100%;
@@ -2277,7 +2277,7 @@
   flex-direction: column;
   gap: 5px;
   color: #aebdb6 !important;
-  font-size: 11px;
+  font-size: 12px;
 }
 #screen-shop .shop-quantity-total strong { color: #e2c783 !important; }
 #screen-shop .shop-quantity-buy-button { grid-column: 1 / -1; width: 100%; }
@@ -2371,7 +2371,7 @@
   #screen-shop .shop-rpg-header { gap: 9px; padding: 10px; }
   #screen-shop .shop-rpg-merchant-icon { width: 44px; height: 44px; font-size: 28px; }
   #screen-shop .shop-rpg-merchant-name { font-size: 15px; }
-  #screen-shop .shop-rpg-merchant-description { font-size: 11px; }
+  #screen-shop .shop-rpg-merchant-description { font-size: 12px; }
   #screen-shop .shop-rpg-gold { font-size: 12px; white-space: nowrap; }
   #screen-shop .shop-quantity-purchase { grid-template-columns: 1fr; }
   #screen-shop .shop-quantity-buy-button { grid-column: auto; }

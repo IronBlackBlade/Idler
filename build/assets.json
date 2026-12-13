@@ -48,7 +48,8 @@
     "css/velmoraScreenHeaders.css",
     "css/velmoraDialogs.css",
     "css/companions.css",
-    "css/velmoraCookingQueue.css"
+    "css/velmoraCookingQueue.css",
+    "css/velmoraFishingReadable.css"
   ],
   "js": [
     "js/online/testConfig.js",

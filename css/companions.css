@@ -116,7 +116,7 @@
   border-radius: 999px;
   background: var(--vm-teal-soft, rgba(82,125,112,.18));
   color: var(--vm-teal-bright, #75aa9a);
-  font-size: 11px;
+  font-size: 12px;
 }
 #screen-companions .companion-badge.is-rare { border-color: var(--vm-border-strong); color: var(--vm-gold-bright); }
 #screen-companions .companion-badge.is-talent { color: #e6c77e; }

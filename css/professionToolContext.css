@@ -148,7 +148,7 @@
 .profession-tool-context-title small,
 .profession-tool-context-upgrade-title small {
     color: var(--tool-accent);
-    font-size: 8px;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.09em;
     text-transform: uppercase;
@@ -176,7 +176,7 @@
     border-radius: 7px;
 
     color: #d8ceb9;
-    font-size: 9px;
+    font-size: 12px;
     white-space: nowrap;
 }
 
@@ -195,7 +195,7 @@
     border: 1px solid #504a3d;
 
     color: #ddd3bd;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .profession-tool-context-manage:hover {
@@ -229,12 +229,12 @@
     margin-bottom: 7px;
 
     color: #dbd2bf;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .profession-tool-context-rank-copy strong {
     color: var(--tool-accent);
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .profession-tool-context-ranks {
@@ -273,7 +273,7 @@
     border-radius: 50%;
 
     color: #8d887d;
-    font-size: 8px;
+    font-size: 12px;
     font-weight: 800;
 }
 
@@ -307,7 +307,7 @@
     border-radius: 6px;
 
     color: #b8b0a0;
-    font-size: 8px;
+    font-size: 12px;
 }
 
 .profession-tool-context-bonuses em {
@@ -321,7 +321,7 @@
 .profession-tool-context-bonuses strong {
     flex: 0 0 auto;
     color: #7fe393;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .profession-tool-context-upgrade {
@@ -346,7 +346,7 @@
     overflow: hidden;
 
     color: #efe4c8;
-    font-size: 10px;
+    font-size: 12px;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -365,7 +365,7 @@
     border-radius: 999px;
 
     color: #bbb3a4;
-    font-size: 8px;
+    font-size: 12px;
     font-weight: 800;
     white-space: nowrap;
 }
@@ -402,7 +402,7 @@
     border-radius: 6px;
 
     color: #c2baaa;
-    font-size: 8px;
+    font-size: 12px;
 }
 
 .profession-tool-context-materials > span.is-ready {
@@ -417,7 +417,7 @@
 
 .profession-tool-context-materials strong {
     flex: 0 0 auto;
-    font-size: 8px;
+    font-size: 12px;
 }
 
 .profession-tool-context-button {
@@ -434,7 +434,7 @@
     border: 1px solid var(--tool-border);
 
     color: #f4dfaa;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .profession-tool-context-button:hover {
@@ -466,13 +466,13 @@
 
 .profession-tool-context-master strong {
     color: var(--tool-accent);
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .profession-tool-context-master p {
     margin: 3px 0 0;
     color: #aaa295;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .profession-tool-context-empty-body {
@@ -491,13 +491,13 @@
 
 .profession-tool-context-empty-body strong {
     color: #e7ddc8;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .profession-tool-context-empty-body p {
     margin: 3px 0 0;
     color: #aaa295;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .profession-tool-context-empty-body .profession-tool-context-button {
@@ -534,7 +534,7 @@
 .has-profession-tool-context
 > :first-child > span {
     color: #8e8a7e;
-    font-size: 9px;
+    font-size: 12px;
     letter-spacing: 0.055em;
     text-transform: uppercase;
 }

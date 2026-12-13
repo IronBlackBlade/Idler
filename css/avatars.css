@@ -86,7 +86,7 @@
 }
 .avatar-option-hint {
   color: var(--vm-muted, #aab8b2);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.25;
   text-align: center;
   overflow-wrap: anywhere;
@@ -97,7 +97,7 @@
   color: var(--vm-gold-bright, #dfc58e);
   border: 1px solid var(--vm-line-gold, rgba(177, 138, 80, .42));
   border-radius: 999px;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.2;
 }
 .avatar-picker .game-dialog-actions { margin-top: 14px !important; }

@@ -63,7 +63,7 @@
   box-shadow: none !important;
   color: #91aaa2 !important;
   font-family: inherit !important;
-  font-size: 10px !important;
+  font-size: 12px !important;
   font-weight: 800;
   letter-spacing: .14em !important;
   line-height: 1.4;
@@ -338,17 +338,17 @@
   #offline-summary-overlay .offline-summary-stat,
   #offline-summary-overlay .offline-summary-item {
     padding: 6px 7px !important;
-    font-size: 11px !important;
+    font-size: 12px !important;
   }
 
   #offline-summary-overlay .offline-summary-stat span,
   #offline-summary-overlay .offline-summary-item span {
-    font-size: 11px !important;
+    font-size: 12px !important;
   }
 
   #offline-summary-overlay .offline-summary-stat strong,
   #offline-summary-overlay .offline-summary-item strong {
-    font-size: 11px !important;
+    font-size: 12px !important;
   }
 }
 

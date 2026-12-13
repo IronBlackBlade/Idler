@@ -23,7 +23,7 @@
 .garden-header span {
     display: block;
     color: #719050;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -79,7 +79,7 @@
     border-radius: 999px;
     background: rgba(225, 239, 190, 0.78);
     color: #38502b;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 800;
 }
 
@@ -555,7 +555,7 @@
     height: 34px;
     padding: 5px 10px;
     margin: 0;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 #screen-garden .garden-harvest-all-button {
@@ -563,7 +563,7 @@
     min-width: 120px;
     height: 34px;
     margin: 0;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 #screen-garden .garden-bulk-actions {

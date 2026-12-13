@@ -48,7 +48,7 @@
 .equipment-loadouts-header span,
 .equipment-loadouts-header small {
     color: #918a7d;
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.35;
 }
 
@@ -152,14 +152,14 @@
 .equipment-loadout-card > header strong {
     overflow: hidden;
     color: #e9e1d3;
-    font-size: 11px;
+    font-size: 12px;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
 .equipment-loadout-card > header span {
     color: #8f887c;
-    font-size: 8px;
+    font-size: 12px;
 }
 
 .equipment-loadout-card > header small {
@@ -181,7 +181,7 @@
             #37322b
         );
     border-radius: 999px;
-    font-size: 7px;
+    font-size: 12px;
     font-weight: 800;
 }
 
@@ -212,12 +212,12 @@
         );
     border: 1px solid #3e3932;
     border-radius: 5px;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .equipment-loadout-empty {
     color: #706a61;
-    font-size: 8px;
+    font-size: 12px;
     font-style: italic;
 }
 
@@ -225,7 +225,7 @@
     min-height: 12px;
     margin-top: 6px;
     color: #918a7e;
-    font-size: 8px;
+    font-size: 12px;
 }
 
 .equipment-loadout-actions {
@@ -245,7 +245,7 @@
     border: 1px solid
         var(--equipment-loadout-accent);
     border-radius: 6px;
-    font-size: 8px;
+    font-size: 12px;
     font-weight: 900;
     cursor: pointer;
 }
@@ -341,7 +341,7 @@
     margin-top: 3px;
 
     color: #888;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 /* ========================================
@@ -384,7 +384,7 @@
     display: block;
 
     color: #d7b656;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.35px;
     text-transform: uppercase;
@@ -412,7 +412,7 @@
 
 .equipment-slot.empty-slot>strong {
     color: #686868;
-    font-size: 11px;
+    font-size: 12px;
     font-style: italic;
 }
 
@@ -481,7 +481,7 @@
     background: #202020;
 
     color: #c8ad63;
-    font-size: 8px;
+    font-size: 12px;
     line-height: 1.4;
 }
 
@@ -495,7 +495,7 @@
 
     padding: 4px 7px;
 
-    font-size: 9px;
+    font-size: 12px;
     white-space: nowrap;
 }
 
@@ -519,7 +519,7 @@
     background: #211d14;
 
     color: #ffd166;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
 
     box-sizing: border-box;
@@ -542,7 +542,7 @@
 
     border-radius: 7px;
 
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .equipment-backpack-filter.active {
@@ -632,7 +632,7 @@
     margin-top: 2px;
 
     color: #888;
-    font-size: 9px;
+    font-size: 12px;
 
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -645,7 +645,7 @@
 
     padding: 5px 8px;
 
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .equipment-comparison-target {
@@ -655,7 +655,7 @@
     border-top: 1px solid #292929;
 
     color: #777;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .equipment-comparison-target strong {
@@ -700,7 +700,7 @@
     overflow: hidden;
 
     color: #aaa;
-    font-size: 9px;
+    font-size: 12px;
 
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -708,7 +708,7 @@
 
 .equipment-comparison-value {
     color: #ded5bd;
-    font-size: 9px;
+    font-size: 12px;
     font-weight: 700;
 
     font-variant-numeric:
@@ -718,7 +718,7 @@
 .equipment-comparison-difference {
     min-width: 34px;
 
-    font-size: 9px;
+    font-size: 12px;
     font-weight: 700;
     text-align: right;
 
@@ -759,7 +759,7 @@
     border-radius: 7px;
 
     color: #686868;
-    font-size: 9px;
+    font-size: 12px;
     text-align: center;
 }
 
@@ -770,7 +770,7 @@
     border-radius: 9px;
 
     color: #777;
-    font-size: 11px;
+    font-size: 12px;
     text-align: center;
 }
 
@@ -891,7 +891,7 @@
     margin-top: 4px;
 
     color: #d9b84c;
-    font-size: 8px;
+    font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.5px;
 }
@@ -958,7 +958,7 @@
     background: #1a1a1a;
 
     color: #aaa;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .equipment-backpack-subfilter:hover {
@@ -1019,13 +1019,13 @@
 }
 
 .equipment-backpack-item-info strong {
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .equipment-backpack-item-info span {
     margin-top: 1px;
 
-    font-size: 8px;
+    font-size: 12px;
 }
 
 .equipment-equip-button {
@@ -1034,14 +1034,14 @@
 
     padding: 4px 6px;
 
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .equipment-comparison-target {
     margin-top: 5px;
     padding-top: 4px;
 
-    font-size: 8px;
+    font-size: 12px;
 }
 
 .equipment-backpack-item-stats {
@@ -1061,7 +1061,7 @@
 .equipment-comparison-label,
 .equipment-comparison-value,
 .equipment-comparison-difference {
-    font-size: 8px;
+    font-size: 12px;
 }
 
 .equipment-comparison-difference {
@@ -1071,7 +1071,7 @@
 .equipment-comparison-empty {
     padding: 5px;
 
-    font-size: 8px;
+    font-size: 12px;
 }
 
 /*
@@ -1152,14 +1152,14 @@
 }
 
 .equipment-backpack-item-info strong {
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.15;
 }
 
 .equipment-backpack-item-info span {
     margin-top: 1px;
 
-    font-size: 8px;
+    font-size: 12px;
     line-height: 1.15;
 }
 
@@ -1169,7 +1169,7 @@
 
     padding: 3px 5px;
 
-    font-size: 8px;
+    font-size: 12px;
     line-height: 1.1;
 }
 
@@ -1183,7 +1183,7 @@
     margin-top: 3px;
     padding-top: 3px;
 
-    font-size: 8px;
+    font-size: 12px;
     line-height: 1.15;
 }
 
@@ -1204,7 +1204,7 @@
 .equipment-comparison-label,
 .equipment-comparison-value,
 .equipment-comparison-difference {
-    font-size: 8px;
+    font-size: 12px;
     line-height: 1.1;
 }
 
@@ -1215,7 +1215,7 @@
 .equipment-comparison-empty {
     padding: 4px;
 
-    font-size: 8px;
+    font-size: 12px;
 }
 
 @container (max-width: 500px) {
@@ -1403,7 +1403,7 @@
 
 .equipment-set-card header small {
     color: var(--equipment-set-accent);
-    font-size: 8px;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.06em;
 }
@@ -1429,7 +1429,7 @@
             #3d3931
         );
     border-radius: 999px;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 900;
     text-align: center;
 }
@@ -1450,7 +1450,7 @@
     background: #101010;
     border: 1px solid #35322c;
     border-radius: 5px;
-    font-size: 8px;
+    font-size: 12px;
     font-weight: 800;
 }
 
@@ -1507,7 +1507,7 @@
     border: 1px solid
         var(--equipment-set-accent);
     border-radius: 6px;
-    font-size: 9px;
+    font-size: 12px;
     font-weight: 900;
     cursor: pointer;
 }
@@ -1525,7 +1525,7 @@
 
 .equipment-set-bulk-action > span {
     color: #aaa293;
-    font-size: 8px;
+    font-size: 12px;
     line-height: 1.35;
 }
 
@@ -1607,7 +1607,7 @@
 .equipment-set-part-info strong {
     overflow: hidden;
     color: #ded8cc;
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.25;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1615,7 +1615,7 @@
 
 .equipment-set-part-info span {
     color: var(--equipment-set-part-state);
-    font-size: 8px;
+    font-size: 12px;
     line-height: 1.3;
 }
 
@@ -1628,7 +1628,7 @@
     border: 1px solid var(--equipment-set-accent);
     border-radius: 6px;
 
-    font-size: 8px;
+    font-size: 12px;
     font-weight: 900;
     cursor: pointer;
 }
@@ -1658,7 +1658,7 @@
 
 .equipment-quick-comparison > header span {
     color: #898378;
-    font-size: 8px;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.06em;
 }
@@ -1666,7 +1666,7 @@
 .equipment-quick-comparison > header strong {
     overflow: hidden;
     color: #ddd5c5;
-    font-size: 9px;
+    font-size: 12px;
     text-align: right;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1695,7 +1695,7 @@
 .equipment-quick-comparison-row > span,
 .equipment-quick-comparison-row > strong,
 .equipment-quick-comparison-row > em {
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.2;
 }
 
@@ -1737,7 +1737,7 @@
 .equipment-quick-comparison-empty {
     padding: 5px;
     color: #78736b;
-    font-size: 9px;
+    font-size: 12px;
     text-align: center;
 }
 
@@ -1784,7 +1784,7 @@
     color: #101010;
     background: var(--set-change-color);
     border-radius: 50%;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 950;
 }
 
@@ -1796,7 +1796,7 @@
 
 .equipment-set-change small {
     color: var(--set-change-color);
-    font-size: 7px;
+    font-size: 12px;
     font-weight: 900;
     letter-spacing: 0.055em;
 }
@@ -1804,14 +1804,14 @@
 .equipment-set-change strong {
     overflow: hidden;
     color: #e9e1d2;
-    font-size: 9px;
+    font-size: 12px;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
 .equipment-set-change div > span {
     color: #9c968c;
-    font-size: 8px;
+    font-size: 12px;
 }
 
 .equipment-backpack-item >
@@ -1903,7 +1903,7 @@
     display: grid;
     place-items: center;
     color: var(--equipment-set-accent);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 900;
 }
 
@@ -1915,13 +1915,13 @@
 
 .equipment-set-threshold strong {
     color: #ddd4c3;
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.25;
 }
 
 .equipment-set-threshold > div > span {
     color: #aaa293;
-    font-size: 8px;
+    font-size: 12px;
     line-height: 1.35;
 }
 
@@ -1950,7 +1950,7 @@
 
 .equipment-set-unique-effect b {
     color: var(--equipment-set-accent);
-    font-size: 7px;
+    font-size: 12px;
     letter-spacing: 0.05em;
 }
 
@@ -2004,7 +2004,7 @@
 }
 
 .equipment-section-header > div > span {
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.4;
 }
 
@@ -2018,7 +2018,7 @@
 }
 
 .equipment-slot > span {
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .equipment-item-content {
@@ -2043,7 +2043,7 @@
 .equipment-item-tags span {
     padding: 2px 6px;
 
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.45;
 }
 
@@ -2052,7 +2052,7 @@
     min-height: 30px;
     padding: 5px 9px;
 
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .equipment-backpack-filters {
@@ -2064,7 +2064,7 @@
     min-height: 32px;
     padding: 6px 11px;
 
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .equipment-backpack-list {
@@ -2151,7 +2151,7 @@
 
     margin-top: 3px;
 
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.35;
 
     text-overflow: clip;
@@ -2163,7 +2163,7 @@
     min-height: 30px;
     padding: 5px 9px;
 
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .equipment-equip-button-locked {
@@ -2174,7 +2174,7 @@
     margin-top: 8px;
     padding-top: 7px;
 
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.35;
 }
 
@@ -2195,7 +2195,7 @@
 .equipment-comparison-label,
 .equipment-comparison-value,
 .equipment-comparison-difference {
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.25;
 }
 
@@ -2206,7 +2206,7 @@
 .equipment-comparison-empty {
     padding: 7px;
 
-    font-size: 10px;
+    font-size: 12px;
 }
 
 @media (max-width: 1280px) {
@@ -2326,7 +2326,7 @@
     }
 
     .equipment-slot.selected-slot::after {
-        font-size: 11px;
+        font-size: 12px;
     }
 }
 
@@ -2379,6 +2379,6 @@
     }
 
     .equipment-set-threshold .equipment-set-unique-effect b {
-        font-size: 11px;
+        font-size: 12px;
     }
 }

@@ -31,7 +31,7 @@
     background: #181818;
     color: #aaa080;
 
-    font-size: 10px;
+    font-size: 12px;
     box-shadow: none;
 }
 
@@ -79,7 +79,7 @@
 
 .journal-panel-header span {
     color: #938a70;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .journal-empty-card {
@@ -116,7 +116,7 @@
     margin: 6px 0 0;
 
     color: #8e8672;
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.5;
 }
 
@@ -169,7 +169,7 @@
 
 .journal-bestiary-summary span {
     color: #958d75;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .journal-bestiary-summary strong {
@@ -201,7 +201,7 @@
 
 .journal-bestiary-location-header span {
     color: #817a68;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .journal-bestiary-grid {
@@ -276,14 +276,14 @@
 
 .journal-bestiary-card-header span {
     color: #8d8572;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .journal-bestiary-card p {
     margin: 9px 0 0;
 
     color: #837c6c;
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.4;
 }
 
@@ -312,7 +312,7 @@
 
 .journal-bestiary-counters span {
     color: #88816e;
-    font-size: 8px;
+    font-size: 12px;
 }
 
 .journal-bestiary-counters strong {
@@ -349,12 +349,12 @@
 
 .journal-bestiary-loot-header span {
     color: #918874;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .journal-bestiary-loot-header strong {
     color: #cbb875;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .journal-bestiary-loot-list {
@@ -371,7 +371,7 @@
 
     background: #121212;
 
-    font-size: 8px;
+    font-size: 12px;
     line-height: 1.2;
 }
 
@@ -419,7 +419,7 @@
 
 .journal-boss-summary span {
     color: #918873;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .journal-boss-summary strong {
@@ -498,7 +498,7 @@
 
 .journal-boss-header>div span {
     color: #8f8771;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .journal-boss-status {
@@ -509,7 +509,7 @@
 
     color: #968e7a;
 
-    font-size: 8px;
+    font-size: 12px;
     white-space: nowrap;
 }
 
@@ -523,7 +523,7 @@
     margin: 10px 0 0;
 
     color: #817a69;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .journal-boss-stats {
@@ -551,12 +551,12 @@
 
 .journal-boss-stats span {
     color: #837c6b;
-    font-size: 8px;
+    font-size: 12px;
 }
 
 .journal-boss-stats strong {
     color: #d8c27a;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .journal-boss-first-reward {
@@ -575,12 +575,12 @@
 
 .journal-boss-first-reward span {
     color: #9b927a;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .journal-boss-first-reward strong {
     color: #d3b95e;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .journal-boss-first-reward.claimed {
@@ -632,7 +632,7 @@
     background: #1d1910;
     color: #cdb974;
 
-    font-size: 8px;
+    font-size: 12px;
 }
 
 .journal-boss-first-reward-details.claimed {
@@ -662,12 +662,12 @@
 
 .journal-boss-loot-header span {
     color: #938a73;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .journal-boss-loot-header strong {
     color: #d3b85b;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 /* ========================================
@@ -730,7 +730,7 @@
 
 .journal-location-header span {
     color: #8d8571;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .journal-location-status {
@@ -741,7 +741,7 @@
 
     color: #938c7a;
 
-    font-size: 8px;
+    font-size: 12px;
     white-space: nowrap;
 }
 
@@ -756,7 +756,7 @@
     margin: 8px 0;
 
     color: #8d8675;
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.4;
 }
 
@@ -783,12 +783,12 @@
 
 .journal-location-stats span {
     color: #817b6c;
-    font-size: 8px;
+    font-size: 12px;
 }
 
 .journal-location-stats strong {
     color: #d7c27e;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .journal-location-mastery {
@@ -817,12 +817,12 @@
 
 .journal-location-mastery-header span {
     color: #928972;
-    font-size: 8px;
+    font-size: 12px;
 }
 
 .journal-location-mastery-header strong {
     color: #d9c783;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .journal-location-mastery-header>strong {
@@ -856,7 +856,7 @@
     margin-top: 5px;
 
     color: #89816d;
-    font-size: 8px;
+    font-size: 12px;
     text-align: right;
 }
 
@@ -883,11 +883,11 @@
 }
 
 .journal-location-reward span {
-    font-size: 8px;
+    font-size: 12px;
 }
 
 .journal-location-reward strong {
-    font-size: 8px;
+    font-size: 12px;
 }
 
 .journal-location-reward.unlocked {
@@ -913,7 +913,7 @@
     background: #121212;
     color: #8f8877;
 
-    font-size: 8px;
+    font-size: 12px;
 }
 
 .journal-location-chests strong {
@@ -958,7 +958,7 @@
 
 .journal-achievement-summary span {
     color: #988f78;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .journal-achievement-summary strong {
@@ -1027,12 +1027,12 @@
 
 .journal-achievement-header strong {
     color: #d7c997;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .journal-achievement-header span {
     color: #817b6d;
-    font-size: 8px;
+    font-size: 12px;
 }
 
 .journal-achievement-check {
@@ -1049,7 +1049,7 @@
     margin: 8px 0;
 
     color: #898274;
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.4;
 }
 
@@ -1063,12 +1063,12 @@
 
 .journal-achievement-progress-info span {
     color: #777167;
-    font-size: 8px;
+    font-size: 12px;
 }
 
 .journal-achievement-progress-info strong {
     color: #c5b57d;
-    font-size: 8px;
+    font-size: 12px;
 }
 
 .journal-achievement-track {
@@ -1143,7 +1143,7 @@
 .journal-achievement-header span {
     margin-top: 2px;
 
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1.3;
 }
 
@@ -1155,7 +1155,7 @@
     min-height: 32px;
     margin: 10px 0;
 
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.5;
 }
 
@@ -1165,7 +1165,7 @@
 
 .journal-achievement-progress-info span,
 .journal-achievement-progress-info strong {
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .journal-achievement-track {
@@ -1212,7 +1212,7 @@
 #screen-journal .journal-bestiary-card-header span,
 #screen-journal .journal-boss-header>div span,
 #screen-journal .journal-location-header span {
-    font-size: 11px;
+    font-size: 12px;
 }
 
 /* Podsumowania */
@@ -1220,7 +1220,7 @@
 #screen-journal .journal-bestiary-summary span,
 #screen-journal .journal-boss-summary span,
 #screen-journal .journal-location-mastery-header span {
-    font-size: 11px;
+    font-size: 12px;
 }
 
 #screen-journal .journal-bestiary-summary strong,
@@ -1233,7 +1233,7 @@
 #screen-journal .journal-bestiary-card p,
 #screen-journal .journal-boss-card>p,
 #screen-journal .journal-location-card>p {
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.5;
 }
 
@@ -1242,7 +1242,7 @@
 #screen-journal .journal-bestiary-counters span,
 #screen-journal .journal-boss-stats span,
 #screen-journal .journal-location-stats span {
-    font-size: 10px;
+    font-size: 12px;
 }
 
 #screen-journal .journal-bestiary-counters strong,
@@ -1257,13 +1257,13 @@
 #screen-journal .journal-bestiary-loot-header strong,
 #screen-journal .journal-boss-loot-header span,
 #screen-journal .journal-boss-loot-header strong {
-    font-size: 11px;
+    font-size: 12px;
 }
 
 #screen-journal .journal-bestiary-loot-item {
     padding: 5px 7px;
 
-    font-size: 10px;
+    font-size: 12px;
 }
 
 /* Bossowie */
@@ -1272,7 +1272,7 @@
 #screen-journal .journal-boss-first-reward span,
 #screen-journal .journal-boss-first-reward strong,
 #screen-journal .journal-boss-first-reward-details span {
-    font-size: 10px;
+    font-size: 12px;
 }
 
 /* Lokacje */
@@ -1282,7 +1282,7 @@
 #screen-journal .journal-location-reward span,
 #screen-journal .journal-location-reward strong,
 #screen-journal .journal-location-chests span {
-    font-size: 10px;
+    font-size: 12px;
 }
 
 #screen-journal .journal-location-mastery-header strong {
@@ -1450,7 +1450,7 @@
 
 .journal-profession-level span {
     color: #8e8263;
-    font-size: 10px;
+    font-size: 12px;
     text-transform: uppercase;
 }
 
@@ -1875,7 +1875,7 @@
 
 #screen-journal .journal-bestiary-counters span {
     color: #aaa083;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 #screen-journal .journal-bestiary-counters strong {
@@ -1911,7 +1911,7 @@
 
     border-radius: 7px;
 
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.35;
 }
 
@@ -1994,7 +1994,7 @@
 
 #screen-journal .journal-boss-status {
     padding: 6px 9px;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 #screen-journal .journal-boss-card>p {
@@ -2020,7 +2020,7 @@
 
 #screen-journal .journal-boss-stats span {
     color: #aaa083;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 #screen-journal .journal-boss-stats strong {
@@ -2045,7 +2045,7 @@
 
 #screen-journal .journal-boss-first-reward-details span {
     padding: 6px 8px;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 #screen-journal .journal-boss-loot {
@@ -2088,7 +2088,7 @@
 
 #screen-journal .journal-location-status {
     padding: 6px 9px;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 #screen-journal .journal-location-card>p {
@@ -2114,7 +2114,7 @@
 
 #screen-journal .journal-location-stats span {
     color: #a79e84;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 #screen-journal .journal-location-stats strong {
@@ -2129,7 +2129,7 @@
 
 #screen-journal .journal-location-mastery-header span {
     color: #aaa084;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 #screen-journal .journal-location-mastery-header strong {
@@ -2148,7 +2148,7 @@
     margin-top: 7px;
 
     color: #a39a81;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 #screen-journal .journal-location-rewards {
@@ -2163,7 +2163,7 @@
 
 #screen-journal .journal-location-reward span,
 #screen-journal .journal-location-reward strong {
-    font-size: 11px;
+    font-size: 12px;
 }
 
 #screen-journal .journal-location-chests {
@@ -2173,7 +2173,7 @@
 
 #screen-journal .journal-location-chests span {
     padding: 6px 8px;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 /* ========================================
@@ -2254,7 +2254,7 @@
 
     background: #11110f;
     color: #b9ad8c;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
 }
 
@@ -2340,7 +2340,7 @@
 
 #screen-journal .journal-achievement-progress-info span,
 #screen-journal .journal-achievement-progress-info strong {
-    font-size: 11px;
+    font-size: 12px;
 }
 
 #screen-journal .journal-achievement-track {
@@ -2428,7 +2428,7 @@
 
 .journal-material-summary-header span {
     color: #978e76;
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .journal-material-progress-track {
@@ -2505,7 +2505,7 @@
     background: transparent;
     color: #ded3aa;
 
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .journal-material-search input::placeholder {
@@ -2541,7 +2541,7 @@
     background: #181715;
     color: #aaa080;
 
-    font-size: 9px;
+    font-size: 12px;
     box-shadow: none;
 }
 
@@ -2570,7 +2570,7 @@
     border-radius: 999px;
 
     color: #90866c;
-    font-size: 8px;
+    font-size: 12px;
 }
 
 .journal-material-filter.active small {
@@ -2683,7 +2683,7 @@
 
 .journal-material-header>div>span {
     color: #8f8773;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .journal-material-quantity {
@@ -2699,7 +2699,7 @@
 
 .journal-material-quantity span {
     color: #807967;
-    font-size: 8px;
+    font-size: 12px;
 }
 
 .journal-material-quantity strong {
@@ -2711,7 +2711,7 @@
     margin: 10px 0 0;
 
     color: #817a69;
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.45;
 }
 
@@ -2735,7 +2735,7 @@
 
 .journal-material-section-title strong {
     color: #cdbb7e;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .journal-material-section-title span {
@@ -2745,7 +2745,7 @@
     border-radius: 999px;
 
     color: #8c846f;
-    font-size: 8px;
+    font-size: 12px;
 }
 
 .journal-material-source-list {
@@ -2761,7 +2761,7 @@
 
     color: #9e967f;
 
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.4;
 }
 
@@ -2803,7 +2803,7 @@
     overflow: hidden;
 
     color: #c8b981;
-    font-size: 8px;
+    font-size: 12px;
     font-weight: 700;
 
     text-overflow: ellipsis;
@@ -2812,7 +2812,7 @@
 
 .journal-material-use small {
     color: #888172;
-    font-size: 7px;
+    font-size: 12px;
     line-height: 1.3;
 }
 
@@ -2844,7 +2844,7 @@
 
 .journal-material-no-data {
     color: #746e61;
-    font-size: 8px;
+    font-size: 12px;
 }
 
 /* BRAK WYNIKÓW */
@@ -2878,7 +2878,7 @@
     margin: 0;
 
     color: #837c6c;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 /* TELEFON */
@@ -2937,7 +2937,7 @@
 }
 
 .journal-material-header>div>span {
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .journal-material-quantity {
@@ -2945,7 +2945,7 @@
 }
 
 .journal-material-quantity span {
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .journal-material-quantity strong {
@@ -2962,25 +2962,25 @@
 }
 
 .journal-material-section-title strong {
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .journal-material-section-title span {
     padding: 3px 6px;
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .journal-material-source-list {
     gap: 6px;
 
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.55;
 }
 
 .journal-material-use strong {
     overflow: hidden;
 
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.25;
 
     text-overflow: ellipsis;
@@ -2990,7 +2990,7 @@
 .journal-material-use small {
     overflow: hidden;
 
-    font-size: 8px;
+    font-size: 12px;
     line-height: 1.25;
 
     text-overflow: ellipsis;
@@ -2998,23 +2998,23 @@
 }
 
 .journal-material-locked-text {
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.55;
 }
 
 .journal-material-no-data {
-    font-size: 10px;
+    font-size: 12px;
 }
 
 .journal-material-filter {
     min-height: 38px;
     padding: 7px 10px;
 
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .journal-material-filter small {
-    font-size: 9px;
+    font-size: 12px;
 }
 
 .journal-material-search input {
@@ -3126,7 +3126,7 @@
     color: #a79d82;
 
     font: inherit;
-    font-size: 11px;
+    font-size: 12px;
     text-align: left;
 
     cursor: pointer;

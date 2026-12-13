@@ -236,7 +236,7 @@ main {
     background: linear-gradient(135deg, #211d14, #15140f);
     color: #c9b567;
 
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.55px;
     text-transform: uppercase;
@@ -266,7 +266,7 @@ main {
     background: #14130f;
     color: #e4bd52;
 
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1;
 }
 
@@ -319,7 +319,7 @@ main {
     background: #e4b640;
     color: #171107;
 
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 900;
 
     box-shadow:
@@ -555,7 +555,7 @@ body::-webkit-scrollbar-corner {
     border-radius: 6px;
     background: #14130f;
     color: #e4bd52;
-    font-size: 10px;
+    font-size: 12px;
     line-height: 1;
 }
 

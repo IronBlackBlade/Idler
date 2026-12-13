@@ -315,14 +315,14 @@
   #screen-combat .enemy-icon { width: 58px; height: 58px; min-width: 58px; border-radius: 13px; font-size: 31px; }
   #screen-combat .enemy-stats-row { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 5px; }
   #screen-combat .enemy-stat-box { padding: 7px 4px; }
-  #screen-combat .enemy-stat-box span { font-size: 9px; }
+  #screen-combat .enemy-stat-box span { font-size: 12px; }
   #screen-combat .enemy-stat-box strong { font-size: 12px; }
   #screen-combat .combat-spell-slots { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7px; }
   #screen-combat .combat-spell-slot { padding: 8px; gap: 6px; }
   #screen-combat .combat-spell-slot-header { align-items: flex-start; }
-  #screen-combat .combat-spell-type { font-size: 9px; }
-  #screen-combat .combat-spell-slot strong { font-size: 11px; }
-  #screen-combat .combat-spell-status { flex-wrap: wrap; font-size: 9px; }
+  #screen-combat .combat-spell-type { font-size: 12px; }
+  #screen-combat .combat-spell-slot strong { font-size: 12px; }
+  #screen-combat .combat-spell-status { flex-wrap: wrap; font-size: 12px; }
   #screen-combat .combat-action-buttons { grid-template-columns: minmax(0,1fr); }
   #screen-combat .combat-action-buttons button { min-height: 44px; }
   #screen-combat .combat-log-card .combat-log {
@@ -417,7 +417,7 @@
   }
 
   #screen-combat .combat-spell-type {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   #screen-combat .combat-spell-slot strong {
@@ -426,7 +426,7 @@
   }
 
   #screen-combat .combat-spell-status {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   #screen-combat .combat-food-active-effect {
