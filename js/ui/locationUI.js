@@ -1220,7 +1220,7 @@ function showHuntingLocationsScreen() {
  * aktualna lokacja), a stan zwinięcia przeżywa ponowne renderowanie.
  */
 (function () {
-    const MOBILE_QUERY = "(max-width: 700px)";
+    const MOBILE_QUERY = "all";
     const expandedLocations = new Set();
     let initialized = false;
 

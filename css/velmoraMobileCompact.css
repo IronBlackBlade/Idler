@@ -1,0 +1,83 @@
+/* VELMORA — telefon: zablokowane lochy i łowiska jako niskie wiersze, zwarte karty lochów */
+@media (max-width: 700px) {
+    html body #screen-dungeons #dungeons-list {
+        gap: 10px !important;
+        row-gap: 10px !important;
+    }
+    html body #screen-dungeons #dungeons-list > .dng-card {
+        margin: 0 !important;
+    }
+
+    /* Lochy: zablokowana karta = nagłówek + przycisk */
+    html body #screen-dungeons .dng-card.locked > .dng-desc,
+    html body #screen-dungeons .dng-card.locked > .dng-stats,
+    html body #screen-dungeons .dng-card.locked > .dng-progress,
+    html body #screen-dungeons .dng-card.locked > .dng-boss {
+        display: none !important;
+    }
+    html body #screen-dungeons .dng-card.locked {
+        padding: 10px !important;
+        gap: 8px !important;
+        min-height: 0 !important;
+    }
+    html body #screen-dungeons .dng-card.locked .dng-button {
+        min-height: 38px;
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+
+    /* Lochy odblokowane: statystyki 2 x 2, krótsze odstępy */
+    html body #screen-dungeons .dng-card:not(.locked) .dng-stats {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+    }
+    html body #screen-dungeons .dng-card:not(.locked) {
+        gap: 8px !important;
+    }
+
+    /* Łowienie: zablokowane łowisko = nagłówek i przycisk */
+    html body #screen-fishing-locations .fishing-area-card.fishing-area-locked > p,
+    html body #screen-fishing-locations .fishing-area-card.fishing-area-locked > .fishing-area-info,
+    html body #screen-fishing-locations .fishing-area-card.fishing-area-locked > .fishing-drop-groups {
+        display: none !important;
+    }
+    html body #screen-fishing-locations .fishing-area-card.fishing-area-locked {
+        padding: 10px !important;
+        gap: 8px !important;
+        min-height: 0 !important;
+    }
+
+    /* Łowienie: Połowy / Rzadkie ryby / Skarby w jednym rzędzie */
+    html body #screen-fishing-locations .fishing-statistics {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+    }
+    html body #screen-fishing-locations .fishing-statistics > * {
+        min-width: 0;
+        padding: 6px 4px !important;
+        text-align: center;
+        font-size: 12px !important;
+    }
+
+    /* Zlecenia z przystani: zablokowane = nagłówek i przycisk, odblokowane bez opisu */
+    html body #screen-fishing-locations .fishing-order-card > p {
+        display: none !important;
+    }
+    html body #screen-fishing-locations .fishing-order-card.fishing-order-locked > .fishing-order-requirements,
+    html body #screen-fishing-locations .fishing-order-card.fishing-order-locked > .fishing-order-rewards,
+    html body #screen-fishing-locations .fishing-order-card.fishing-order-locked > .fishing-order-tier-progress,
+    html body #screen-fishing-locations .fishing-order-card.fishing-order-locked > .fishing-order-tier-bar {
+        display: none !important;
+    }
+    html body #screen-fishing-locations .fishing-order-card {
+        padding: 10px !important;
+        gap: 7px !important;
+    }
+
+    /* Ogród: bez powtórzonego nagłówka i opisu */
+    html body #screen-garden .garden-header {
+        display: none !important;
+    }
+}

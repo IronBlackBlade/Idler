@@ -57,7 +57,9 @@
     "css/velmoraCraftingMobile.css",
     "css/velmoraLocationsMobile.css",
     "css/velmoraProfessionMobile.css",
-    "css/velmoraSubclassPrompt.css"
+    "css/velmoraSubclassPrompt.css",
+    "css/velmoraMobileCompact.css",
+    "css/velmoraCraftingReady.css"
   ],
   "js": [
     "js/online/testConfig.js",

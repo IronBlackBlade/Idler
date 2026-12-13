@@ -674,9 +674,26 @@ function getOfflineCombatSurvivalData(
             ) || 0
         );
 
+    /*
+     * Minimalne obrażenia na cios: 1 dla zwykłych przeciwników, a dla bossów
+     * (np. boss lochu) BOSS_MINIMUM_DAMAGE – uśrednione tak jak atak.
+     */
+    const bossMinimumHit =
+        typeof BOSS_MINIMUM_DAMAGE !== "undefined"
+            ? BOSS_MINIMUM_DAMAGE
+            : 1;
+
+    const averageMinimumHit =
+        location.enemies.reduce(
+            (total, enemyData) =>
+                total + (enemyData.isBoss ? bossMinimumHit : 1),
+            0
+        ) /
+        location.enemies.length;
+
     const damageAfterArmor =
         Math.max(
-            1,
+            averageMinimumHit,
             averageEnemyAttack -
             flatArmor
         );
@@ -705,7 +722,7 @@ function getOfflineCombatSurvivalData(
 
     const damageAfterReduction =
         Math.max(
-            1,
+            averageMinimumHit,
             damageAfterArmor *
             (
                 1 -

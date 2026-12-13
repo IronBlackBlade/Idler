@@ -1,0 +1,78 @@
+/* VELMORA — wytwarzanie: zielona poświata, gdy da się wytworzyć; poprawki tekstu narzędzi */
+
+/* Receptura możliwa do wykonania świeci na zielono także po zwinięciu */
+html body #screen-crafting #crafting-list .crafting-item.crafting-ready {
+    border-color: rgba(98, 196, 142, .85) !important;
+    box-shadow:
+        0 0 0 1px rgba(98, 196, 142, .45),
+        0 0 16px rgba(98, 196, 142, .32),
+        inset 0 0 22px rgba(98, 196, 142, .09) !important;
+}
+html body #screen-crafting #crafting-list .crafting-item.crafting-ready .crafting-item-name {
+    color: #bff0d0 !important;
+}
+html body #screen-crafting #crafting-list .crafting-item.crafting-ready .crafting-item-name::before {
+    content: "✔ ";
+    color: #62c48e;
+}
+html body #screen-crafting #crafting-list .crafting-item.crafting-lacking:not(.crafting-ready) {
+    opacity: .92;
+}
+
+/* Pasek mistrzostwa: czytelne wiersze zamiast ciągłego tekstu */
+html body .profession-mastery-strip {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+    min-width: 0;
+    box-sizing: border-box;
+}
+html body .profession-mastery-strip > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+html body .profession-mastery-strip .profession-mastery-title {
+    flex: 1 0 100%;
+    font-size: 14px !important;
+}
+
+/* Następne ulepszenie: długie nazwy zawijają się w kafelku */
+html body .profession-tool-context-upgrade-title,
+html body .profession-tool-context-upgrade-title > div {
+    min-width: 0;
+    max-width: 100%;
+}
+html body .profession-tool-context-upgrade-title strong {
+    display: block;
+    overflow-wrap: anywhere;
+    white-space: normal !important;
+    line-height: 1.35;
+}
+html body .profession-tool-context-upgrade-title strong span {
+    display: inline-block;
+    margin: 0 4px;
+}
+html body .profession-tool-context-upgrade,
+html body .profession-tool-context-materials,
+html body .profession-tool-context-materials > span {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+html body .profession-tool-context-materials > span {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+    html body #screen-crafting #crafting-list .crafting-item .crafting-level-lock-message {
+        padding-right: 96px !important;
+        min-height: 40px;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+    }
+}

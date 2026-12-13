@@ -2,6 +2,8 @@ let manaRegenerationIntervalId = null;
 let manaRegenerationAccumulator = 0;
 
 const baseManaRegenerationPerSecond = 1;
+// Maksymalna łączna redukcja kosztu many czarów (umiejętności, kapstony, broń).
+const SPELL_MANA_COST_MAX_REDUCTION_PERCENT = 60;
 // Globalne spowolnienie regeneracji many (0.6 = 40% wolniej), także offline.
 const MANA_REGENERATION_GLOBAL_MULTIPLIER = 0.6;
 
@@ -5781,7 +5783,7 @@ function getSpellManaCost(
 
     const percentageReduction =
         Math.min(
-            80,
+            SPELL_MANA_COST_MAX_REDUCTION_PERCENT,
             generalPercentageReduction +
             wandCapstoneReduction +
             (
@@ -5791,9 +5793,17 @@ function getSpellManaCost(
             )
         );
 
+    if (costAfterLevelReduction <= 0) {
+        return 0;
+    }
+
+    /*
+     * Zaokrąglamy w górę i nie schodzimy poniżej 1, żeby bardzo tanie
+     * umiejętności (np. strzały łowcy) nie były praktycznie darmowe.
+     */
     return Math.max(
-        0,
-        Math.floor(
+        1,
+        Math.ceil(
             costAfterLevelReduction *
             (
                 1 -

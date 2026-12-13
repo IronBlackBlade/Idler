@@ -155,7 +155,8 @@ function processOfflineDungeonProgress(savedAt, currentTime = Date.now()) {
                 attack: room.attack,
                 gold: room.gold,
                 exp: room.exp,
-                loot: room.loot || []
+                loot: room.loot || [],
+                isBoss: room.isBoss === true
             }));
             swappedEnemies = true;
         } catch (error) {
