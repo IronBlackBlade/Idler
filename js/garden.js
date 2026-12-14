@@ -116,6 +116,46 @@ const GARDEN_EXPANSION_COSTS = [
     70000
 ];
 
+/*
+ * Ulepszenia ogrodu wymagają poziomu Ogrodnictwa. Tabela mówi, jaki poziom
+ * ogrodu jest potrzebny, aby kupić kolejny poziom danego ulepszenia
+ * (indeks = obecny poziom ulepszenia). Już kupione ulepszenia zostają.
+ */
+const GARDEN_UPGRADE_REQUIRED_GARDEN_LEVELS = {
+    soil: [3, 6, 10, 15, 20],
+    greenhouse: [4, 8, 12, 17, 22],
+    seedChest: [5, 9, 14, 19, 24],
+    expansion: [8, 15, 25]
+};
+
+function getGardenUpgradeCurrentLevel(kind) {
+    ensureGardenState();
+
+    if (kind === "soil") return player.garden.upgrades.fertileSoilLevel;
+    if (kind === "greenhouse") return player.garden.upgrades.greenhouseLevel;
+    if (kind === "seedChest") return player.garden.upgrades.seedChestLevel;
+    if (kind === "expansion") return player.garden.expansionLevel;
+    return 0;
+}
+
+/* Poziom ogrodu potrzebny na następny poziom ulepszenia (0 = brak wymagań). */
+function getGardenUpgradeRequiredLevel(kind) {
+    const table = GARDEN_UPGRADE_REQUIRED_GARDEN_LEVELS[kind] || [];
+    return table[getGardenUpgradeCurrentLevel(kind)] || 0;
+}
+
+function isGardenUpgradeLevelMet(kind) {
+    ensureGardenState();
+    return (Number(player.garden.level) || 1) >= getGardenUpgradeRequiredLevel(kind);
+}
+
+function notifyGardenUpgradeLevelRequired(kind) {
+    showNotification?.(
+        "Wymaga " + getGardenUpgradeRequiredLevel(kind) + ". poziomu Ogrodnictwa.",
+        "error"
+    );
+}
+
 function getGardenExpToNextLevel(level) {
     const safeLevel = Math.max(
         1,
@@ -1157,6 +1197,11 @@ function getGardenGreenhouseCost() {
 function buyGardenGreenhouseUpgrade() {
     ensureGardenState();
 
+    if (getGardenUpgradeRequiredLevel("greenhouse") > 0 && !isGardenUpgradeLevelMet("greenhouse")) {
+        notifyGardenUpgradeLevelRequired("greenhouse");
+        return false;
+    }
+
     const currentLevel =
         player.garden.upgrades
             .greenhouseLevel;
@@ -1220,6 +1265,11 @@ function getGardenSoilCost() {
 function buyGardenSoilUpgrade() {
     ensureGardenState();
 
+    if (getGardenUpgradeRequiredLevel("soil") > 0 && !isGardenUpgradeLevelMet("soil")) {
+        notifyGardenUpgradeLevelRequired("soil");
+        return false;
+    }
+
     const level =
         player.garden.upgrades
             .fertileSoilLevel;
@@ -1276,6 +1326,11 @@ function getGardenSeedChestCost() {
 function buyGardenSeedChestUpgrade() {
     ensureGardenState();
 
+    if (getGardenUpgradeRequiredLevel("seedChest") > 0 && !isGardenUpgradeLevelMet("seedChest")) {
+        notifyGardenUpgradeLevelRequired("seedChest");
+        return false;
+    }
+
     const level =
         player.garden.upgrades
             .seedChestLevel;
@@ -1330,6 +1385,11 @@ function getGardenExpansionCost() {
 
 function buyGardenExpansionUpgrade() {
     ensureGardenState();
+
+    if (getGardenUpgradeRequiredLevel("expansion") > 0 && !isGardenUpgradeLevelMet("expansion")) {
+        notifyGardenUpgradeLevelRequired("expansion");
+        return false;
+    }
 
     const level =
         player.garden.expansionLevel;

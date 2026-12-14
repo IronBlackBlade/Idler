@@ -76,3 +76,18 @@ html body .profession-tool-context-materials > span {
         align-items: center;
     }
 }
+
+/* Alchemia i gotowanie: ta sama zielona poświata, gdy da się wykonać (bez rozwijania) */
+html body #screen-alchemy #alchemy-recipes-list .alchemy-recipe-card:not(.alchemy-recipe-locked):has(.alchemy-batch-add-button.is-ready:not(:disabled)),
+html body #screen-cooking .cooking-recipe-card:not(.is-locked):has(.cooking-actions button.secondary:not(:disabled)) {
+    border-color: rgba(98, 196, 142, .85) !important;
+    box-shadow:
+        0 0 0 1px rgba(98, 196, 142, .45),
+        0 0 16px rgba(98, 196, 142, .32),
+        inset 0 0 22px rgba(98, 196, 142, .09) !important;
+}
+html body #screen-alchemy #alchemy-recipes-list .alchemy-recipe-card:not(.alchemy-recipe-locked):has(.alchemy-batch-add-button.is-ready:not(:disabled)) h3::before,
+html body #screen-cooking .cooking-recipe-card:not(.is-locked):has(.cooking-actions button.secondary:not(:disabled)) h3::before {
+    content: "✔ ";
+    color: #62c48e;
+}

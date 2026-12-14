@@ -1,0 +1,35 @@
+/* Gotowanie: zakładki Potrawy / Karma dla zwierząt */
+html body #screen-cooking .cooking-recipe-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 12px;
+}
+html body #screen-cooking .cooking-recipe-tab {
+    flex: 0 1 auto;
+    padding: 8px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+html body #screen-cooking .cooking-recipe-tab small {
+    margin-left: 4px;
+    opacity: 0.7;
+    font-size: 13px;
+}
+html body #screen-cooking .cooking-recipe-tab.active {
+    border-color: rgba(120, 200, 160, 0.7);
+    background: rgba(90, 160, 130, 0.28);
+    font-weight: 700;
+}
+@media (max-width: 700px) {
+    html body #screen-cooking .cooking-recipe-tab {
+        flex: 1 1 0;
+        text-align: center;
+        padding: 8px 6px;
+    }
+}

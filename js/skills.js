@@ -4,8 +4,8 @@ let manaRegenerationAccumulator = 0;
 const baseManaRegenerationPerSecond = 1;
 // Maksymalna łączna redukcja kosztu many czarów (umiejętności, kapstony, broń).
 const SPELL_MANA_COST_MAX_REDUCTION_PERCENT = 60;
-// Globalne spowolnienie regeneracji many (0.6 = 40% wolniej), także offline.
-const MANA_REGENERATION_GLOBAL_MULTIPLIER = 0.6;
+// Globalne spowolnienie regeneracji many (0.75 = 25% wolniej), także offline.
+const MANA_REGENERATION_GLOBAL_MULTIPLIER = 0.75;
 
 const warriorCombatState = {
     momentumCharges: 0,

@@ -1,0 +1,23 @@
+/* Kopalnia / zielarstwo / łowiska: zwijane karty obszarów (komputer i telefon).
+   Zwinięta karta pokazuje nagłówek i przycisk; klik w nagłówek rozwija. */
+html body #mining-areas-list,
+html body #herbalism-areas-list,
+html body .fishing-inline-areas-list {
+    align-items: start;
+}
+html body .mining-area-card-header,
+html body .herbalism-area-card-header,
+html body .fishing-area-card-header {
+    cursor: pointer;
+}
+html body .mining-area-card.accordion-collapsed > :is(p, .mining-area-info, .mining-drop-groups),
+html body .herbalism-area-card.accordion-collapsed > :is(p, .herbalism-area-info, .herbalism-drop-groups),
+html body .fishing-area-card.accordion-collapsed > :is(p, .fishing-area-info, .fishing-drop-groups) {
+    display: none;
+}
+html body :is(.mining-area-card, .herbalism-area-card, .fishing-area-card).accordion-collapsed {
+    gap: 8px;
+}
+html body :is(.mining-area-card, .herbalism-area-card, .fishing-area-card).accordion-collapsed > :is(.mining-area-card-header, .herbalism-area-card-header, .fishing-area-card-header) {
+    margin-bottom: 0;
+}

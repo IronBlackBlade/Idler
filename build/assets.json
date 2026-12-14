@@ -59,7 +59,10 @@
     "css/velmoraProfessionMobile.css",
     "css/velmoraSubclassPrompt.css",
     "css/velmoraMobileCompact.css",
-    "css/velmoraCraftingReady.css"
+    "css/velmoraCraftingReady.css",
+    "css/velmoraDesktopFixes.css",
+    "css/velmoraAreaAccordion.css",
+    "css/velmoraCookingTabs.css"
   ],
   "js": [
     "js/online/testConfig.js",

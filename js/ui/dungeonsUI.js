@@ -170,7 +170,21 @@ function renderDungeons() {
         return;
     }
 
-    container.innerHTML = Object.keys(dungeons)
+    const ids = Object.keys(dungeons);
+    const states = ids.map(getDungeonCardState);
+    const keyLimit = typeof DUNGEON_KEY_INVENTORY_LIMIT !== "undefined" ? DUNGEON_KEY_INVENTORY_LIMIT : 0;
+    const keyChips = states
+        .filter(state => state.unlocked)
+        .map(state => `<span class="dng-keys-chip ${state.keyQuantity <= 0 ? "dng-missing" : ""}">${state.dungeon.name}: <strong>${state.keyQuantity}${keyLimit ? "/" + keyLimit : ""}</strong></span>`)
+        .join("");
+    const summary = `
+        <div class="dng-keys-summary">
+            <strong>🗝️ Klucze</strong>
+            ${keyChips || "<span>Brak odblokowanych lochów</span>"}
+        </div>
+    `;
+
+    container.innerHTML = summary + ids
         .map(renderDungeonCard)
         .join("");
 }

@@ -646,7 +646,7 @@ function getOfflineCombatSurvivalData(
     const derived =
         getDerivedStats();
 
-    const averageEnemyAttack =
+    const normalAverageEnemyAttack =
         location.enemies.reduce(
             (
                 total,
@@ -666,6 +666,33 @@ function getOfflineCombatSurvivalData(
         ) /
         location.enemies.length;
 
+    /*
+     * Boss lokacji też zadaje obrażenia offline. Pojawia się średnio raz na
+     * ok. 51 walk (26 zabójstw bez szansy + rosnąca szansa), ale walka z nim
+     * trwa proporcjonalnie do jego HP, więc uwzględniamy go w średniej
+     * ważonej czasem walki.
+     */
+    const OFFLINE_NORMAL_FIGHTS_PER_BOSS = 51;
+    const locationBoss = location.boss || null;
+    const averageNormalEnemyHp =
+        location.enemies.reduce(
+            (total, enemyData) =>
+                total + Math.max(1, Number(enemyData.hp) || 1),
+            0
+        ) /
+        location.enemies.length;
+    const bossHpUnits = locationBoss
+        ? Math.max(1, Number(locationBoss.hp) || 1) / Math.max(1, averageNormalEnemyHp)
+        : 0;
+    const bossTimeShare = locationBoss
+        ? bossHpUnits / (OFFLINE_NORMAL_FIGHTS_PER_BOSS + bossHpUnits)
+        : 0;
+    const averageEnemyAttack =
+        locationBoss
+            ? normalAverageEnemyAttack * (1 - bossTimeShare) +
+              Math.max(1, Number(locationBoss.attack) || 1) * bossTimeShare
+            : normalAverageEnemyAttack;
+
     const flatArmor =
         Math.max(
             0,
@@ -683,13 +710,16 @@ function getOfflineCombatSurvivalData(
             ? BOSS_MINIMUM_DAMAGE
             : 1;
 
-    const averageMinimumHit =
+    const normalMinimumHit =
         location.enemies.reduce(
             (total, enemyData) =>
                 total + (enemyData.isBoss ? bossMinimumHit : 1),
             0
         ) /
         location.enemies.length;
+
+    const averageMinimumHit =
+        normalMinimumHit * (1 - bossTimeShare) + bossMinimumHit * bossTimeShare;
 
     const damageAfterArmor =
         Math.max(
@@ -5724,26 +5754,6 @@ function processOfflineCombatProgress(
             ? getSetKillRewardBonuses()
             : { goldPercent: 0, expPercent: 0 };
 
-    enemyKills.forEach(enemyKill => {
-        totalGold +=
-            Math.max(
-                0,
-                Number(
-                    enemyKill.enemy.gold
-                ) || 0
-            ) *
-            enemyKill.quantity;
-
-        totalExperience +=
-            Math.max(
-                0,
-                Number(
-                    enemyKill.enemy.exp
-                ) || 0
-            ) *
-            enemyKill.quantity;
-    });
-
     const locationRewardMultiplier =
         typeof getLocationRewardMultiplier === "function"
             ? getLocationRewardMultiplier(player.location)
@@ -5754,19 +5764,37 @@ function processOfflineCombatProgress(
             ? getBestiaryRewardMultipliers(player.location)
             : { gold: 1, exp: 1 };
 
-    totalGold = Math.floor(
-        totalGold *
-        (1 + setRewardBonuses.goldPercent / 100) *
-        locationRewardMultiplier *
-        bestiaryMultipliers.gold
-    );
+    /*
+     * Nagrodę liczymy tak jak walka na żywo: osobno dla każdego zabójstwa
+     * z zaokrągleniem w dół (calculateKillReward), a bossy nie dostają kary
+     * za zbyt długi pobyt w lokacji. Wcześniej offline sumowało ułamki
+     * i zaokrąglało raz, więc przy małych nagrodach dawało nawet 2x więcej złota.
+     */
+    enemyKills.forEach(enemyKill => {
+        const rewardMultiplier =
+            enemyKill.enemy.encounterType === "boss"
+                ? 1
+                : locationRewardMultiplier;
 
-    totalExperience = Math.floor(
-        totalExperience *
-        (1 + setRewardBonuses.expPercent / 100) *
-        locationRewardMultiplier *
-        bestiaryMultipliers.exp
-    );
+        const goldPerKill =
+            calculateKillReward(
+                Math.max(0, Number(enemyKill.enemy.gold) || 0),
+                setRewardBonuses.goldPercent,
+                rewardMultiplier,
+                bestiaryMultipliers.gold
+            );
+
+        const experiencePerKill =
+            calculateKillReward(
+                Math.max(0, Number(enemyKill.enemy.exp) || 0),
+                setRewardBonuses.expPercent,
+                rewardMultiplier,
+                bestiaryMultipliers.exp
+            );
+
+        totalGold += goldPerKill * enemyKill.quantity;
+        totalExperience += experiencePerKill * enemyKill.quantity;
+    });
 
     const lootRewards =
         collectOfflineCombatLoot(

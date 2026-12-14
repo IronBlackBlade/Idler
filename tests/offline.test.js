@@ -260,3 +260,29 @@ test("offline: boss, na którego nie starczyło czasu, czeka po powrocie jako pr
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });
+
+test("offline: złoto i EXP za zabójstwa liczone jak online (zaokrąglenie w dół na każde zabójstwo)", async () => {
+    const g = await openGame({ seed: 3 });
+    const r = await g.evaluate(() => {
+        const loc = locations[player.location];
+        loc.boss = null;
+        /* Silna kara lokacji: pojedyncza nagroda 1 złota * 0.6 online daje 0 (zaokrąglenie w dół). */
+        window.getLocationRewardMultiplier = () => 0.6;
+        window.getHuntingChestChance = () => 0; /* bez złota ze skrzyń */
+        loc.enemies = [{ id: "t", name: "T", hp: 10, attack: 1, gold: 1, exp: 1, loot: [] }];
+        const onlinePerKill = calculateKillReward(1, 0, 0.6, 1);
+        player.level = 20;
+        const goldBefore = player.gold;
+        const killsBefore = getCurrentLocationProgress().totalKills;
+        startFight();
+        const now = Date.now();
+        processOfflineCombatProgress(now - 600000, now);
+        return { onlinePerKill, gained: player.gold - goldBefore, kills: getCurrentLocationProgress().totalKills - killsBefore };
+    });
+    assert.equal(r.onlinePerKill, 0);
+    /* Tylko silni przeciwnicy (1,5x) dają tu 1 złota, zwykli 0 – tak jak online. */
+    assert.ok(r.kills > 50, "zabójstw: " + r.kills);
+    assert.ok(r.gained <= r.kills * 0.2, "offline nie może dawać złota, którego online by nie dało: " + r.gained + " za " + r.kills);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});

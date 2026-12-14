@@ -395,10 +395,12 @@ function renderGarden() {
         type="button"
         class="garden-upgrade-button"
         onclick="buyGardenSoilUpgrade()"
-        ${soilMaxed ? "disabled" : ""}
+        ${soilMaxed || !isGardenUpgradeLevelMet("soil") ? "disabled" : ""}
     >
         ${soilMaxed
             ? "Maksymalny poziom"
+            : !isGardenUpgradeLevelMet("soil")
+            ? "🔒 Wymaga poziomu ogrodu " + getGardenUpgradeRequiredLevel("soil")
             : "Ulepsz za " + soilCost + " 💰"
         }
     </button>
@@ -421,10 +423,12 @@ function renderGarden() {
         type="button"
         class="garden-upgrade-button"
         onclick="buyGardenGreenhouseUpgrade()"
-        ${greenhouseMaxed ? "disabled" : ""}
+        ${greenhouseMaxed || !isGardenUpgradeLevelMet("greenhouse") ? "disabled" : ""}
     >
         ${greenhouseMaxed
             ? "Maksymalny poziom"
+            : !isGardenUpgradeLevelMet("greenhouse")
+            ? "🔒 Wymaga poziomu ogrodu " + getGardenUpgradeRequiredLevel("greenhouse")
             : "Ulepsz za " +
             greenhouseCost +
             " 💰"
@@ -451,10 +455,12 @@ function renderGarden() {
         type="button"
         class="garden-upgrade-button"
         onclick="buyGardenSeedChestUpgrade()"
-        ${seedChestMaxed ? "disabled" : ""}
+        ${seedChestMaxed || !isGardenUpgradeLevelMet("seedChest") ? "disabled" : ""}
     >
         ${seedChestMaxed
             ? "Maksymalny poziom"
+            : !isGardenUpgradeLevelMet("seedChest")
+            ? "🔒 Wymaga poziomu ogrodu " + getGardenUpgradeRequiredLevel("seedChest")
             : "Ulepsz za " +
             seedChestCost +
             " 💰"
@@ -483,10 +489,12 @@ function renderGarden() {
         type="button"
         class="garden-upgrade-button"
         onclick="buyGardenExpansionUpgrade()"
-        ${expansionMaxed ? "disabled" : ""}
+        ${expansionMaxed || !isGardenUpgradeLevelMet("expansion") ? "disabled" : ""}
     >
         ${expansionMaxed
             ? "Maksymalny poziom"
+            : !isGardenUpgradeLevelMet("expansion")
+            ? "🔒 Wymaga poziomu ogrodu " + getGardenUpgradeRequiredLevel("expansion")
             : "Ulepsz za " + expansionCost + " 💰"
         }
     </button>

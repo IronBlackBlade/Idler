@@ -1291,7 +1291,7 @@ function showHuntingLocationsScreen() {
             }
         },
         {
-            list: "#screen-mining-locations #mining-areas-list",
+            list: "#screen-mining-locations #mining-areas-list", all: true,
             card: ".mining-area-card",
             header: ".mining-area-card-header",
             title: "h3",
@@ -1300,7 +1300,7 @@ function showHuntingLocationsScreen() {
             }
         },
         {
-            list: "#screen-herbalism-locations #herbalism-areas-list",
+            list: "#screen-herbalism-locations #herbalism-areas-list", all: true,
             card: ".herbalism-area-card",
             header: ".herbalism-area-card-header",
             title: "h3",
@@ -1336,7 +1336,7 @@ function showHuntingLocationsScreen() {
             }
         },
         {
-            list: "#screen-fishing-locations .fishing-inline-areas-list",
+            list: "#screen-fishing-locations .fishing-inline-areas-list", all: true,
             card: ".fishing-area-card",
             header: ".fishing-area-card-header",
             title: "h3",
@@ -1371,7 +1371,7 @@ function showHuntingLocationsScreen() {
             document.querySelectorAll(group.list + " " + group.card).forEach(function (card) {
                 const key = keyOf(group, card);
                 const open = overrides.has(key) ? overrides.get(key) : group.isOpen(card);
-                const collapsed = isMobile() && !open;
+                const collapsed = (group.all || isMobile()) && !open;
                 if (card.classList.contains("accordion-collapsed") !== collapsed) {
                     card.classList.toggle("accordion-collapsed", collapsed);
                 }
@@ -1395,10 +1395,10 @@ function showHuntingLocationsScreen() {
     }
 
     document.addEventListener("click", function (event) {
-        if (!isMobile()) return;
         for (const group of GROUPS) {
             const header = event.target.closest(group.list + " " + group.header);
             if (!header) continue;
+            if (!group.all && !isMobile()) continue;
             const card = header.closest(group.card);
             const key = keyOf(group, card);
             overrides.set(key, card.classList.contains("accordion-collapsed"));

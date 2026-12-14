@@ -193,6 +193,23 @@ function renderTavern() {
     `;
 }
 
+let cookingRecipeTab = "meals";
+try {
+    cookingRecipeTab = localStorage.getItem("idler_cooking_recipe_tab") === "pet" ? "pet" : "meals";
+} catch (error) {
+    cookingRecipeTab = "meals";
+}
+
+function setCookingRecipeTab(tab) {
+    cookingRecipeTab = tab === "pet" ? "pet" : "meals";
+    try {
+        localStorage.setItem("idler_cooking_recipe_tab", cookingRecipeTab);
+    } catch (error) {
+        /* zapamiętanie zakładki jest opcjonalne */
+    }
+    renderCooking();
+}
+
 function renderCooking() {
     ensureCookingState();
 
@@ -256,7 +273,24 @@ function renderCooking() {
     renderTavern();
     renderCookingQueue(true);
 
-    list.innerHTML = cookingRecipes.map(recipe => {
+    const isPetFoodRecipe = recipe => items[recipe.resultItemId]?.type === "companion_food";
+    const petFoodCount = cookingRecipes.filter(isPetFoodRecipe).length;
+    const mealCount = cookingRecipes.length - petFoodCount;
+    const activeTab = cookingRecipeTab === "pet" ? "pet" : "meals";
+
+    let tabs = document.getElementById("cooking-recipe-tabs");
+    if (!tabs) {
+        tabs = document.createElement("div");
+        tabs.id = "cooking-recipe-tabs";
+        tabs.className = "cooking-recipe-tabs";
+        list.parentNode.insertBefore(tabs, list);
+    }
+    tabs.innerHTML = `
+        <button type="button" class="cooking-recipe-tab ${activeTab === "meals" ? "active" : ""}" onclick="setCookingRecipeTab('meals')">🍲 Potrawy <small>${mealCount}</small></button>
+        <button type="button" class="cooking-recipe-tab ${activeTab === "pet" ? "active" : ""}" onclick="setCookingRecipeTab('pet')">🐾 Karma dla zwierząt <small>${petFoodCount}</small></button>
+    `;
+
+    list.innerHTML = cookingRecipes.filter(recipe => isPetFoodRecipe(recipe) === (activeTab === "pet")).map(recipe => {
         const unlocked = isCookingRecipeUnlocked(recipe);
         const meal = items[recipe.resultItemId];
         const maximum = getMaxCookableQuantity(recipe);
@@ -272,10 +306,10 @@ function renderCooking() {
                     </div>
                 </header>
                 <p>${recipe.description}</p>
-                <div class="cooking-effect">
+                ${isPetFoodRecipe(recipe) ? "" : `<div class="cooking-effect">
                     <strong>${meal?.foodEffectName || "Efekt posiłku"}</strong>
                     <span>${meal?.foodEffectDescription || ""} · ${formatCookingDuration(meal?.durationSeconds)}</span>
-                </div>
+                </div>`}
                 <div id="cooking-ingredients-${recipe.id}" class="cooking-ingredients">
                     ${recipe.ingredients.map(ingredient =>
                         getCookingIngredientHtml(ingredient, unlocked ? draftQuantity : 1)
