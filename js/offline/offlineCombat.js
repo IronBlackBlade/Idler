@@ -596,6 +596,46 @@ function simulateOfflineHealingPotions({
     };
 }
 
+/*
+ * Walka na żywo nadpisuje HP i atak potworów wartościami z
+ * window.idlerMonsterBalance (js/data/combatBalance.js; applyCombatMonsterBalance).
+ * Offline musi liczyć na tych samych wartościach, inaczej potwory są kilka razy
+ * słabsze niż online, a bohater „nie ginie”. Zwraca kopie z nadpisanym hp/attack.
+ */
+function applyOfflineMonsterBalance(enemyData) {
+    if (!enemyData || typeof window === "undefined" || !window.idlerMonsterBalance) {
+        return enemyData;
+    }
+
+    const balance = window.idlerMonsterBalance[enemyData.id];
+
+    if (!balance) {
+        return enemyData;
+    }
+
+    const balanced = { ...enemyData };
+
+    if (Number.isFinite(Number(balance.hp))) {
+        balanced.hp = Number(balance.hp);
+        balanced.maxHp = Number(balance.hp);
+    }
+
+    if (Number.isFinite(Number(balance.attack))) {
+        balanced.attack = Number(balance.attack);
+    }
+
+    return balanced;
+}
+
+function getOfflineBalancedEnemies(location) {
+    const list = location && Array.isArray(location.enemies) ? location.enemies : [];
+    return list.map(applyOfflineMonsterBalance);
+}
+
+function getOfflineBalancedBoss(location) {
+    return location && location.boss ? applyOfflineMonsterBalance(location.boss) : null;
+}
+
 function getOfflineCombatSurvivalData(
     offlineDuration,
     defensiveSpellData = null,
@@ -636,9 +676,9 @@ function getOfflineCombatSurvivalData(
     if (
         !location ||
         !Array.isArray(
-            location.enemies
+            getOfflineBalancedEnemies(location)
         ) ||
-        location.enemies.length === 0
+        getOfflineBalancedEnemies(location).length === 0
     ) {
         return defaultData;
     }
@@ -647,7 +687,7 @@ function getOfflineCombatSurvivalData(
         getDerivedStats();
 
     const normalAverageEnemyAttack =
-        location.enemies.reduce(
+        getOfflineBalancedEnemies(location).reduce(
             (
                 total,
                 enemyData
@@ -664,7 +704,7 @@ function getOfflineCombatSurvivalData(
             },
             0
         ) /
-        location.enemies.length;
+        getOfflineBalancedEnemies(location).length;
 
     /*
      * Boss lokacji też zadaje obrażenia offline. Pojawia się średnio raz na
@@ -673,14 +713,14 @@ function getOfflineCombatSurvivalData(
      * ważonej czasem walki.
      */
     const OFFLINE_NORMAL_FIGHTS_PER_BOSS = 51;
-    const locationBoss = location.boss || null;
+    const locationBoss = getOfflineBalancedBoss(location);
     const averageNormalEnemyHp =
-        location.enemies.reduce(
+        getOfflineBalancedEnemies(location).reduce(
             (total, enemyData) =>
                 total + Math.max(1, Number(enemyData.hp) || 1),
             0
         ) /
-        location.enemies.length;
+        getOfflineBalancedEnemies(location).length;
     const bossHpUnits = locationBoss
         ? Math.max(1, Number(locationBoss.hp) || 1) / Math.max(1, averageNormalEnemyHp)
         : 0;
@@ -711,12 +751,12 @@ function getOfflineCombatSurvivalData(
             : 1;
 
     const normalMinimumHit =
-        location.enemies.reduce(
+        getOfflineBalancedEnemies(location).reduce(
             (total, enemyData) =>
                 total + (enemyData.isBoss ? bossMinimumHit : 1),
             0
         ) /
-        location.enemies.length;
+        getOfflineBalancedEnemies(location).length;
 
     const averageMinimumHit =
         normalMinimumHit * (1 - bossTimeShare) + bossMinimumHit * bossTimeShare;
@@ -970,7 +1010,7 @@ function getOfflineCombatSurvivalData(
         typeof getOfflineSetSustainHealingPerSecond ===
             "function"
             ? getOfflineSetSustainHealingPerSecond(
-                location.enemies,
+                getOfflineBalancedEnemies(location),
                 derived.maxHp
             )
             : 0;
@@ -2180,15 +2220,15 @@ function getOfflineOffensiveSpellData(
     if (
         !location ||
         !Array.isArray(
-            location.enemies
+            getOfflineBalancedEnemies(location)
         ) ||
-        location.enemies.length === 0
+        getOfflineBalancedEnemies(location).length === 0
     ) {
         return defaultData;
     }
 
     const averageBaseEnemyHp =
-        location.enemies.reduce(
+        getOfflineBalancedEnemies(location).reduce(
             (
                 total,
                 enemyData
@@ -2205,7 +2245,7 @@ function getOfflineOffensiveSpellData(
             },
             0
         ) /
-        location.enemies.length;
+        getOfflineBalancedEnemies(location).length;
 
     const masteryPercent =
         typeof getLocationMasteryPercent ===
@@ -5167,7 +5207,7 @@ function setOfflineCombatEnemy(
 
 /* Boss lokacji jako dane przeciwnika (te same wartości co spawnBoss w enemy.js); null, gdy lokacja nie ma bossa. */
 function createOfflineBossEnemyData(location) {
-    const boss = location && location.boss;
+    const boss = location ? getOfflineBalancedBoss(location) : null;
     if (!boss) {
         return null;
     }
@@ -5228,9 +5268,9 @@ function processOfflineCombatProgress(
     if (
         !location ||
         !Array.isArray(
-            location.enemies
+            getOfflineBalancedEnemies(location)
         ) ||
-        location.enemies.length === 0
+        getOfflineBalancedEnemies(location).length === 0
     ) {
         return null;
     }
@@ -5458,7 +5498,7 @@ function processOfflineCombatProgress(
      * ze średniego HP potworów lokacji.
      */
     const averageBaseEnemyHp =
-        location.enemies.reduce(
+        getOfflineBalancedEnemies(location).reduce(
             (total, enemyData) => {
                 return (
                     total +
@@ -5472,7 +5512,7 @@ function processOfflineCombatProgress(
             },
             0
         ) /
-        location.enemies.length;
+        getOfflineBalancedEnemies(location).length;
 
     const averageEnemyHp =
         averageBaseEnemyHp *
@@ -5660,7 +5700,7 @@ function processOfflineCombatProgress(
 
     const baseEnemyKills =
         distributeOfflineEnemyKills(
-            location.enemies,
+            getOfflineBalancedEnemies(location),
             offlineNormalKills
         );
 
@@ -6000,10 +6040,10 @@ function processOfflineCombatProgress(
      * gracz zastanie po powrocie.
      */
     const nextBaseEnemy =
-        location.enemies[
+        getOfflineBalancedEnemies(location)[
         Math.floor(
             Math.random() *
-            location.enemies.length
+            getOfflineBalancedEnemies(location).length
         )
         ];
 

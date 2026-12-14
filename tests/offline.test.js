@@ -286,3 +286,22 @@ test("offline: złoto i EXP za zabójstwa liczone jak online (zaokrąglenie w d�
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });
+
+test("offline: potwory mają to samo HP i atak co online (tabela idlerMonsterBalance)", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        const loc = locations[player.location];
+        const first = loc.enemies[0];
+        const balance = window.idlerMonsterBalance[first.id];
+        const balanced = getOfflineBalancedEnemies(loc)[0];
+        const bossBalanced = loc.boss ? getOfflineBalancedBoss(loc) : null;
+        const bossBalance = loc.boss ? window.idlerMonsterBalance[loc.boss.id] : null;
+        return { balance, balanced: { hp: balanced.hp, attack: balanced.attack }, base: { hp: first.hp, attack: first.attack }, bossOk: !loc.boss || (bossBalanced.hp === bossBalance.hp && bossBalanced.attack === bossBalance.attack) };
+    });
+    assert.equal(r.balanced.hp, r.balance.hp);
+    assert.equal(r.balanced.attack, r.balance.attack);
+    assert.notEqual(r.balanced.attack, r.base.attack, "dane bazowe lokacji różnią się od balansu – offline nie może ich używać");
+    assert.ok(r.bossOk);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
