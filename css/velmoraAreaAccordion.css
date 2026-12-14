@@ -10,10 +10,10 @@ html body .herbalism-area-card-header,
 html body .fishing-area-card-header {
     cursor: pointer;
 }
-html body .mining-area-card.accordion-collapsed > :is(p, .mining-area-info, .mining-drop-groups),
-html body .herbalism-area-card.accordion-collapsed > :is(p, .herbalism-area-info, .herbalism-drop-groups),
-html body .fishing-area-card.accordion-collapsed > :is(p, .fishing-area-info, .fishing-drop-groups) {
-    display: none;
+html body #screen-mining-locations .mining-area-card.accordion-collapsed > :is(p, .mining-area-info, .mining-drop-groups),
+html body #screen-herbalism-locations .herbalism-area-card.accordion-collapsed > :is(p, .herbalism-area-info, .herbalism-drop-groups),
+html body #screen-fishing-locations .fishing-area-card.accordion-collapsed > :is(p, .fishing-area-info, .fishing-drop-groups) {
+    display: none !important;
 }
 html body :is(.mining-area-card, .herbalism-area-card, .fishing-area-card).accordion-collapsed {
     gap: 8px;

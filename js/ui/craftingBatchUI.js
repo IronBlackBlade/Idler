@@ -209,8 +209,8 @@ function updateCraftingBatchPreview(recipeId, preserveInputValue = false) {
 }
 
 /*
- * Telefon: receptury w wytwarzaniu są zwijane do nagłówka (nazwa + znaczniki),
- * a po dotknięciu rozwijają się do pełnej karty. Stan przeżywa ponowne
+ * Receptury w wytwarzaniu (telefon i komputer) są zwijane do nagłówka
+ * (nazwa + znaczniki), a po kliknięciu rozwijają się do pełnej karty. Stan przeżywa ponowne
  * renderowanie listy.
  */
 (function () {
@@ -219,7 +219,7 @@ function updateCraftingBatchPreview(recipeId, preserveInputValue = false) {
     let scheduled = false;
 
     function isMobile() {
-        return window.matchMedia(MOBILE_QUERY).matches;
+        return true; /* zwijanie działa na każdej szerokości */
     }
 
     function applyCraftingCollapse() {

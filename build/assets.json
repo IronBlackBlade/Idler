@@ -62,7 +62,8 @@
     "css/velmoraCraftingReady.css",
     "css/velmoraDesktopFixes.css",
     "css/velmoraAreaAccordion.css",
-    "css/velmoraCookingTabs.css"
+    "css/velmoraCookingTabs.css",
+    "css/velmoraCraftingCollapse.css"
   ],
   "js": [
     "js/online/testConfig.js",

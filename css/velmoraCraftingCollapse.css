@@ -1,0 +1,96 @@
+/* Wytwarzanie: zwijane karty receptur także na komputerze + wyraźne oznaczenie "da się wytworzyć" */
+
+html body #screen-crafting #crafting-list .crafting-item.crafting-collapsed > *:not(.crafting-recipe-pref-bar):not(.crafting-item-header):not(.crafting-level-lock-message) {
+    display: none !important;
+}
+html body #screen-crafting #crafting-list .crafting-item.crafting-collapsed .crafting-item-header {
+    cursor: pointer;
+}
+html body #screen-crafting #crafting-list .crafting-item.crafting-collapsed .crafting-item-name::after {
+    content: " ▾";
+    color: #b18a50;
+}
+html body #screen-crafting #crafting-list .crafting-item:not(.crafting-collapsed) .crafting-item-name::after {
+    content: " ▴";
+    color: #b18a50;
+}
+html body #screen-crafting #crafting-list {
+    align-items: start;
+}
+
+/* Da się wytworzyć: jasnozielona karta z grubym paskiem – widać od razu */
+html body #screen-crafting #crafting-list .crafting-item.crafting-ready {
+    border: 2px solid #4fd08a !important;
+    border-left-width: 7px !important;
+    background-image: linear-gradient(135deg, rgba(79, 208, 138, .22), rgba(79, 208, 138, .06) 60%) !important;
+    box-shadow:
+        0 0 0 1px rgba(79, 208, 138, .5),
+        0 0 22px rgba(79, 208, 138, .42),
+        inset 0 0 26px rgba(79, 208, 138, .12) !important;
+}
+html body #screen-crafting #crafting-list .crafting-item.crafting-ready .crafting-item-name {
+    color: #d6ffe6 !important;
+}
+html body #screen-crafting #crafting-list .crafting-item.crafting-ready .crafting-item-name::before {
+    content: "✔ ";
+    color: #4fd08a;
+    font-weight: 800;
+}
+/* Brakuje materiałów: wyraźnie przygaszone, żeby kontrast z zielonymi był czytelny */
+html body #screen-crafting #crafting-list .crafting-item.crafting-lacking:not(.crafting-ready) {
+    opacity: .72;
+}
+
+/* Napisy mieszczą się w kafelkach (ulepszenia, kolumny koszt/materiały) */
+html body #screen-crafting .equipment-upgrade-path {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 8px;
+    align-items: stretch;
+}
+html body #screen-crafting .equipment-upgrade-path-item {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+html body #screen-crafting .equipment-upgrade-path-item * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+html body #screen-crafting .crafting-batch-row,
+html body #screen-crafting .crafting-batch-main-row,
+html body #screen-crafting .crafting-batch-details-row {
+    flex-wrap: wrap;
+    min-width: 0;
+    gap: 6px 8px;
+}
+html body #screen-crafting .crafting-item-stats,
+html body #screen-crafting .crafting-item-stats > * {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+}
+html body #screen-crafting .crafting-materials {
+    min-width: 0;
+}
+html body #screen-crafting .crafting-materials > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Etykiety w ścieżce ulepszenia: łamanie tylko na spacjach, mniejsze litery */
+html body #screen-crafting #crafting-list .equipment-upgrade-path-item small,
+html body #screen-crafting #crafting-list .equipment-upgrade-path-item span:not(.equipment-upgrade-path-icon) {
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: auto;
+    font-size: 11px;
+    letter-spacing: .02em;
+}
+html body #screen-crafting #crafting-list .equipment-upgrade-path-item div > span:first-child {
+    font-size: 10.5px;
+    letter-spacing: .02em;
+    overflow-wrap: normal;
+}
