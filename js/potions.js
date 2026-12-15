@@ -1,8 +1,9 @@
 const MAX_POTION_EFFECT_DURATION_MS =
     8 * 60 * 60 * 1000;
 
+/* Krótka przerwa między miksturami leczenia. */
 const AUTO_HEALING_COOLDOWN_MS =
-    25 * 1000;
+    1500;
 const AUTO_HEALING_STRONGEST_MODE =
     "__strongest_available__";
 

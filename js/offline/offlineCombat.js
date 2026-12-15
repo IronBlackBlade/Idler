@@ -294,11 +294,11 @@ function simulateOfflineHealingPotions({
         typeof AUTO_HEALING_COOLDOWN_MS !==
             "undefined"
             ? Math.max(
-                1,
+                0,
                 AUTO_HEALING_COOLDOWN_MS /
                 1000
             )
-            : 25;
+            : 0;
 
     /*
      * Zachowujemy cooldown, który trwał
