@@ -2736,7 +2736,8 @@ function getOfflineOffensiveSpellData(
 
 function calculateOfflineCombatDamage(
     savedAt,
-    currentTime
+    currentTime,
+    consumeAutoHealingPotions = false
 ) {
     const offlineDuration = Math.max(
         0,
@@ -2780,7 +2781,7 @@ function calculateOfflineCombatDamage(
             defensiveSpellData,
             frostSlowData,
             combatDefensePotionData,
-            true,
+            consumeAutoHealingPotions === true,
             savedAt
         );
 
@@ -5305,7 +5306,8 @@ function processOfflineCombatProgress(
     const combatDamage =
         calculateOfflineCombatDamage(
             safeSavedAt,
-            safeCurrentTime
+            safeCurrentTime,
+            true
         );
     if (
         Number.isFinite(

@@ -167,7 +167,7 @@ function processOfflineDungeonProgress(savedAt, currentTime = Date.now()) {
     let combatDamage;
 
     try {
-        combatDamage = calculateOfflineCombatDamage(safeStart, safeEnd);
+        combatDamage = calculateOfflineCombatDamage(safeStart, safeEnd, true);
     } finally {
         if (swappedEnemies) {
             location.enemies = originalEnemies;
