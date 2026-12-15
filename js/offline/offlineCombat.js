@@ -409,6 +409,19 @@ function simulateOfflineHealingPotions({
                 break;
             }
 
+            /*
+             * Mikstura, która wypadłaby już po
+             * końcu czasu offline, nie jest
+             * zużywana.
+             */
+            if (
+                nextPotionUseAt >=
+                elapsedSeconds +
+                remainingSeconds
+            ) {
+                break;
+            }
+
             const requestedHealing =
                 safeMaximumHp *
                 potionData

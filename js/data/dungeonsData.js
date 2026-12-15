@@ -10,7 +10,7 @@ const dungeons = {
                 id: "goblin_watcher",
                 name: "Gobliński zwiadowca",
                 hp: 130,
-                attack: 11,
+                attack: 22,
                 gold: 19,
                 exp: 28,
                 loot: [
@@ -22,7 +22,7 @@ const dungeons = {
                 id: "goblin_guard",
                 name: "Gobliński strażnik",
                 hp: 190,
-                attack: 14,
+                attack: 28,
                 gold: 28,
                 exp: 40,
                 loot: [
@@ -34,7 +34,7 @@ const dungeons = {
                 id: "goblin_shaman",
                 name: "Gobliński szaman",
                 hp: 260,
-                attack: 17,
+                attack: 34,
                 gold: 42,
                 exp: 58,
                 loot: [
@@ -46,7 +46,7 @@ const dungeons = {
                 id: "goblin_brute",
                 name: "Gobliński brutal",
                 hp: 370,
-                attack: 22,
+                attack: 44,
                 gold: 61,
                 exp: 82,
                 loot: [
@@ -58,7 +58,7 @@ const dungeons = {
                 id: "goblin_king",
                 name: "Król Goblinów",
                 hp: 620,
-                attack: 28,
+                attack: 56,
                 gold: 142,
                 exp: 180,
                 isBoss: true,
@@ -94,7 +94,7 @@ const dungeons = {
                 id: "kobold_scout",
                 name: "Kobold zwiadowca",
                 hp: 500,
-                attack: 42,
+                attack: 92,
                 gold: 217,
                 exp: 254,
                 loot: [
@@ -106,7 +106,7 @@ const dungeons = {
                 id: "kobold_sapper",
                 name: "Kobold miner",
                 hp: 750,
-                attack: 48,
+                attack: 105,
                 gold: 304,
                 exp: 344,
                 loot: [
@@ -118,7 +118,7 @@ const dungeons = {
                 id: "kobold_shaman",
                 name: "Kobold runiczny",
                 hp: 1040,
-                attack: 55,
+                attack: 120,
                 gold: 412,
                 exp: 459,
                 loot: [
@@ -130,7 +130,7 @@ const dungeons = {
                 id: "kobold_champion",
                 name: "Czempion koboldów",
                 hp: 1420,
-                attack: 64,
+                attack: 140,
                 gold: 542,
                 exp: 590,
                 loot: [
@@ -142,7 +142,7 @@ const dungeons = {
                 id: "kobold_tunnel_king",
                 name: "Władca Podziemi",
                 hp: 2260,
-                attack: 76,
+                attack: 166,
                 gold: 1130,
                 exp: 1180,
                 isBoss: true,
@@ -178,7 +178,7 @@ const dungeons = {
                 id: "runic_sentinel",
                 name: "Runiczny wartownik",
                 hp: 850,
-                attack: 63,
+                attack: 131,
                 gold: 840,
                 exp: 1440,
                 loot: [
@@ -190,7 +190,7 @@ const dungeons = {
                 id: "guardian_phantom",
                 name: "Widmo strażnika",
                 hp: 1220,
-                attack: 71,
+                attack: 147,
                 gold: 1160,
                 exp: 1970,
                 loot: [
@@ -202,7 +202,7 @@ const dungeons = {
                 id: "ancient_arbiter",
                 name: "Pradawny arbiter",
                 hp: 1700,
-                attack: 80,
+                attack: 166,
                 gold: 1520,
                 exp: 2590,
                 loot: [
@@ -214,7 +214,7 @@ const dungeons = {
                 id: "sanctum_colossus",
                 name: "Kolos sanktuarium",
                 hp: 2310,
-                attack: 90,
+                attack: 187,
                 gold: 1960,
                 exp: 3360,
                 loot: [
@@ -226,7 +226,7 @@ const dungeons = {
                 id: "eternal_guardian",
                 name: "Wieczny Strażnik",
                 hp: 3650,
-                attack: 104,
+                attack: 216,
                 gold: 4200,
                 exp: 7200,
                 isBoss: true,
@@ -262,7 +262,7 @@ const dungeons = {
                 id: "frostbound_knight",
                 name: "Rycerz skutej lodem straży",
                 hp: 1520,
-                attack: 79,
+                attack: 201,
                 gold: 2480,
                 exp: 8360,
                 loot: [
@@ -274,7 +274,7 @@ const dungeons = {
                 id: "glacial_hunter",
                 name: "Lodowcowy łowca",
                 hp: 2090,
-                attack: 87,
+                attack: 221,
                 gold: 3260,
                 exp: 11000,
                 loot: [
@@ -286,7 +286,7 @@ const dungeons = {
                 id: "winter_oracle",
                 name: "Wyrocznia zimy",
                 hp: 2780,
-                attack: 97,
+                attack: 246,
                 gold: 4340,
                 exp: 14400,
                 loot: [
@@ -298,7 +298,7 @@ const dungeons = {
                 id: "icebound_colossus",
                 name: "Kolos lodowej twierdzy",
                 hp: 3750,
-                attack: 109,
+                attack: 277,
                 gold: 5580,
                 exp: 19000,
                 loot: [
@@ -310,7 +310,7 @@ const dungeons = {
                 id: "winter_sovereign",
                 name: "Władca Wiecznej Zimy",
                 hp: 6320,
-                attack: 124,
+                attack: 315,
                 gold: 11800,
                 exp: 41800,
                 isBoss: true,
@@ -346,7 +346,7 @@ const dungeons = {
                 id: "magma_warrior",
                 name: "Wojownik magmy",
                 hp: 2270,
-                attack: 98,
+                attack: 215,
                 gold: 8190,
                 exp: 52100,
                 loot: [
@@ -358,7 +358,7 @@ const dungeons = {
                 id: "ember_stalker",
                 name: "Łowca żaru",
                 hp: 3140,
-                attack: 107,
+                attack: 235,
                 gold: 10700,
                 exp: 67500,
                 loot: [
@@ -370,7 +370,7 @@ const dungeons = {
                 id: "obsidian_sage",
                 name: "Obsydianowy mędrzec",
                 hp: 4150,
-                attack: 117,
+                attack: 257,
                 gold: 14000,
                 exp: 87500,
                 loot: [
@@ -382,7 +382,7 @@ const dungeons = {
                 id: "inferno_colossus",
                 name: "Kolos inferna",
                 hp: 5600,
-                attack: 129,
+                attack: 284,
                 gold: 18100,
                 exp: 113000,
                 loot: [
@@ -394,7 +394,7 @@ const dungeons = {
                 id: "flame_tyrant",
                 name: "Tyran Płomieni",
                 hp: 9670,
-                attack: 147,
+                attack: 323,
                 gold: 37000,
                 exp: 234000,
                 isBoss: true,
@@ -430,7 +430,7 @@ const dungeons = {
                 id: "memory_keeper",
                 name: "Strażnik wspomnień",
                 hp: 3300,
-                attack: 100,
+                attack: 289,
                 gold: 29900,
                 exp: 162000,
                 loot: [
@@ -448,7 +448,7 @@ const dungeons = {
                 id: "rift_stalker",
                 name: "Tropiciel Rozdarcia",
                 hp: 4240,
-                attack: 110,
+                attack: 317,
                 gold: 37400,
                 exp: 206000,
                 loot: [
@@ -466,7 +466,7 @@ const dungeons = {
                 id: "void_seer",
                 name: "Wieszcz Pustki",
                 hp: 5490,
-                attack: 122,
+                attack: 352,
                 gold: 47300,
                 exp: 258000,
                 loot: [
@@ -484,7 +484,7 @@ const dungeons = {
                 id: "chaos_colossus",
                 name: "Kolos Chaosu",
                 hp: 7550,
-                attack: 137,
+                attack: 395,
                 gold: 61000,
                 exp: 335000,
                 loot: [
@@ -506,7 +506,7 @@ const dungeons = {
                 id: "abyss_citadel_sovereign",
                 name: "Suweren Otchłani",
                 hp: 13160,
-                attack: 160,
+                attack: 462,
                 gold: 120000,
                 exp: 669000,
                 isBoss: true,
@@ -554,7 +554,7 @@ const dungeons = {
                 id: "sunken_gate_guardian",
                 name: "Strażnik Zatopionej Bramy",
                 hp: 3960,
-                attack: 100,
+                attack: 349,
                 gold: 41000,
                 exp: 222000,
                 loot: [
@@ -572,7 +572,7 @@ const dungeons = {
                 id: "court_hydromancer",
                 name: "Nadworny Hydromanta",
                 hp: 5180,
-                attack: 110,
+                attack: 384,
                 gold: 51700,
                 exp: 281000,
                 loot: [
@@ -590,7 +590,7 @@ const dungeons = {
                 id: "royal_siren",
                 name: "Królewska Syrena",
                 hp: 6700,
-                attack: 123,
+                attack: 429,
                 gold: 65400,
                 exp: 357000,
                 loot: [
@@ -608,7 +608,7 @@ const dungeons = {
                 id: "palace_reef_colossus",
                 name: "Kolos Pałacowych Raf",
                 hp: 8850,
-                attack: 137,
+                attack: 478,
                 gold: 83600,
                 exp: 456000,
                 loot: [
@@ -630,7 +630,7 @@ const dungeons = {
                 id: "spectral_deep_king",
                 name: "Widmowy Król Głębin",
                 hp: 14540,
-                attack: 156,
+                attack: 544,
                 gold: 160000,
                 exp: 880000,
                 isBoss: true,
@@ -678,7 +678,7 @@ const dungeons = {
                 id: "spire_crystal_sentinel",
                 name: "Kryształowy Wartownik",
                 hp: 4610,
-                attack: 129,
+                attack: 409,
                 gold: 128000,
                 exp: 704000,
 
@@ -698,7 +698,7 @@ const dungeons = {
                 id: "prismatic_channeler",
                 name: "Pryzmatyczny Kanałowiec",
                 hp: 5790,
-                attack: 139,
+                attack: 441,
                 gold: 158000,
                 exp: 861000,
 
@@ -718,7 +718,7 @@ const dungeons = {
                 id: "geode_titan",
                 name: "Tytan Geod",
                 hp: 7280,
-                attack: 151,
+                attack: 479,
                 gold: 192000,
                 exp: 1060000,
 
@@ -742,7 +742,7 @@ const dungeons = {
                 id: "spire_prismatic_guardian",
                 name: "Strażnik Pryzmatycznego Tronu",
                 hp: 9600,
-                attack: 163,
+                attack: 517,
                 gold: 237000,
                 exp: 1310000,
 
@@ -766,7 +766,7 @@ const dungeons = {
                 id: "prismatic_spire_sovereign",
                 name: "Władca Pryzmatycznej Iglicy",
                 hp: 15890,
-                attack: 178,
+                attack: 565,
                 gold: 445000,
                 exp: 2450000,
                 isBoss: true,
@@ -815,7 +815,7 @@ const dungeons = {
                 id: "forge_sentry",
                 name: "Wartownik Kuźni",
                 hp: 5510,
-                attack: 140,
+                attack: 473,
                 gold: 192000,
                 exp: 986000,
 
@@ -835,7 +835,7 @@ const dungeons = {
                 id: "clockwork_overseer",
                 name: "Nadzorca Mechanizmów",
                 hp: 6900,
-                attack: 151,
+                attack: 510,
                 gold: 237000,
                 exp: 1200000,
 
@@ -855,7 +855,7 @@ const dungeons = {
                 id: "slag_behemoth",
                 name: "Behemot Żużla",
                 hp: 8660,
-                attack: 164,
+                attack: 554,
                 gold: 288000,
                 exp: 1480000,
 
@@ -879,7 +879,7 @@ const dungeons = {
                 id: "anvil_warden",
                 name: "Strażnik Kowadła",
                 hp: 11440,
-                attack: 177,
+                attack: 598,
                 gold: 355000,
                 exp: 1830000,
 
@@ -903,7 +903,7 @@ const dungeons = {
                 id: "ancient_forge_titan",
                 name: "Pradawny Tytan Kuźni",
                 hp: 18960,
-                attack: 193,
+                attack: 652,
                 gold: 668000,
                 exp: 3430000,
                 isBoss: true,
@@ -952,7 +952,7 @@ const dungeons = {
                 id: "storm_sentinel",
                 name: "Wartownik Nawałnicy",
                 hp: 6400,
-                attack: 151,
+                attack: 536,
                 gold: 259000,
                 exp: 1280000,
 
@@ -972,7 +972,7 @@ const dungeons = {
                 id: "cloud_oracle",
                 name: "Wyrocznia Chmur",
                 hp: 8020,
-                attack: 163,
+                attack: 579,
                 gold: 320000,
                 exp: 1560000,
 
@@ -992,7 +992,7 @@ const dungeons = {
                 id: "thunder_colossus",
                 name: "Kolos Gromów",
                 hp: 10060,
-                attack: 177,
+                attack: 628,
                 gold: 389000,
                 exp: 1920000,
 
@@ -1016,7 +1016,7 @@ const dungeons = {
                 id: "gale_templar_captain",
                 name: "Kapitan Templariuszy Wichru",
                 hp: 13300,
-                attack: 191,
+                attack: 678,
                 gold: 479000,
                 exp: 2380000,
 
@@ -1040,7 +1040,7 @@ const dungeons = {
                 id: "citadel_stormlord",
                 name: "Pan Błyskawicznej Cytadeli",
                 hp: 22040,
-                attack: 208,
+                attack: 738,
                 gold: 902000,
                 exp: 4460000,
                 isBoss: true,

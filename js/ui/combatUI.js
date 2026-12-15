@@ -467,11 +467,30 @@ function renderAutoHealingPanel() {
     if (
         !selectedPotionId
     ) {
+        const ownedHealingPotions =
+            healingPotions.reduce(
+                (sum, potion) => {
+                    return sum +
+                        (
+                            typeof getInventoryItemQuantity ===
+                                "function"
+                                ? getInventoryItemQuantity(
+                                    potion.id
+                                )
+                                : 0
+                        );
+                },
+                0
+            );
+
         statusElement.textContent =
-            "Wyłączone";
+            ownedHealingPotions > 0
+                ? "Wyłączone — wybierz miksturę przed walką"
+                : "Wyłączone";
 
         quantityElement.textContent =
-            "W plecaku: 0";
+            "W plecaku: " +
+            ownedHealingPotions;
 
         slot.classList.add(
             "healing-potion-empty"
