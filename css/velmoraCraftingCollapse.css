@@ -94,3 +94,29 @@ html body #screen-crafting #crafting-list .equipment-upgrade-path-item div > spa
     letter-spacing: .02em;
     overflow-wrap: normal;
 }
+
+/* Alchemia i Gotowanie: ten sam wyraźny zielony wygląd co w Wytwarzaniu */
+html body #screen-alchemy #alchemy-recipes-list .alchemy-recipe-card:not(.alchemy-recipe-locked):has(.alchemy-batch-add-button.is-ready:not(:disabled)),
+html body #screen-cooking .cooking-recipe-card:not(.is-locked):has(.cooking-actions button.secondary:not(:disabled)) {
+    border: 2px solid #4fd08a !important;
+    border-left-width: 7px !important;
+    background-image: linear-gradient(135deg, rgba(79, 208, 138, .22), rgba(79, 208, 138, .06) 60%) !important;
+    box-shadow:
+        0 0 0 1px rgba(79, 208, 138, .5),
+        0 0 22px rgba(79, 208, 138, .42),
+        inset 0 0 26px rgba(79, 208, 138, .12) !important;
+}
+html body #screen-alchemy #alchemy-recipes-list .alchemy-recipe-card:not(.alchemy-recipe-locked):has(.alchemy-batch-add-button.is-ready:not(:disabled)) h3,
+html body #screen-cooking .cooking-recipe-card:not(.is-locked):has(.cooking-actions button.secondary:not(:disabled)) h3 {
+    color: #d6ffe6 !important;
+}
+html body #screen-alchemy #alchemy-recipes-list .alchemy-recipe-card:not(.alchemy-recipe-locked):has(.alchemy-batch-add-button.is-ready:not(:disabled)) h3::before,
+html body #screen-cooking .cooking-recipe-card:not(.is-locked):has(.cooking-actions button.secondary:not(:disabled)) h3::before {
+    color: #4fd08a;
+    font-weight: 800;
+}
+/* Brakuje składników: przygaszone */
+html body #screen-alchemy #alchemy-recipes-list .alchemy-recipe-card:not(.alchemy-recipe-locked):not(:has(.alchemy-batch-add-button.is-ready:not(:disabled))),
+html body #screen-cooking .cooking-recipe-card:not(.is-locked):not(:has(.cooking-actions button.secondary:not(:disabled))) {
+    opacity: .72;
+}

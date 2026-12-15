@@ -3331,7 +3331,32 @@ function renderSkillBuildHints(anchor) {
     toggle.className = "skill-build-toggle";
     toggle.textContent = (skillBuildPanelOpen ? "▾ " : "▸ ") + "💡 Podpowiedzi buildów" + (activeBuild ? " · " + activeBuild.name : "");
     toggle.onclick = toggleSkillBuildPanel;
-    container.appendChild(toggle);
+
+    const toolsRow = document.createElement("div");
+    toolsRow.className = "skill-build-tools-row";
+    toolsRow.appendChild(toggle);
+
+    const roleSelect = document.createElement("select");
+    roleSelect.id = "skill-role-select";
+    roleSelect.className = "skill-role-select";
+    roleSelect.setAttribute("aria-label", "Filtr umiejętności");
+    [{ id: "all", icon: "", label: "Wszystkie" }, ...Object.values(SKILL_ROLES)].forEach(role => {
+        const option = document.createElement("option");
+        option.value = role.id;
+        option.textContent = "Filtr: " + (role.icon ? role.icon + " " : "") + role.label;
+        roleSelect.appendChild(option);
+    });
+    roleSelect.value = skillRoleFilter;
+    roleSelect.onchange = () => {
+        skillRoleFilter = roleSelect.value;
+        const list = document.getElementById("skills-list");
+
+        if (list) {
+            list.dataset.roleFilter = skillRoleFilter;
+        }
+    };
+    toolsRow.appendChild(roleSelect);
+    container.appendChild(toolsRow);
 
     if (!skillBuildPanelOpen) {
         return;
@@ -3520,28 +3545,19 @@ function renderSkillPlanPanel(skillsContainer) {
 let skillRoleFilter = "all";
 
 function renderSkillRoleFilter(skillsContainer) {
-    let bar = document.getElementById("skill-role-filter");
+    // Filtr ról jest teraz listą obok przycisku podpowiedzi buildów.
+    const oldBar = document.getElementById("skill-role-filter");
 
-    if (!bar) {
-        bar = document.createElement("div");
-        bar.id = "skill-role-filter";
-        bar.className = "skill-role-filter";
-        skillsContainer.parentElement.insertBefore(bar, skillsContainer);
+    if (oldBar) {
+        oldBar.remove();
     }
 
-    const roles = Object.values(SKILL_ROLES);
-    bar.replaceChildren();
-    [{ id: "all", icon: "", label: "Wszystkie" }, ...roles].forEach(role => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "skill-role-filter-button" + (skillRoleFilter === role.id ? " is-active" : "");
-        button.textContent = (role.icon ? role.icon + " " : "") + role.label;
-        button.onclick = () => {
-            skillRoleFilter = role.id;
-            renderSkillRoleFilter(skillsContainer);
-        };
-        bar.appendChild(button);
-    });
+    const select = document.getElementById("skill-role-select");
+
+    if (select) {
+        select.value = skillRoleFilter;
+    }
+
     skillsContainer.dataset.roleFilter = skillRoleFilter;
 }
 
@@ -5129,3 +5145,19 @@ function getSignatureDetailHtml(skill, currentLevel) {
         </p>
     `;
 }
+
+// Odświeżenie drzewka (np. po ulepszeniu) nie przewija strony na górę.
+(function () {
+    const originalRenderSkills = renderSkills;
+
+    renderSkills = function () {
+        const scrollY = window.scrollY;
+        const result = originalRenderSkills.apply(this, arguments);
+
+        if (window.scrollY !== scrollY) {
+            window.scrollTo(0, scrollY);
+        }
+
+        return result;
+    };
+})();

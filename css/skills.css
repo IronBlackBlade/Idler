@@ -3207,3 +3207,10 @@
         font-size: 12px;
     }
 }
+
+/* Przycisk podpowiedzi buildów i filtr umiejętności w jednym rzędzie. */
+.skill-build-tools-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%}
+.skill-build-tools-row .skill-build-toggle{flex:1 1 auto}
+.skill-role-select{flex:0 1 auto;min-height:34px;padding:6px 8px;font-size:13px;color:#e4e9d9;background:#304b49;border:1px solid #66877f;border-radius:8px}
+.skill-build-tools-row .skill-build-toggle{flex:1 1 0;min-width:0;white-space:normal;text-align:left;justify-content:flex-start}
+.skill-role-select{flex:0 0 auto;max-width:46%}

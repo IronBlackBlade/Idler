@@ -8,7 +8,7 @@
     display: none;
 }
 
-@media (min-width: 701px) {
+@media (min-width: 0px) {
 .skills-compact .skill-card:not(.skill-root-card) {
     box-sizing: border-box;
     width: 104px;
@@ -164,4 +164,135 @@
     color: #d8b45f;
     opacity: 0.9;
     margin: 2px 0 4px;
+}
+
+/* Telefon, widok ikon: gałęzie obok siebie jak w drzewku na komputerze. */
+@media (max-width: 700px) {
+.skills-compact .skill-card:not(.skill-root-card) {
+    width: 100%;
+    max-width: 104px;
+    padding: 5px 2px 4px;
+}
+
+.skills-compact .skill-card:not(.skill-root-card) h4 {
+    font-size: 0.68rem;
+    overflow-wrap: anywhere;
+}
+
+.skills-compact .warrior-tree-layout[data-tree] .warrior-tree-branches {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    padding: 32px 0 0 !important;
+}
+
+.skills-compact .warrior-tree-layout[data-tree] .warrior-tree-branches::before {
+    top: 0 !important;
+    bottom: auto !important;
+    left: 16.666% !important;
+    right: 16.666% !important;
+    width: auto !important;
+    height: 2px !important;
+    transform: none !important;
+}
+
+.skills-compact .warrior-tree-layout[data-tree] .warrior-tree-branches::after {
+    display: none !important;
+}
+
+.skills-compact .warrior-tree-layout[data-tree] .warrior-tree-branch {
+    padding-top: 16px !important;
+}
+
+.skills-compact .warrior-tree-layout[data-tree] .warrior-tree-branch::before {
+    display: block !important;
+    top: -32px !important;
+    left: 50% !important;
+    width: 2px !important;
+    height: 32px !important;
+    transform: translateX(-50%) !important;
+}
+
+.skills-compact .warrior-tree-layout[data-tree="magic"] .magic-tree-branches {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+.skills-compact .warrior-tree-layout[data-tree="magic"] .magic-tree-branches::before {
+    left: 25% !important;
+    right: 25% !important;
+}
+
+.skills-compact .warrior-tree-layout[data-tree] .warrior-tree-branch-heading {
+    padding: 6px 4px;
+    font-size: 0.7rem;
+}
+
+.skills-compact .warrior-tree-layout[data-tree] .warrior-tree-branch-heading small {
+    display: none;
+}
+
+.skills-compact .warrior-tree-layout[data-tree="combat"] .combat-melee-specializations {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    padding-top: 32px !important;
+}
+
+.skills-compact .warrior-tree-layout[data-tree="combat"] .combat-melee-specializations::before {
+    top: 0 !important;
+    bottom: auto !important;
+    left: 16.666% !important;
+    right: 16.666% !important;
+    width: auto !important;
+    height: 2px !important;
+    transform: none !important;
+}
+
+.skills-compact .warrior-tree-layout[data-tree="combat"] .combat-melee-specializations::after {
+    display: block !important;
+}
+
+.skills-compact .warrior-tree-layout[data-tree="combat"] .combat-melee-specialization::before {
+    display: block !important;
+}
+
+.skills-compact .warrior-tree-layout[data-tree="magic"] .magic-tree-paths {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+}
+
+.skills-compact .warrior-tree-layout[data-tree="magic"] .magic-tree-paths::before {
+    left: 25% !important;
+    right: 25% !important;
+    top: 0 !important;
+    bottom: auto !important;
+    width: auto !important;
+    height: 2px !important;
+    transform: none !important;
+}
+
+.skills-compact .warrior-tree-layout[data-tree="magic"] .magic-tree-path::before {
+    display: block !important;
+}
+}
+
+@media (max-width: 700px) {
+.skills-compact .warrior-tree-layout[data-tree] .warrior-tree-branch-heading {
+    gap: 4px !important;
+    padding: 6px 4px !important;
+    overflow: hidden;
+}
+
+.skills-compact .warrior-tree-layout[data-tree] .warrior-tree-branch-heading strong {
+    font-size: 0.64rem !important;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+}
+
+.skills-compact .warrior-tree-layout[data-tree] .warrior-tree-branch-icon {
+    width: 22px !important;
+    height: 22px !important;
+    font-size: 0.8rem !important;
+    flex: 0 0 auto;
+}
 }

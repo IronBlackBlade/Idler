@@ -1340,8 +1340,9 @@ function showHuntingLocationsScreen() {
             card: ".fishing-area-card",
             header: ".fishing-area-card-header",
             title: "h3",
-            isOpen: function (card) {
-                return card.classList.contains("fishing-area-selected");
+            isOpen: function () {
+                /* Wszystkie łowiska domyślnie zwinięte (5 w jednym rzędzie); wybrane wyróżnia ramka. */
+                return false;
             }
         },
         {

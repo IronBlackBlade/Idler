@@ -172,8 +172,9 @@ test("umiejętności: filtr ról ukrywa karty bez wybranej roli, a panel planu d
         await new Promise(resolve => setTimeout(resolve, 150));
         const visible = () => [...document.querySelectorAll("#skills-list .skill-card")].filter(c => getComputedStyle(c).display !== "none");
         const all = visible().length;
-        const button = [...document.querySelectorAll(".skill-role-filter-button")].find(b => /Farmienie/.test(b.textContent));
-        button.click();
+        const select = document.getElementById("skill-role-select");
+        select.value = "farming";
+        select.dispatchEvent(new Event("change"));
         const filtered = visible();
         const onlyFarming = filtered.every(c => (c.dataset.roles || "").split(" ").includes("farming"));
         planSkillUpgrade("keen_eye");
@@ -182,7 +183,7 @@ test("umiejętności: filtr ról ukrywa karty bez wybranej roli, a panel planu d
         const full = panel.getBoundingClientRect().height;
         panel.querySelector(".skill-plan-toggle").click();
         const collapsed = panel.getBoundingClientRect().height;
-        return { all, filtered: filtered.length, onlyFarming, full, collapsed, buttons: document.querySelectorAll(".skill-role-filter-button").length };
+        return { all, filtered: filtered.length, onlyFarming, full, collapsed, buttons: document.querySelectorAll("#skill-role-select option").length };
     });
     assert.equal(r.buttons, 7);
     assert.ok(r.filtered < r.all && r.filtered > 0, JSON.stringify(r));

@@ -149,3 +149,82 @@
         min-height: 0;
     }
 }
+
+/* Telefon: nagłówki profesji z panelem narzędzia (alchemia, gotowanie, wytwarzanie…) w jednej kolumnie */
+@media (max-width: 700px) {
+    html body [class*="-progress-header"].has-profession-tool-context,
+    html body .has-profession-tool-context {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+    html body .has-profession-tool-context > *,
+    html body .has-profession-tool-context .profession-tool-context-slot,
+    html body .has-profession-tool-context .profession-tool-context-card {
+        grid-column: 1 / -1 !important;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+    html body .has-profession-tool-context [class*="-current-level"] {
+        width: 100%;
+    }
+    html body .has-profession-tool-context > * {
+        grid-row: auto !important;
+    }
+    html body .has-profession-tool-context > .profession-tool-context-slot {
+        order: 1;
+    }
+    html body .has-profession-tool-context > :first-child:not(.profession-tool-context-slot) {
+        order: 2;
+    }
+    html body .has-profession-tool-context [class*="-current-level"] {
+        order: 3;
+    }
+}
+
+/* Telefon: zakładki kategorii w Wytwarzaniu zawijają się do wierszy zamiast wychodzić poza ekran */
+@media (max-width: 700px) {
+    html body #screen-crafting .hero-tabs,
+    html body #screen-crafting [class*="crafting-tabs"],
+    html body #screen-crafting [class*="crafting-subtabs"] {
+        flex-wrap: wrap !important;
+        overflow: visible !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box;
+        gap: 6px;
+    }
+    html body #screen-crafting .game-card:has(> .hero-tabs),
+    html body #screen-crafting :has(> .crafting-tabs) {
+        min-width: 0;
+        max-width: 100%;
+    }
+    html body #screen-crafting .hero-tabs > button,
+    html body #screen-crafting [class*="crafting-tabs"] > button,
+    html body #screen-crafting [class*="crafting-subtabs"] > button {
+        flex: 1 1 auto;
+        min-width: 0;
+        white-space: normal;
+    }
+
+    /* Karczma: długie opisy kontraktów zawijają się w ramce */
+    html body #screen-tavern .tavern-adventurer-main {
+        min-width: 0;
+    }
+    html body #screen-tavern .tavern-adventurer-main > div:not(.tavern-adventurer-icon) {
+        min-width: 0;
+        flex: 1 1 0;
+    }
+    html body #screen-tavern .tavern-adventurer-main strong,
+    html body #screen-tavern .tavern-adventurer-main span {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    html body #screen-tavern .tavern-adventurer-row,
+    html body #screen-tavern .tavern-adventurer-card {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+}

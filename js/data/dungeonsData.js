@@ -93,7 +93,7 @@ const dungeons = {
             {
                 id: "kobold_scout",
                 name: "Kobold zwiadowca",
-                hp: 800,
+                hp: 500,
                 attack: 42,
                 gold: 217,
                 exp: 254,
@@ -105,7 +105,7 @@ const dungeons = {
             {
                 id: "kobold_sapper",
                 name: "Kobold miner",
-                hp: 1200,
+                hp: 750,
                 attack: 48,
                 gold: 304,
                 exp: 344,
@@ -117,7 +117,7 @@ const dungeons = {
             {
                 id: "kobold_shaman",
                 name: "Kobold runiczny",
-                hp: 1650,
+                hp: 1040,
                 attack: 55,
                 gold: 412,
                 exp: 459,
@@ -129,7 +129,7 @@ const dungeons = {
             {
                 id: "kobold_champion",
                 name: "Czempion koboldów",
-                hp: 2250,
+                hp: 1420,
                 attack: 64,
                 gold: 542,
                 exp: 590,
@@ -141,7 +141,7 @@ const dungeons = {
             {
                 id: "kobold_tunnel_king",
                 name: "Władca Podziemi",
-                hp: 3600,
+                hp: 2260,
                 attack: 76,
                 gold: 1130,
                 exp: 1180,
@@ -177,7 +177,7 @@ const dungeons = {
             {
                 id: "runic_sentinel",
                 name: "Runiczny wartownik",
-                hp: 2590,
+                hp: 850,
                 attack: 63,
                 gold: 840,
                 exp: 1440,
@@ -189,7 +189,7 @@ const dungeons = {
             {
                 id: "guardian_phantom",
                 name: "Widmo strażnika",
-                hp: 3700,
+                hp: 1220,
                 attack: 71,
                 gold: 1160,
                 exp: 1970,
@@ -201,7 +201,7 @@ const dungeons = {
             {
                 id: "ancient_arbiter",
                 name: "Pradawny arbiter",
-                hp: 5180,
+                hp: 1700,
                 attack: 80,
                 gold: 1520,
                 exp: 2590,
@@ -213,7 +213,7 @@ const dungeons = {
             {
                 id: "sanctum_colossus",
                 name: "Kolos sanktuarium",
-                hp: 7020,
+                hp: 2310,
                 attack: 90,
                 gold: 1960,
                 exp: 3360,
@@ -225,7 +225,7 @@ const dungeons = {
             {
                 id: "eternal_guardian",
                 name: "Wieczny Strażnik",
-                hp: 11100,
+                hp: 3650,
                 attack: 104,
                 gold: 4200,
                 exp: 7200,
@@ -261,7 +261,7 @@ const dungeons = {
             {
                 id: "frostbound_knight",
                 name: "Rycerz skutej lodem straży",
-                hp: 6910,
+                hp: 1520,
                 attack: 79,
                 gold: 2480,
                 exp: 8360,
@@ -273,7 +273,7 @@ const dungeons = {
             {
                 id: "glacial_hunter",
                 name: "Lodowcowy łowca",
-                hp: 9510,
+                hp: 2090,
                 attack: 87,
                 gold: 3260,
                 exp: 11000,
@@ -285,7 +285,7 @@ const dungeons = {
             {
                 id: "winter_oracle",
                 name: "Wyrocznia zimy",
-                hp: 12700,
+                hp: 2780,
                 attack: 97,
                 gold: 4340,
                 exp: 14400,
@@ -297,7 +297,7 @@ const dungeons = {
             {
                 id: "icebound_colossus",
                 name: "Kolos lodowej twierdzy",
-                hp: 17100,
+                hp: 3750,
                 attack: 109,
                 gold: 5580,
                 exp: 19000,
@@ -309,7 +309,7 @@ const dungeons = {
             {
                 id: "winter_sovereign",
                 name: "Władca Wiecznej Zimy",
-                hp: 28800,
+                hp: 6320,
                 attack: 124,
                 gold: 11800,
                 exp: 41800,
@@ -345,7 +345,7 @@ const dungeons = {
             {
                 id: "magma_warrior",
                 name: "Wojownik magmy",
-                hp: 16800,
+                hp: 2270,
                 attack: 98,
                 gold: 8190,
                 exp: 52100,
@@ -357,7 +357,7 @@ const dungeons = {
             {
                 id: "ember_stalker",
                 name: "Łowca żaru",
-                hp: 23200,
+                hp: 3140,
                 attack: 107,
                 gold: 10700,
                 exp: 67500,
@@ -369,7 +369,7 @@ const dungeons = {
             {
                 id: "obsidian_sage",
                 name: "Obsydianowy mędrzec",
-                hp: 30700,
+                hp: 4150,
                 attack: 117,
                 gold: 14000,
                 exp: 87500,
@@ -381,7 +381,7 @@ const dungeons = {
             {
                 id: "inferno_colossus",
                 name: "Kolos inferna",
-                hp: 41400,
+                hp: 5600,
                 attack: 129,
                 gold: 18100,
                 exp: 113000,
@@ -393,7 +393,7 @@ const dungeons = {
             {
                 id: "flame_tyrant",
                 name: "Tyran Płomieni",
-                hp: 71500,
+                hp: 9670,
                 attack: 147,
                 gold: 37000,
                 exp: 234000,
@@ -429,7 +429,7 @@ const dungeons = {
             {
                 id: "memory_keeper",
                 name: "Strażnik wspomnień",
-                hp: 35900,
+                hp: 3300,
                 attack: 100,
                 gold: 29900,
                 exp: 162000,
@@ -447,7 +447,7 @@ const dungeons = {
             {
                 id: "rift_stalker",
                 name: "Tropiciel Rozdarcia",
-                hp: 46100,
+                hp: 4240,
                 attack: 110,
                 gold: 37400,
                 exp: 206000,
@@ -465,7 +465,7 @@ const dungeons = {
             {
                 id: "void_seer",
                 name: "Wieszcz Pustki",
-                hp: 59700,
+                hp: 5490,
                 attack: 122,
                 gold: 47300,
                 exp: 258000,
@@ -483,7 +483,7 @@ const dungeons = {
             {
                 id: "chaos_colossus",
                 name: "Kolos Chaosu",
-                hp: 82000,
+                hp: 7550,
                 attack: 137,
                 gold: 61000,
                 exp: 335000,
@@ -505,7 +505,7 @@ const dungeons = {
             {
                 id: "abyss_citadel_sovereign",
                 name: "Suweren Otchłani",
-                hp: 143000,
+                hp: 13160,
                 attack: 160,
                 gold: 120000,
                 exp: 669000,
@@ -553,7 +553,7 @@ const dungeons = {
             {
                 id: "sunken_gate_guardian",
                 name: "Strażnik Zatopionej Bramy",
-                hp: 52800,
+                hp: 3960,
                 attack: 100,
                 gold: 41000,
                 exp: 222000,
@@ -571,7 +571,7 @@ const dungeons = {
             {
                 id: "court_hydromancer",
                 name: "Nadworny Hydromanta",
-                hp: 69100,
+                hp: 5180,
                 attack: 110,
                 gold: 51700,
                 exp: 281000,
@@ -589,7 +589,7 @@ const dungeons = {
             {
                 id: "royal_siren",
                 name: "Królewska Syrena",
-                hp: 89400,
+                hp: 6700,
                 attack: 123,
                 gold: 65400,
                 exp: 357000,
@@ -607,7 +607,7 @@ const dungeons = {
             {
                 id: "palace_reef_colossus",
                 name: "Kolos Pałacowych Raf",
-                hp: 118000,
+                hp: 8850,
                 attack: 137,
                 gold: 83600,
                 exp: 456000,
@@ -629,7 +629,7 @@ const dungeons = {
             {
                 id: "spectral_deep_king",
                 name: "Widmowy Król Głębin",
-                hp: 194000,
+                hp: 14540,
                 attack: 156,
                 gold: 160000,
                 exp: 880000,
@@ -677,7 +677,7 @@ const dungeons = {
             {
                 id: "spire_crystal_sentinel",
                 name: "Kryształowy Wartownik",
-                hp: 173000,
+                hp: 4610,
                 attack: 129,
                 gold: 128000,
                 exp: 704000,
@@ -697,7 +697,7 @@ const dungeons = {
             {
                 id: "prismatic_channeler",
                 name: "Pryzmatyczny Kanałowiec",
-                hp: 217000,
+                hp: 5790,
                 attack: 139,
                 gold: 158000,
                 exp: 861000,
@@ -717,7 +717,7 @@ const dungeons = {
             {
                 id: "geode_titan",
                 name: "Tytan Geod",
-                hp: 273000,
+                hp: 7280,
                 attack: 151,
                 gold: 192000,
                 exp: 1060000,
@@ -741,7 +741,7 @@ const dungeons = {
             {
                 id: "spire_prismatic_guardian",
                 name: "Strażnik Pryzmatycznego Tronu",
-                hp: 360000,
+                hp: 9600,
                 attack: 163,
                 gold: 237000,
                 exp: 1310000,
@@ -765,7 +765,7 @@ const dungeons = {
             {
                 id: "prismatic_spire_sovereign",
                 name: "Władca Pryzmatycznej Iglicy",
-                hp: 596000,
+                hp: 15890,
                 attack: 178,
                 gold: 445000,
                 exp: 2450000,
@@ -814,7 +814,7 @@ const dungeons = {
             {
                 id: "forge_sentry",
                 name: "Wartownik Kuźni",
-                hp: 234000,
+                hp: 5510,
                 attack: 140,
                 gold: 192000,
                 exp: 986000,
@@ -834,7 +834,7 @@ const dungeons = {
             {
                 id: "clockwork_overseer",
                 name: "Nadzorca Mechanizmów",
-                hp: 293000,
+                hp: 6900,
                 attack: 151,
                 gold: 237000,
                 exp: 1200000,
@@ -854,7 +854,7 @@ const dungeons = {
             {
                 id: "slag_behemoth",
                 name: "Behemot Żużla",
-                hp: 368000,
+                hp: 8660,
                 attack: 164,
                 gold: 288000,
                 exp: 1480000,
@@ -878,7 +878,7 @@ const dungeons = {
             {
                 id: "anvil_warden",
                 name: "Strażnik Kowadła",
-                hp: 486000,
+                hp: 11440,
                 attack: 177,
                 gold: 355000,
                 exp: 1830000,
@@ -902,7 +902,7 @@ const dungeons = {
             {
                 id: "ancient_forge_titan",
                 name: "Pradawny Tytan Kuźni",
-                hp: 805000,
+                hp: 18960,
                 attack: 193,
                 gold: 668000,
                 exp: 3430000,
@@ -951,7 +951,7 @@ const dungeons = {
             {
                 id: "storm_sentinel",
                 name: "Wartownik Nawałnicy",
-                hp: 304000,
+                hp: 6400,
                 attack: 151,
                 gold: 259000,
                 exp: 1280000,
@@ -971,7 +971,7 @@ const dungeons = {
             {
                 id: "cloud_oracle",
                 name: "Wyrocznia Chmur",
-                hp: 381000,
+                hp: 8020,
                 attack: 163,
                 gold: 320000,
                 exp: 1560000,
@@ -991,7 +991,7 @@ const dungeons = {
             {
                 id: "thunder_colossus",
                 name: "Kolos Gromów",
-                hp: 478000,
+                hp: 10060,
                 attack: 177,
                 gold: 389000,
                 exp: 1920000,
@@ -1015,7 +1015,7 @@ const dungeons = {
             {
                 id: "gale_templar_captain",
                 name: "Kapitan Templariuszy Wichru",
-                hp: 632000,
+                hp: 13300,
                 attack: 191,
                 gold: 479000,
                 exp: 2380000,
@@ -1039,7 +1039,7 @@ const dungeons = {
             {
                 id: "citadel_stormlord",
                 name: "Pan Błyskawicznej Cytadeli",
-                hp: 1047000,
+                hp: 22040,
                 attack: 208,
                 gold: 902000,
                 exp: 4460000,

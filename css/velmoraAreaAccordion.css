@@ -21,3 +21,27 @@ html body :is(.mining-area-card, .herbalism-area-card, .fishing-area-card).accor
 html body :is(.mining-area-card, .herbalism-area-card, .fishing-area-card).accordion-collapsed > :is(.mining-area-card-header, .herbalism-area-card-header, .fishing-area-card-header) {
     margin-bottom: 0;
 }
+
+/* Łowiska: pięć kart w jednym rzędzie na komputerze; rozwinięta karta zajmuje cały rząd */
+@media (min-width: 1000px) {
+    html body #screen-fishing-locations .fishing-inline-areas-list {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+        align-items: start;
+    }
+    html body #screen-fishing-locations .fishing-inline-areas-list > .fishing-area-card:not(.accordion-collapsed) {
+        grid-column: 1 / -1;
+    }
+    html body #screen-fishing-locations .fishing-area-card.accordion-collapsed {
+        padding: 10px 12px;
+    }
+    html body #screen-fishing-locations .fishing-area-card.accordion-collapsed .fishing-area-card-header {
+        flex-wrap: wrap;
+        gap: 4px 8px;
+    }
+    html body #screen-fishing-locations .fishing-area-card.accordion-collapsed .fishing-select-button {
+        padding: 6px 8px;
+        font-size: 13px;
+    }
+}
