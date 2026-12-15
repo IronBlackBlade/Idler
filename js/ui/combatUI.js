@@ -314,6 +314,7 @@ function renderAutoHealingPanel() {
             : [];
 
     const optionsSignature =
+        "v2|" +
         healingPotions
             .map(potion => {
                 return (
@@ -338,6 +339,12 @@ function renderAutoHealingPanel() {
                 value="${AUTO_HEALING_STRONGEST_MODE}"
             >
                 ✨ Najsilniejsza dostępna
+            </option>
+
+            <option
+                value="${AUTO_HEALING_WEAKEST_MODE}"
+            >
+                🔽 Od najsłabszej
             </option>
         `;
 
@@ -373,9 +380,14 @@ function renderAutoHealingPanel() {
             .selectedPotionId ||
         "";
 
+    const weakestModeSelected =
+        selectedPotionId ===
+        AUTO_HEALING_WEAKEST_MODE;
+
     const strongestModeSelected =
         selectedPotionId ===
-        AUTO_HEALING_STRONGEST_MODE;
+            AUTO_HEALING_STRONGEST_MODE ||
+        weakestModeSelected;
 
     /*
      * W trybie automatycznym pobieramy
@@ -383,7 +395,16 @@ function renderAutoHealingPanel() {
      * miksturę z plecaka.
      */
     const selectedPotion =
-        strongestModeSelected
+        weakestModeSelected
+            ? (
+                typeof getWeakestFirstHealingPotion ===
+                    "function"
+                    ? getWeakestFirstHealingPotion(
+                        getCurrentHpPercentForAutoHealing()
+                    )
+                    : null
+            )
+            : strongestModeSelected
             ? (
                 typeof getStrongestAvailableHealingPotion ===
                     "function"

@@ -2516,7 +2516,7 @@ const items = {
         name: "Mała mikstura zdrowia",
 
         description:
-            "Natychmiast przywraca 20% maksymalnego zdrowia.",
+            "Natychmiast przywraca 5% maksymalnego zdrowia.",
 
         rarity: "uncommon",
         type: "potion",
@@ -2524,8 +2524,8 @@ const items = {
         potionEffectId:
             "instant_healing",
 
-        effectValue: 20,
-        healingPercent: 20,
+        effectValue: 5,
+        healingPercent: 5,
 
         /*
          * Zero oznacza, że mikstura
@@ -2540,7 +2540,7 @@ const items = {
         name: "Mikstura zdrowia",
 
         description:
-            "Natychmiast przywraca 28% maksymalnego zdrowia.",
+            "Natychmiast przywraca 15% maksymalnego zdrowia.",
 
         rarity: "rare",
         type: "potion",
@@ -2548,8 +2548,8 @@ const items = {
         potionEffectId:
             "instant_healing",
 
-        effectValue: 28,
-        healingPercent: 28,
+        effectValue: 15,
+        healingPercent: 15,
 
         durationSeconds: 0,
 
@@ -2561,7 +2561,7 @@ const items = {
         name: "Duża mikstura zdrowia",
 
         description:
-            "Natychmiast przywraca 36% maksymalnego zdrowia.",
+            "Natychmiast przywraca 20% maksymalnego zdrowia.",
 
         rarity: "epic",
         type: "potion",
@@ -2569,8 +2569,8 @@ const items = {
         potionEffectId:
             "instant_healing",
 
-        effectValue: 36,
-        healingPercent: 36,
+        effectValue: 20,
+        healingPercent: 20,
 
         durationSeconds: 0,
 
@@ -2582,7 +2582,7 @@ const items = {
         name: "Eliksir odnowienia",
 
         description:
-            "Natychmiast przywraca 48% maksymalnego zdrowia.",
+            "Natychmiast przywraca 25% maksymalnego zdrowia.",
 
         rarity: "legendary",
         type: "potion",
@@ -2590,8 +2590,8 @@ const items = {
         potionEffectId:
             "instant_healing",
 
-        effectValue: 48,
-        healingPercent: 48,
+        effectValue: 25,
+        healingPercent: 25,
 
         durationSeconds: 0,
 

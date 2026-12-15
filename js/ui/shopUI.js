@@ -254,6 +254,18 @@ function renderShop() {
     return category.id === currentShopCategory;
   });
 
+  // Bez zapamiętanej podkategorii otwieramy pierwszą, zamiast pustej listy.
+  if (
+    selectedCategory &&
+    selectedCategory.subcategories &&
+    selectedCategory.subcategories.length > 0 &&
+    !selectedCategory.subcategories.some(
+      (subcategory) => subcategory.id === currentShopSubcategory,
+    )
+  ) {
+    currentShopSubcategory = selectedCategory.subcategories[0].id;
+  }
+
   if (selectedCategory && selectedCategory.subcategories) {
     selectedCategory.subcategories.forEach((subcategory) => {
       const subButton = document.createElement("button");

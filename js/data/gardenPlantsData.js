@@ -89,12 +89,12 @@ Object.assign(items, {
         id: "blossom_healing_potion",
         name: "Mikstura z kwiatu leczenia",
         description:
-            "Natychmiast przywraca 32% maksymalnego zdrowia.",
+            "Natychmiast przywraca 10% maksymalnego zdrowia.",
         rarity: "rare",
         type: "potion",
         potionEffectId: "instant_healing",
-        effectValue: 32,
-        healingPercent: 32,
+        effectValue: 10,
+        healingPercent: 10,
         durationSeconds: 0,
         value: 140
     },

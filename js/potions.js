@@ -7,6 +7,76 @@ const AUTO_HEALING_COOLDOWN_MS =
 const AUTO_HEALING_STRONGEST_MODE =
     "__strongest_available__";
 
+/* Tryb C: zaczyna od najsłabszej posiadanej mikstury. */
+const AUTO_HEALING_WEAKEST_MODE =
+    "__weakest_first__";
+
+/* Poniżej tego odsetka HP tryb "od najsłabszej" sięga po najmocniejszą miksturę. */
+const AUTO_HEALING_WEAKEST_MODE_CRITICAL_HP_PERCENT =
+    25;
+
+function isAutoHealingAutomaticMode(modeId) {
+    return (
+        modeId === AUTO_HEALING_STRONGEST_MODE ||
+        modeId === AUTO_HEALING_WEAKEST_MODE
+    );
+}
+
+/*
+ * Wybór mikstury w trybie "od najsłabszej".
+ * potions: [{ id, healingPercent, quantity }] posortowane od najsłabszej.
+ * 1) najsłabsza, która pokrywa brakujące HP,
+ * 2) przy krytycznie niskim HP – najmocniejsza posiadana,
+ * 3) w pozostałych przypadkach – najsłabsza posiadana.
+ */
+function chooseWeakestFirstPotion(potions, currentHpPercent) {
+    const owned = (potions || []).filter(
+        potion => Number(potion.quantity) > 0
+    );
+
+    if (owned.length === 0) {
+        return null;
+    }
+
+    const missingPercent = Math.max(
+        0,
+        100 - Number(currentHpPercent)
+    );
+
+    const covering = owned.find(
+        potion => Number(potion.healingPercent) >= missingPercent
+    );
+
+    if (covering) {
+        return covering;
+    }
+
+    if (
+        Number(currentHpPercent) <=
+        AUTO_HEALING_WEAKEST_MODE_CRITICAL_HP_PERCENT
+    ) {
+        return owned[owned.length - 1];
+    }
+
+    return owned[0];
+}
+
+function getWeakestFirstHealingPotion(currentHpPercent) {
+    const potions = getHealingPotionItems().map(potion => ({
+        id: potion.id,
+        item: potion,
+        healingPercent: Number(potion.healingPercent) || 0,
+        quantity: getInventoryItemQuantity(potion.id)
+    }));
+
+    const chosen = chooseWeakestFirstPotion(
+        potions,
+        currentHpPercent
+    );
+
+    return chosen ? chosen.item : null;
+}
+
 const AUTO_HEALING_THRESHOLDS = [
     30,
     40,
@@ -40,8 +110,9 @@ function ensureAutoHealingState() {
             : null;
 
     const automaticModeSelected =
-        selectedPotionId ===
-        AUTO_HEALING_STRONGEST_MODE;
+        isAutoHealingAutomaticMode(
+            selectedPotionId
+        );
 
     const selectedPotion =
         selectedPotionId &&
@@ -163,6 +234,19 @@ function getStrongestAvailableHealingPotion() {
         )[0] || null;
 }
 
+function getCurrentHpPercentForAutoHealing() {
+    const maximumHp = Math.max(
+        1,
+        Number(getDerivedStats().maxHp) || 1
+    );
+
+    return (
+        Math.max(0, Number(player.hp) || 0) /
+        maximumHp *
+        100
+    );
+}
+
 function getSelectedAutoHealingPotion() {
     ensureAutoHealingState();
 
@@ -176,6 +260,15 @@ function getSelectedAutoHealingPotion() {
     ) {
         return (
             getStrongestAvailableHealingPotion()
+        );
+    }
+
+    if (
+        selectedPotionId ===
+        AUTO_HEALING_WEAKEST_MODE
+    ) {
+        return getWeakestFirstHealingPotion(
+            getCurrentHpPercentForAutoHealing()
         );
     }
 
@@ -233,8 +326,9 @@ function setAutoHealingPotion(
     ensureAutoHealingState();
 
     const strongestModeSelected =
-        potionItemId ===
-        AUTO_HEALING_STRONGEST_MODE;
+        isAutoHealingAutomaticMode(
+            potionItemId
+        );
 
     const potionItem =
         potionItemId &&
@@ -256,7 +350,7 @@ function setAutoHealingPotion(
     player.autoHealing
         .selectedPotionId =
         strongestModeSelected
-            ? AUTO_HEALING_STRONGEST_MODE
+            ? potionItemId
             : validHealingPotion
                 ? potionItemId
                 : null;

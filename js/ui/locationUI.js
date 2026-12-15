@@ -305,7 +305,7 @@ function estimateLocationHourlyRewards(locationId) {
     try {
         player.location = locationId;
 
-        const combat = calculateOfflineCombatDamage(now - hourMs, now);
+        const combat = calculateOfflineCombatDamage(now - hourMs, now, false);
         const damage = Math.max(0, Number(combat.damage) || 0);
 
         if (damage <= 0) {

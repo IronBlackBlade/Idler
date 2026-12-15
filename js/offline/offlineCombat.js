@@ -136,12 +136,35 @@ function getOfflineHealingPotionStock() {
             ? AUTO_HEALING_STRONGEST_MODE
             : "__strongest_available__";
 
+    const weakestModeId =
+        typeof AUTO_HEALING_WEAKEST_MODE !==
+            "undefined"
+            ? AUTO_HEALING_WEAKEST_MODE
+            : "__weakest_first__";
+
     const strongestModeSelected =
         selectedPotionId ===
         strongestModeId;
 
+    const weakestModeSelected =
+        selectedPotionId ===
+        weakestModeId;
+
     const potionItems =
-        strongestModeSelected
+        weakestModeSelected
+            ? (
+                typeof getHealingPotionItems ===
+                    "function"
+                    ? getHealingPotionItems()
+                        .slice()
+                        .sort(
+                            (a, b) =>
+                                Number(a.healingPercent) -
+                                Number(b.healingPercent)
+                        )
+                    : []
+            )
+            : strongestModeSelected
             ? (
                 typeof getHealingPotionItems ===
                     "function"
@@ -330,7 +353,32 @@ function simulateOfflineHealingPotions({
 
     const usageByItem = {};
 
+    const weakestFirstModeSelected =
+        player.autoHealing
+            ?.selectedPotionId ===
+        (
+            typeof AUTO_HEALING_WEAKEST_MODE !==
+                "undefined"
+                ? AUTO_HEALING_WEAKEST_MODE
+                : "__weakest_first__"
+        );
+
     function getNextPotion() {
+        if (
+            weakestFirstModeSelected &&
+            typeof chooseWeakestFirstPotion ===
+            "function"
+        ) {
+            /*
+             * Offline mikstura jest pijana przy progu HP,
+             * więc stosujemy tę samą regułę co w walce na żywo.
+             */
+            return chooseWeakestFirstPotion(
+                potionStock,
+                thresholdPercent
+            );
+        }
+
         return (
             potionStock.find(
                 potionData => {
@@ -2737,7 +2785,8 @@ function getOfflineOffensiveSpellData(
 function calculateOfflineCombatDamage(
     savedAt,
     currentTime,
-    consumeAutoHealingPotions = false
+    // false = tylko szacunek (np. zarobki na godzinę), bez zużywania mikstur z plecaka
+    consumePotions = true
 ) {
     const offlineDuration = Math.max(
         0,
@@ -2781,7 +2830,7 @@ function calculateOfflineCombatDamage(
             defensiveSpellData,
             frostSlowData,
             combatDefensePotionData,
-            consumeAutoHealingPotions === true,
+            consumePotions,
             savedAt
         );
 
@@ -5306,8 +5355,7 @@ function processOfflineCombatProgress(
     const combatDamage =
         calculateOfflineCombatDamage(
             safeSavedAt,
-            safeCurrentTime,
-            true
+            safeCurrentTime
         );
     if (
         Number.isFinite(
