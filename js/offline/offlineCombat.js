@@ -245,7 +245,9 @@ function simulateOfflineHealingPotions({
     fullLifeEffectiveHp,
     respawnSeconds,
     savedAt,
-    consumePotions = false
+    consumePotions = false,
+    wolfRescue = null,
+    phoenixHeal = null
 }) {
     const safeDurationSeconds =
         Math.max(
@@ -353,6 +355,34 @@ function simulateOfflineHealingPotions({
 
     const usageByItem = {};
 
+    /*
+     * Wilk (Instynkt przetrwania): przy śmierci kończącej życie symulacji losujemy
+     * uratowanie, jeśli minął cooldown. Uratowanie nie liczy się jako śmierć,
+     * nie ma respawnu, a postać wraca z określoną liczbą HP.
+     */
+    let wolfReadyAt =
+        wolfRescue
+            ? Math.max(0, Number(wolfRescue.readyAtSeconds) || 0)
+            : 0;
+    let wolfRescueCount = 0;
+    let rescueLifeHp = null;
+
+    /*
+     * Feniks (Ostatni płomień): leczy, gdy HP spada poniżej progu, ale nigdy
+     * nie zapobiega śmierci. Cooldown jest wspólny z walką na żywo.
+     */
+    const phoenixThresholdHp =
+        phoenixHeal
+            ? safeMaximumHp *
+              (Number(phoenixHeal.thresholdPercent) || 30) /
+              100
+            : 0;
+    let phoenixReadyAt =
+        phoenixHeal
+            ? Math.max(0, Number(phoenixHeal.readyAtSeconds) || 0)
+            : 0;
+    let phoenixHealCount = 0;
+
     const weakestFirstModeSelected =
         player.autoHealing
             ?.selectedPotionId ===
@@ -394,7 +424,9 @@ function simulateOfflineHealingPotions({
 
     while (remainingSeconds > 0) {
         const effectiveLifeHp =
-            firstLife
+            rescueLifeHp !== null
+                ? Math.max(1, rescueLifeHp)
+                : firstLife
                 ? Math.max(
                     1,
                     Number(
@@ -407,6 +439,8 @@ function simulateOfflineHealingPotions({
                         fullLifeEffectiveHp
                     ) || 1
                 );
+
+        rescueLifeHp = null;
 
         /*
          * Czas przeżycia bez kolejnej
@@ -445,97 +479,250 @@ function simulateOfflineHealingPotions({
                 potionReadyAt
             );
 
-        while (
-            nextPotionUseAt <=
-            lifeStartedAt +
-            lifeDurationSeconds
-        ) {
-            const potionData =
-                getNextPotion();
+        /*
+         * Prawdziwe HP (bez dodatkowej puli z umiejętności klasowych) -
+         * potrzebne tylko do ustalenia, kiedy HP spada poniżej progu Feniksa.
+         */
+        let phoenixSegmentStart = lifeStartedAt;
+        let phoenixSegmentHp = Math.min(
+            effectiveLifeHp,
+            safeMaximumHp
+        );
 
-            if (!potionData) {
-                break;
+        /*
+         * Zdarzenia w obrębie jednego życia: mikstura albo leczenie Feniksa
+         * (wcześniejsze wygrywa, przy remisie mikstura - tak jak w walce na żywo).
+         * Feniks leczy wyłącznie żyjącą postać, więc zdarzenie musi wypaść
+         * przed końcem życia i przed końcem czasu offline.
+         */
+        while (true) {
+            const lifeEndAt =
+                lifeStartedAt +
+                lifeDurationSeconds;
+
+            const offlineEndAt =
+                elapsedSeconds +
+                remainingSeconds;
+
+            let potionData = null;
+            let potionEventAt = Infinity;
+
+            if (nextPotionUseAt <= lifeEndAt) {
+                potionData =
+                    getNextPotion();
+
+                /*
+                 * Mikstura, która wypadłaby już po
+                 * końcu czasu offline, nie jest
+                 * zużywana.
+                 */
+                if (
+                    potionData &&
+                    nextPotionUseAt <
+                    offlineEndAt
+                ) {
+                    potionEventAt =
+                        nextPotionUseAt;
+                }
             }
 
-            /*
-             * Mikstura, która wypadłaby już po
-             * końcu czasu offline, nie jest
-             * zużywana.
-             */
+            let phoenixEventAt = Infinity;
+
+            if (phoenixHeal) {
+                const phoenixThresholdAt =
+                    phoenixSegmentStart +
+                    Math.max(
+                        0,
+                        (
+                            phoenixSegmentHp -
+                            phoenixThresholdHp
+                        ) /
+                        safeDamagePerSecond
+                    );
+
+                const candidateAt =
+                    Math.max(
+                        phoenixThresholdAt,
+                        phoenixReadyAt
+                    );
+
+                if (
+                    candidateAt < lifeEndAt &&
+                    candidateAt < offlineEndAt
+                ) {
+                    phoenixEventAt =
+                        candidateAt;
+                }
+            }
+
             if (
-                nextPotionUseAt >=
-                elapsedSeconds +
-                remainingSeconds
+                potionEventAt === Infinity &&
+                phoenixEventAt === Infinity
             ) {
                 break;
             }
 
-            const requestedHealing =
-                safeMaximumHp *
-                potionData
-                    .healingPercent /
-                100;
+            if (potionEventAt <= phoenixEventAt) {
+                const requestedHealing =
+                    safeMaximumHp *
+                    potionData
+                        .healingPercent /
+                    100;
 
-            /*
-             * Postać pije miksturę przy
-             * progu HP, dlatego nie może
-             * uleczyć więcej niż brakuje
-             * od progu do pełnego zdrowia.
-             */
-            const actualHealing =
-                Math.max(
-                    1,
-                    Math.floor(
-                        Math.min(
-                            requestedHealing,
-                            safeMaximumHp -
-                            thresholdHp
+                /*
+                 * Postać pije miksturę przy
+                 * progu HP, dlatego nie może
+                 * uleczyć więcej niż brakuje
+                 * od progu do pełnego zdrowia.
+                 */
+                const actualHealing =
+                    Math.max(
+                        1,
+                        Math.floor(
+                            Math.min(
+                                requestedHealing,
+                                safeMaximumHp -
+                                thresholdHp
+                            )
                         )
-                    )
-                );
+                    );
 
-            potionData.quantity -= 1;
+                potionData.quantity -= 1;
 
-            usedPotionCount += 1;
+                usedPotionCount += 1;
 
-            totalPotionHealing +=
-                actualHealing;
+                totalPotionHealing +=
+                    actualHealing;
 
-            usageByItem[
-                potionData.itemId
-            ] =
-                (
-                    usageByItem[
+                usageByItem[
                     potionData.itemId
-                    ] || 0
-                ) +
-                1;
+                ] =
+                    (
+                        usageByItem[
+                        potionData.itemId
+                        ] || 0
+                    ) +
+                    1;
 
-            /*
-             * Leczenie wydłuża czas życia.
-             */
-            lifeDurationSeconds +=
-                actualHealing /
-                safeDamagePerSecond;
+                /*
+                 * Leczenie wydłuża czas życia.
+                 */
+                lifeDurationSeconds +=
+                    actualHealing /
+                    safeDamagePerSecond;
 
-            potionReadyAt =
-                nextPotionUseAt +
-                cooldownSeconds;
+                if (phoenixHeal) {
+                    const hpAtPotion =
+                        Math.max(
+                            0,
+                            phoenixSegmentHp -
+                            safeDamagePerSecond *
+                            (
+                                nextPotionUseAt -
+                                phoenixSegmentStart
+                            )
+                        );
 
-            /*
-             * Po wypiciu mikstury HP musi
-             * ponownie spaść do progu.
-             */
-            nextThresholdAt =
-                nextPotionUseAt +
-                actualHealing /
-                safeDamagePerSecond;
+                    phoenixSegmentHp =
+                        Math.min(
+                            safeMaximumHp,
+                            hpAtPotion +
+                            actualHealing
+                        );
 
-            nextPotionUseAt =
-                Math.max(
-                    nextThresholdAt,
-                    potionReadyAt
-                );
+                    phoenixSegmentStart =
+                        nextPotionUseAt;
+                }
+
+                potionReadyAt =
+                    nextPotionUseAt +
+                    cooldownSeconds;
+
+                /*
+                 * Po wypiciu mikstury HP musi
+                 * ponownie spaść do progu.
+                 */
+                nextThresholdAt =
+                    nextPotionUseAt +
+                    actualHealing /
+                    safeDamagePerSecond;
+
+                nextPotionUseAt =
+                    Math.max(
+                        nextThresholdAt,
+                        potionReadyAt
+                    );
+            } else {
+                /*
+                 * Feniks (Ostatni płomień): leczy procent maks. HP,
+                 * nie więcej niż brakuje do pełnego zdrowia.
+                 */
+                const hpAtHeal =
+                    Math.max(
+                        0,
+                        phoenixSegmentHp -
+                        safeDamagePerSecond *
+                        (
+                            phoenixEventAt -
+                            phoenixSegmentStart
+                        )
+                    );
+
+                const phoenixHealing =
+                    Math.max(
+                        0,
+                        Math.min(
+                            phoenixHeal.healHp,
+                            safeMaximumHp -
+                            hpAtHeal
+                        )
+                    );
+
+                lifeDurationSeconds +=
+                    phoenixHealing /
+                    safeDamagePerSecond;
+
+                phoenixHealCount += 1;
+
+                phoenixReadyAt =
+                    phoenixEventAt +
+                    phoenixHeal.cooldownSeconds;
+
+                phoenixSegmentStart =
+                    phoenixEventAt;
+
+                phoenixSegmentHp =
+                    hpAtHeal +
+                    phoenixHealing;
+
+                /*
+                 * Potem HP znów musi spaść do progu mikstury.
+                 */
+                const remainingLifeHp =
+                    (
+                        lifeStartedAt +
+                        lifeDurationSeconds -
+                        phoenixEventAt
+                    ) *
+                    safeDamagePerSecond;
+
+                nextThresholdAt =
+                    phoenixEventAt +
+                    Math.max(
+                        0,
+                        (
+                            remainingLifeHp -
+                            thresholdHp
+                        ) /
+                        safeDamagePerSecond
+                    );
+
+                nextPotionUseAt =
+                    Math.max(
+                        nextThresholdAt,
+                        potionReadyAt
+                    );
+            }
         }
 
         const currentActiveSeconds =
@@ -563,6 +750,20 @@ function simulateOfflineHealingPotions({
             remainingSeconds <= 0
         ) {
             break;
+        }
+
+        if (
+            wolfRescue &&
+            elapsedSeconds >= wolfReadyAt &&
+            Math.random() * 100 < wolfRescue.chance
+        ) {
+            wolfReadyAt =
+                elapsedSeconds +
+                wolfRescue.cooldownSeconds;
+            wolfRescueCount += 1;
+            rescueLifeHp = Math.max(1, Number(wolfRescue.healHp) || 1);
+            firstLife = false;
+            continue;
         }
 
         deathCount += 1;
@@ -623,6 +824,36 @@ function simulateOfflineHealingPotions({
                     potionUsage.quantity
                 );
             }
+        );
+    }
+
+    /*
+     * Tylko końcowa symulacja zapisuje cooldown Wilka i raport.
+     * Wstępne obliczenia i podglądy nie zmieniają stanu gry.
+     */
+    if (
+        consumePotions &&
+        wolfRescueCount > 0 &&
+        typeof applyOfflineWolfRescueResult ===
+        "function"
+    ) {
+        applyOfflineWolfRescueResult(
+            savedAt,
+            wolfRescueCount,
+            wolfReadyAt
+        );
+    }
+
+    if (
+        consumePotions &&
+        phoenixHealCount > 0 &&
+        typeof applyOfflinePhoenixHealResult ===
+        "function"
+    ) {
+        applyOfflinePhoenixHealResult(
+            savedAt,
+            phoenixHealCount,
+            phoenixReadyAt
         );
     }
 
@@ -1291,7 +1522,23 @@ function getOfflineCombatSurvivalData(
                 savedAt,
 
             consumePotions:
-                consumeAutoHealingPotions
+                consumeAutoHealingPotions,
+
+            wolfRescue:
+                typeof getOfflineWolfRescueData ===
+                    "function"
+                    ? getOfflineWolfRescueData(
+                        savedAt
+                    )
+                    : null,
+
+            phoenixHeal:
+                typeof getOfflinePhoenixHealData ===
+                    "function"
+                    ? getOfflinePhoenixHealData(
+                        savedAt
+                    )
+                    : null
         });
 
     return {
@@ -6015,6 +6262,13 @@ function processOfflineCombatProgress(
 
     progress.eliteChestsFound +=
         chestRewards.eliteChests;
+
+    if (typeof applyFoxTrailOffline === "function") {
+        applyFoxTrailOffline(
+            enemyKills,
+            safeCurrentTime - safeSavedAt
+        );
+    }
 
     if (typeof recordOfflineCompanionStats === "function") {
         recordOfflineCompanionStats({

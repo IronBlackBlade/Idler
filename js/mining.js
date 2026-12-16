@@ -707,6 +707,30 @@ function completeMiningCycle(area) {
         });
     }
 
+    /* Niedźwiedź (Potężne uderzenie): dodatkowy surowiec tego samego rodzaju i/lub rzadki materiał. */
+    const bearStrike =
+        typeof rollBearMightyStrike === "function"
+            ? rollBearMightyStrike(area, basicDrop)
+            : null;
+
+    if (bearStrike && bearStrike.extra) {
+        foundResources.push({
+            ...basicDrop,
+            rarityGroup: "basic",
+            isToolBonus: true,
+            miningExp: 0
+        });
+    }
+
+    if (bearStrike && bearStrike.rareDrop) {
+        foundResources.push({
+            ...bearStrike.rareDrop,
+            rarityGroup: "rare",
+            isToolBonus: true,
+            miningExp: 0
+        });
+    }
+
     if (
         Math.random() * 100 <
         (typeof getCompanionGatherRareChance === "function"

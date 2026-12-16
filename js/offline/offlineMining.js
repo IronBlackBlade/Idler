@@ -138,13 +138,16 @@ function processOfflineMiningProgress(
             area.exceptionalChance
         );
 
-    const rewards = [
-        ...distributeOfflineDrops(
+    const basicRewards =
+        distributeOfflineDrops(
             area.basicDrops,
             basicDropCount,
             "basic",
             "miningExp"
-        ),
+        );
+
+    const rewards = [
+        ...basicRewards,
 
         ...distributeOfflineDrops(
             area.basicDrops,
@@ -200,6 +203,42 @@ function processOfflineMiningProgress(
         reward.quantity =
             baseQuantity +
             bonusQuantity;
+    });
+
+    /*
+     * Niedźwiedź (Potężne uderzenie): dodatkowe surowce tego samego rodzaju co zdobyte w tych
+     * cyklach (proporcjonalnie do ilości) oraz rzadkie materiały z tabeli obszaru. Bez EXP,
+     * bez dodatkowego mnożnika obfitych zbiorów, dodawane dopiero przy rzeczywistym rozliczeniu.
+     */
+    const bearCounts =
+        typeof getBearStrikeOfflineCounts === "function"
+            ? getBearStrikeOfflineCounts(
+                cycleProgress.completedCycles
+            )
+            : { extraCount: 0, rareCount: 0 };
+
+    const bearRewards = [
+        ...distributeOfflineDrops(
+            basicRewards.map(reward => ({
+                itemId: reward.itemId,
+                weight: reward.quantity
+            })),
+            bearCounts.extraCount,
+            "basic",
+            "noExperience"
+        ),
+
+        ...distributeOfflineDrops(
+            area.rareDrops,
+            bearCounts.rareCount,
+            "rare",
+            "noExperience"
+        )
+    ];
+
+    bearRewards.forEach(reward => {
+        reward.experienceQuantity = reward.quantity;
+        rewards.push(reward);
     });
 
     let totalItems = 0;
@@ -265,6 +304,24 @@ function processOfflineMiningProgress(
             prefix: "+"
         }
     ];
+
+    if (bearCounts.extraCount > 0 || bearCounts.rareCount > 0) {
+        if (bearCounts.extraCount > 0) {
+            summaryStats.push({
+                label: "🐻 Potężne uderzenie: dodatkowe surowce",
+                value: bearCounts.extraCount,
+                prefix: "+"
+            });
+        }
+
+        if (bearCounts.rareCount > 0 && bearRewards.some(reward => reward.rarityGroup === "rare")) {
+            summaryStats.push({
+                label: "🐻 Potężne uderzenie: rzadkie materiały",
+                value: bearCounts.rareCount,
+                prefix: "+"
+            });
+        }
+    }
 
     if (
         player.mining.level >

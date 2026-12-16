@@ -85,7 +85,9 @@ function grantOfflineDungeonRoomReward(room) {
         loot: room.loot || [],
         lootChanceMultiplier: 1,
         encounterType: room.isBoss ? "dungeon_boss" : "dungeon",
-        isDungeonEncounter: true
+        isDungeonEncounter: true,
+        isOfflineKill: true,
+        dungeonBaseGold: Number(room.gold) || 0
     };
 
     try {
@@ -167,7 +169,7 @@ function processOfflineDungeonProgress(savedAt, currentTime = Date.now()) {
     let combatDamage;
 
     try {
-        combatDamage = calculateOfflineCombatDamage(safeStart, safeEnd, true);
+        combatDamage = calculateOfflineCombatDamage(safeStart, safeEnd);
     } finally {
         if (swappedEnemies) {
             location.enemies = originalEnemies;

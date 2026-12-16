@@ -19,6 +19,7 @@
  * Bonusy celowo nie pokrywają się z umiejętnościami ani przedmiotami:
  *  - encounterLuck   – mnożnik szans rzadkich spotkań (złoty potwór, skarb, szczęśliwe znalezisko),
  *  - hpRegen         – regeneracja HP poza walką (% maks. HP na sekundę),
+ *  - damageDealt     – większe obrażenia zadawane przeciwnikom (%),
  *  - offlineReward   – % dodatkowego złota i EXP za czas offline,
  *  - offlineGold / offlineExp – j.w., ale tylko złoto albo tylko EXP (talenty Sowy),
  *  - dungeonKey      – % większa szansa na klucz do lochu,
@@ -64,6 +65,7 @@
     const BONUS_INFO = Object.freeze({
         encounterLuck: { icon: "🍀", label: "Szczęście do rzadkich spotkań", unit: "%" },
         hpRegen: { icon: "🩹", label: "Regeneracja poza walką", unit: "% maks. HP/s", decimals: 2 },
+        damageDealt: { icon: "⚔️", label: "Obrażenia zadawane", unit: "%", decimals: 1 },
         offlineReward: { icon: "🌙", label: "Nagrody offline", unit: "%" },
         offlineGold: { icon: "💰", label: "Złoto offline", unit: "%" },
         offlineExp: { icon: "📘", label: "EXP offline", unit: "%" },
@@ -85,8 +87,8 @@
         },
         {
             id: "wolf", tier: "common", icon: "🐺", name: "Wilk",
-            description: "Pilnuje obozu: leczy Cię, gdy nie walczysz.",
-            bonuses: { hpRegen: 0.6 }, favorite: "food"
+            description: "Większe obrażenia i szansa na uratowanie przed śmiercią.",
+            bonuses: { damageDealt: 5 }, favorite: "food"
         },
         {
             id: "owl", tier: "common", icon: "🦉", name: "Sowa",
@@ -95,7 +97,7 @@
         },
         {
             id: "dragon", tier: "common", icon: "🐲", name: "Smoczek",
-            description: "Wyczuwa skarby lochów: większa szansa na klucze.",
+            description: "Wyczuwa skarby lochów: więcej kluczy i dodatkowy łup.",
             bonuses: { dungeonKey: 50 }, favorite: "processed_material"
         },
         {
@@ -115,7 +117,7 @@
         },
         {
             id: "phoenix", tier: "rare", icon: "🔥", name: "Feniks",
-            description: "Rzadki towarzysz: leczy poza walką i wzmacnia nagrody offline.",
+            description: "Rzadki towarzysz: leczy, gdy HP jest niskie, i wzmacnia nagrody offline.",
             bonuses: { hpRegen: 0.3, offlineReward: 5 }, favorite: "food"
         }
     ]);

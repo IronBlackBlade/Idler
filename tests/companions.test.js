@@ -209,7 +209,7 @@ test("Wydra: przynęta nie jest zużywana, gdy bonus zadziała", async () => {
     await g.close();
 });
 
-test("Wilk leczy poza walką, ale nie w walce, na zero HP ani przy pełnym zdrowiu", async () => {
+test("Feniks leczy poza walką, ale nie w walce, na zero HP ani przy pełnym zdrowiu", async () => {
     const g = await openGame();
     const r = await g.evaluate(code => {
         eval(code);
@@ -223,8 +223,8 @@ test("Wilk leczy poza walką, ale nie w walce, na zero HP ani przy pełnym zdrow
         const dead = applyCompanionRestingRegen(1);
         player.hp = max;
         const full = applyCompanionRestingRegen(1);
-        return { inFight, resting, dead, full, expected: Math.max(1, Math.round(max * 0.006)) };
-    }, GIVE("wolf", 10));
+        return { inFight, resting, dead, full, expected: Math.max(1, Math.round(max * 0.003)) };
+    }, GIVE("phoenix", 10));
     assert.equal(r.inFight, 0);
     assert.equal(r.resting, r.expected);
     assert.equal(r.dead, 0);
@@ -437,16 +437,16 @@ test("+25% działa tylko na aktywnego towarzysza (nieaktywny z nastrojem nic nie
         eval(code);
         const state = getCompanionState();
         state.owned.wolf = { level: 10, exp: 0, talents: {}, moodMs: 3600000 };
-        const wolfRegenWhileFoxActive = getCompanionBonus("hpRegen");
+        const wolfRegenWhileFoxActive = getCompanionBonus("damageDealt");
         const foxLuck = getCompanionBonus("encounterLuck");
         state.activeId = "wolf";
-        const wolfRegen = getCompanionBonus("hpRegen");
+        const wolfRegen = getCompanionBonus("damageDealt");
         const foxLuckAfter = getCompanionBonus("encounterLuck");
         return { wolfRegenWhileFoxActive, foxLuck, wolfRegen, foxLuckAfter };
     }, GIVE("fox", 10));
     assert.equal(r.wolfRegenWhileFoxActive, 0);
     assert.equal(r.foxLuck, 50);
-    assert.ok(Math.abs(r.wolfRegen - 0.6 * 1.25) < 1e-9);
+    assert.ok(Math.abs(r.wolfRegen - 5 * 1.25) < 1e-9);
     assert.equal(r.foxLuckAfter, 0);
     await g.close();
 });

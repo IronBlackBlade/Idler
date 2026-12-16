@@ -64,6 +64,72 @@ function buildCompanionBar(label, value, max) {
     return wrap;
 }
 
+/* Sekcja zdolności specjalnej towarzysza (jeśli ją ma). */
+function buildCompanionAbilitySection(def, owned, isActive) {
+    const ability = getCompanionAbility(def.id);
+    if (!ability) {
+        return null;
+    }
+    const level = getCompanionProgress(owned).level;
+    const current = getCompanionAbilityTier(def.id, level);
+    const box = companionEl("div", "companion-ability");
+    box.appendChild(companionEl("p", "companion-bonus", ability.icon + " Zdolność: " + ability.name));
+    box.appendChild(companionEl("p", "companion-exp-text", ability.description));
+    box.appendChild(companionEl("p", "companion-exp-text", "Warunek: " + ability.condition));
+    ability.tiers.forEach(tier => {
+        const marker = current && current.level === tier.level ? "▶ " : (level >= tier.level ? "✔ " : "🔒 ");
+        box.appendChild(companionEl(
+            "p",
+            "companion-exp-text",
+            marker + "Poz. " + tier.level + ": " + ability.describeTier(tier)
+        ));
+    });
+    if (def.id === "wolf") {
+        const status = companionEl("p", "companion-exp-text companion-wolf-status");
+        status.dataset.wolfStatus = "1";
+        status.textContent = describeWolfStatus();
+        box.appendChild(status);
+    }
+    if (def.id === "phoenix") {
+        const status = companionEl("p", "companion-exp-text companion-phoenix-status");
+        status.dataset.phoenixStatus = "1";
+        status.textContent = describePhoenixStatus();
+        box.appendChild(status);
+    }
+    if (def.id === "fox" && isActive && current) {
+        const needed = getFoxTrailNeeded(current, getFoxCurrentMoodShare());
+        const trail = Math.min(needed, getFoxTrail());
+        const progress = buildCompanionBar("Trop", trail, needed);
+        progress.dataset.foxTrail = "1";
+        box.appendChild(progress);
+    }
+    return box;
+}
+
+/* Status Instynktu przetrwania: cooldown trwa także, gdy Wilk nie jest aktywny. */
+function describeWolfStatus() {
+    const remaining = getWolfCooldownRemainingMs();
+    if (remaining > 0) {
+        const seconds = Math.ceil(remaining / 1000);
+        return "⏳ Instynkt przetrwania: cooldown " + Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+    }
+    return getActiveWolfAbility()
+        ? "✔ Instynkt przetrwania: gotowy"
+        : "💤 Wilk nieaktywny: zdolność nie działa";
+}
+
+/* Status Ostatniego płomienia: cooldown trwa także, gdy Feniks nie jest aktywny. */
+function describePhoenixStatus() {
+    const remaining = getPhoenixCooldownRemainingMs();
+    if (remaining > 0) {
+        const seconds = Math.ceil(remaining / 1000);
+        return "⏳ Ostatni płomień: cooldown " + Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+    }
+    return getActivePhoenixAbility()
+        ? "✔ Ostatni płomień: gotowy"
+        : "💤 Feniks nieaktywny: zdolność nie działa";
+}
+
 function describeCompanionMood(moodMs) {
     return "😊 Dobry nastrój +" + COMPANION_RULES.moodBonusPercent + "% · zostało " + formatCompanionDuration(moodMs);
 }
@@ -71,6 +137,28 @@ function describeCompanionMood(moodMs) {
 /* Co sekundę odświeża licznik nastroju bez przerysowywania ekranu. */
 function updateCompanionTimers() {
     const state = getCompanionState();
+    const wolfStatus = document.querySelector(".companion-wolf-status[data-wolf-status]");
+    if (wolfStatus && typeof describeWolfStatus === "function") {
+        wolfStatus.textContent = describeWolfStatus();
+    }
+    const phoenixStatus = document.querySelector(".companion-phoenix-status[data-phoenix-status]");
+    if (phoenixStatus && typeof describePhoenixStatus === "function") {
+        phoenixStatus.textContent = describePhoenixStatus();
+    }
+    const foxBar = document.querySelector(".companion-exp[data-fox-trail]");
+    const foxAbility = foxBar && typeof getActiveFoxAbility === "function" ? getActiveFoxAbility() : null;
+    if (foxBar && foxAbility) {
+        const needed = getFoxTrailNeeded(foxAbility.tier, getFoxCurrentMoodShare());
+        const trail = Math.min(needed, getFoxTrail());
+        const fill = foxBar.querySelector(".companion-exp-fill");
+        const text = foxBar.querySelector(".companion-exp-text");
+        if (fill) {
+            fill.style.width = Math.min(100, trail / needed * 100) + "%";
+        }
+        if (text) {
+            text.textContent = "Trop: " + trail + " / " + needed;
+        }
+    }
     document.querySelectorAll(".companion-mood-timer[data-companion-id]").forEach(element => {
         const entry = state.owned[element.dataset.companionId];
         const moodMs = entry ? getCompanionProgress(entry).moodMs : 0;
@@ -380,6 +468,11 @@ function buildCompanionCard(def, state) {
         buildCompanionBonusLines(def, owned).forEach(line => {
             card.appendChild(companionEl("p", "companion-bonus", line));
         });
+
+        const abilitySection = buildCompanionAbilitySection(def, owned, isActive);
+        if (abilitySection) {
+            card.appendChild(abilitySection);
+        }
 
         if (isActive) {
             const mood = companionEl("p", "companion-mood companion-mood-timer" + (progress.moodMs > 0 ? " is-on" : ""));

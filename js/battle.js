@@ -1394,6 +1394,39 @@ function enemyAttackPlayer() {
     tryUseAutoHealingPotion();
   }
 
+  // Wilk (Instynkt przetrwania): dopiero po zdolnościach ratunkowych klas.
+  let wolfRescuedThisHit = false;
+
+  if (player.hp <= 0 && typeof tryTriggerWolfSurvival === "function") {
+    const wolfSurvival = tryTriggerWolfSurvival();
+
+    if (wolfSurvival.triggered) {
+      wolfRescuedThisHit = true;
+      addCombatLog(
+        "🐺 Wilk uratował Cię przed śmiertelnym ciosem! HP: " +
+          wolfSurvival.hp +
+          ".",
+      );
+    }
+  }
+
+  // Feniks (Ostatni płomień): leczy tylko żyjącego gracza i nie w tym samym zdarzeniu co Wilk.
+  if (
+    player.hp > 0 &&
+    !wolfRescuedThisHit &&
+    typeof tryTriggerPhoenixHeal === "function"
+  ) {
+    const phoenixHeal = tryTriggerPhoenixHeal();
+
+    if (phoenixHeal.triggered) {
+      addCombatLog(
+        "🔥 Feniks przywrócił Ci zdrowie dzięki Ostatniemu płomieniowi! +" +
+          phoenixHeal.healed +
+          " HP.",
+      );
+    }
+  }
+
   if (player.hp <= 0) {
     startRespawnCooldown();
   }
