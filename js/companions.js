@@ -573,6 +573,25 @@ const COMPANION_ABILITIES = Object.freeze({
             Object.freeze({ level: 5, extraChance: 10, rareChance: 0 }),
             Object.freeze({ level: 10, extraChance: 15, rareChance: 5 })
         ])
+    }),
+    otter: Object.freeze({
+        id: "otter_lucky_catch",
+        icon: "🦦",
+        name: "Szczęśliwy połów",
+        description:
+            "Wydra przynosi szczęście podczas połowów. Zwiększa szansę na dodatkową rybę, a na najwyższym " +
+            "poziomie może również znaleźć dodatkowy przedmiot związany z wędkarstwem.",
+        condition:
+            "Po udanym cyklu wędkowania (nie zielarstwa ani górnictwa): osobny rzut na dodatkową rybę " +
+            "tego samego gatunku i osobny na przedmiot z tabeli skarbów aktualnego łowiska.",
+        describeTier: tier =>
+            "dodatkowa ryba: " + tier.fishChance + "% szansy" +
+            (tier.itemChance > 0 ? ", dodatkowy przedmiot: " + tier.itemChance + "% szansy" : ", przedmiot od poz. 10"),
+        tiers: Object.freeze([
+            Object.freeze({ level: 1, fishChance: 5, itemChance: 0 }),
+            Object.freeze({ level: 5, fishChance: 10, itemChance: 0 }),
+            Object.freeze({ level: 10, fishChance: 15, itemChance: 5 })
+        ])
     })
 });
 
@@ -1048,6 +1067,63 @@ function getBearStrikeOfflineCounts(cycles) {
     return {
         extraCount: getOfflineOccurrenceCount(cycles, ability.tier.extraChance),
         rareCount: ability.tier.rareChance > 0 ? getOfflineOccurrenceCount(cycles, ability.tier.rareChance) : 0
+    };
+}
+
+/* ---------- Wydra: Szczęśliwy połów (tylko wędkowanie) ---------- */
+
+function getActiveOtterAbility() {
+    const state = getCompanionState();
+    if (state.activeId !== "otter" || !state.owned.otter) {
+        return null;
+    }
+    const level = getCompanionProgress(state.owned.otter).level;
+    const tier = getCompanionAbilityTier("otter", level);
+    return tier ? { tier, level } : null;
+}
+
+/*
+ * Online: dwa niezależne rzuty po udanym cyklu. Nic nie zmienia w grze (nagrody dopisuje
+ * completeFishingCycle). Przedmiot pochodzi wyłącznie z tabeli skarbów aktualnego łowiska.
+ * Zwraca { fish: bool, treasureDrop: drop|null } albo null.
+ */
+function rollOtterLuckyCatch(area, basicDrop) {
+    const ability = getActiveOtterAbility();
+    if (!ability || !area || !basicDrop) {
+        return null;
+    }
+    const fish = Math.random() * 100 < ability.tier.fishChance;
+    const itemHit = ability.tier.itemChance > 0 && Math.random() * 100 < ability.tier.itemChance;
+    const treasureDrop = itemHit && typeof chooseWeightedFishingDrop === "function" &&
+        Array.isArray(area.treasureDrops) && area.treasureDrops.length > 0
+        ? chooseWeightedFishingDrop(area.treasureDrops)
+        : null;
+    if (!fish && !treasureDrop) {
+        return null;
+    }
+    const itemName = id => items[id]?.name || id;
+    let message;
+    if (fish && treasureDrop) {
+        message = "🦦 Szczęśliwy połów: dodatkowa ryba (" + itemName(basicDrop.itemId) +
+            ") i przedmiot (" + itemName(treasureDrop.itemId) + ")!";
+    } else if (fish) {
+        message = "🦦 Szczęśliwy połów: dodatkowa ryba (" + itemName(basicDrop.itemId) + ")!";
+    } else {
+        message = "🦦 Szczęśliwy połów: dodatkowy przedmiot (" + itemName(treasureDrop.itemId) + ")!";
+    }
+    notifyCompanion(message);
+    return { fish, treasureDrop };
+}
+
+/* Offline: liczba dodatkowych ryb i przedmiotów dla N udanych cykli (bez zmiany stanu gry). */
+function getOtterLuckOfflineCounts(cycles) {
+    const ability = getActiveOtterAbility();
+    if (!ability || !(cycles > 0)) {
+        return { fishCount: 0, itemCount: 0 };
+    }
+    return {
+        fishCount: getOfflineOccurrenceCount(cycles, ability.tier.fishChance),
+        itemCount: ability.tier.itemChance > 0 ? getOfflineOccurrenceCount(cycles, ability.tier.itemChance) : 0
     };
 }
 

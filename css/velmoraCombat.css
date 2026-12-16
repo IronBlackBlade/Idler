@@ -742,3 +742,22 @@
 @media (prefers-reduced-motion: reduce) {
   #screen-combat #respawn-timer:not(:empty) { animation: none; }
 }
+
+/* Własny próg auto-leczenia (1–99% HP). */
+#screen-combat .auto-healing-threshold-field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+}
+#screen-combat .auto-healing-threshold-input {
+  width: 64px;
+  min-width: 0;
+  padding: 4px 6px;
+  border: 1px solid rgba(196,163,106,.3);
+  border-radius: 6px;
+  background: #0c1317;
+  color: #e8dfcc;
+  font-size: 14px;
+  text-align: center;
+}

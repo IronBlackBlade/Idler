@@ -1049,6 +1049,30 @@ function completeFishingCycle(area) {
         }
     }
 
+    /* Wydra (Szczęśliwy połów): dodatkowa ryba tego samego gatunku i/lub przedmiot z łowiska. */
+    const otterLuck =
+        typeof rollOtterLuckyCatch === "function"
+            ? rollOtterLuckyCatch(area, basicDrop)
+            : null;
+
+    if (otterLuck && otterLuck.fish) {
+        catches.push({
+            ...basicDrop,
+            rarityGroup: "basic",
+            isBonusCatch: true,
+            fishingExp: 0
+        });
+    }
+
+    if (otterLuck && otterLuck.treasureDrop) {
+        catches.push({
+            ...otterLuck.treasureDrop,
+            rarityGroup: "treasure",
+            isBonusCatch: true,
+            fishingExp: 0
+        });
+    }
+
     catches.forEach(catchItem => {
         if (
             catchItem.rarityGroup !==
@@ -1088,7 +1112,8 @@ function completeFishingCycle(area) {
          */
         const catchQuantity =
             catchItem.rarityGroup ===
-                "treasure"
+                "treasure" ||
+                catchItem.isBonusCatch === true
                 ? 1
                 : (
                     typeof rollBountifulHarvestAmount ===

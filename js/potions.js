@@ -1,9 +1,9 @@
 const MAX_POTION_EFFECT_DURATION_MS =
     8 * 60 * 60 * 1000;
 
-/* Krótka przerwa między miksturami leczenia. */
+/* Mikstury leczenia nie mają czasu odnowienia. */
 const AUTO_HEALING_COOLDOWN_MS =
-    1500;
+    0;
 const AUTO_HEALING_STRONGEST_MODE =
     "__strongest_available__";
 
@@ -77,11 +77,24 @@ function getWeakestFirstHealingPotion(currentHpPercent) {
     return chosen ? chosen.item : null;
 }
 
-const AUTO_HEALING_THRESHOLDS = [
-    30,
-    40,
-    50
-];
+/* Własny próg użycia mikstury: dowolna liczba całkowita od 1 do 99 (% HP). */
+const AUTO_HEALING_MIN_THRESHOLD = 1;
+const AUTO_HEALING_MAX_THRESHOLD = 99;
+const AUTO_HEALING_DEFAULT_THRESHOLD = 40;
+
+function normalizeAutoHealingThreshold(value) {
+    const number = Math.round(Number(value));
+
+    if (
+        !Number.isFinite(number) ||
+        number < AUTO_HEALING_MIN_THRESHOLD ||
+        number > AUTO_HEALING_MAX_THRESHOLD
+    ) {
+        return AUTO_HEALING_DEFAULT_THRESHOLD;
+    }
+
+    return number;
+}
 
 function getDefaultAutoHealingState() {
     return {
@@ -138,21 +151,12 @@ function ensureAutoHealingState() {
             null;
     }
 
-    const thresholdPercent =
-        Number(
+    player.autoHealing
+        .thresholdPercent =
+        normalizeAutoHealingThreshold(
             player.autoHealing
                 .thresholdPercent
         );
-
-    if (
-        !AUTO_HEALING_THRESHOLDS
-            .includes(
-                thresholdPercent
-            )
-    ) {
-        player.autoHealing
-            .thresholdPercent = 40;
-    }
 
     player.autoHealing.cooldownUntil =
         Math.max(
@@ -398,19 +402,11 @@ function setAutoHealingThreshold(
         return;
     }
 
-    const safeThreshold =
-        Number(
-            thresholdPercent
-        );
-
     player.autoHealing
         .thresholdPercent =
-        AUTO_HEALING_THRESHOLDS
-            .includes(
-                safeThreshold
-            )
-            ? safeThreshold
-            : 40;
+        normalizeAutoHealingThreshold(
+            thresholdPercent
+        );
 
     if (
         typeof saveGame ===

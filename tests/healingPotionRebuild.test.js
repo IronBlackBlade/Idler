@@ -38,7 +38,7 @@ test("leczenie jest procentem max HP, nie przekracza max HP i nie działa przy p
     await g.close();
 });
 
-test("wspólny cooldown 1,5 s dla wszystkich mikstur", async () => {
+test("mikstury leczenia nie mają cooldownu (można pić jedna po drugiej)", async () => {
     const g = await openGame({ seed: 1 });
     const r = await g.evaluate(() => {
         addItemToInventory("small_health_potion", 3);
@@ -46,11 +46,40 @@ test("wspólny cooldown 1,5 s dla wszystkich mikstur", async () => {
         player.hp = 1; player.autoHealing.cooldownUntil = 0;
         const a = useHealingPotion("small_health_potion", true).used;
         const b = useHealingPotion("renewal_elixir", true).used;
-        return { a, b, cooldown: AUTO_HEALING_COOLDOWN_MS };
+        const c = useHealingPotion("small_health_potion", true).used;
+        return { a, b, c, cooldown: AUTO_HEALING_COOLDOWN_MS, left: getAutoHealingCooldownSecondsLeft() };
     });
-    assert.equal(r.cooldown, 1500);
-    assert.equal(r.a, true);
-    assert.equal(r.b, false);
+    assert.equal(r.cooldown, 0);
+    assert.deepEqual([r.a, r.b, r.c, r.left], [true, true, true, 0]);
+    await g.close();
+});
+
+test("własny próg auto-leczenia: dowolna liczba 1–99, błędne wartości wracają do 40", async () => {
+    const g = await openGame({ seed: 1 });
+    const r = await g.evaluate(() => {
+        const out = {};
+        [1, 17, 63, 99].forEach(v => { setAutoHealingThreshold(v); out["v" + v] = player.autoHealing.thresholdPercent; });
+        [0, 100, -5, "abc", ""].forEach((v, i) => { setAutoHealingThreshold(v); out["bad" + i] = player.autoHealing.thresholdPercent; });
+        setAutoHealingThreshold("55.4"); out.round = player.autoHealing.thresholdPercent;
+        // Zapis ze starym progiem nadal działa, a własny próg przeżywa zapis/wczytanie.
+        setAutoHealingThreshold(73); saveGame(); loadGame(); out.saved = player.autoHealing.thresholdPercent;
+        player.autoHealing.thresholdPercent = 30; ensureAutoHealingState(); out.old = player.autoHealing.thresholdPercent;
+        // Mikstura używana przy własnym progu.
+        addItemToInventory("health_potion", 5);
+        player.autoHealing.selectedPotionId = "health_potion"; player.autoHealing.cooldownUntil = 0;
+        const max = getDerivedStats().maxHp;
+        setAutoHealingThreshold(17);
+        player.hp = Math.floor(max * 0.18); out.above = tryUseAutoHealingPotion();
+        player.hp = Math.floor(max * 0.16); out.below = tryUseAutoHealingPotion();
+        return out;
+    });
+    assert.deepEqual([r.v1, r.v17, r.v63, r.v99], [1, 17, 63, 99]);
+    assert.deepEqual([r.bad0, r.bad1, r.bad2, r.bad3, r.bad4], [40, 40, 40, 40, 40]);
+    assert.equal(r.round, 55);
+    assert.equal(r.saved, 73);
+    assert.equal(r.old, 30);
+    assert.equal(r.above, false);
+    assert.equal(r.below, true);
     await g.close();
 });
 
@@ -133,5 +162,20 @@ test("szacunek zarobków nie zużywa mikstur", async () => {
         return [before, getInventoryItemQuantity("health_potion")];
     });
     assert.equal(r[0], r[1]);
+    await g.close();
+});
+
+test("pole własnego progu w panelu walki ustawia próg i pokazuje zapisaną wartość", async () => {
+    const g = await openGame({ seed: 1 });
+    const r = await g.evaluate(() => {
+        const input = document.getElementById("auto-healing-threshold-select");
+        input.value = "62";
+        input.dispatchEvent(new Event("change"));
+        const afterChange = player.autoHealing.thresholdPercent;
+        setAutoHealingThreshold(28);
+        renderAutoHealingPanel();
+        return { type: input.type, min: input.min, max: input.max, afterChange, shown: input.value };
+    });
+    assert.deepEqual([r.type, r.min, r.max, r.afterChange, r.shown], ["number", "1", "99", 62, "28"]);
     await g.close();
 });

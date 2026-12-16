@@ -447,11 +447,14 @@ function renderAutoHealingPanel() {
     potionSelect.value =
         selectedPotionId;
 
-    thresholdSelect.value =
-        String(
-            player.autoHealing
-                .thresholdPercent
-        );
+    /* Nie nadpisujemy liczby, którą gracz właśnie wpisuje. */
+    if (document.activeElement !== thresholdSelect) {
+        thresholdSelect.value =
+            String(
+                player.autoHealing
+                    .thresholdPercent
+            );
+    }
 
     potionSelect.disabled =
         combatIsActive;

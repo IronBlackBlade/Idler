@@ -56,7 +56,7 @@
     <link rel="stylesheet" href="css/velmoraAlchemy.css?v=c6f288f2">
     <link rel="stylesheet" href="css/velmoraTavernMerchantSurfaces.css?v=d1281da7">
     <link rel="stylesheet" href="css/velmoraDungeonsQuestsSurfaces.css?v=26547515">
-    <link rel="stylesheet" href="css/velmoraCombat.css?v=c630e567">
+    <link rel="stylesheet" href="css/velmoraCombat.css?v=cdaf4302">
     <link rel="stylesheet" href="css/velmoraComponents.css?v=d9b173ba">
     <link rel="stylesheet" href="css/velmoraScreenHeaders.css?v=3b951aa8">
     <link rel="stylesheet" href="css/velmoraDialogs.css?v=ca1fd7bc">
@@ -612,23 +612,11 @@
                                         </option>
                                     </select>
 
-                                    <select id="auto-healing-threshold-select" class="combat-spell-select" onchange="
-            setAutoHealingThreshold(
-                this.value
-            )
-        ">
-                                        <option value="30">
-                                            Użyj poniżej 30% HP
-                                        </option>
-
-                                        <option value="40">
-                                            Użyj poniżej 40% HP
-                                        </option>
-
-                                        <option value="50">
-                                            Użyj poniżej 50% HP
-                                        </option>
-                                    </select>
+                                    <label class="combat-spell-select auto-healing-threshold-field" for="auto-healing-threshold-select">
+                                        Użyj poniżej
+                                        <input id="auto-healing-threshold-select" type="number" min="1" max="99" step="1" inputmode="numeric" value="40" class="auto-healing-threshold-input" onchange="setAutoHealingThreshold(this.value)">
+                                        % HP
+                                    </label>
 
                                     <div class="combat-spell-status">
                                         <span id="auto-healing-quantity">
@@ -1843,7 +1831,7 @@
     <!-- ASSETS:JS:BEGIN -->
     <script src="js/online/testConfig.js?v=02c866a5"></script>
     <script src="js/online/onlineEnvironment.js?v=e029f035"></script>
-    <script src="js/version.js?v=54a3478b"></script>
+    <script src="js/version.js?v=125f4538"></script>
     <script src="js/data/locations/forest.js?v=29520caf"></script>
     <script src="js/data/locations/cave.js?v=bd89f2a2"></script>
     <script src="js/data/locations/ruins.js?v=981a666e"></script>
@@ -1931,7 +1919,7 @@
     <script src="js/ui/notificationsUI.js?v=dda91733"></script>
     <script src="js/systemLog.js?v=e940315f"></script>
     <script src="js/timedEffects.js?v=b2d37de5"></script>
-    <script src="js/potions.js?v=4ce2310e"></script>
+    <script src="js/potions.js?v=5074e162"></script>
     <script src="js/food.js?v=21202594"></script>
     <script src="js/activityHud.js?v=bd8815a9"></script>
     <script src="js/inventory.js?v=6f03049b"></script>
@@ -1945,7 +1933,7 @@
     <script src="js/battle.js?v=b2e00097"></script>
     <script src="js/mining.js?v=21ccef4e"></script>
     <script src="js/herbalism.js?v=4d16977e"></script>
-    <script src="js/fishing.js?v=df268f6b"></script>
+    <script src="js/fishing.js?v=e1101657"></script>
     <script src="js/alchemy.js?v=09c472d2"></script>
     <script src="js/cooking.js?v=c393ed46"></script>
     <script src="js/tavern.js?v=754ef4d2"></script>
@@ -1954,7 +1942,7 @@
     <script src="js/offline/offlineMining.js?v=215064e0"></script>
     <script src="js/offline/offlineHerbalism.js?v=b1f04e4b"></script>
     <script src="js/offline/offlineGarden.js?v=fdbd0069"></script>
-    <script src="js/offline/offlineFishing.js?v=c343de11"></script>
+    <script src="js/offline/offlineFishing.js?v=98a33f7f"></script>
     <script src="js/offline/offlineAlchemy.js?v=e8924cf3"></script>
     <script src="js/offline/offlineCooking.js?v=4231f4de"></script>
     <script src="js/offline/offlineCrafting.js?v=e0750396"></script>
@@ -1966,7 +1954,7 @@
     <script src="js/ui/activityHudUI.js?v=df3c7f25"></script>
     <script src="js/ui/nextGoalUI.js?v=16b96efa"></script>
     <script src="js/ui/systemLogUI.js?v=fff9847e"></script>
-    <script src="js/ui/combatUI.js?v=17484eb8"></script>
+    <script src="js/ui/combatUI.js?v=cecda965"></script>
     <script src="js/ui/locationUI.js?v=d4c695e3"></script>
     <script src="js/ui/heroBonusesUI.js?v=527fc747"></script>
     <script src="js/ui/heroAttributesUI.js?v=62931441"></script>
@@ -2027,7 +2015,7 @@
     <script src="js/ui/dmUI.js?v=c1605fae"></script>
     <script src="js/data/companionTalents.js?v=af0354be"></script>
     <script src="js/core/companionCore.js?v=a12298d8"></script>
-    <script src="js/companions.js?v=d2effa07"></script>
+    <script src="js/companions.js?v=13b00fb3"></script>
     <script src="js/randomEncounters.js?v=87c35517"></script>
     <script src="js/ui/companionsUI.js?v=2fd4e38d"></script>
     <script src="js/ui/journalLocationsUI.js?v=c554aa05"></script>

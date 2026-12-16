@@ -265,6 +265,44 @@ function processOfflineFishingProgress(
         }
     }
 
+    /*
+     * Wydra (Szczęśliwy połów): dodatkowe ryby tego samego gatunku co złowione w tych cyklach
+     * (proporcjonalnie do ilości) oraz przedmioty z tabeli skarbów tego łowiska. Bez EXP-a i bez
+     * mnożnika obfitych zbiorów; dodawane tylko przy rzeczywistym rozliczeniu.
+     */
+    const otterCounts =
+        typeof getOtterLuckOfflineCounts === "function"
+            ? getOtterLuckOfflineCounts(
+                completedCycles
+            )
+            : { fishCount: 0, itemCount: 0 };
+
+    const otterRewards = [
+        ...distributeOfflineDrops(
+            rewards
+                .filter(reward => reward.rarityGroup === "basic")
+                .map(reward => ({
+                    itemId: reward.itemId,
+                    weight: reward.experienceQuantity
+                })),
+            otterCounts.fishCount,
+            "basic",
+            "noExperience"
+        ),
+
+        ...distributeOfflineDrops(
+            area.treasureDrops,
+            otterCounts.itemCount,
+            "treasure",
+            "noExperience"
+        )
+    ];
+
+    otterRewards.forEach(reward => {
+        reward.experienceQuantity = reward.quantity;
+        rewards.push(reward);
+    });
+
     player.fishing.activeBaitId =
         getUsableSelectedFishingBait()
             ?.itemId || null;
@@ -320,6 +358,22 @@ function processOfflineFishingProgress(
             prefix: "+"
         }
     ];
+
+    if (otterCounts.fishCount > 0) {
+        summaryStats.push({
+            label: "🦦 Szczęśliwy połów: dodatkowe ryby",
+            value: otterCounts.fishCount,
+            prefix: "+"
+        });
+    }
+
+    if (otterCounts.itemCount > 0 && otterRewards.some(reward => reward.rarityGroup === "treasure")) {
+        summaryStats.push({
+            label: "🦦 Szczęśliwy połów: dodatkowe przedmioty",
+            value: otterCounts.itemCount,
+            prefix: "+"
+        });
+    }
 
     if (newRecords.length > 0) {
         summaryStats.push({
