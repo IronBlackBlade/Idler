@@ -303,6 +303,29 @@ function processOfflineDungeonProgress(savedAt, currentTime = Date.now()) {
     const failed = !completed && deathCount > 0;
     const finished = completed || failed;
 
+    // Zachowaj stan zwiadu po sekwencyjnym rozliczeniu pomieszczeń offline.
+    // W odróżnieniu od zwykłej walki, loch pozwala wykorzystać zwiad na
+    // kolejnym pokoju w tej samej symulacji. Gotowy zwiad ma też przetrwać
+    // koniec lochu, jeżeli kolejnym celem byłby boss.
+    const currentMarkedRoomWasCleared = currentRoomMarked &&
+        clearedRooms.some(room => room?.id === rooms[startRoomIndex]?.id);
+    if (currentMarkedRoomWasCleared && typeof clearEagleScoutMarker === "function") {
+        clearEagleScoutMarker(enemy);
+    }
+
+    if (
+        eagleScoutSimulation &&
+        (eagleScoutSnapshot?.active || currentRoomMarked) &&
+        typeof getEagleScoutState === "function"
+    ) {
+        const savedScout = getEagleScoutState();
+        savedScout.killCount = Math.max(0, Math.floor(Number(eagleScoutSimulation.killCount) || 0));
+        savedScout.ready = eagleScoutSimulation.ready === true;
+        savedScout.readyDamagePercent = savedScout.ready
+            ? Math.max(0, Number(eagleScoutSimulation.readyDamagePercent) || Number(eagleScoutSimulation.damagePercent) || 0)
+            : 0;
+    }
+
     const lootBefore = getOfflineDungeonInventorySnapshot();
     let goldTotal = 0;
     let expTotal = 0;

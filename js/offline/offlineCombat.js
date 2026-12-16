@@ -36,6 +36,23 @@ function getOfflineEffectOverlapDuration(
     );
 }
 
+/*
+ * Rozdziela pokonanych przeciwników na zwykłych i bossów.
+ * `totalKills` zawiera również bieżącego przeciwnika, dlatego bossy muszą
+ * zostać odjęte od zwykłych zabójstw, aby nie dostały EXP więzi podwójnie.
+ */
+function getOfflineCompanionKillStats(totalKills, bossKills) {
+    const total = Math.max(0, Math.floor(Number(totalKills) || 0));
+    const bosses = Math.min(
+        total,
+        Math.max(0, Math.floor(Number(bossKills) || 0))
+    );
+    return {
+        kills: total - bosses,
+        bossKills: bosses
+    };
+}
+
 function getOfflineCombatDefensePotionData(
     savedAt,
     currentTime
@@ -6051,6 +6068,13 @@ function processOfflineCombatProgress(
     const totalKills =
         1 + offlineNormalKills + offlineBossKills;
 
+    /* Rozdziela zwykłe i bossowe zabójstwa dla EXP więzi towarzysza. */
+    const offlineBossKillCount = (currentEnemyWasBoss ? 1 : 0) + offlineBossKills;
+    const companionKillStats = getOfflineCompanionKillStats(
+        totalKills,
+        offlineBossKillCount
+    );
+
     const strongKills =
         enemyKills.reduce(
             (total, enemyKill) => {
@@ -6260,9 +6284,10 @@ function processOfflineCombatProgress(
     }
 
     if (typeof recordOfflineCompanionStats === "function") {
+        // `kills` oznacza wyłącznie zwykłych przeciwników. Boss ma osobną,
+        // wyższą nagrodę EXP więzi i nie może być policzony w obu kategoriach.
         recordOfflineCompanionStats({
-            kills: totalKills,
-            bossKills: (currentEnemyWasBoss ? 1 : 0) + offlineBossKills,
+            ...companionKillStats,
             chests: chestRewards.totalChests
         });
     }

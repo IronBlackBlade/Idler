@@ -90,6 +90,11 @@ function simulateOfflineProgress(
     if (typeof beginOfflineCompanionStats === "function") {
         beginOfflineCompanionStats();
     }
+    // Zapamiętaj aktywność przed rozliczeniem kolejek. Moduły offline mogą
+    // zakończyć alchemię/crafting, zanim Sowa otrzyma podsumowanie czasu.
+    const owlActivityActiveDuringOffline = typeof isOwlActivityActive === "function"
+        ? isOwlActivityActive(activityType)
+        : !!activityType;
 
     const overviewBefore = {
         gold: Number(player.gold) || 0,
@@ -223,7 +228,11 @@ function simulateOfflineProgress(
     /* Wzrost, EXP i jaja towarzyszy liczymy zawsze – także gdy nie ma innych nagród. */
     const companionProgressStats =
         typeof applyCompanionOfflineProgress === "function"
-            ? applyCompanionOfflineProgress(Math.max(0, Number(offlineSeconds) || 0) * 1000, activityType)
+            ? applyCompanionOfflineProgress(
+                Math.max(0, Number(offlineSeconds) || 0) * 1000,
+                activityType,
+                owlActivityActiveDuringOffline
+            )
             : [];
 
     const summaries = [

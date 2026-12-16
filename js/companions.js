@@ -314,7 +314,7 @@ let companionOfflineMoodShare = 0;
  * Postęp towarzyszy za czas nieobecności: czas Dobrego nastroju, Bond EXP aktywnego,
  * jaja z bossów i skrzyń oraz wykluwanie od zabójstw. Zwraca wiersze do raportu.
  */
-function applyCompanionOfflineProgress(awayMilliseconds, activityType = null) {
+function applyCompanionOfflineProgress(awayMilliseconds, activityType = null, owlActivityActiveDuringOffline = null) {
     const state = getCompanionState();
     const stats = [];
     const rules = COMPANION_RULES;
@@ -324,7 +324,10 @@ function applyCompanionOfflineProgress(awayMilliseconds, activityType = null) {
     // 0. Przepowiednia Sowy: czas rzeczywisty +50% podczas aktywności, również offline.
     const owlReport = { count: 0, exp: 0, gold: 0, items: {} };
     if (getActiveOwlAbility() && away > 0) {
-        advanceOwlProphecy(away, !!activityType, owlReport);
+        const activityWasActive = owlActivityActiveDuringOffline === null
+            ? isOwlActivityActive(activityType)
+            : owlActivityActiveDuringOffline === true;
+        advanceOwlProphecy(away, activityWasActive, owlReport);
         if (owlReport.exp > 0) stats.push({ label: "🦉 EXP z przepowiedni", value: owlReport.exp, prefix: "+" });
         if (owlReport.gold > 0) stats.push({ label: "🦉 Złoto z przepowiedni", value: owlReport.gold, prefix: "+" });
         Object.entries(owlReport.items).forEach(([itemId, quantity]) => {
@@ -890,35 +893,38 @@ function getEagleScoutOfflineSnapshot() {
 function applyEagleScoutOfflineKills(kills) {
     const state = getEagleScoutState();
     const ability = getActiveEagleAbility();
-    let currentIndex = 0;
-    let readyAtStart = state.ready;
+    let processedEligibleKills = 0;
     const entries = Array.isArray(kills) ? kills : [];
 
     for (const entry of entries) {
         const data = entry?.enemy;
         const quantity = Math.max(0, Math.floor(Number(entry?.quantity) || 0));
-        if (!data || quantity <= 0 || isEagleScoutBoss(data)) continue;
+        // Offline ma te same reguły co online: zwykły, złoty i zwykły dungeon
+        // liczą się do zwiadu; strong, elite i boss nie.
+        if (!data || quantity <= 0 || !isEagleScoutEligibleEnemy(data)) continue;
 
         for (let i = 0; i < quantity; i++) {
-            const firstCurrentKill = currentIndex === 0;
-            currentIndex++;
+            const isFirstEligibleKill = processedEligibleKills === 0;
+            processedEligibleKills++;
 
-            if (firstCurrentKill && data.eagleScoutMarked === true) {
+            // Jeśli oznaczony cel był pierwszą ofiarą offline, jego zwiad został
+            // wykorzystany. Reszta zagregowanych zabójstw buduje nowy postęp.
+            if (isFirstEligibleKill && data.eagleScoutMarked === true) {
                 state.killCount = 0;
                 state.ready = false;
                 state.readyDamagePercent = 0;
                 continue;
             }
 
-            // Gotowy zwiad czeka na właściwy cel. Nie oznaczamy go bezpośrednio
-            // w zagregowanej symulacji, jeśli nie był oznaczony przed wylogowaniem.
-            if (!ability || state.ready || readyAtStart) continue;
+            // W zwykłej walce offline wyniki są zagregowane, więc obrażeń kolejnych
+            // celów nie da się wiarygodnie odtworzyć po fakcie. Zachowujemy gotowy
+            // zwiad na pierwszy kwalifikujący się cel po zakończeniu symulacji.
+            if (!ability || state.ready) break;
 
             state.killCount = Math.min(ability.tier.killsRequired, state.killCount + 1);
             if (state.killCount >= ability.tier.killsRequired) {
                 state.ready = true;
                 state.readyDamagePercent = ability.tier.damagePercent;
-                readyAtStart = true;
                 break;
             }
         }
@@ -1010,7 +1016,30 @@ function withEagleScoutEnemyReplacement(callback) {
 }
 
 const OWL_ACTIVITY_ACCELERATION = 0.5;
-const OWL_MAX_PROPHECIES_PER_UPDATE = 100;
+const OWL_MAX_PROPHECIES_PER_UPDATE = 5000;
+
+/*
+ * Sowa przyspiesza przepowiednię, gdy gracz prowadzi którąkolwiek aktywność
+ * lub ma uruchomiony proces czasowy. Alchemia, rzemiosło, gotowanie, ogród
+ * i zlecenie karczmy mogą działać równolegle z aktywnością główną.
+ */
+function isOwlActivityActive(activityType = null) {
+    if (typeof activityType === "string" && activityType.length > 0) return true;
+    if (typeof player === "undefined" || !player) return false;
+
+    const alchemyActive = player.alchemy?.isCrafting === true &&
+        !!(player.alchemy?.activeRecipeId || player.alchemy?.activeJobId);
+    const craftingActive = Array.isArray(player.crafting?.queue) && player.crafting.queue.length > 0;
+    const cookingActive = Array.isArray(player.cooking?.queue) && player.cooking.queue.length > 0;
+    const tavernActive = !!player.tavern?.activeJob;
+    const now = Date.now();
+    const gardenActive = Array.isArray(player.garden?.plots) && player.garden.plots.some(plot => {
+        const harvestAt = Number(plot?.nextHarvestAt || plot?.finishesAt) || 0;
+        return !!plot?.seedItemId && plot?.offlineNotified !== true && harvestAt > now;
+    });
+
+    return alchemyActive || craftingActive || cookingActive || tavernActive || gardenActive;
+}
 
 function getOwlProphecyState() {
     if (!player.companionAbilities || typeof player.companionAbilities !== "object") {
@@ -1128,12 +1157,13 @@ function advanceOwlProphecy(elapsedMs, activityActive, offlineReport = null) {
 function tickOwlProphecy() {
     const state = getOwlProphecyState();
     const now = Date.now();
-    const elapsed = Math.max(0, Math.min(60000, now - state.lastUpdatedAt));
+    // Nie obcinaj czasu do 60 s: przeglądarka może uśpić kartę lub wstrzymać timery.
+    // Rozliczenie offline aktualizuje lastUpdatedAt, więc nie powoduje to podwójnego postępu.
+    const elapsed = Math.max(0, now - state.lastUpdatedAt);
     state.lastUpdatedAt = now;
-    const active = !!getActiveOwlAbility();
-    if (active) {
+    if (getActiveOwlAbility()) {
         const activity = typeof getCurrentActivityTypeForSave === "function" ? getCurrentActivityTypeForSave() : null;
-        advanceOwlProphecy(elapsed, !!activity);
+        advanceOwlProphecy(elapsed, isOwlActivityActive(activity));
     }
 }
 
@@ -1663,12 +1693,19 @@ function applyFoxTrailOffline(kills, awayMilliseconds) {
         return null;
     }
     const totalKills = entries.reduce((sum, entry) => sum + Math.floor(Number(entry.quantity)), 0);
+    const trailGained = entries.reduce((sum, entry) => {
+        const quantity = Math.max(0, Math.floor(Number(entry.quantity) || 0));
+        return sum + quantity * (entry.enemy.encounterType === "rare" ? FOX_TRAIL_GOLDEN_AMOUNT : 1);
+    }, 0);
     const away = Math.max(1, Number(awayMilliseconds) || 1);
     const moodMs = getCompanionProgress(getCompanionState().owned.fox).moodMs;
     const needed = getFoxTrailNeeded(ability.tier, Math.min(1, moodMs / away));
-    const totalTrail = getFoxTrail() + totalKills;
-    const caches = Math.min(FOX_TRAIL_MAX_CACHES_PER_CALL, Math.floor(totalTrail / needed));
-    setFoxTrail(totalTrail - Math.floor(totalTrail / needed) * needed);
+    const totalTrail = getFoxTrail() + trailGained;
+    const possibleCaches = Math.floor(totalTrail / needed);
+    const caches = Math.min(FOX_TRAIL_MAX_CACHES_PER_CALL, possibleCaches);
+    // Nie usuwaj tropu odpowiadającego skrytkom ponad limit jednej partii.
+    // Nadwyżka pozostaje gotowa i zostanie rozliczona przy kolejnym wywołaniu.
+    setFoxTrail(totalTrail - caches * needed);
 
     const report = offlineFoxReport || { caches: 0, gold: 0, items: {} };
     for (let i = 0; i < caches; i++) {
