@@ -5987,10 +5987,13 @@ function calculateMagicSpellDamage(
             "function"
             ? getOffensiveSpellDamageSkillBonus()
             : 0;
+    const eagleScoutBonus =
+        typeof getEagleScoutDamageBonusPercent === "function"
+            ? getEagleScoutDamageBonusPercent(enemy)
+            : 0;
 
-    damage *=
-        1 +
-        offensiveSpellBonus / 100;
+    // Premia Orła jest dodawana do wspólnej puli bonusów ofensywnych zaklęć.
+    damage *= 1 + (offensiveSpellBonus + eagleScoutBonus) / 100;
 
     /*
      * Premia klasowa Maga działająca
@@ -6047,7 +6050,11 @@ function castFireball(spell, manaCost) {
     const damage =
         echoResult.damage;
     player.mana -= manaCost;
-    enemy.hp -= damage;
+    if (typeof applyEagleScoutCalculatedDamage === "function") {
+        applyEagleScoutCalculatedDamage(enemy, damage);
+    } else {
+        enemy.hp -= damage;
+    }
 
     startSpellCooldown(spell);
 
@@ -6102,7 +6109,11 @@ function castFrostBolt(spell, manaCost) {
         slowDurationPerLevel * Math.max(0, level - 1);
 
     player.mana -= manaCost;
-    enemy.hp -= damage;
+    if (typeof applyEagleScoutCalculatedDamage === "function") {
+        applyEagleScoutCalculatedDamage(enemy, damage);
+    } else {
+        enemy.hp -= damage;
+    }
 
     if (typeof applyEnemySlow === "function") {
         applyEnemySlow(
@@ -6183,7 +6194,11 @@ function castArcaneMissiles(
         echoResult.damage;
 
     player.mana -= manaCost;
-    enemy.hp -= totalDamage;
+    if (typeof applyEagleScoutCalculatedDamage === "function") {
+        applyEagleScoutCalculatedDamage(enemy, totalDamage);
+    } else {
+        enemy.hp -= totalDamage;
+    }
 
     startSpellCooldown(spell);
 
@@ -6295,7 +6310,11 @@ function castIgnite(
         );
 
     player.mana -= manaCost;
-    enemy.hp -= initialDamage;
+    if (typeof applyEagleScoutCalculatedDamage === "function") {
+        applyEagleScoutCalculatedDamage(enemy, initialDamage);
+    } else {
+        enemy.hp -= initialDamage;
+    }
 
     spellCombatState.ignite = {
         damagePerTick:
@@ -6413,7 +6432,11 @@ function castMeteor(
         echoResult.damage;
 
     player.mana -= manaCost;
-    enemy.hp -= damage;
+    if (typeof applyEagleScoutCalculatedDamage === "function") {
+        applyEagleScoutCalculatedDamage(enemy, damage);
+    } else {
+        enemy.hp -= damage;
+    }
 
     startSpellCooldown(spell);
 

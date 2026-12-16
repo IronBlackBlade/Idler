@@ -57,9 +57,12 @@ function renderDungeonCard(dungeonId, index) {
         buttonAction = "startDungeonRun('" + dungeonId + "')";
         buttonDisabled = false;
     } else if (canStart) {
-        statusText = "Gotowy";
-        buttonText = "🚪 Rozpocznij wyprawę";
-        buttonAction = "startDungeonRun('" + dungeonId + "')";
+        const preparing = typeof getDungeonPreparationId === "function" &&
+            getDungeonPreparationId() === dungeonId;
+
+        statusText = preparing ? "Przygotowanie" : "Gotowy";
+        buttonText = preparing ? "⚔️ Wróć do przygotowań" : "🚪 Wejdź do lochu";
+        buttonAction = "enterDungeonPreparation('" + dungeonId + "')";
         buttonDisabled = false;
     } else if (unlocked && keyQuantity > 0) {
         statusText = "Brak złota";
@@ -122,7 +125,7 @@ function renderDungeonCard(dungeonId, index) {
 
             <p class="dng-desc">
                 ${unlocked
-                    ? "Przebij się przez kolejne komnaty i pokonaj finałowego bossa. Porażka lub opuszczenie lochu kończy wyprawę."
+                    ? "Przebij się przez kolejne komnaty i pokonaj finałowego bossa. Wejdź do lochu, wybierz zaklęcia i mikstury, a potem rozpocznij walkę. Porażka lub opuszczenie lochu kończy wyprawę."
                     : "Pokonaj bossa odpowiadającej lokacji, aby zdobyć pierwszy klucz."}
             </p>
 

@@ -223,7 +223,7 @@ function simulateOfflineProgress(
     /* Wzrost, EXP i jaja towarzyszy liczymy zawsze – także gdy nie ma innych nagród. */
     const companionProgressStats =
         typeof applyCompanionOfflineProgress === "function"
-            ? applyCompanionOfflineProgress(Math.max(0, Number(offlineSeconds) || 0) * 1000)
+            ? applyCompanionOfflineProgress(Math.max(0, Number(offlineSeconds) || 0) * 1000, activityType)
             : [];
 
     const summaries = [
@@ -243,7 +243,7 @@ function simulateOfflineProgress(
         );
     });
 
-    if (summaries.length === 0) {
+    if (summaries.length === 0 && companionProgressStats.length === 0) {
         return null;
     }
 

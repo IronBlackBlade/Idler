@@ -992,6 +992,10 @@ function enterLocation(
     const location =
         locations[locationId];
 
+    if (location && typeof clearDungeonPreparation === "function") {
+        clearDungeonPreparation();
+    }
+
     /*
      * Najpierw sprawdzamy, czy
      * lokacja rzeczywiście istnieje.

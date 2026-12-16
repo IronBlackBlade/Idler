@@ -243,8 +243,16 @@ function activateCompanion(id) {
     if (typeof isFighting !== "undefined" && isFighting === true) {
         return { ok: false, reason: "Towarzysza można zmienić tylko poza walką." };
     }
+    const previousActiveId = getCompanionState().activeId;
     if (!setActiveCompanion(getCompanionState(), id)) {
         return { ok: false, reason: "Nie masz tego towarzysza." };
+    }
+    if (previousActiveId !== id) {
+        const owlState = getOwlProphecyState();
+        owlState.lastUpdatedAt = Date.now();
+    }
+    if (id === "eagle" && previousActiveId !== id && typeof ensureEagleScoutCurrentTarget === "function") {
+        ensureEagleScoutCurrentTarget();
     }
     if (typeof saveGame === "function") {
         saveGame();
@@ -306,12 +314,25 @@ let companionOfflineMoodShare = 0;
  * Postęp towarzyszy za czas nieobecności: czas Dobrego nastroju, Bond EXP aktywnego,
  * jaja z bossów i skrzyń oraz wykluwanie od zabójstw. Zwraca wiersze do raportu.
  */
-function applyCompanionOfflineProgress(awayMilliseconds) {
+function applyCompanionOfflineProgress(awayMilliseconds, activityType = null) {
     const state = getCompanionState();
     const stats = [];
     const rules = COMPANION_RULES;
     const counts = offlineCompanionStats;
     const away = Math.max(0, Number(awayMilliseconds) || 0);
+
+    // 0. Przepowiednia Sowy: czas rzeczywisty +50% podczas aktywności, również offline.
+    const owlReport = { count: 0, exp: 0, gold: 0, items: {} };
+    if (getActiveOwlAbility() && away > 0) {
+        advanceOwlProphecy(away, !!activityType, owlReport);
+        if (owlReport.exp > 0) stats.push({ label: "🦉 EXP z przepowiedni", value: owlReport.exp, prefix: "+" });
+        if (owlReport.gold > 0) stats.push({ label: "🦉 Złoto z przepowiedni", value: owlReport.gold, prefix: "+" });
+        Object.entries(owlReport.items).forEach(([itemId, quantity]) => {
+            stats.push({ label: "🦉 " + (items[itemId]?.name || itemId) + " z przepowiedni", value: quantity, prefix: "+" });
+        });
+        if (owlReport.count > 0) stats.push({ label: "🦉 Spełnione przepowiednie", value: owlReport.count });
+    }
+    getOwlProphecyState().lastUpdatedAt = Date.now();
 
     // 1. Dobry nastrój: bonus działał przez część nieobecności, potem czas mija aktywnemu.
     const activeEntry = state.activeId ? state.owned[state.activeId] : null;
@@ -424,7 +445,6 @@ function applyCompanionOfflineBonus(before, activityType, durationMilliseconds, 
     const state = getCompanionState();
     const def = getCompanionDefinition(state.activeId);
     const stats = progressStats.slice();
-
     companionOfflineMoodMultiplier = 1 + (COMPANION_RULES.moodBonusPercent / 100) * companionOfflineMoodShare;
     try {
         if (def) {
@@ -574,6 +594,42 @@ const COMPANION_ABILITIES = Object.freeze({
             Object.freeze({ level: 10, extraChance: 15, rareChance: 5 })
         ])
     }),
+    owl: Object.freeze({
+        id: "owl_prophecy",
+        icon: "🔮",
+        name: "Przepowiednia",
+        description:
+            "Sowa odczytuje znaki i przygotowuje przepowiednię. Czas płynie zawsze, a każda aktywność " +
+            "przyspiesza jej spełnienie. Im dłużej trwa przepowiednia, tym cenniejsza jest nagroda.",
+        condition:
+            "Po spełnieniu przepowiedni Sowa automatycznie rozpoczyna następną. Nagroda: EXP, złoto lub przedmiot z aktualnej lokacji.",
+        describeTier: tier =>
+            "maks. czas " + (tier.durationMs / 3600000) + " godz., aktywność +50%, nagroda do " +
+            tier.rewardPercent + "% progu EXP / poziomu złota",
+        tiers: Object.freeze([
+            Object.freeze({ level: 1, durationMs: 4 * 60 * 60 * 1000, rewardPercent: 5, goldPerLevel: 10 }),
+            Object.freeze({ level: 5, durationMs: 3 * 60 * 60 * 1000, rewardPercent: 10, goldPerLevel: 20 }),
+            Object.freeze({ level: 10, durationMs: 2 * 60 * 60 * 1000, rewardPercent: 15, goldPerLevel: 30 })
+        ])
+    }),
+    eagle: Object.freeze({
+        id: "eagle_scout",
+        icon: "🦅",
+        name: "Sokoli zwiad",
+        description:
+            "Orzeł obserwuje przeciwników i wskazuje słaby punkt jednego z nich. Oznaczony cel otrzymuje " +
+            "zwiększone obrażenia ze wszystkich źródeł.",
+        condition:
+            "Po pokonaniu wymaganej liczby zwykłych lub złotych przeciwników Orzeł oznacza następnego " +
+            "zwykłego przeciwnika. Bossowie nie zwiększają licznika i nie zużywają gotowego zwiadu.",
+        describeTier: tier =>
+            "co " + tier.killsRequired + " zabójstw, oznaczony cel otrzymuje +" + tier.damagePercent + "% obrażeń",
+        tiers: Object.freeze([
+            Object.freeze({ level: 1, killsRequired: 50, damagePercent: 10 }),
+            Object.freeze({ level: 5, killsRequired: 40, damagePercent: 15 }),
+            Object.freeze({ level: 10, killsRequired: 30, damagePercent: 20 })
+        ])
+    }),
     otter: Object.freeze({
         id: "otter_lucky_catch",
         icon: "🦦",
@@ -616,6 +672,469 @@ function getCompanionAbilityTier(companionId, level) {
         }
     });
     return result;
+}
+
+function getEagleScoutState() {
+    if (!player.companionAbilities || typeof player.companionAbilities !== "object") {
+        player.companionAbilities = {};
+    }
+    const raw = player.companionAbilities.eagle && typeof player.companionAbilities.eagle === "object"
+        ? player.companionAbilities.eagle
+        : {};
+    // Normalizuj obiekt w miejscu, żeby jego referencja nie zmieniała się przy każdym odczycie.
+    raw.killCount = Math.max(0, Math.floor(Number(raw.killCount) || 0));
+    raw.ready = raw.ready === true;
+    raw.readyDamagePercent = Math.max(0, Math.min(1000, Number(raw.readyDamagePercent) || 0));
+    player.companionAbilities.eagle = raw;
+    return raw;
+}
+
+function getOwnedEagleAbility() {
+    const state = getCompanionState();
+    const entry = state.owned.eagle;
+    if (!entry) return null;
+    const level = getCompanionProgress(entry).level;
+    const tier = getCompanionAbilityTier("eagle", level);
+    return tier ? { tier, level } : null;
+}
+
+function getActiveEagleAbility() {
+    const companionState = getCompanionState();
+    if (companionState.activeId !== "eagle") return null;
+    const ability = getOwnedEagleAbility();
+    if (!ability) return null;
+
+    // Awans Orła może obniżyć wymagany próg. Jeżeli zachowany postęp już go
+    // przekracza, zwiad staje się gotowy od razu – bez dodatkowego zabójstwa.
+    const scout = getEagleScoutState();
+    if (!scout.ready && scout.killCount >= ability.tier.killsRequired) {
+        scout.ready = true;
+        scout.readyDamagePercent = ability.tier.damagePercent;
+    } else if (scout.ready) {
+        scout.readyDamagePercent = Math.max(
+            Number(scout.readyDamagePercent) || 0,
+            ability.tier.damagePercent
+        );
+    }
+    return ability;
+}
+
+function isEagleScoutBoss(enemyData, wasBoss = false) {
+    const type = enemyData?.encounterType;
+    return wasBoss === true || enemyData?.isBoss === true ||
+        type === "boss" || type === "dungeon_boss";
+}
+
+function isEagleScoutEligibleEnemy(enemyData, wasBoss = false) {
+    if (!enemyData || isEagleScoutBoss(enemyData, wasBoss)) return false;
+    const type = enemyData.encounterType || "normal";
+    // Liczą się zwykli przeciwnicy, złote spotkania i zwykłe pokoje lochów.
+    // Silne/elitarne spotkania oraz bossowie nie są zwykłymi przeciwnikami.
+    return ["normal", "rare", "dungeon"].includes(type);
+}
+
+function clearEagleScoutMarker(target = enemy) {
+    if (!target || typeof target !== "object") return false;
+    const wasMarked = target.eagleScoutMarked === true;
+    delete target.eagleScoutMarked;
+    delete target.eagleScoutBonusPercent;
+    delete target.eagleScoutBonusRemainder;
+    delete target.eagleScoutBonusDamageDone;
+    delete target.eagleScoutRequiredKills;
+    delete target.eagleScoutMarkedLocation;
+    delete target.eagleScoutMarkedDungeonId;
+    return wasMarked;
+}
+
+function restoreEagleScoutAfterTargetAbandoned(target = enemy) {
+    if (!target || target.eagleScoutMarked !== true) return false;
+    const required = Math.max(1, Math.floor(Number(target.eagleScoutRequiredKills) || getEagleScoutState().killCount || 1));
+    const percent = Math.max(0, Number(target.eagleScoutBonusPercent) || 0);
+    clearEagleScoutMarker(target);
+    const state = getEagleScoutState();
+    state.killCount = Math.max(state.killCount, required);
+    state.ready = true;
+    state.readyDamagePercent = Math.max(state.readyDamagePercent, percent);
+    return true;
+}
+
+function applyEagleScoutMark(target = enemy) {
+    if (!target || typeof target !== "object" || !isEagleScoutEligibleEnemy(target)) return false;
+    if (target.eagleScoutMarked === true) return true;
+
+    const state = getEagleScoutState();
+    if (!state.ready) return false;
+
+    // Gotowy zwiad można wykorzystać wyłącznie, gdy Orzeł jest aktywny.
+    // Samo oznaczenie już istniejącego celu pozostaje jednak aktywne po zmianie towarzysza.
+    const activeAbility = getActiveEagleAbility();
+    if (!activeAbility) return false;
+    const percent = Math.max(
+        Number(activeAbility.tier.damagePercent) || 0,
+        Number(state.readyDamagePercent) || 0
+    );
+    const required = Math.max(1, Number(activeAbility.tier.killsRequired) || state.killCount || 1);
+    if (percent <= 0) return false;
+
+    target.eagleScoutMarked = true;
+    target.eagleScoutBonusPercent = percent;
+    target.eagleScoutBonusRemainder = 0;
+    target.eagleScoutRequiredKills = required;
+    target.eagleScoutMarkedLocation = player.location || null;
+    target.eagleScoutMarkedDungeonId = target.isDungeonEncounter === true ? target.dungeonId || null : null;
+    state.ready = false;
+    state.readyDamagePercent = percent;
+
+    const message = "🦅 Sokoli zwiad: Orzeł oznacza „" + (target.name || "przeciwnika") +
+        "”. Wszystkie źródła obrażeń zadają mu +" + percent + "% obrażeń.";
+    if (typeof addCombatLog === "function") addCombatLog(message);
+    if (typeof showNotification === "function") showNotification("🦅 Oznaczono cel: +" + percent + "% obrażeń.", "success");
+    return true;
+}
+
+function ensureEagleScoutCurrentTarget() {
+    // Każdy nowo utworzony obiekt przeciwnika musi dostać przechwytywacz HP.
+    // Dzięki temu premia obejmuje również DoT-y, odbicia i bezpośrednie obrażenia towarzyszy.
+    if (typeof enemy !== "undefined" && enemy) installEagleScoutDamageInterceptor();
+    getActiveEagleAbility(); // uaktualnij próg i premię przy ewentualnym awansie
+    if (typeof enemy === "undefined" || !enemy || player.isBossFight === true) return false;
+    if (enemy.encounterType === "boss" || enemy.encounterType === "dungeon_boss") return false;
+    return applyEagleScoutMark(enemy);
+}
+
+function onEagleScoutEnemyKilled(enemyData, wasBoss = false) {
+    const data = enemyData && typeof enemyData === "object" ? enemyData : null;
+    if (data?.eagleScoutMarked === true) {
+        const state = getEagleScoutState();
+        state.killCount = 0;
+        state.ready = false;
+        state.readyDamagePercent = 0;
+        clearEagleScoutMarker(data);
+        return { markedTargetDefeated: true, killCount: 0 };
+    }
+
+    const ability = getActiveEagleAbility();
+    if (!ability || !isEagleScoutEligibleEnemy(data, wasBoss)) {
+        return { markedTargetDefeated: false, killCount: getEagleScoutState().killCount };
+    }
+
+    const state = getEagleScoutState();
+    if (state.ready || state.killCount >= ability.tier.killsRequired) {
+        state.killCount = ability.tier.killsRequired;
+        state.ready = true;
+        state.readyDamagePercent = Math.max(state.readyDamagePercent, ability.tier.damagePercent);
+        return { markedTargetDefeated: false, killCount: state.killCount, ready: true };
+    }
+
+    state.killCount = Math.min(ability.tier.killsRequired, state.killCount + 1);
+    if (state.killCount >= ability.tier.killsRequired) {
+        state.ready = true;
+        state.readyDamagePercent = ability.tier.damagePercent;
+    }
+    return { markedTargetDefeated: false, killCount: state.killCount, ready: state.ready };
+}
+
+function getEagleScoutStatus() {
+    const activeAbility = getActiveEagleAbility(); // synchronizuje próg po awansie Orła
+    const state = getEagleScoutState();
+    if (enemy?.eagleScoutMarked === true) {
+        return {
+            label: "Cel oznaczony: +" + (Number(enemy.eagleScoutBonusPercent) || 0) + "% obrażeń",
+            marked: true,
+            ready: false,
+            count: state.killCount,
+            required: Math.max(1, Number(enemy.eagleScoutRequiredKills) || state.killCount || 1)
+        };
+    }
+    const ability = activeAbility || getOwnedEagleAbility();
+    const required = Math.max(1, Number(ability?.tier?.killsRequired) || 50);
+    if (state.ready || state.killCount >= required) {
+        return {
+            label: activeAbility
+                ? "Zwiad gotowy – oczekuje na zwykłego przeciwnika"
+                : "Zwiad gotowy – Orzeł nieaktywny",
+            marked: false,
+            ready: true,
+            count: Math.max(state.killCount, required),
+            required
+        };
+    }
+    return {
+        label: "Zwiad: " + Math.min(state.killCount, required) + " / " + required +
+            (getActiveEagleAbility() ? "" : " · Orzeł nieaktywny, postęp wstrzymany"),
+        marked: false,
+        ready: false,
+        count: state.killCount,
+        required
+    };
+}
+
+function getEagleScoutOfflineSnapshot() {
+    const ability = getActiveEagleAbility();
+    const state = getEagleScoutState();
+    return {
+        active: Boolean(ability),
+        killCount: state.killCount,
+        ready: state.ready,
+        readyDamagePercent: state.readyDamagePercent,
+        killsRequired: Math.max(1, Number(ability?.tier?.killsRequired) || Number(getOwnedEagleAbility()?.tier?.killsRequired) || 50),
+        damagePercent: Number(ability?.tier?.damagePercent) || Number(state.readyDamagePercent) || 0
+    };
+}
+
+/*
+ * Walka offline jest zagregowana, dlatego symulujemy postęp kolejnych zabójstw,
+ * ale nie zużywamy nowego zwiadu, którego dodatkowych obrażeń nie uwzględniła
+ * symulacja bieżącego okna. Gotowy zwiad pozostaje dla przeciwnika po powrocie.
+ */
+function applyEagleScoutOfflineKills(kills) {
+    const state = getEagleScoutState();
+    const ability = getActiveEagleAbility();
+    let currentIndex = 0;
+    let readyAtStart = state.ready;
+    const entries = Array.isArray(kills) ? kills : [];
+
+    for (const entry of entries) {
+        const data = entry?.enemy;
+        const quantity = Math.max(0, Math.floor(Number(entry?.quantity) || 0));
+        if (!data || quantity <= 0 || isEagleScoutBoss(data)) continue;
+
+        for (let i = 0; i < quantity; i++) {
+            const firstCurrentKill = currentIndex === 0;
+            currentIndex++;
+
+            if (firstCurrentKill && data.eagleScoutMarked === true) {
+                state.killCount = 0;
+                state.ready = false;
+                state.readyDamagePercent = 0;
+                continue;
+            }
+
+            // Gotowy zwiad czeka na właściwy cel. Nie oznaczamy go bezpośrednio
+            // w zagregowanej symulacji, jeśli nie był oznaczony przed wylogowaniem.
+            if (!ability || state.ready || readyAtStart) continue;
+
+            state.killCount = Math.min(ability.tier.killsRequired, state.killCount + 1);
+            if (state.killCount >= ability.tier.killsRequired) {
+                state.ready = true;
+                state.readyDamagePercent = ability.tier.damagePercent;
+                readyAtStart = true;
+                break;
+            }
+        }
+        if (state.ready) break;
+    }
+    return { killCount: state.killCount, ready: state.ready };
+}
+
+
+function getEagleScoutDamageBonusPercent(target = enemy) {
+    if (!target || target.eagleScoutMarked !== true) return 0;
+    return Math.max(0, Math.min(1000, Number(target.eagleScoutBonusPercent) || 0));
+}
+
+/* Stosuje obrażenia, których wartość zawiera już premię Orła w odpowiedniej
+ * addytywnej puli. Pomija dodatkowe doliczenie przez przechwytywacz HP. */
+function applyEagleScoutCalculatedDamage(target, damage) {
+    if (!target || !Number.isFinite(Number(damage)) || Number(damage) <= 0) return 0;
+    const amount = Math.max(0, Number(damage));
+    const apply = () => {
+        const before = Number(target.hp) || 0;
+        target.hp = Math.max(0, before - amount);
+        return before - Number(target.hp || 0);
+    };
+    return withEagleScoutHpModifierDisabled(apply);
+}
+
+function withEagleScoutHpModifierDisabled(callback) {
+    const previous = window.__idlerEagleScoutSkipHpBonus === true;
+    window.__idlerEagleScoutSkipHpBonus = true;
+    try {
+        return callback();
+    } finally {
+        window.__idlerEagleScoutSkipHpBonus = previous;
+    }
+}
+
+/* Przechwyt HP celu, aby premia obejmowała ataki, czary, DoT-y i obrażenia towarzyszy. */
+function installEagleScoutDamageInterceptor() {
+    if (typeof enemy === "undefined" || !enemy || enemy.__eagleScoutHpInterceptorInstalled) return;
+    const existing = Object.getOwnPropertyDescriptor(enemy, "hp");
+    if (existing && (typeof existing.get === "function" || typeof existing.set === "function")) return;
+
+    let hpValue = Number(enemy.hp) || 0;
+    Object.defineProperty(enemy, "hp", {
+        configurable: true,
+        enumerable: true,
+        get() {
+            return hpValue;
+        },
+        set(nextValue) {
+            const proposed = Number(nextValue);
+            if (!Number.isFinite(proposed)) {
+                hpValue = 0;
+                return;
+            }
+            const previous = hpValue;
+            const marked = enemy.eagleScoutMarked === true;
+            const skip = window.__idlerEagleScoutSkipHpBonus === true;
+            const percent = Math.max(0, Number(enemy.eagleScoutBonusPercent) || 0);
+            const isDamage = proposed < previous && proposed < (Number(enemy.maxHp) || Infinity);
+            if (!skip && marked && isDamage && percent > 0) {
+                const baseDamage = previous - proposed;
+                const exactBonus = baseDamage * percent / 100 + (Number(enemy.eagleScoutBonusRemainder) || 0);
+                const extraDamage = Math.floor(exactBonus);
+                enemy.eagleScoutBonusRemainder = exactBonus - extraDamage;
+                hpValue = Math.max(0, proposed - extraDamage);
+                enemy.eagleScoutBonusDamageDone = (Number(enemy.eagleScoutBonusDamageDone) || 0) + extraDamage;
+            } else {
+                hpValue = Math.max(0, proposed);
+            }
+        }
+    });
+    Object.defineProperty(enemy, "__eagleScoutHpInterceptorInstalled", {
+        configurable: false,
+        enumerable: false,
+        value: true
+    });
+}
+
+function withEagleScoutEnemyReplacement(callback) {
+    const previous = window.__idlerEagleScoutSkipHpBonus === true;
+    window.__idlerEagleScoutSkipHpBonus = true;
+    try {
+        return callback();
+    } finally {
+        window.__idlerEagleScoutSkipHpBonus = previous;
+    }
+}
+
+const OWL_ACTIVITY_ACCELERATION = 0.5;
+const OWL_MAX_PROPHECIES_PER_UPDATE = 100;
+
+function getOwlProphecyState() {
+    if (!player.companionAbilities || typeof player.companionAbilities !== "object") {
+        player.companionAbilities = {};
+    }
+    const raw = player.companionAbilities.owl || {};
+    player.companionAbilities.owl = {
+        progressMs: Math.max(0, Math.floor(Number(raw.progressMs) || 0)),
+        lastUpdatedAt: Math.max(0, Math.floor(Number(raw.lastUpdatedAt) || Date.now()))
+    };
+    return player.companionAbilities.owl;
+}
+
+function getActiveOwlAbility() {
+    const state = getCompanionState();
+    if (state.activeId !== "owl" || !state.owned.owl) return null;
+    const level = getCompanionProgress(state.owned.owl).level;
+    const tier = getCompanionAbilityTier("owl", level);
+    return tier ? { tier, level } : null;
+}
+
+function getOwlLocationItemPool() {
+    const location = typeof locations !== "undefined" ? locations[player.location] : null;
+    if (!location) return [];
+    const enemies = [...(location.enemies || []), ...(location.boss ? [location.boss] : [])];
+    const pool = [];
+    enemies.forEach(enemy => {
+        (enemy.loot || []).forEach(drop => {
+            if (drop?.item && typeof items !== "undefined" && items[drop.item] && Number(drop.chance) > 0) {
+                pool.push({ item: drop.item, weight: Number(drop.chance) });
+            }
+        });
+    });
+    const weights = new Map();
+    pool.forEach(entry => weights.set(entry.item, (weights.get(entry.item) || 0) + entry.weight));
+    return Array.from(weights, ([item, weight]) => ({ item, weight }));
+}
+
+function pickOwlLocationItem() {
+    const pool = getOwlLocationItemPool();
+    const total = pool.reduce((sum, entry) => sum + entry.weight, 0);
+    if (!pool.length || total <= 0) return null;
+    let roll = Math.random() * total;
+    for (const entry of pool) {
+        roll -= entry.weight;
+        if (roll < 0) return entry.item;
+    }
+    return pool[pool.length - 1].item;
+}
+
+function getOwlNextLevelExpRequirement() {
+    if (typeof getExpToNextLevel === "function") {
+        const value = Number(getExpToNextLevel(Number(player.level) || 1));
+        if (Number.isFinite(value) && value > 0) return value;
+    }
+    return Math.max(100, (Number(player.level) || 1) * 100);
+}
+
+function grantOwlProphecyReward(tier, progressRatio, offlineReport) {
+    const rewardScale = Math.max(0, Math.min(1, Number(progressRatio) || 0));
+    const rewardType = ["exp", "gold", "item"][Math.floor(Math.random() * 3)];
+    let reward = null;
+    if (rewardType === "item") {
+        const itemId = pickOwlLocationItem();
+        if (itemId && addItemToInventory(itemId, 1)) {
+            reward = { type: "item", itemId, quantity: 1 };
+        }
+    }
+    if (!reward && (rewardType === "exp" || rewardType === "item")) {
+        const amount = Math.max(1, Math.floor(getOwlNextLevelExpRequirement() * tier.rewardPercent / 100 * rewardScale));
+        player.exp += amount;
+        if (typeof checkLevelUp === "function") checkLevelUp();
+        reward = { type: "exp", amount };
+    } else if (!reward && rewardType === "gold") {
+        const amount = Math.max(1, Math.floor(Math.max(1, Number(player.level) || 1) * tier.goldPerLevel * rewardScale));
+        player.gold = (Number(player.gold) || 0) + amount;
+        reward = { type: "gold", amount };
+    }
+    if (!reward) return null;
+    if (offlineReport) {
+        offlineReport.count++;
+        if (reward.type === "item") offlineReport.items[reward.itemId] = (offlineReport.items[reward.itemId] || 0) + 1;
+        else offlineReport[reward.type] += reward.amount;
+    } else {
+        const message = reward.type === "item"
+            ? "🦉 Przepowiednia spełniona! Sowa znalazła: " + (items[reward.itemId]?.name || reward.itemId) + "."
+            : reward.type === "exp"
+                ? "🦉 Przepowiednia spełniona! Otrzymujesz " + reward.amount + " EXP."
+                : "🦉 Przepowiednia spełniona! Otrzymujesz " + reward.amount + " złota.";
+        notifyCompanion(message);
+    }
+    return reward;
+}
+
+function advanceOwlProphecy(elapsedMs, activityActive, offlineReport = null) {
+    const ability = getActiveOwlAbility();
+    const state = getOwlProphecyState();
+    if (!ability || !(elapsedMs > 0)) return 0;
+    const duration = ability.tier.durationMs;
+    const multiplier = activityActive ? 1 + OWL_ACTIVITY_ACCELERATION : 1;
+    state.progressMs += Math.max(0, Number(elapsedMs) || 0) * multiplier;
+    let completed = 0;
+    while (state.progressMs >= duration && completed < OWL_MAX_PROPHECIES_PER_UPDATE) {
+        state.progressMs -= duration;
+        grantOwlProphecyReward(ability.tier, 1, offlineReport);
+        completed++;
+    }
+    if (completed > 0 && !offlineReport) {
+        if (typeof saveGame === "function") saveGame();
+        refreshCompanionsScreen();
+    }
+    return completed;
+}
+
+function tickOwlProphecy() {
+    const state = getOwlProphecyState();
+    const now = Date.now();
+    const elapsed = Math.max(0, Math.min(60000, now - state.lastUpdatedAt));
+    state.lastUpdatedAt = now;
+    const active = !!getActiveOwlAbility();
+    if (active) {
+        const activity = typeof getCurrentActivityTypeForSave === "function" ? getCurrentActivityTypeForSave() : null;
+        advanceOwlProphecy(elapsed, !!activity);
+    }
 }
 
 function getFoxTrail() {
@@ -1179,6 +1698,76 @@ function applyFoxTrailOffline(kills, awayMilliseconds) {
 
 /* ---------- Podpięcie pod istniejące zdarzenia gry ---------- */
 
+installEagleScoutDamageInterceptor();
+
+/* Przy zmianie celu nie tracimy gotowego zwiadu – przechodzi on na kolejnego wroga. */
+if (typeof spawnEnemy === "function") {
+    const baseSpawnEnemyForEagleScout = spawnEnemy;
+    spawnEnemy = function () {
+        restoreEagleScoutAfterTargetAbandoned(enemy);
+        const result = withEagleScoutEnemyReplacement(() => baseSpawnEnemyForEagleScout.apply(this, arguments));
+        ensureEagleScoutCurrentTarget();
+        return result;
+    };
+}
+
+if (typeof spawnBoss === "function") {
+    const baseSpawnBossForEagleScout = spawnBoss;
+    spawnBoss = function () {
+        restoreEagleScoutAfterTargetAbandoned(enemy);
+        return withEagleScoutEnemyReplacement(() => baseSpawnBossForEagleScout.apply(this, arguments));
+    };
+}
+
+if (typeof prepareDungeonRoom === "function") {
+    const basePrepareDungeonRoomForEagleScout = prepareDungeonRoom;
+    prepareDungeonRoom = function (dungeonId) {
+        const dungeonState = typeof getActiveDungeonState === "function" ? getActiveDungeonState() : null;
+        const isSameRoom = enemy?.isDungeonEncounter === true &&
+            enemy.dungeonId === dungeonId &&
+            dungeonState?.dungeonId === dungeonId &&
+            Number(enemy.dungeonRoomIndex) === Number(dungeonState.progress?.roomIndex);
+        // Przeliczenie częściowego postępu w tym samym pokoju nie jest porzuceniem celu.
+        if (!isSameRoom) restoreEagleScoutAfterTargetAbandoned(enemy);
+        const result = withEagleScoutEnemyReplacement(() => basePrepareDungeonRoomForEagleScout.apply(this, arguments));
+        ensureEagleScoutCurrentTarget();
+        return result;
+    };
+}
+
+if (typeof setOfflineCombatEnemy === "function") {
+    const baseSetOfflineCombatEnemyForEagleScout = setOfflineCombatEnemy;
+    setOfflineCombatEnemy = function () {
+        restoreEagleScoutAfterTargetAbandoned(enemy);
+        const result = withEagleScoutEnemyReplacement(() => baseSetOfflineCombatEnemyForEagleScout.apply(this, arguments));
+        ensureEagleScoutCurrentTarget();
+        return result;
+    };
+}
+
+if (typeof loadGame === "function") {
+    const baseLoadGameForEagleScout = loadGame;
+    loadGame = function () {
+        const result = withEagleScoutHpModifierDisabled(() => baseLoadGameForEagleScout.apply(this, arguments));
+        ensureEagleScoutCurrentTarget();
+        return result;
+    };
+}
+
+if (typeof processOfflineCombatProgress === "function") {
+    const baseOfflineCombatForEagleScout = processOfflineCombatProgress;
+    processOfflineCombatProgress = function () {
+        return withEagleScoutHpModifierDisabled(() => baseOfflineCombatForEagleScout.apply(this, arguments));
+    };
+}
+
+if (typeof processOfflineDungeonProgress === "function") {
+    const baseOfflineDungeonsForEagleScout = processOfflineDungeonProgress;
+    processOfflineDungeonProgress = function () {
+        return withEagleScoutHpModifierDisabled(() => baseOfflineDungeonsForEagleScout.apply(this, arguments));
+    };
+}
+
 /* Zabicia (także w lochach): EXP towarzysza i wykluwanie jaj. */
 if (typeof rollLoot === "function") {
     const baseRollLootForCompanions = rollLoot;
@@ -1188,6 +1777,11 @@ if (typeof rollLoot === "function") {
         const isDungeonBoss = enemyData && enemyData.encounterType === "dungeon_boss";
         const wasBoss = player.isBossFight === true || isDungeonBoss;
         onCompanionEnemyKilled(wasBoss);
+        try {
+            onEagleScoutEnemyKilled(enemyData, wasBoss);
+        } catch (error) {
+            console.error("Sokoli zwiad:", error);
+        }
         try {
             onFoxTrailKill(enemyData, wasBoss);
         } catch (error) {
@@ -1274,14 +1868,17 @@ if (typeof calculatePlayerDamage === "function") {
     const baseCalculatePlayerDamage = calculatePlayerDamage;
     calculatePlayerDamage = function () {
         const result = baseCalculatePlayerDamage.apply(this, arguments);
-        const percent = getCompanionBonus("bossDamage");
-        if (percent > 0 && result && Number(result.damage) > 0 && isCompanionBossTarget()) {
-            result.damage = Math.max(1, Math.round(result.damage * (1 + percent / 100)));
-        }
-        // Wilk: większe obrażenia zadawane wszystkim przeciwnikom.
+        // BossDamage, DamageDealt (Wilk) oraz Sokoli zwiad trafiają do jednej puli
+        // procentowej, aby ich premie dodawały się zamiast mnożyć osobno.
+        const bossPercent = isCompanionBossTarget() ? getCompanionBonus("bossDamage") : 0;
         const dealtPercent = getCompanionBonus("damageDealt");
-        if (dealtPercent > 0 && result && Number(result.damage) > 0) {
-            result.damage = Math.max(1, Math.round(result.damage * (1 + dealtPercent / 100)));
+        const eaglePercent = getEagleScoutDamageBonusPercent(enemy);
+        // Wzmocnienia klasowe są przekazywane przez classAbilities.js jako
+        // procent na wyniku bazowym, aby wszystkie premie pozostały addytywne.
+        const classAbilityPercent = Math.max(0, Number(result?.classAbilityDamageBonusPercent) || 0);
+        const totalBonusPercent = bossPercent + dealtPercent + eaglePercent + classAbilityPercent;
+        if (totalBonusPercent > 0 && result && Number(result.damage) > 0) {
+            result.damage = Math.max(1, Math.round(result.damage * (1 + totalBonusPercent / 100)));
         }
         return result;
     };
@@ -1314,6 +1911,7 @@ if (typeof setInterval === "function") {
     setInterval(() => {
         try {
             tickCompanionMood();
+            tickOwlProphecy();
             if (typeof updateCompanionTimers === "function") {
                 updateCompanionTimers();
             }

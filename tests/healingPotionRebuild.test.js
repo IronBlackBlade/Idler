@@ -123,9 +123,33 @@ test("auto-leczenie w trybie od najsłabszej zużywa najsłabszą i zapis zachow
         };
     });
     assert.equal(r.used, true);
-    assert.equal(r.small, 1);
+    assert.equal(r.small, 0, "automat zużywa serię najsłabszych mikstur aż przekroczy próg");
     assert.equal(r.renewal, 2);
     assert.equal(r.mode, "__weakest_first__");
+    await g.close();
+});
+
+test("auto-leczenie zużywa kilka mikstur w jednym wywołaniu aż HP przekroczy próg", async () => {
+    const g = await openGame({ seed: 1 });
+    const r = await g.evaluate(() => {
+        addItemToInventory("small_health_potion", 10);
+        setAutoHealingPotion("small_health_potion");
+        setAutoHealingThreshold(50);
+        const max = getDerivedStats().maxHp;
+        player.hp = Math.floor(max * 0.35);
+        const before = getInventoryItemQuantity("small_health_potion");
+        const used = tryUseAutoHealingPotion();
+        return {
+            used,
+            before,
+            after: getInventoryItemQuantity("small_health_potion"),
+            hpPercent: player.hp / max * 100,
+            threshold: player.autoHealing.thresholdPercent
+        };
+    });
+    assert.equal(r.used, true);
+    assert.equal(r.before - r.after, 4, "cztery mikstury po 5% podnoszą HP z 35% do 55%");
+    assert.ok(r.hpPercent > r.threshold);
     await g.close();
 });
 

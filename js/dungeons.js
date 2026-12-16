@@ -318,19 +318,127 @@ function startDungeonRun(dungeonId) {
     return beginDungeonRun(dungeonId, dungeon, progress);
 }
 
+/*
+ * Przygotowanie do lochu: gracz "wchodzi" do lochu, widzi panel walki i może wybrać zaklęcia,
+ * mikstury i jedzenie. Klucz i opłata są pobierane dopiero przy rozpoczęciu wyprawy.
+ */
+function getDungeonPreparationId() {
+    const dungeonId = player.dungeonPreparationId;
+
+    if (
+        typeof dungeonId !== "string" ||
+        !getDungeonDefinition(dungeonId) ||
+        getActiveDungeonId()
+    ) {
+        if (dungeonId !== undefined && dungeonId !== null) {
+            player.dungeonPreparationId = null;
+        }
+
+        return null;
+    }
+
+    return dungeonId;
+}
+
+function clearDungeonPreparation() {
+    if (player.dungeonPreparationId) {
+        player.dungeonPreparationId = null;
+    }
+}
+
+function enterDungeonPreparation(dungeonId) {
+    const dungeon = getDungeonDefinition(dungeonId);
+
+    if (!dungeon) {
+        return false;
+    }
+
+    const progress = ensureDungeonProgress(dungeonId);
+
+    // Wyprawa już trwa: wracamy do niej tak jak dotąd.
+    if (progress.active) {
+        return startDungeonRun(dungeonId);
+    }
+
+    const runningDungeonId = getActiveDungeonId();
+
+    if (runningDungeonId && runningDungeonId !== dungeonId) {
+        showNotification(
+            "Trwa już wyprawa: " + getDungeonDefinition(runningDungeonId).name +
+            ". Skończ ją, zanim wejdziesz do innego lochu.",
+            "error"
+        );
+
+        return false;
+    }
+
+    if (getInventoryItemQuantity(dungeon.keyItemId) <= 0) {
+        showNotification("Potrzebujesz klucza do tego lochu.", "error");
+
+        return false;
+    }
+
+    const prepare = () => {
+        const previousActivity =
+            typeof getCurrentActivityTypeForSave === "function"
+                ? getCurrentActivityTypeForSave()
+                : null;
+
+        if (previousActivity && DUNGEON_RETURN_ACTIVITIES.includes(previousActivity)) {
+            player.dungeonReturnActivity = previousActivity;
+        }
+
+        stopActivitiesBeforeDungeon();
+
+        // Samo polowanie też musi się zatrzymać, żeby można było spokojnie przygotować ekwipunek.
+        if (typeof isFighting !== "undefined" && isFighting && typeof stopFight === "function") {
+            stopFight(false);
+        }
+
+        player.dungeonPreparationId = dungeonId;
+        saveGame();
+        showScreen("screen-combat");
+        refreshCombatInterface();
+        renderDungeons();
+
+        return true;
+    };
+
+    if (hasActiveActivityBeforeDungeon()) {
+        showGameConfirm(
+            "Wejście do lochu przerwie aktualne aktywności.\n\n" +
+            "Czy na pewno chcesz wejść do lochu: " + dungeon.name + "?",
+            { title: "Wejście do lochu", confirmText: "Wchodzę" }
+        ).then(shouldEnter => {
+            if (shouldEnter) {
+                prepare();
+            }
+        });
+
+        return false;
+    }
+
+    return prepare();
+}
+
 const DUNGEON_RETURN_ACTIVITIES = ["combat", "mining", "herbalism", "fishing"];
 
 function beginDungeonRun(dungeonId, dungeon, progress) {
-    // Zapamiętujemy aktywność sprzed lochu, żeby po jego zakończeniu do niej wrócić.
-    const previousActivity =
-        typeof getCurrentActivityTypeForSave === "function"
-            ? getCurrentActivityTypeForSave()
-            : null;
+    // Zapamiętujemy aktywność sprzed lochu, żeby po jego zakończeniu do niej wrócić
+    // (przy przygotowaniu aktywność była już zapamiętana i zatrzymana).
+    if (player.dungeonPreparationId !== dungeonId) {
+        const previousActivity =
+            typeof getCurrentActivityTypeForSave === "function"
+                ? getCurrentActivityTypeForSave()
+                : null;
 
-    player.dungeonReturnActivity =
-        DUNGEON_RETURN_ACTIVITIES.includes(previousActivity)
-            ? previousActivity
-            : null;
+        player.dungeonReturnActivity =
+            DUNGEON_RETURN_ACTIVITIES.includes(previousActivity)
+                ? previousActivity
+                : null;
+    }
+
+    clearDungeonPreparation();
 
     stopActivitiesBeforeDungeon();
 

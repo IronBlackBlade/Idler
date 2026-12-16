@@ -429,12 +429,6 @@ function renderAutoHealingPanel() {
             )
             : 0;
 
-    const cooldownSeconds =
-        typeof getAutoHealingCooldownSecondsLeft ===
-            "function"
-            ? getAutoHealingCooldownSecondsLeft()
-            : 0;
-
     const combatIsActive =
         player.isFighting ===
         true ||
@@ -574,22 +568,6 @@ function renderAutoHealingPanel() {
 
         slot.classList.add(
             "healing-potion-empty"
-        );
-
-        return;
-    }
-
-    /*
-     * Mikstura jest w trakcie cooldownu.
-     */
-    if (cooldownSeconds > 0) {
-        statusElement.textContent =
-            "Odnowienie " +
-            cooldownSeconds +
-            " s";
-
-        slot.classList.add(
-            "healing-potion-cooldown"
         );
 
         return;
@@ -981,7 +959,17 @@ function renderCombat() {
             ? getActiveDungeonState()
             : null;
 
-    if (currentLocationName && activeDungeon) {
+    const preparedDungeonId =
+        !activeDungeon && typeof getDungeonPreparationId === "function"
+            ? getDungeonPreparationId()
+            : null;
+    const preparedDungeon =
+        preparedDungeonId ? getDungeonDefinition(preparedDungeonId) : null;
+
+    if (currentLocationName && preparedDungeon) {
+        currentLocationName.textContent =
+            preparedDungeon.icon + " " + preparedDungeon.name + " · Przygotowanie do wyprawy";
+    } else if (currentLocationName && activeDungeon) {
         currentLocationName.textContent =
             activeDungeon.dungeon.icon + " " +
             activeDungeon.dungeon.name + " · Pomieszczenie " +
@@ -991,7 +979,16 @@ function renderCombat() {
         currentLocationName.textContent = locations[player.location].name;
     }
 
-    if (enemyName) enemyName.textContent = enemy.name;
+    const firstRoom = preparedDungeon ? preparedDungeon.rooms[0] : null;
+
+    if (firstRoom) {
+        if (enemyName) enemyName.textContent = firstRoom.name;
+        if (enemyHp) enemyHp.textContent = firstRoom.hp + "/" + firstRoom.hp;
+        if (enemyAttack) enemyAttack.textContent = firstRoom.attack || 0;
+        if (enemyFill) enemyFill.style.width = "100%";
+    } else if (enemyName) {
+        enemyName.textContent = enemy.name;
+    }
     if (enemyIcon) {
         enemyIcon.textContent =
             typeof getEnemyIcon ===
@@ -1002,10 +999,10 @@ function renderCombat() {
                 : "👹";
     }
 
-    if (enemyHp) enemyHp.textContent = enemy.hp + "/" + enemy.maxHp;
-    if (enemyAttack) enemyAttack.textContent = enemy.attack || 0;
+    if (enemyHp && !firstRoom) enemyHp.textContent = enemy.hp + "/" + enemy.maxHp;
+    if (enemyAttack && !firstRoom) enemyAttack.textContent = enemy.attack || 0;
 
-    if (enemyFill) {
+    if (enemyFill && !firstRoom) {
         const enemyHpPercent = Math.max(
             0,
             Math.min(100, (enemy.hp / enemy.maxHp) * 100)
@@ -1078,7 +1075,10 @@ function renderCombat() {
     }
 
     if (bossChanceMessage) {
-        if (activeDungeon) {
+        if (preparedDungeon) {
+            bossChanceMessage.textContent =
+                "🗝️ Wybierz zaklęcia, miksturę i jedzenie, potem rozpocznij wyprawę (klucz i opłata zostaną pobrane przy starcie).";
+        } else if (activeDungeon) {
             bossChanceMessage.textContent =
                 activeDungeon.room.isBoss
                     ? "👑 Finałowy boss lochu!"
@@ -1113,7 +1113,9 @@ function renderCombat() {
     }
 
     const encounterType =
-        activeDungeon?.room?.isBoss
+        preparedDungeon
+            ? "normal"
+            : activeDungeon?.room?.isBoss
             ? "boss"
             : player.isBossFight
             ? "boss"
@@ -1240,6 +1242,12 @@ function renderCombat() {
 
             fightButton.disabled =
                 true;
+        } else if (preparedDungeon) {
+            fightButton.textContent =
+                "🚪 ROZPOCZNIJ WYPRAWĘ ▶️";
+
+            fightButton.disabled =
+                false;
         } else {
             fightButton.textContent =
                 "START WALKI ▶️";

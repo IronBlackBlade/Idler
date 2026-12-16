@@ -315,32 +315,9 @@ function simulateOfflineHealingPotions({
         thresholdPercent /
         100;
 
-    const cooldownSeconds =
-        typeof AUTO_HEALING_COOLDOWN_MS !==
-            "undefined"
-            ? Math.max(
-                0,
-                AUTO_HEALING_COOLDOWN_MS /
-                1000
-            )
-            : 0;
-
-    /*
-     * Zachowujemy cooldown, który trwał
-     * już w chwili zamknięcia gry.
-     */
-    let potionReadyAt =
-        Math.max(
-            0,
-            (
-                Number(
-                    player.autoHealing
-                        ?.cooldownUntil
-                ) -
-                Number(savedAt)
-            ) /
-            1000
-        );
+    /* Mikstury leczenia nie mają cooldownu. */
+    const cooldownSeconds = 0;
+    let potionReadyAt = 0;
 
     let remainingSeconds =
         safeDurationSeconds;
@@ -393,33 +370,18 @@ function simulateOfflineHealingPotions({
                 : "__weakest_first__"
         );
 
-    function getNextPotion() {
+    function getNextPotion(currentHpPercent = thresholdPercent) {
         if (
             weakestFirstModeSelected &&
-            typeof chooseWeakestFirstPotion ===
-            "function"
+            typeof chooseWeakestFirstPotion === "function"
         ) {
-            /*
-             * Offline mikstura jest pijana przy progu HP,
-             * więc stosujemy tę samą regułę co w walce na żywo.
-             */
             return chooseWeakestFirstPotion(
                 potionStock,
-                thresholdPercent
+                currentHpPercent
             );
         }
 
-        return (
-            potionStock.find(
-                potionData => {
-                    return (
-                        potionData.quantity >
-                        0
-                    );
-                }
-            ) ||
-            null
-        );
+        return potionStock.find(potionData => potionData.quantity > 0) || null;
     }
 
     while (remainingSeconds > 0) {
@@ -563,95 +525,78 @@ function simulateOfflineHealingPotions({
             }
 
             if (potionEventAt <= phoenixEventAt) {
-                const requestedHealing =
-                    safeMaximumHp *
-                    potionData
-                        .healingPercent /
-                    100;
-
                 /*
-                 * Postać pije miksturę przy
-                 * progu HP, dlatego nie może
-                 * uleczyć więcej niż brakuje
-                 * od progu do pełnego zdrowia.
+                 * Zużywamy serię mikstur w jednym zdarzeniu, aż HP
+                 * przekroczy wybrany próg. Nie ma obrażeń pomiędzy
+                 * kolejnymi miksturami z tej samej serii.
                  */
-                const actualHealing =
-                    Math.max(
+                let hpAtPotion = Math.max(
+                    0,
+                    effectiveLifeHp -
+                    safeDamagePerSecond *
+                    (potionEventAt - lifeStartedAt)
+                );
+                let batchHealing = 0;
+                let batchPotionCount = 0;
+                let nextPotion = potionData;
+
+                while (
+                    nextPotion &&
+                    hpAtPotion <= thresholdHp &&
+                    hpAtPotion < safeMaximumHp &&
+                    batchPotionCount < 100
+                ) {
+                    const requestedHealing = Math.max(
                         1,
                         Math.floor(
-                            Math.min(
-                                requestedHealing,
-                                safeMaximumHp -
-                                thresholdHp
-                            )
+                            safeMaximumHp *
+                            nextPotion.healingPercent / 100
                         )
                     );
+                    const actualHealing = Math.min(
+                        requestedHealing,
+                        safeMaximumHp - hpAtPotion
+                    );
+                    if (actualHealing <= 0) break;
 
-                potionData.quantity -= 1;
+                    nextPotion.quantity -= 1;
+                    hpAtPotion += actualHealing;
+                    batchHealing += actualHealing;
+                    batchPotionCount += 1;
+                    usedPotionCount += 1;
+                    totalPotionHealing += actualHealing;
+                    usageByItem[nextPotion.itemId] =
+                        (usageByItem[nextPotion.itemId] || 0) + 1;
 
-                usedPotionCount += 1;
+                    nextPotion = getNextPotion(
+                        hpAtPotion / safeMaximumHp * 100
+                    );
+                }
 
-                totalPotionHealing +=
-                    actualHealing;
+                if (batchHealing > 0) {
+                    lifeDurationSeconds +=
+                        batchHealing / safeDamagePerSecond;
 
-                usageByItem[
-                    potionData.itemId
-                ] =
-                    (
-                        usageByItem[
-                        potionData.itemId
-                        ] || 0
-                    ) +
-                    1;
-
-                /*
-                 * Leczenie wydłuża czas życia.
-                 */
-                lifeDurationSeconds +=
-                    actualHealing /
-                    safeDamagePerSecond;
-
-                if (phoenixHeal) {
-                    const hpAtPotion =
-                        Math.max(
+                    if (phoenixHeal) {
+                        const hpAtEvent = Math.max(
                             0,
                             phoenixSegmentHp -
                             safeDamagePerSecond *
-                            (
-                                nextPotionUseAt -
-                                phoenixSegmentStart
-                            )
+                            (potionEventAt - phoenixSegmentStart)
                         );
-
-                    phoenixSegmentHp =
-                        Math.min(
+                        phoenixSegmentHp = Math.min(
                             safeMaximumHp,
-                            hpAtPotion +
-                            actualHealing
+                            hpAtEvent + batchHealing
                         );
-
-                    phoenixSegmentStart =
-                        nextPotionUseAt;
+                        phoenixSegmentStart = potionEventAt;
+                    }
                 }
 
-                potionReadyAt =
-                    nextPotionUseAt +
-                    cooldownSeconds;
-
-                /*
-                 * Po wypiciu mikstury HP musi
-                 * ponownie spaść do progu.
-                 */
+                potionReadyAt = potionEventAt;
                 nextThresholdAt =
-                    nextPotionUseAt +
-                    actualHealing /
-                    safeDamagePerSecond;
-
-                nextPotionUseAt =
-                    Math.max(
-                        nextThresholdAt,
-                        potionReadyAt
-                    );
+                    potionEventAt +
+                    batchHealing / safeDamagePerSecond;
+                nextPotionUseAt = nextThresholdAt;
             } else {
                 /*
                  * Feniks (Ostatni płomień): leczy procent maks. HP,
@@ -5585,6 +5530,10 @@ function processOfflineCombatProgress(
         return null;
     }
 
+    if (typeof ensureEagleScoutCurrentTarget === "function") {
+        ensureEagleScoutCurrentTarget();
+    }
+
     if (
         typeof resetWarriorCombatState ===
         "function"
@@ -5638,6 +5587,36 @@ function processOfflineCombatProgress(
         Number(enemy.maxHp) ||
         1
     );
+
+    /* Sokoli zwiad: premia dotyczy wyłącznie aktualnego celu, a nie kolejnych zabójstw offline.
+     * Bonus Wilka jest już wliczony w zagregowane obrażenia, więc przeliczamy premię Orła
+     * względem tej samej puli procentowej, zamiast stosować drugi, osobny mnożnik. */
+    const eagleScoutMarkedAtStart = enemy.eagleScoutMarked === true;
+    if (eagleScoutMarkedAtStart && Number(combatDamage.attackCount) > 0 && Number(combatDamage.damage) > 0) {
+        const originalDamage = Number(combatDamage.damage);
+        const eaglePercent = Math.max(0, Number(enemy.eagleScoutBonusPercent) || 0);
+        const wolfPercent = typeof getCompanionBonus === "function"
+            ? Math.max(0, Number(getCompanionBonus("damageDealt")) || 0)
+            : 0;
+        const normalPool = 1 + wolfPercent / 100;
+        const combinedPool = 1 + (wolfPercent + eaglePercent) / 100;
+        const eagleRelativeMultiplier = normalPool > 0 ? combinedPool / normalPool : 1;
+        const normalDamagePerAttack = Number(combatDamage.damage) / Number(combatDamage.attackCount);
+        const markedDamagePerAttack = normalDamagePerAttack * eagleRelativeMultiplier;
+
+        if (eaglePercent > 0 && normalDamagePerAttack > 0) {
+            const attacksToDefeatMarkedTarget = Math.ceil(currentEnemyHp / markedDamagePerAttack);
+            if (attacksToDefeatMarkedTarget <= Number(combatDamage.attackCount)) {
+                // Po pokonaniu oznaczonego celu pozostałe ataki zadają zwykłe obrażenia.
+                combatDamage.damage = currentEnemyHp +
+                    Math.max(0, Number(combatDamage.attackCount) - attacksToDefeatMarkedTarget) * normalDamagePerAttack;
+            } else {
+                // Cel przeżywa całe okno offline: wszystkie ataki trafiają go z premią.
+                combatDamage.damage = Number(combatDamage.attackCount) * markedDamagePerAttack;
+            }
+            combatDamage.eagleScoutBonusDamage = Math.max(0, combatDamage.damage - originalDamage);
+        }
+    }
 
     /*
      * Jeżeli aktualny przeciwnik przeżył,
@@ -5788,7 +5767,10 @@ function processOfflineCombatProgress(
         eliteModifierDescription:
             enemy
                 .eliteModifierDescription ||
-            ""
+            "",
+        eagleScoutMarked: enemy.eagleScoutMarked === true,
+        eagleScoutBonusPercent: Number(enemy.eagleScoutBonusPercent) || 0,
+        eagleScoutRequiredKills: Number(enemy.eagleScoutRequiredKills) || 0
     };
 
     const currentEnemyWasBoss =
@@ -6037,6 +6019,13 @@ function processOfflineCombatProgress(
         Array.from(
             enemyKillTotals.values()
         );
+
+    if (typeof applyEagleScoutOfflineKills === "function") {
+        applyEagleScoutOfflineKills(enemyKills);
+    }
+    if (eagleScoutMarkedAtStart && typeof clearEagleScoutMarker === "function") {
+        clearEagleScoutMarker(enemy);
+    }
 
     if (
         typeof recordBestiaryKills ===

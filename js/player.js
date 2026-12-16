@@ -342,6 +342,7 @@ function resetPlayer() {
     delete player.travelingMerchant;
     delete player.selectedTitleId;
     delete player.dungeonReturnActivity;
+    delete player.dungeonPreparationId;
 
     player.gold = 0;
     player.exp = 0;

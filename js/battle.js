@@ -640,15 +640,30 @@ function autoAttack() {
       ? getSignatureDotBonus(bleedDamage + igniteDamage + poisonDamage)
       : 0;
 
-  enemy.hp -=
+  const eagleDamageBonusPercent =
+    typeof getEagleScoutDamageBonusPercent === "function"
+      ? getEagleScoutDamageBonusPercent(enemy)
+      : 0;
+
+  // Atak podstawowy zawiera już premię Orła w addytywnej puli obrażeń (razem z Wilkiem).
+  // Efekty okresowe dostają tę samą premię osobno; Echo i Rozszczepienie bazują już na
+  // wzmocnionym ataku podstawowym, więc nie doliczamy im jej drugi raz.
+  const periodicDamage =
+    bleedDamage + igniteDamage + poisonDamage + signatureDotBonus + dragonBurnDamage;
+  const boostedPeriodicDamage = Math.floor(
+    periodicDamage * (1 + eagleDamageBonusPercent / 100),
+  );
+  const totalAttackDamage =
     attackResult.damage +
-    bleedDamage +
-    igniteDamage +
-    poisonDamage +
-    signatureDotBonus +
-    dragonBurnDamage +
+    boostedPeriodicDamage +
     riftEchoDamage +
     prismRefraction.damage;
+
+  if (typeof applyEagleScoutCalculatedDamage === "function") {
+    applyEagleScoutCalculatedDamage(enemy, totalAttackDamage);
+  } else {
+    enemy.hp -= totalAttackDamage;
+  }
 
   if (riftEchoDamage > 0) {
     addCombatLog("🌀 Echo rozdarcia powtarza atak: " + riftEchoDamage + " obrażeń.");
@@ -1664,6 +1679,15 @@ function trySpawnBoss() {
 function startFight() {
   console.log("START");
 
+  // Zwykłe polowanie anuluje przygotowanie do lochu (wyprawa ma już aktywny stan przy starcie).
+  if (
+    typeof clearDungeonPreparation === "function" &&
+    typeof isDungeonRunActive === "function" &&
+    !isDungeonRunActive()
+  ) {
+    clearDungeonPreparation();
+  }
+
   if (typeof resetSignatureCombatState === "function") {
     resetSignatureCombatState();
   }
@@ -1850,8 +1874,16 @@ function stopFight(resetCurrentEnemy = true) {
 }
 
 function toggleFight() {
+  const preparedDungeonId =
+    typeof getDungeonPreparationId === "function"
+      ? getDungeonPreparationId()
+      : null;
+
   if (isFighting) {
     stopFight();
+  } else if (preparedDungeonId) {
+    // Przygotowanie do lochu: dopiero teraz pobieramy klucz i opłatę i zaczynamy wyprawę.
+    startDungeonRun(preparedDungeonId);
   } else {
     startFight();
   }

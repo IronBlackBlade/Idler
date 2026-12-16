@@ -158,14 +158,8 @@ function ensureAutoHealingState() {
                 .thresholdPercent
         );
 
-    player.autoHealing.cooldownUntil =
-        Math.max(
-            0,
-            Number(
-                player.autoHealing
-                    .cooldownUntil
-            ) || 0
-        );
+    /* Stare zapisy mogły zawierać cooldown; leczenie jest teraz bez odnowienia. */
+    player.autoHealing.cooldownUntil = 0;
 }
 
 function getHealingPotionItems() {
@@ -459,29 +453,6 @@ function useHealingPotion(
         };
     }
 
-    const cooldownSeconds =
-        getAutoHealingCooldownSecondsLeft();
-
-    if (cooldownSeconds > 0) {
-        if (
-            !automatic &&
-            typeof showNotification ===
-            "function"
-        ) {
-            showNotification(
-                "Mikstura leczenia będzie gotowa za " +
-                cooldownSeconds +
-                " s.",
-                "error"
-            );
-        }
-
-        return {
-            used: false,
-            healing: 0
-        };
-    }
-
     const inventoryEntry =
         player.inventory.find(
             entry => {
@@ -588,10 +559,7 @@ function useHealingPotion(
             );
     }
 
-    player.autoHealing
-        .cooldownUntil =
-        Date.now() +
-        AUTO_HEALING_COOLDOWN_MS;
+    player.autoHealing.cooldownUntil = 0;
 
     const remainingQuantity =
         Math.max(
@@ -650,6 +618,7 @@ function useHealingPotion(
     }
 
     if (
+        !automatic &&
         typeof renderAutoHealingPanel ===
         "function"
     ) {
@@ -667,72 +636,56 @@ function useHealingPotion(
 function tryUseAutoHealingPotion() {
     ensureAutoHealingState();
 
-    const potionItem =
-        getSelectedAutoHealingPotion();
-
-    const selectedPotionId =
-        potionItem?.id || null;
-
-    if (
-        !potionItem ||
-        !selectedPotionId
-    ) {
+    if (Number(player.hp) <= 0) {
         return false;
     }
+
+    const maximumHp = Math.max(
+        1,
+        Number(getDerivedStats().maxHp) || 1
+    );
+    const thresholdHp = maximumHp *
+        player.autoHealing.thresholdPercent / 100;
+
+    if (Number(player.hp) > thresholdHp) {
+        return false;
+    }
+
+    let usedAny = false;
+    let safetyCounter = 0;
 
     /*
-     * Nie leczymy po śmiertelnym
-     * uderzeniu przeciwnika.
+     * Leczymy seriami w jednym rozliczeniu ataku.
+     * Kończymy natychmiast po przekroczeniu wybranego progu HP,
+     * zamiast zużywać tylko jedną miksturę na tick.
      */
-    if (
-        Number(player.hp) <= 0
+    while (
+        Number(player.hp) <= thresholdHp &&
+        Number(player.hp) < maximumHp &&
+        safetyCounter < 100
     ) {
-        return false;
+        const potionItem = getSelectedAutoHealingPotion();
+        if (!potionItem?.id) break;
+
+        const result = useHealingPotion(potionItem.id, true);
+        if (!result.used || result.healing <= 0) break;
+
+        usedAny = true;
+        safetyCounter += 1;
     }
 
-    const derived =
-        getDerivedStats();
-
-    const maximumHp =
-        Math.max(
-            1,
-            Number(
-                derived.maxHp
-            ) || 1
-        );
-
-    const currentHpPercent =
-        Math.max(
-            0,
-            Number(player.hp) || 0
-        ) /
-        maximumHp *
-        100;
-
-    if (
-        currentHpPercent >
-        player.autoHealing
-            .thresholdPercent
-    ) {
-        return false;
+    if (usedAny) {
+        player.autoHealing.cooldownUntil = 0;
+        if (typeof renderInventory === "function") {
+            renderInventory();
+        }
+        if (typeof renderAutoHealingPanel === "function") {
+            renderAutoHealingPanel();
+        }
     }
 
-    if (
-        getAutoHealingCooldownSecondsLeft() >
-        0
-    ) {
-        return false;
-    }
-
-    const result =
-        useHealingPotion(
-            selectedPotionId,
-            true
-        );
-
-    return result.used === true;
+    return usedAny;
 }
-
 
 function usePotion(potionItemId) {
     const potionItem =

@@ -87,7 +87,10 @@ function grantOfflineDungeonRoomReward(room) {
         encounterType: room.isBoss ? "dungeon_boss" : "dungeon",
         isDungeonEncounter: true,
         isOfflineKill: true,
-        dungeonBaseGold: Number(room.gold) || 0
+        dungeonBaseGold: Number(room.gold) || 0,
+        eagleScoutMarked: room.eagleScoutMarked === true,
+        eagleScoutBonusPercent: Number(room.eagleScoutBonusPercent) || 0,
+        eagleScoutRequiredKills: Number(room.eagleScoutRequiredKills) || 0
     };
 
     try {
@@ -98,12 +101,18 @@ function grantOfflineDungeonRoomReward(room) {
         if (typeof rollLoot === "function") {
             rollLoot(killedEnemy);
         }
-
         if (typeof updateQuests === "function") {
             updateQuests(room.name);
         }
     } catch (error) {
         console.error("Błąd nagród lochu offline:", error);
+    }
+
+    // rollLoot dostał kopię pomieszczenia. Jeżeli to był oznaczony cel,
+    // usuń również znacznik z globalnego przeciwnika, aby następne
+    // prepareDungeonRoom nie odtworzyło zużytego zwiadu.
+    if (room.eagleScoutMarked === true && typeof clearEagleScoutMarker === "function") {
+        clearEagleScoutMarker(enemy);
     }
 
     return { gold, exp };
@@ -130,6 +139,15 @@ function processOfflineDungeonProgress(savedAt, currentTime = Date.now()) {
     const { dungeon, progress, dungeonId } = state;
     const rooms = dungeon.rooms;
     const location = locations[player.location];
+
+    if (typeof ensureEagleScoutCurrentTarget === "function") {
+        ensureEagleScoutCurrentTarget();
+    }
+    const eagleScoutSnapshot = typeof getEagleScoutOfflineSnapshot === "function"
+        ? getEagleScoutOfflineSnapshot()
+        : null;
+    const currentRoomMarked = enemy.eagleScoutMarked === true;
+    const currentRoomBonusPercent = Number(enemy.eagleScoutBonusPercent) || 0;
 
     if (typeof resetWarriorCombatState === "function") {
         resetWarriorCombatState();
@@ -212,15 +230,73 @@ function processOfflineDungeonProgress(savedAt, currentTime = Date.now()) {
     let roomIndex = progress.roomIndex;
     let roomHpLeft = currentRoomHp;
     const clearedRooms = [];
+    const eagleScoutSimulation = eagleScoutSnapshot ? { ...eagleScoutSnapshot } : null;
 
-    while (roomIndex < rooms.length && budget >= roomHpLeft) {
-        budget -= roomHpLeft;
-        clearedRooms.push(rooms[roomIndex]);
-        roomIndex++;
+    while (roomIndex < rooms.length) {
+        const room = rooms[roomIndex];
+        const isBossRoom = room?.isBoss === true;
+        let roomMarked = false;
+        let roomBonusPercent = 0;
 
-        if (roomIndex < rooms.length) {
-            roomHpLeft = rooms[roomIndex].hp;
+        if (!isBossRoom && roomIndex === startRoomIndex && currentRoomMarked) {
+            roomMarked = true;
+            roomBonusPercent = currentRoomBonusPercent;
+        } else if (!isBossRoom && eagleScoutSimulation?.active && eagleScoutSimulation?.ready) {
+            roomMarked = true;
+            roomBonusPercent = Math.max(0, Number(eagleScoutSimulation.readyDamagePercent) || Number(eagleScoutSimulation.damagePercent) || 0);
+            eagleScoutSimulation.ready = false;
         }
+
+        const wolfDamageBonusPercent = typeof getCompanionBonus === "function"
+            ? Math.max(0, Number(getCompanionBonus("damageDealt")) || 0)
+            : 0;
+        const normalDamagePool = 1 + wolfDamageBonusPercent / 100;
+        const combinedDamagePool = 1 + (wolfDamageBonusPercent + roomBonusPercent) / 100;
+        // Budżet offline zawiera już bonus Wilka. Premię Orła przeliczamy
+        // względem tej samej puli procentowej, zamiast mnożyć ją osobno.
+        const damageMultiplier = roomMarked && normalDamagePool > 0
+            ? combinedDamagePool / normalDamagePool
+            : 1;
+        const baseDamageRequired = roomHpLeft / damageMultiplier;
+
+        if (budget >= baseDamageRequired) {
+            budget -= baseDamageRequired;
+            clearedRooms.push({
+                ...room,
+                eagleScoutMarked: roomMarked,
+                eagleScoutBonusPercent: roomMarked ? roomBonusPercent : 0,
+                eagleScoutRequiredKills: roomMarked
+                    ? Number(eagleScoutSimulation?.killsRequired) || Number(enemy.eagleScoutRequiredKills) || 0
+                    : 0
+            });
+
+            if (eagleScoutSimulation && !isBossRoom) {
+                if (roomMarked) {
+                    eagleScoutSimulation.killCount = 0;
+                    eagleScoutSimulation.ready = false;
+                    eagleScoutSimulation.readyDamagePercent = 0;
+                } else if (eagleScoutSimulation.active && !eagleScoutSimulation.ready) {
+                    eagleScoutSimulation.killCount = Math.min(
+                        eagleScoutSimulation.killsRequired,
+                        eagleScoutSimulation.killCount + 1
+                    );
+                    if (eagleScoutSimulation.killCount >= eagleScoutSimulation.killsRequired) {
+                        eagleScoutSimulation.ready = true;
+                        eagleScoutSimulation.readyDamagePercent = eagleScoutSimulation.damagePercent;
+                    }
+                }
+            }
+
+            roomIndex++;
+            if (roomIndex < rooms.length) {
+                roomHpLeft = rooms[roomIndex].hp;
+            }
+            continue;
+        }
+
+        roomHpLeft = Math.max(1, roomHpLeft - budget * damageMultiplier);
+        budget = 0;
+        break;
     }
 
     const completed = roomIndex >= rooms.length;

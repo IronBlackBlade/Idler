@@ -38,7 +38,7 @@ function getActiveClassAbilityBuffs() {
         .filter(buff => buff.until > now);
 }
 
-function getClassAbilityDamageDealtMultiplier() {
+function getClassAbilityDamageDealtPercent() {
     const derived = getDerivedStats();
     const missingHpFraction = Math.max(
         0,
@@ -52,7 +52,14 @@ function getClassAbilityDamageDealtMultiplier() {
             : buff.damageDealtPercent;
     });
 
-    return 1 + percent / 100;
+    return percent;
+}
+
+function getClassAbilityDamageDealtMultiplier() {
+    const eaglePercent = typeof getEagleScoutDamageBonusPercent === "function"
+        ? getEagleScoutDamageBonusPercent(enemy)
+        : 0;
+    return 1 + (getClassAbilityDamageDealtPercent() + eaglePercent) / 100;
 }
 
 function getClassAbilityDamageTakenMultiplier() {
@@ -148,7 +155,11 @@ function castClassAbilityStrike(spell, manaCost) {
     );
 
     player.mana -= manaCost;
-    enemy.hp -= damage;
+    if (typeof applyEagleScoutCalculatedDamage === "function") {
+        applyEagleScoutCalculatedDamage(enemy, damage);
+    } else {
+        enemy.hp -= damage;
+    }
     startSpellCooldown(spell);
 
     let extraText = "";
@@ -309,7 +320,11 @@ function tickClassAbilityBleed() {
         classAbilityState.bleeds.filter(bleed => bleed.ticksRemaining > 0);
 
     if (total > 0) {
-        enemy.hp -= total;
+        if (typeof applyEagleScoutCalculatedDamage === "function") {
+            applyEagleScoutCalculatedDamage(enemy, total);
+        } else {
+            enemy.hp -= total;
+        }
 
         if (typeof addCombatLog === "function") {
             addCombatLog("🩸 Krwawienie zadaje " + total + " obrażeń.");
@@ -328,15 +343,9 @@ function tickClassAbilityBleed() {
 
         calculatePlayerDamage = function () {
             const result = originalCalculatePlayerDamage.apply(this, arguments);
-            const multiplier = getClassAbilityDamageDealtMultiplier();
-
-            if (result && multiplier !== 1) {
-                result.damage = Math.max(
-                    1,
-                    Math.floor(result.damage * multiplier)
-                );
-            }
-
+            // Nie modyfikuj tu obrażeń bezpośrednio. companions.js łączy ten
+            // procent z premiami Wilka, Orła i bossów w jednej puli addytywnej.
+            if (result) result.classAbilityDamageBonusPercent = getClassAbilityDamageDealtPercent();
             return result;
         };
     }
