@@ -91,7 +91,7 @@ begin
   if auth.uid() is null then
     return;
   end if;
-  if p_kind not in ('production', 'tavern') then
+  if p_kind not in ('production', 'tavern', 'test') then
     raise exception 'Nieznany rodzaj powiadomienia.';
   end if;
   if p_fire_at > now() + interval '30 days' then

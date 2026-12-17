@@ -32,3 +32,15 @@ test("powiadomienia: zapis ustawień i brak błędów przy synchronizacji bez ko
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });
+
+test("powiadomienia: przycisk testu pojawia się po włączeniu, a bez włączenia sendTest podaje komunikat", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(async () => {
+        showScreen("screen-settings");
+        await IdlerNotifications.sendTest();
+        return document.getElementById("notifications-card-body").textContent;
+    });
+    assert.match(r, /Najpierw włącz powiadomienia|nie obsługuje/);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});

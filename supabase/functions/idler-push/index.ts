@@ -51,7 +51,7 @@ Deno.serve(async (request: Request) => {
 
   for (const row of due) {
     const targets = (subs || []).filter((sub) =>
-      sub.user_id === row.user_id && sub.prefs && sub.prefs[row.kind] === true
+      sub.user_id === row.user_id && (row.kind === "test" || (sub.prefs && sub.prefs[row.kind] === true))
     );
     for (const sub of targets) {
       try {

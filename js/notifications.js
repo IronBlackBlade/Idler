@@ -325,6 +325,73 @@ const IdlerNotifications = (function () {
     render();
   }
 
+  /* ---------- Test powiadomienia ---------- */
+  const TEST_DELAY_MS = 60000;
+  let testTimer = null;
+
+  async function sendTest() {
+    if (!isActive()) {
+      statusText = "Najpierw włącz powiadomienia.";
+      render();
+      return;
+    }
+
+    if (testTimer) {
+      return;
+    }
+
+    if (isPushSupported() && isSignedIn()) {
+      const registered = await registerSubscription();
+
+      if (!registered) {
+        render();
+        return;
+      }
+
+      const { error } = await getClient().rpc("idler_push_set", {
+        p_tag: "test",
+        p_kind: "test",
+        p_title: "🔔 Test Velmory",
+        p_body: "Powiadomienia działają!",
+        p_fire_at: new Date(Date.now() + TEST_DELAY_MS).toISOString(),
+      });
+
+      if (error) {
+        statusText = "Nie udało się zaplanować testu: " + error.message + " (czy na serwerze jest aktualny push.sql?)";
+        render();
+        return;
+      }
+
+      statusText = "Test zaplanowany. Za ok. minutę przyjdzie powiadomienie z serwera (możesz zamknąć grę lub schować kartę).";
+    } else {
+      statusText = "Test lokalny: schowaj kartę gry, powiadomienie pojawi się za minutę. (Push z serwera wymaga konta i konfiguracji, patrz niżej.)";
+      testTimer = setTimeout(async () => {
+        testTimer = null;
+        try {
+          const registration = await getRegistration();
+          await registration.showNotification("🔔 Test Velmory", {
+            body: "Powiadomienia lokalne działają!",
+            tag: "local-test",
+            icon: "icons/icon-192.png",
+            badge: "icons/icon-192.png",
+          });
+        } catch (error) {
+          /* przeglądarka nie pozwoliła */
+        }
+        render();
+      }, TEST_DELAY_MS);
+    }
+
+    render();
+
+    setTimeout(() => {
+      if (statusText.indexOf("Test") === 0) {
+        statusText = "";
+        render();
+      }
+    }, TEST_DELAY_MS + 15000);
+  }
+
   /* ---------- Karta w ustawieniach ---------- */
   function render() {
     const body = document.getElementById("notifications-card-body");
@@ -370,6 +437,13 @@ const IdlerNotifications = (function () {
         body.appendChild(label);
       });
 
+      const testButton = document.createElement("button");
+      testButton.type = "button";
+      testButton.id = "notifications-test";
+      testButton.textContent = "🧪 Sprawdź powiadomienia";
+      testButton.onclick = () => sendTest();
+      body.appendChild(testButton);
+
       if (!isPushSupported()) {
         addText("Powiadomienia przy zamkniętej grze nie są jeszcze skonfigurowane (brak klucza VAPID). Działają tylko te, gdy gra jest w tle.");
       } else if (!isSignedIn()) {
@@ -405,7 +479,7 @@ const IdlerNotifications = (function () {
     syncTimer = setInterval(syncSchedule, SYNC_INTERVAL_MS);
   }
 
-  return { init, render, enable, disable, notifyLocal, syncSchedule, getSettings: () => settings, isActive };
+  return { init, render, enable, disable, sendTest, notifyLocal, syncSchedule, getSettings: () => settings, isActive };
 })();
 
 window.IdlerNotifications = IdlerNotifications;
