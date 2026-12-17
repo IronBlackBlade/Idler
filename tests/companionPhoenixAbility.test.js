@@ -176,7 +176,9 @@ test("Feniks: współpraca z automatycznymi miksturami (mikstura podnosi HP pona
         out.a = window.__hit(max * 0.38 + d);
         out.aPotions = getInventoryItemQuantity("health_potion");
         out.aCooldown = getPhoenixCooldownUntil();
-        // 10% po ciosie: mikstura -> 25%, Feniks +15% -> 40%; zużyta dokładnie 1 mikstura.
+        // Zostaje jedna mikstura (auto-leczenie pije kolejne, dopóki HP jest poniżej progu).
+        // 10% po ciosie: ostatnia mikstura -> 25%, Feniks +15% -> 40%.
+        removeItemFromInventory("health_potion", getInventoryItemQuantity("health_potion") - 1);
         player.autoHealing.cooldownUntil = 0;
         out.b = window.__hit(max * 0.10 + d);
         out.bPotions = getInventoryItemQuantity("health_potion");
@@ -188,7 +190,7 @@ test("Feniks: współpraca z automatycznymi miksturami (mikstura podnosi HP pona
     assert.equal(r.aPotions, 4);
     assert.equal(r.aCooldown, 0);
     assert.ok(Math.abs(r.b - r.max * 0.4) <= r.max * 0.02, r.b + " vs " + r.max * 0.4);
-    assert.equal(r.bPotions, 3);
+    assert.equal(r.bPotions, 0);
     assert.equal(r.bCooldown, true);
     await g.close();
 });
@@ -345,6 +347,7 @@ test("Feniks: karta pokazuje zdolność, poziomy i status cooldownu", async () =
     const r = await g.evaluate((code) => {
         eval(code);
         showScreen("screen-companions");
+        Object.keys(getCompanionState().owned).forEach(id => companionDetailOpenIds.add(id));
         const modal = document.getElementById("companion-talent-modal");
         if (modal) { modal.remove(); }
         renderCompanionsScreen();

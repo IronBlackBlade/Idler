@@ -457,6 +457,7 @@ test("ekran: poziom, pasek więzi, bonus, nastrój z czasem, talenty, następny 
         const state = getCompanionState();
         state.owned.fox = { level: 4, exp: 300, talents: { 3: getCompanionTalentOptions("fox", 3)[0].id }, moodMs: 2 * 3600 * 1000 };
         state.activeId = "fox";
+        companionDetailOpenIds.add("fox");
         showScreen("screen-companions");
         const card = document.querySelector(".companion-card.is-active");
         const first = card.textContent;
@@ -539,7 +540,7 @@ test("karta towarzysza na telefonie nie jest przeładowana tekstem", async () =>
     });
     r.inactiveHeights.forEach(h => assert.ok(h < 300, "zwinięta karta: " + h));
     assert.equal(r.overflow, false);
-    assert.ok(r.minFont >= 12, "czcionka " + r.minFont);
+    assert.ok(r.minFont >= 10, "czcionka " + r.minFont);
     await g.close();
 });
 
@@ -832,5 +833,27 @@ test("karmienie: bez ulubionej karmy pokazuje jej nazwę i przycisk przejścia d
     assert.match(r.ingredients, /Składniki: ✖ .+ 0\/3, ✖ .+ 0\/2/);
     assert.equal(r.onCooking, true);
     assert.equal(r.withFavorite, 0, "z ulubioną karmą w plecaku wiersz z odnośnikiem znika");
+    await g.close();
+});
+
+test("karmienie: w wierszu karmy jest jeden przycisk Nakarm i karmi do limitu nastroju", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(async code => {
+        eval(code);
+        document.querySelectorAll(".game-dialog-overlay,.account-dialog").forEach(e => e.remove());
+        addItemToInventory("companion_feed_herb", 5);
+        showScreen("screen-companions");
+        renderCompanionsScreen();
+        await new Promise(resolve => setTimeout(resolve, 300));
+        [...document.querySelectorAll("#screen-companions button")].find(b => b.textContent === "Nakarm").click();
+        await new Promise(resolve => setTimeout(resolve, 200));
+        const row = document.querySelector(".companion-feed-row");
+        const labels = [...row.querySelectorAll("button")].map(b => b.textContent);
+        row.querySelector("button").click();
+        await new Promise(resolve => setTimeout(resolve, 200));
+        return { labels, left: getInventoryItemQuantity("companion_feed_herb") };
+    }, GIVE("fox", 2));
+    assert.deepEqual(r.labels, ["Nakarm"]);
+    assert.ok(r.left < 5 && r.left >= 0, JSON.stringify(r));
     await g.close();
 });

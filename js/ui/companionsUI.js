@@ -343,15 +343,11 @@ function buildCompanionFeedPanel(def) {
         ));
         row.appendChild(companionEl("span", "companion-feed-exp", "+" + (entry.moodMs / 3600000) + " godz."));
 
-        [[1, "1"], [entry.quantity, "Wszystko"]].forEach(([amount, label]) => {
-            if (label !== "1" && amount < 2) {
-                return;
-            }
-            const button = companionEl("button", "companion-small-button", label);
-            button.type = "button";
-            button.onclick = () => notifyCompanionError(feedCompanion(def.id, entry.itemId, amount).reason);
-            row.appendChild(button);
-        });
+        const feedButton = companionEl("button", "companion-small-button", "Nakarm");
+        feedButton.type = "button";
+        // Jeden przycisk: karmi tyle sztuk, ile się mieści w limicie Dobrego nastroju (reszta zostaje w plecaku).
+        feedButton.onclick = () => notifyCompanionError(feedCompanion(def.id, entry.itemId, entry.quantity).reason);
+        row.appendChild(feedButton);
         panel.appendChild(row);
     });
 

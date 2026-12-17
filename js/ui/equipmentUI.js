@@ -1673,7 +1673,7 @@ function renderEquipmentSlots() {
                     return;
                 }
 
-                selectEquipmentSlot(
+                openEquipmentSlotQuickMenu(
                     slot
                 );
             };
@@ -2238,4 +2238,145 @@ function renderEquipmentBackpack() {
             );
         }
     );
+}
+
+
+/* ---------- Menu szybkiego wyboru po kliknięciu w kafelek slotu ---------- */
+
+function closeEquipmentSlotQuickMenu() {
+    document.querySelectorAll(".equipment-quick-overlay").forEach(el => el.remove());
+}
+
+function openEquipmentSlotQuickMenu(slot) {
+    const slotDefinition = equipmentSlotDefinitions[slot];
+
+    if (!slotDefinition) {
+        return;
+    }
+
+    closeEquipmentSlotQuickMenu();
+
+    // Lista pod spodem pokazuje te same przedmioty, a porównania liczą się dla tego slotu.
+    selectedEquipmentSlot = slot;
+    currentEquipmentBackpackFilter = "all";
+    currentEquipmentBackpackSubfilter = "all";
+    renderEquipmentSlots();
+
+    const playerLevel = Math.max(1, Number(player.level) || 1);
+    const entries = (Array.isArray(player.inventory) ? player.inventory : [])
+        .filter(entry => {
+            const item = items[entry.itemId];
+            return entry.quantity > 0 && item && item.type === slotDefinition.itemType;
+        })
+        .sort(compareEquipmentBackpackItems);
+
+    const overlay = document.createElement("div");
+    overlay.className = "equipment-quick-overlay";
+    overlay.onclick = event => {
+        if (event.target === overlay) closeEquipmentSlotQuickMenu();
+    };
+
+    const sheet = document.createElement("div");
+    sheet.className = "equipment-quick-sheet";
+    sheet.setAttribute("role", "dialog");
+
+    const header = document.createElement("div");
+    header.className = "equipment-quick-header";
+    const title = document.createElement("strong");
+    title.textContent = slotDefinition.label;
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "equipment-quick-close";
+    close.textContent = "✕";
+    close.onclick = closeEquipmentSlotQuickMenu;
+    header.appendChild(title);
+    header.appendChild(close);
+    sheet.appendChild(header);
+
+    const equippedId = player.equipment && player.equipment[slot];
+    const equippedItem = equippedId ? items[equippedId] : null;
+
+    const current = document.createElement("div");
+    current.className = "equipment-quick-current";
+    const currentText = document.createElement("span");
+    currentText.textContent = equippedItem ? "Założone: " + equippedItem.name : "Slot jest pusty";
+    current.appendChild(currentText);
+    if (equippedItem) {
+        const unequip = document.createElement("button");
+        unequip.type = "button";
+        unequip.className = "equipment-quick-button";
+        unequip.textContent = "Zdejmij";
+        unequip.onclick = () => {
+            unequipItem(slot);
+            closeEquipmentSlotQuickMenu();
+        };
+        current.appendChild(unequip);
+    }
+    sheet.appendChild(current);
+
+    const list = document.createElement("div");
+    list.className = "equipment-quick-list";
+
+    if (entries.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "equipment-quick-empty";
+        empty.textContent = "Nie masz w plecaku przedmiotów pasujących do tego slotu.";
+        list.appendChild(empty);
+    }
+
+    entries.forEach(entry => {
+        const item = items[entry.itemId];
+        const requiredLevel = Math.max(1, Number(item.requiredLevel) || 1);
+        const canEquip = playerLevel >= requiredLevel;
+        const comparison = getEquipmentItemComparison(item);
+        const diffs = comparison.rows
+            .filter(row => row.rawDifference !== 0)
+            .slice(0, 3);
+
+        const row = document.createElement("div");
+        row.className = "equipment-quick-item rarity-" + (item.rarity || "common") + (canEquip ? "" : " level-locked");
+
+        const info = document.createElement("div");
+        info.className = "equipment-quick-info";
+        const name = document.createElement("strong");
+        name.textContent = item.name + (entry.quantity > 1 ? " ×" + entry.quantity : "");
+        const meta = document.createElement("span");
+        meta.textContent = "Poziom " + requiredLevel + " • " + (typeof getRarityName === "function" ? getRarityName(item.rarity) : (item.rarity || ""));
+        info.appendChild(name);
+        info.appendChild(meta);
+
+        if (diffs.length > 0) {
+            const diffLine = document.createElement("div");
+            diffLine.className = "equipment-quick-diffs";
+            diffs.forEach(diff => {
+                const chip = document.createElement("span");
+                chip.className = "equipment-quick-diff " + diff.differenceClass;
+                chip.textContent = diff.label + " " + diff.difference;
+                diffLine.appendChild(chip);
+            });
+            info.appendChild(diffLine);
+        }
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "equipment-quick-button";
+        if (canEquip) {
+            button.textContent = "Załóż";
+            button.onclick = () => {
+                equipItem(entry.itemId, slot);
+                closeEquipmentSlotQuickMenu();
+            };
+        } else {
+            button.textContent = "Poz. " + requiredLevel;
+            button.disabled = true;
+        }
+
+        row.appendChild(info);
+        row.appendChild(button);
+        list.appendChild(row);
+    });
+
+    sheet.appendChild(list);
+    overlay.appendChild(sheet);
+    document.body.appendChild(overlay);
 }

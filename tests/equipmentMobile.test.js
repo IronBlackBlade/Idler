@@ -234,3 +234,27 @@ test("telefon: źródło materiału z lokacją rozwija i podświetla kartę loka
     }
     await g.close();
 });
+
+test("ekwipunek: kliknięcie w kafelek slotu otwiera menu szybkiego wyboru i zakłada przedmiot", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(async () => {
+        document.querySelectorAll(".game-dialog-overlay,.account-dialog").forEach(e => e.remove());
+        player.level = 100;
+        player.equipment.helmet = null;
+        const helmets = Object.values(items).filter(i => i.type === "helmet" && (i.requiredLevel || 1) <= 5).slice(0, 2);
+        helmets.forEach(h => addItemToInventory(h.id, 1));
+        showScreen("screen-equipment");
+        renderEquipmentSlots();
+        document.querySelector('.equipment-slot[data-equipment-slot="helmet"]').click();
+        await new Promise(resolve => setTimeout(resolve, 100));
+        const rows = document.querySelectorAll(".equipment-quick-item").length;
+        const first = document.querySelector(".equipment-quick-item .equipment-quick-button");
+        first.click();
+        await new Promise(resolve => setTimeout(resolve, 100));
+        return { rows, closed: document.querySelectorAll(".equipment-quick-overlay").length === 0, helmet: player.equipment.helmet, ids: helmets.map(h => h.id) };
+    });
+    assert.ok(r.rows >= 1, JSON.stringify(r));
+    assert.ok(r.closed, JSON.stringify(r));
+    assert.ok(r.ids.includes(r.helmet), JSON.stringify(r));
+    await g.close();
+});

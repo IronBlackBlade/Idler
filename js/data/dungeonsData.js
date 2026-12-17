@@ -9,10 +9,10 @@ const dungeons = {
             {
                 id: "goblin_watcher",
                 name: "Gobliński zwiadowca",
-                hp: 580,
-                attack: 85,
-                gold: 19,
-                exp: 28,
+                hp: 309,
+                attack: 25,
+                gold: 62,
+                exp: 185,
                 loot: [
                     { item: "coin_pouch", chance: 35 },
                     { item: "goblin_blade_fragment", chance: 20 }
@@ -21,10 +21,10 @@ const dungeons = {
             {
                 id: "goblin_guard",
                 name: "Gobliński strażnik",
-                hp: 850,
-                attack: 108,
-                gold: 28,
-                exp: 40,
+                hp: 453,
+                attack: 32,
+                gold: 91,
+                exp: 265,
                 loot: [
                     { item: "broken_shield", chance: 30 },
                     { item: "coin_pouch", chance: 45 }
@@ -33,10 +33,10 @@ const dungeons = {
             {
                 id: "goblin_shaman",
                 name: "Gobliński szaman",
-                hp: 1160,
-                attack: 131,
-                gold: 42,
-                exp: 58,
+                hp: 618,
+                attack: 39,
+                gold: 137,
+                exp: 384,
                 loot: [
                     { item: "goblin_blade_fragment", chance: 50 },
                     { item: "old_coin", chance: 20 }
@@ -45,10 +45,10 @@ const dungeons = {
             {
                 id: "goblin_brute",
                 name: "Gobliński brutal",
-                hp: 1650,
-                attack: 170,
-                gold: 61,
-                exp: 82,
+                hp: 879,
+                attack: 50,
+                gold: 199,
+                exp: 542,
                 loot: [
                     { item: "broken_shield", chance: 50 },
                     { item: "coin_pouch", chance: 65 }
@@ -57,10 +57,10 @@ const dungeons = {
             {
                 id: "goblin_king",
                 name: "Król Goblinów",
-                hp: 2770,
-                attack: 216,
-                gold: 142,
-                exp: 180,
+                hp: 2637,
+                attack: 80,
+                gold: 463,
+                exp: 1191,
                 isBoss: true,
                 loot: [
                     { item: "goblin_blade_fragment", chance: 100 },
@@ -72,8 +72,8 @@ const dungeons = {
             chanceItems: [
                 { item: "upgrade_protection_stone", quantity: 1, chance: 0.15 }
             ],
-            gold: 206,
-            exp: 225,
+            gold: 672,
+            exp: 1488,
             items: [
                 {
                     item: "goblin_king_trophy",
@@ -93,10 +93,10 @@ const dungeons = {
             {
                 id: "kobold_scout",
                 name: "Kobold zwiadowca",
-                hp: 1260,
-                attack: 184,
-                gold: 217,
-                exp: 254,
+                hp: 631,
+                attack: 68,
+                gold: 291,
+                exp: 793,
                 loot: [
                     { item: "kobold_ear", chance: 50 },
                     { item: "cave_crystal", chance: 15 }
@@ -105,10 +105,10 @@ const dungeons = {
             {
                 id: "kobold_sapper",
                 name: "Kobold miner",
-                hp: 1890,
-                attack: 210,
-                gold: 304,
-                exp: 344,
+                hp: 947,
+                attack: 77,
+                gold: 408,
+                exp: 1074,
                 loot: [
                     { item: "kobold_pickaxe", chance: 45 },
                     { item: "cave_crystal", chance: 25 }
@@ -117,10 +117,10 @@ const dungeons = {
             {
                 id: "kobold_shaman",
                 name: "Kobold runiczny",
-                hp: 2620,
-                attack: 239,
-                gold: 412,
-                exp: 459,
+                hp: 1313,
+                attack: 88,
+                gold: 553,
+                exp: 1432,
                 loot: [
                     { item: "kobold_crown_fragment", chance: 35 },
                     { item: "cave_crystal", chance: 45 }
@@ -129,10 +129,10 @@ const dungeons = {
             {
                 id: "kobold_champion",
                 name: "Czempion koboldów",
-                hp: 3570,
-                attack: 279,
-                gold: 542,
-                exp: 590,
+                hp: 1789,
+                attack: 103,
+                gold: 728,
+                exp: 1841,
                 loot: [
                     { item: "kobold_crown_fragment", chance: 55 },
                     { item: "stone_core", chance: 30 }
@@ -141,10 +141,10 @@ const dungeons = {
             {
                 id: "kobold_tunnel_king",
                 name: "Władca Podziemi",
-                hp: 5680,
-                attack: 331,
-                gold: 1130,
-                exp: 1180,
+                hp: 5367,
+                attack: 165,
+                gold: 1517,
+                exp: 3683,
                 isBoss: true,
                 loot: [
                     { item: "kobold_crown_fragment", chance: 100 },
@@ -156,8 +156,8 @@ const dungeons = {
             chanceItems: [
                 { item: "upgrade_protection_stone", quantity: 1, chance: 0.15 }
             ],
-            gold: 1740,
-            exp: 1560,
+            gold: 2336,
+            exp: 4868,
             items: [
                 {
                     item: "kobold_king_trophy",
@@ -177,10 +177,10 @@ const dungeons = {
             {
                 id: "runic_sentinel",
                 name: "Runiczny wartownik",
-                hp: 2130,
-                attack: 261,
-                gold: 840,
-                exp: 1440,
+                hp: 1247,
+                attack: 122,
+                gold: 1104,
+                exp: 2720,
                 loot: [
                     { item: "ancient_rune_fragment", chance: 50 },
                     { item: "spectral_essence", chance: 20 }
@@ -189,10 +189,10 @@ const dungeons = {
             {
                 id: "guardian_phantom",
                 name: "Widmo strażnika",
-                hp: 3060,
-                attack: 293,
-                gold: 1160,
-                exp: 1970,
+                hp: 1791,
+                attack: 138,
+                gold: 1524,
+                exp: 3721,
                 loot: [
                     { item: "spectral_essence", chance: 55 },
                     { item: "guardian_core", chance: 20 }
@@ -201,10 +201,10 @@ const dungeons = {
             {
                 id: "ancient_arbiter",
                 name: "Pradawny arbiter",
-                hp: 4260,
-                attack: 331,
-                gold: 1520,
-                exp: 2590,
+                hp: 2493,
+                attack: 155,
+                gold: 1997,
+                exp: 4892,
                 loot: [
                     { item: "guardian_core", chance: 40 },
                     { item: "ancient_rune_fragment", chance: 65 }
@@ -213,10 +213,10 @@ const dungeons = {
             {
                 id: "sanctum_colossus",
                 name: "Kolos sanktuarium",
-                hp: 5790,
-                attack: 373,
-                gold: 1960,
-                exp: 3360,
+                hp: 3389,
+                attack: 175,
+                gold: 2575,
+                exp: 6347,
                 loot: [
                     { item: "guardian_emblem", chance: 30 },
                     { item: "guardian_core", chance: 55 }
@@ -225,10 +225,10 @@ const dungeons = {
             {
                 id: "eternal_guardian",
                 name: "Wieczny Strażnik",
-                hp: 9150,
-                attack: 431,
-                gold: 4200,
-                exp: 7200,
+                hp: 10167,
+                attack: 280,
+                gold: 5518,
+                exp: 13600,
                 isBoss: true,
                 loot: [
                     { item: "guardian_emblem", chance: 100 },
@@ -240,8 +240,8 @@ const dungeons = {
             chanceItems: [
                 { item: "upgrade_protection_stone", quantity: 1, chance: 0.25 }
             ],
-            gold: 5600,
-            exp: 8640,
+            gold: 7358,
+            exp: 16320,
             items: [
                 {
                     item: "eternal_guardian_trophy",
@@ -261,10 +261,10 @@ const dungeons = {
             {
                 id: "frostbound_knight",
                 name: "Rycerz skutej lodem straży",
-                hp: 3790,
-                attack: 401,
-                gold: 2480,
-                exp: 8360,
+                hp: 2351,
+                attack: 194,
+                gold: 4333,
+                exp: 10268,
                 loot: [
                     { item: "frozen_chain", chance: 50 },
                     { item: "frost_essence", chance: 35 }
@@ -273,10 +273,10 @@ const dungeons = {
             {
                 id: "glacial_hunter",
                 name: "Lodowcowy łowca",
-                hp: 5210,
-                attack: 441,
-                gold: 3260,
-                exp: 11000,
+                hp: 3232,
+                attack: 213,
+                gold: 5696,
+                exp: 13510,
                 loot: [
                     { item: "ice_wolf_fur", chance: 55 },
                     { item: "ice_elemental_core", chance: 25 }
@@ -285,10 +285,10 @@ const dungeons = {
             {
                 id: "winter_oracle",
                 name: "Wyrocznia zimy",
-                hp: 6930,
-                attack: 491,
-                gold: 4340,
-                exp: 14400,
+                hp: 4298,
+                attack: 237,
+                gold: 7583,
+                exp: 17686,
                 loot: [
                     { item: "frost_essence", chance: 70 },
                     { item: "frost_crown_fragment", chance: 35 }
@@ -297,10 +297,10 @@ const dungeons = {
             {
                 id: "icebound_colossus",
                 name: "Kolos lodowej twierdzy",
-                hp: 9350,
-                attack: 553,
-                gold: 5580,
-                exp: 19000,
+                hp: 5799,
+                attack: 267,
+                gold: 9749,
+                exp: 23336,
                 loot: [
                     { item: "frost_giant_shard", chance: 60 },
                     { item: "ice_elemental_core", chance: 50 }
@@ -309,10 +309,10 @@ const dungeons = {
             {
                 id: "winter_sovereign",
                 name: "Władca Wiecznej Zimy",
-                hp: 15750,
-                attack: 629,
-                gold: 11800,
-                exp: 41800,
+                hp: 17397,
+                attack: 427,
+                gold: 20616,
+                exp: 51339,
                 isBoss: true,
                 loot: [
                     { item: "frost_crown_fragment", chance: 100 },
@@ -324,8 +324,8 @@ const dungeons = {
             chanceItems: [
                 { item: "upgrade_protection_stone", quantity: 1, chance: 0.25 }
             ],
-            gold: 14000,
-            exp: 47500,
+            gold: 24460,
+            exp: 58340,
             items: [
                 {
                     item: "winter_sovereign_trophy",
@@ -345,10 +345,10 @@ const dungeons = {
             {
                 id: "magma_warrior",
                 name: "Wojownik magmy",
-                hp: 5680,
-                attack: 431,
-                gold: 8190,
-                exp: 52100,
+                hp: 3359,
+                attack: 276,
+                gold: 15805,
+                exp: 37240,
                 loot: [
                     { item: "magma_golem_plate", chance: 55 },
                     { item: "ember_essence", chance: 45 }
@@ -357,10 +357,10 @@ const dungeons = {
             {
                 id: "ember_stalker",
                 name: "Łowca żaru",
-                hp: 7860,
-                attack: 471,
-                gold: 10700,
-                exp: 67500,
+                hp: 4648,
+                attack: 302,
+                gold: 20649,
+                exp: 48247,
                 loot: [
                     { item: "lava_hound_hide", chance: 60 },
                     { item: "obsidian_shard", chance: 35 }
@@ -369,10 +369,10 @@ const dungeons = {
             {
                 id: "obsidian_sage",
                 name: "Obsydianowy mędrzec",
-                hp: 10390,
-                attack: 515,
-                gold: 14000,
-                exp: 87500,
+                hp: 6144,
+                attack: 330,
+                gold: 27017,
+                exp: 62543,
                 loot: [
                     { item: "magma_core", chance: 45 },
                     { item: "volcanic_heart_fragment", chance: 35 }
@@ -381,10 +381,10 @@ const dungeons = {
             {
                 id: "inferno_colossus",
                 name: "Kolos inferna",
-                hp: 14020,
-                attack: 569,
-                gold: 18100,
-                exp: 113000,
+                hp: 8290,
+                attack: 364,
+                gold: 34929,
+                exp: 80770,
                 loot: [
                     { item: "magma_core", chance: 65 },
                     { item: "obsidian_shard", chance: 60 }
@@ -393,10 +393,10 @@ const dungeons = {
             {
                 id: "flame_tyrant",
                 name: "Tyran Płomieni",
-                hp: 24200,
-                attack: 647,
-                gold: 37000,
-                exp: 234000,
+                hp: 24870,
+                attack: 582,
+                gold: 71402,
+                exp: 167258,
                 isBoss: true,
                 loot: [
                     { item: "volcanic_heart_fragment", chance: 100 },
@@ -408,8 +408,8 @@ const dungeons = {
             chanceItems: [
                 { item: "upgrade_protection_stone", quantity: 1, chance: 0.35 }
             ],
-            gold: 42900,
-            exp: 278000,
+            gold: 82788,
+            exp: 198708,
             items: [
                 {
                     item: "flame_tyrant_trophy",
@@ -429,10 +429,10 @@ const dungeons = {
             {
                 id: "memory_keeper",
                 name: "Strażnik wspomnień",
-                hp: 8260,
-                attack: 577,
-                gold: 29900,
-                exp: 162000,
+                hp: 4926,
+                attack: 391,
+                gold: 45116,
+                exp: 76735,
                 loot: [
                     {
                         item: "memory_fragment",
@@ -447,10 +447,10 @@ const dungeons = {
             {
                 id: "rift_stalker",
                 name: "Tropiciel Rozdarcia",
-                hp: 10610,
-                attack: 633,
-                gold: 37400,
-                exp: 206000,
+                hp: 6328,
+                attack: 429,
+                gold: 56432,
+                exp: 97577,
                 loot: [
                     {
                         item: "dimensional_thread",
@@ -465,10 +465,10 @@ const dungeons = {
             {
                 id: "void_seer",
                 name: "Wieszcz Pustki",
-                hp: 13740,
-                attack: 703,
-                gold: 47300,
-                exp: 258000,
+                hp: 8194,
+                attack: 476,
+                gold: 71370,
+                exp: 122208,
                 loot: [
                     {
                         item: "astral_pupil",
@@ -483,10 +483,10 @@ const dungeons = {
             {
                 id: "chaos_colossus",
                 name: "Kolos Chaosu",
-                hp: 18900,
-                attack: 789,
-                gold: 61000,
-                exp: 335000,
+                hp: 11272,
+                attack: 535,
+                gold: 92042,
+                exp: 158681,
                 loot: [
                     {
                         item: "rift_core",
@@ -505,10 +505,10 @@ const dungeons = {
             {
                 id: "abyss_citadel_sovereign",
                 name: "Suweren Otchłani",
-                hp: 32940,
-                attack: 923,
-                gold: 120000,
-                exp: 669000,
+                hp: 33816,
+                attack: 856,
+                gold: 181066,
+                exp: 316887,
                 isBoss: true,
                 loot: [
                     {
@@ -531,8 +531,8 @@ const dungeons = {
             chanceItems: [
                 { item: "upgrade_protection_stone", quantity: 1, chance: 0.35 }
             ],
-            gold: 137000,
-            exp: 764000,
+            gold: 206717,
+            exp: 361886,
             items: [
                 {
                     item: "abyss_sovereign_trophy",
@@ -553,10 +553,10 @@ const dungeons = {
             {
                 id: "sunken_gate_guardian",
                 name: "Strażnik Zatopionej Bramy",
-                hp: 9900,
-                attack: 698,
-                gold: 41000,
-                exp: 222000,
+                hp: 4929,
+                attack: 390,
+                gold: 44946,
+                exp: 76789,
                 loot: [
                     {
                         item: "rusted_guard_medal",
@@ -571,10 +571,10 @@ const dungeons = {
             {
                 id: "court_hydromancer",
                 name: "Nadworny Hydromanta",
-                hp: 12940,
-                attack: 768,
-                gold: 51700,
-                exp: 281000,
+                hp: 6443,
+                attack: 429,
+                gold: 56675,
+                exp: 97197,
                 loot: [
                     {
                         item: "enchanted_shell",
@@ -589,10 +589,10 @@ const dungeons = {
             {
                 id: "royal_siren",
                 name: "Królewska Syrena",
-                hp: 16740,
-                attack: 858,
-                gold: 65400,
-                exp: 357000,
+                hp: 8335,
+                attack: 479,
+                gold: 71694,
+                exp: 123485,
                 loot: [
                     {
                         item: "song_crystal",
@@ -607,10 +607,10 @@ const dungeons = {
             {
                 id: "palace_reef_colossus",
                 name: "Kolos Pałacowych Raf",
-                hp: 22120,
-                attack: 956,
-                gold: 83600,
-                exp: 456000,
+                hp: 11013,
+                attack: 534,
+                gold: 91645,
+                exp: 157729,
                 loot: [
                     {
                         item: "living_coral_shard",
@@ -629,10 +629,10 @@ const dungeons = {
             {
                 id: "spectral_deep_king",
                 name: "Widmowy Król Głębin",
-                hp: 36340,
-                attack: 1088,
-                gold: 160000,
-                exp: 880000,
+                hp: 33039,
+                attack: 854,
+                gold: 175398,
+                exp: 304389,
                 isBoss: true,
                 loot: [
                     {
@@ -655,8 +655,8 @@ const dungeons = {
             chanceItems: [
                 { item: "upgrade_protection_stone", quantity: 1, chance: 0.35 }
             ],
-            gold: 182000,
-            exp: 1020000,
+            gold: 199515,
+            exp: 352815,
             items: [
                 {
                     item:
@@ -677,10 +677,10 @@ const dungeons = {
             {
                 id: "spire_crystal_sentinel",
                 name: "Kryształowy Wartownik",
-                hp: 11530,
-                attack: 819,
-                gold: 128000,
-                exp: 704000,
+                hp: 6610,
+                attack: 559,
+                gold: 229863,
+                exp: 167958,
 
                 loot: [
                     {
@@ -697,10 +697,10 @@ const dungeons = {
             {
                 id: "prismatic_channeler",
                 name: "Pryzmatyczny Kanałowiec",
-                hp: 14480,
-                attack: 883,
-                gold: 158000,
-                exp: 861000,
+                hp: 8301,
+                attack: 603,
+                gold: 283737,
+                exp: 205415,
 
                 loot: [
                     {
@@ -717,10 +717,10 @@ const dungeons = {
             {
                 id: "geode_titan",
                 name: "Tytan Geod",
-                hp: 18210,
-                attack: 959,
-                gold: 192000,
-                exp: 1060000,
+                hp: 10439,
+                attack: 655,
+                gold: 344794,
+                exp: 252891,
 
                 loot: [
                     {
@@ -741,10 +741,10 @@ const dungeons = {
             {
                 id: "spire_prismatic_guardian",
                 name: "Strażnik Pryzmatycznego Tronu",
-                hp: 24020,
-                attack: 1035,
-                gold: 237000,
-                exp: 1310000,
+                hp: 13770,
+                attack: 707,
+                gold: 425606,
+                exp: 312536,
 
                 loot: [
                     {
@@ -765,10 +765,10 @@ const dungeons = {
             {
                 id: "prismatic_spire_sovereign",
                 name: "Władca Pryzmatycznej Iglicy",
-                hp: 39750,
+                hp: 41310,
                 attack: 1131,
-                gold: 445000,
-                exp: 2450000,
+                gold: 799133,
+                exp: 584513,
                 isBoss: true,
 
                 loot: [
@@ -792,8 +792,8 @@ const dungeons = {
             chanceItems: [
                 { item: "upgrade_protection_stone", quantity: 1, chance: 0.35 }
             ],
-            gold: 543000,
-            exp: 2930000,
+            gold: 975122,
+            exp: 699030,
 
             items: [
                 {
@@ -814,10 +814,10 @@ const dungeons = {
             {
                 id: "forge_sentry",
                 name: "Wartownik Kuźni",
-                hp: 13780,
-                attack: 946,
-                gold: 192000,
-                exp: 986000,
+                hp: 8640,
+                attack: 618,
+                gold: 345600,
+                exp: 254035,
 
                 loot: [
                     {
@@ -834,10 +834,10 @@ const dungeons = {
             {
                 id: "clockwork_overseer",
                 name: "Nadzorca Mechanizmów",
-                hp: 17250,
-                attack: 1020,
-                gold: 237000,
-                exp: 1200000,
+                hp: 10815,
+                attack: 667,
+                gold: 426600,
+                exp: 309170,
 
                 loot: [
                     {
@@ -854,10 +854,10 @@ const dungeons = {
             {
                 id: "slag_behemoth",
                 name: "Behemot Żużla",
-                hp: 21650,
-                attack: 1108,
-                gold: 288000,
-                exp: 1480000,
+                hp: 13574,
+                attack: 724,
+                gold: 518400,
+                exp: 381310,
 
                 loot: [
                     {
@@ -878,10 +878,10 @@ const dungeons = {
             {
                 id: "anvil_warden",
                 name: "Strażnik Kowadła",
-                hp: 28600,
-                attack: 1196,
-                gold: 355000,
-                exp: 1830000,
+                hp: 17931,
+                attack: 782,
+                gold: 639000,
+                exp: 471485,
 
                 loot: [
                     {
@@ -902,10 +902,10 @@ const dungeons = {
             {
                 id: "ancient_forge_titan",
                 name: "Pradawny Tytan Kuźni",
-                hp: 47400,
-                attack: 1304,
-                gold: 668000,
-                exp: 3430000,
+                hp: 53793,
+                attack: 1251,
+                gold: 1202400,
+                exp: 883712,
                 isBoss: true,
 
                 loot: [
@@ -929,8 +929,8 @@ const dungeons = {
             chanceItems: [
                 { item: "upgrade_protection_stone", quantity: 1, chance: 0.35 }
             ],
-            gold: 815000,
-            exp: 4100000,
+            gold: 1467000,
+            exp: 1056332,
 
             items: [
                 {
@@ -951,10 +951,10 @@ const dungeons = {
             {
                 id: "storm_sentinel",
                 name: "Wartownik Nawałnicy",
-                hp: 16000,
-                attack: 1072,
-                gold: 259000,
-                exp: 1280000,
+                hp: 10500,
+                attack: 780,
+                gold: 466093,
+                exp: 330936,
 
                 loot: [
                     {
@@ -971,10 +971,10 @@ const dungeons = {
             {
                 id: "cloud_oracle",
                 name: "Wyrocznia Chmur",
-                hp: 20050,
-                attack: 1158,
-                gold: 320000,
-                exp: 1560000,
+                hp: 13000,
+                attack: 840,
+                gold: 575867,
+                exp: 403328,
 
                 loot: [
                     {
@@ -991,10 +991,10 @@ const dungeons = {
             {
                 id: "thunder_colossus",
                 name: "Kolos Gromów",
-                hp: 25150,
-                attack: 1256,
-                gold: 389000,
-                exp: 1920000,
+                hp: 16200,
+                attack: 905,
+                gold: 700039,
+                exp: 496403,
 
                 loot: [
                     {
@@ -1015,10 +1015,10 @@ const dungeons = {
             {
                 id: "gale_templar_captain",
                 name: "Kapitan Templariuszy Wichru",
-                hp: 33250,
-                attack: 1356,
-                gold: 479000,
-                exp: 2380000,
+                hp: 20000,
+                attack: 975,
+                gold: 862001,
+                exp: 615333,
 
                 loot: [
                     {
@@ -1039,10 +1039,10 @@ const dungeons = {
             {
                 id: "citadel_stormlord",
                 name: "Pan Błyskawicznej Cytadeli",
-                hp: 55100,
-                attack: 1476,
-                gold: 902000,
-                exp: 4460000,
+                hp: 60000,
+                attack: 1560,
+                gold: 1623226,
+                exp: 1153104,
                 isBoss: true,
 
                 loot: [
@@ -1066,8 +1066,8 @@ const dungeons = {
             chanceItems: [
                 { item: "upgrade_protection_stone", quantity: 1, chance: 0.35 }
             ],
-            gold: 1100000,
-            exp: 5300000,
+            gold: 1979544,
+            exp: 1370280,
 
             items: [
                 {

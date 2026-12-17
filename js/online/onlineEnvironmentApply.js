@@ -23,6 +23,8 @@
     window.IDLER_ONLINE_CONFIG = {
       supabaseUrl: test.supabaseUrl,
       supabaseAnonKey: test.supabaseAnonKey,
+      // Klucz VAPID (powiadomienia push) może być ten sam w obu projektach; testConfig może go nadpisać.
+      vapidPublicKey: test.vapidPublicKey || (window.IDLER_ONLINE_CONFIG && window.IDLER_ONLINE_CONFIG.vapidPublicKey) || "",
     };
   }
 

@@ -216,6 +216,7 @@ test("Smoczek: karta pokazuje Smoczy skarbiec, szanse i poziomy", async () => {
     const r = await g.evaluate((code) => {
         eval(code);
         showScreen("screen-companions");
+        Object.keys(getCompanionState().owned).forEach(id => companionDetailOpenIds.add(id));
         const modal = document.getElementById("companion-talent-modal");
         if (modal) { modal.remove(); }
         renderCompanionsScreen();

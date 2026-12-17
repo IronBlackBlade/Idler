@@ -280,3 +280,37 @@ self.addEventListener("fetch", event => {
 
     event.respondWith(networkFirst(request));
 });
+
+/* ---------- Powiadomienia push ---------- */
+self.addEventListener("push", event => {
+    let data = {};
+
+    try {
+        data = event.data ? event.data.json() : {};
+    } catch (error) {
+        data = { title: "Velmora", body: event.data ? event.data.text() : "" };
+    }
+
+    event.waitUntil(self.registration.showNotification(data.title || "Velmora", {
+        body: data.body || "",
+        tag: data.tag || undefined,
+        icon: "icons/icon-192.png",
+        badge: "icons/icon-192.png"
+    }));
+});
+
+self.addEventListener("notificationclick", event => {
+    event.notification.close();
+
+    event.waitUntil((async () => {
+        const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+
+        for (const client of windows) {
+            if ("focus" in client) {
+                return client.focus();
+            }
+        }
+
+        return self.clients.openWindow(self.registration.scope);
+    })());
+});

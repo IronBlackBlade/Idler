@@ -132,10 +132,12 @@ test("Orzeł: premia łączy się addytywnie z bonusem obrażeń Wilka", async (
     const game = await openGame();
     const result = await game.evaluate(() => {
         const state = getCompanionState();
-        state.owned.wolf = { level: 1, exp: 0, talents: {}, moodMs: 0 };
+        state.owned.wolf = { level: 10, exp: 0, talents: {}, moodMs: 0 };
         state.activeId = "wolf";
         Object.assign(enemy, { hp: 10000, maxHp: 10000, encounterType: "normal" });
         const savedRandom = Math.random;
+        const savedAttack = window.getAttack;
+        window.getAttack = () => 1000; // duży atak, żeby zaokrąglenia nie zakłócały porównania procentów
         Math.random = () => 0.99;
         delete enemy.eagleScoutMarked;
         const wolfOnly = calculatePlayerDamage().damage;
@@ -143,6 +145,7 @@ test("Orzeł: premia łączy się addytywnie z bonusem obrażeń Wilka", async (
         enemy.eagleScoutBonusPercent = 10;
         const wolfAndEagle = calculatePlayerDamage().damage;
         Math.random = savedRandom;
+        window.getAttack = savedAttack;
         return { wolfOnly, wolfAndEagle, wolfPercent: getCompanionBonus("damageDealt") };
     });
     assert.equal(result.wolfPercent, 5);
@@ -176,11 +179,13 @@ test("Orzeł: premia łączy się addytywnie z Wilkiem i wzmocnieniem klasowym",
     const game = await openGame();
     const result = await game.evaluate(() => {
         const state = getCompanionState();
-        state.owned.wolf = { level: 1, exp: 0, talents: {}, moodMs: 0 };
+        state.owned.wolf = { level: 10, exp: 0, talents: {}, moodMs: 0 };
         state.owned.eagle = { level: 1, exp: 0, talents: {}, moodMs: 0 };
         state.activeId = "wolf";
         Object.assign(enemy, { hp: 10000, maxHp: 10000, encounterType: "normal" });
         const savedRandom = Math.random;
+        const savedAttack = window.getAttack;
+        window.getAttack = () => 1000; // duży atak, żeby zaokrąglenia nie zakłócały porównania procentów
         Math.random = () => 0.99;
         classAbilityState.buffs = {};
         delete enemy.eagleScoutMarked;
@@ -190,6 +195,7 @@ test("Orzeł: premia łączy się addytywnie z Wilkiem i wzmocnieniem klasowym",
         enemy.eagleScoutBonusPercent = 10;
         const combined = calculatePlayerDamage();
         Math.random = savedRandom;
+        window.getAttack = savedAttack;
         return {
             wolfOnly,
             combinedDamage: combined.damage,
@@ -212,6 +218,7 @@ test("Orzeł: status postępu i oznaczonego celu jest widoczny w panelu towarzys
         state.activeId = "eagle";
         player.companionAbilities = { eagle: { killCount: 27, ready: false, readyDamagePercent: 0 } };
         showScreen("screen-companions");
+        companionDetailOpenIds.add("eagle");
         renderCompanionsScreen();
         const progress = document.querySelector("[data-eagle-scout] .companion-exp-text")?.textContent || "";
         const status = document.querySelector("[data-eagle-scout-status]")?.textContent || "";

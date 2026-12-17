@@ -14,7 +14,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <title>Velmora</title>
     <!-- ASSETS:CSS:BEGIN -->
-    <link rel="stylesheet" href="css/style.css?v=bbdba36f">
+    <link rel="stylesheet" href="css/style.css?v=9d17c46e">
     <link rel="stylesheet" href="css/tablet.css?v=0943e65a">
     <link rel="stylesheet" href="css/theme.css?v=3c9a6c7a">
     <link rel="stylesheet" href="css/quickPotions.css?v=09bb0682">
@@ -53,7 +53,7 @@
     <link rel="stylesheet" href="css/velmoraGarden.css?v=a2b30f33">
     <link rel="stylesheet" href="css/velmoraFishing.css?v=d2f4af27">
     <link rel="stylesheet" href="css/velmoraGardenCraftingSurfaces.css?v=7fe85d2d">
-    <link rel="stylesheet" href="css/velmoraAlchemy.css?v=c6f288f2">
+    <link rel="stylesheet" href="css/velmoraAlchemy.css?v=49efe643">
     <link rel="stylesheet" href="css/velmoraTavernMerchantSurfaces.css?v=d1281da7">
     <link rel="stylesheet" href="css/velmoraDungeonsQuestsSurfaces.css?v=26547515">
     <link rel="stylesheet" href="css/velmoraCombat.css?v=cdaf4302">
@@ -1711,6 +1711,11 @@
                 </div>
 
                 <div class="game-card">
+                    <div class="card-header">🔔 Powiadomienia</div>
+                    <div id="notifications-card-body"></div>
+                </div>
+
+                <div class="game-card">
                     <div class="card-header">🌐 Konto</div>
                     <div id="account-card-body"></div>
                 </div>
@@ -1831,7 +1836,7 @@
     <!-- ASSETS:JS:BEGIN -->
     <script src="js/online/testConfig.js?v=02c866a5"></script>
     <script src="js/online/onlineEnvironment.js?v=e029f035"></script>
-    <script src="js/version.js?v=74ae543d"></script>
+    <script src="js/version.js?v=b41e5c44"></script>
     <script src="js/data/locations/forest.js?v=29520caf"></script>
     <script src="js/data/locations/cave.js?v=bd89f2a2"></script>
     <script src="js/data/locations/ruins.js?v=981a666e"></script>
@@ -1880,7 +1885,7 @@
     <script src="js/data/classPassivesData.js?v=b06b930b"></script>
     <script src="js/rewardScale.js?v=743d000e"></script>
     <script src="js/data/locations.js?v=9b7f8cc9"></script>
-    <script src="js/data/dungeonsData.js?v=eddc9baa"></script>
+    <script src="js/data/dungeonsData.js?v=2f12ff56"></script>
     <script src="js/data/quests/questFactory.js?v=0a77320b"></script>
     <script src="js/data/quests/combatQuests.js?v=72307110"></script>
     <script src="js/data/quests/miningQuests.js?v=f7f40b6f"></script>
@@ -1962,7 +1967,7 @@
     <script src="js/ui/heroUI.js?v=9900d15f"></script>
     <script src="js/ui/equipmentFiltersUI.js?v=dc2e864c"></script>
     <script src="js/ui/equipmentComparisonUI.js?v=8e8ee23a"></script>
-    <script src="js/ui/equipmentUI.js?v=3e43398a"></script>
+    <script src="js/ui/equipmentUI.js?v=887c7e47"></script>
     <script src="js/ui/inventoryFiltersUI.js?v=4b2cc7c7"></script>
     <script src="js/ui/itemIcons.js?v=21003863"></script>
     <script src="js/ui/quickPotionsUI.js?v=0ec29b55"></script>
@@ -1998,8 +2003,8 @@
     <script src="js/core/backupReminderCore.js?v=3816b5e6"></script>
     <script src="js/backupReminder.js?v=ae450917"></script>
     <script src="js/vendor/supabase-js-2.45.4.js?v=34035ac7"></script>
-    <script src="js/online/onlineConfig.js?v=965c72c3"></script>
-    <script src="js/online/onlineEnvironmentApply.js?v=bc4b72fb"></script>
+    <script src="js/online/onlineConfig.js?v=735cb60e"></script>
+    <script src="js/online/onlineEnvironmentApply.js?v=c47b8a67"></script>
     <script src="js/online/accounts.js?v=b7afb75d"></script>
     <script src="js/ui/accountUI.js?v=a73f0be6"></script>
     <script src="js/online/cloudSave.js?v=5c8e6dd7"></script>
@@ -2017,7 +2022,7 @@
     <script src="js/core/companionCore.js?v=a12298d8"></script>
     <script src="js/companions.js?v=0a770190"></script>
     <script src="js/randomEncounters.js?v=87c35517"></script>
-    <script src="js/ui/companionsUI.js?v=e8ee20ea"></script>
+    <script src="js/ui/companionsUI.js?v=f3750401"></script>
     <script src="js/ui/journalLocationsUI.js?v=c554aa05"></script>
     <script src="js/ui/journalBossesUI.js?v=aa3fd064"></script>
     <script src="js/ui/journalProfessionsUI.js?v=e0cc5845"></script>
@@ -2038,6 +2043,7 @@
     <script src="js/gameTime.js?v=919e7173"></script>
     <script src="js/script.js?v=987706f7"></script>
     <script src="js/pwa.js?v=c4ed2a94"></script>
+    <script src="js/notifications.js?v=7597d405"></script>
     <!-- ASSETS:JS:END -->
 
     <div id="notification-container" class="notification-container"></div>

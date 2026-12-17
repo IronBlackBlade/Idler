@@ -245,6 +245,7 @@ test("Wilk: karta pokazuje zdolność, poziomy i status cooldownu", async () => 
     const r = await g.evaluate((code) => {
         eval(code);
         showScreen("screen-companions");
+        Object.keys(getCompanionState().owned).forEach(id => companionDetailOpenIds.add(id));
         const modal = document.getElementById("companion-talent-modal");
         if (modal) { modal.remove(); }
         renderCompanionsScreen();

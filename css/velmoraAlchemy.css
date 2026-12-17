@@ -715,9 +715,12 @@ html body #screen-alchemy .alchemy-queue-list::-webkit-scrollbar-track {
         grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)) !important;
     }
 
-    html body #screen-alchemy .alchemy-queue-item,
-    html body #screen-alchemy .alchemy-queue-waiting {
+    html body #screen-alchemy .alchemy-queue-item.alchemy-queue-active {
         grid-template-columns: 28px minmax(0, 1fr) auto !important;
+    }
+
+    html body #screen-alchemy .alchemy-queue-item.alchemy-queue-waiting {
+        grid-template-columns: 34px 24px minmax(0, 1fr) auto !important;
     }
 
     html body #screen-alchemy .alchemy-queue-duration {
@@ -742,9 +745,14 @@ html body #screen-alchemy .alchemy-queue-list::-webkit-scrollbar-track {
         font-size: 12px;
     }
 
-    html body #screen-alchemy .alchemy-queue-item,
-    html body #screen-alchemy .alchemy-queue-waiting {
+    html body #screen-alchemy .alchemy-queue-item.alchemy-queue-active {
         grid-template-columns: 25px minmax(0, 1fr) auto !important;
+        gap: 5px !important;
+        padding: 5px !important;
+    }
+
+    html body #screen-alchemy .alchemy-queue-item.alchemy-queue-waiting {
+        grid-template-columns: 34px 22px minmax(0, 1fr) auto !important;
         gap: 5px !important;
         padding: 5px !important;
     }

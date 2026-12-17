@@ -104,7 +104,7 @@ test("Lis: karta towarzysza pokazuje zdolność i pasek tropu", async () => {
         const state = getCompanionState();
         state.owned.fox = createOwnedEntry(); state.activeId = "fox";
         setFoxTrail(7);
-        showScreen("screen-companions"); renderCompanionsScreen();
+        showScreen("screen-companions"); companionDetailOpenIds.add("fox"); renderCompanionsScreen();
         const t = document.querySelector(".companion-ability")?.textContent || "";
         return { t, bar: document.querySelector(".companion-exp[data-fox-trail] .companion-exp-text")?.textContent };
     });

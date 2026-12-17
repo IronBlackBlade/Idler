@@ -2382,3 +2382,88 @@
         font-size: 12px;
     }
 }
+
+/* Menu szybkiego wyboru przedmiotu po kliknięciu w slot (dolny panel) */
+.equipment-quick-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(0, 0, 0, .62);
+}
+
+.equipment-quick-sheet {
+    width: 100%;
+    max-width: 560px;
+    max-height: 78vh;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    box-sizing: border-box;
+    background: #1b2024;
+    border: 1px solid rgba(82, 125, 112, .55);
+    border-radius: 14px 14px 0 0;
+    color: #e3e1d8;
+}
+
+@media (min-width: 700px) {
+    .equipment-quick-overlay { align-items: center; }
+    .equipment-quick-sheet { border-radius: 14px; }
+}
+
+.equipment-quick-header,
+.equipment-quick-current,
+.equipment-quick-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.equipment-quick-header strong { font-size: 18px; color: #d8c48a; }
+.equipment-quick-current { font-size: 14px; color: #c9b98a; }
+
+.equipment-quick-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.equipment-quick-item {
+    padding: 8px 10px;
+    background: #20272b;
+    border: 1px solid rgba(82, 125, 112, .3);
+    border-radius: 10px;
+}
+
+.equipment-quick-item.level-locked { opacity: .6; }
+.equipment-quick-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.equipment-quick-info strong { font-size: 15px; overflow-wrap: anywhere; }
+.equipment-quick-info > span { font-size: 12px; color: #a9b0a8; }
+.equipment-quick-diffs { display: flex; flex-wrap: wrap; gap: 4px; }
+.equipment-quick-diff { font-size: 12px; padding: 1px 6px; border-radius: 8px; background: rgba(255, 255, 255, .06); }
+.equipment-quick-diff.positive { color: #7fd68c; }
+.equipment-quick-diff.negative { color: #e07a6e; }
+
+.equipment-quick-button,
+.equipment-quick-close {
+    flex: 0 0 auto;
+    min-height: 40px;
+    min-width: 72px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(82, 125, 112, .7);
+    background: #2a4a40;
+    color: #f0ead6;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.equipment-quick-button:disabled { background: #2a2f33; color: #8a8f8a; border-color: #3a4044; }
+.equipment-quick-close { min-width: 40px; background: transparent; }
+.equipment-quick-empty { padding: 12px; font-size: 14px; color: #a9b0a8; text-align: center; }

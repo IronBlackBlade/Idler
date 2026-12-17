@@ -274,6 +274,7 @@
     "js/core/gameTimeCore.js",
     "js/gameTime.js",
     "js/script.js",
-    "js/pwa.js"
+    "js/pwa.js",
+    "js/notifications.js"
   ]
 }
