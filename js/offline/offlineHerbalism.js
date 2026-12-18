@@ -85,7 +85,8 @@ function processOfflineHerbalismProgress(
                         setHerbalismSpeedBonus
                     ) || 0
                 ) +
-                skillGatheringSpeedBonus
+                skillGatheringSpeedBonus +
+                (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("herbalism", "speedPercent") : 0)
         });
 
     player.herbalism.cycleStartedAt =
@@ -100,8 +101,21 @@ function processOfflineHerbalismProgress(
         return null;
     }
 
+    /* Drzewko zielarstwa: natychmiastowe dodatkowe cykle. */
+    cycleProgress.completedCycles +=
+        getOfflineOccurrenceCount(
+            cycleProgress.completedCycles,
+            typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("herbalism", "instantCycleChancePercent") : 0
+        );
+
     const basicDropCount =
         cycleProgress.completedCycles;
+
+    const professionExtraHerbCount =
+        getOfflineOccurrenceCount(
+            cycleProgress.completedCycles,
+            typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("herbalism", "extraOreChancePercent") : 0
+        );
 
     if (typeof recordOfflineCompanionStats === "function") {
         recordOfflineCompanionStats({ cycles: cycleProgress.completedCycles });
@@ -110,9 +124,10 @@ function processOfflineHerbalismProgress(
     const rareDropCount =
         getOfflineOccurrenceCount(
             cycleProgress.completedCycles,
-            typeof getCompanionGatherRareChance === "function"
+            (typeof getCompanionGatherRareChance === "function"
                 ? getCompanionGatherRareChance(area.rareChance)
-                : area.rareChance
+                : area.rareChance) +
+            (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("herbalism", "rareChanceBonus") : 0)
         );
 
     /* Niedźwiedź (talent): dodatkowe zwykłe materiały, bez EXP-a (jak dodatkowy surowiec z narzędzia). */
@@ -127,7 +142,7 @@ function processOfflineHerbalismProgress(
     const exceptionalDropCount =
         getOfflineOccurrenceCount(
             cycleProgress.completedCycles,
-            area.exceptionalChance
+            (area.exceptionalChance || 0) + (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("herbalism", "exceptionalChanceBonus") : 0)
         );
 
     const rewards = [
@@ -141,6 +156,13 @@ function processOfflineHerbalismProgress(
         ...distributeOfflineDrops(
             area.basicDrops,
             companionExtraCount,
+            "basic",
+            "noExperience"
+        ),
+
+        ...distributeOfflineDrops(
+            area.basicDrops,
+            professionExtraHerbCount,
             "basic",
             "noExperience"
         ),
@@ -185,9 +207,16 @@ function processOfflineHerbalismProgress(
         reward.experienceQuantity =
             baseQuantity;
 
+        const doubleQuantity =
+            getOfflineOccurrenceCount(
+                baseQuantity,
+                typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("herbalism", "doubleYieldChancePercent") : 0
+            );
+
         reward.quantity =
             baseQuantity +
-            bonusQuantity;
+            bonusQuantity +
+            doubleQuantity;
     });
 
     /* Nasiona roślin ogrodowych (jak w completeHerbalismCycle: GARDEN_PLANT_SEED_DROP_CHANCE_PERCENT na cykl). */

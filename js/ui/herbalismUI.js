@@ -352,6 +352,9 @@ function renderHerbalismActivity(
             ></div>
         </div>
 
+        <button type="button" class="profession-skills-open-button"
+            onclick="openProfessionSkillsPanel('herbalism')">🌳 Umiejętności zielarstwa</button>
+
         <button
             class="herbalism-toggle-button ${isGatheringThisArea
             ? "herbalism-stop-button"

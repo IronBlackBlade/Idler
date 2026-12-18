@@ -129,3 +129,20 @@ test("Lis: zabicie przez rollLoot (lokacja i loch) dodaje trop, boss lochu nie",
     assert.equal(res, 2);
     await g.close();
 });
+
+test("Lis: skrytka w lochu offline daje też złoto (pokój ma pole gold)", async () => {
+    const g = await openGame({ seed: 1 });
+    const res = await g.evaluate(() => {
+        const state = getCompanionState();
+        state.owned.fox = createOwnedEntry(); state.activeId = "fox";
+        player.inventory = []; player.gold = 0; player.exp = 0;
+        const need = getCompanionAbilityTier("fox", getCompanionProgress(state.owned.fox).level).trailNeeded;
+        player.companionAbilities = { fox: { trail: need - 1 } };
+        const room = { id: "test_room", name: "Test", gold: 100, exp: 1, loot: [{ item: Object.keys(items)[0], chance: 50 }] };
+        const reward = grantOfflineDungeonRoomReward(room);
+        return { reward, gold: player.gold };
+    });
+    assert.equal(res.reward.gold, 100);
+    assert.ok(res.gold > 100, JSON.stringify(res));
+    await g.close();
+});

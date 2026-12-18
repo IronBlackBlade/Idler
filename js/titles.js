@@ -121,6 +121,24 @@ function selectTitle(achievementId) {
     }
 }
 
+/* Lista tytułów do okna wyboru (avatar + tytuł). */
+function getTitleEntries() {
+    const definitions =
+        typeof getJournalAchievementDefinitions === "function" ? getJournalAchievementDefinitions() : [];
+
+    return Object.keys(ACHIEVEMENT_TITLES).map(id => {
+        const achievement = definitions.find(definition => definition.id === id);
+        return {
+            id,
+            title: ACHIEVEMENT_TITLES[id],
+            achievementName: achievement ? achievement.name : id,
+            description: achievement ? achievement.description : "",
+            unlocked: isTitleUnlocked(id),
+            selected: player.selectedTitleId === id
+        };
+    });
+}
+
 function renderPlayerTitle() {
     const element = document.getElementById("side-hero-player-title");
     if (!element) {

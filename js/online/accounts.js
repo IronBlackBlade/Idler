@@ -197,7 +197,7 @@ const IdlerAccounts = (function () {
     try {
       const { data, error } = await client
         .from("player_profiles")
-        .select("id, username, created_at")
+        .select("*")
         .eq("id", user.id)
         .maybeSingle();
 
@@ -543,6 +543,55 @@ const IdlerAccounts = (function () {
     }
   }
 
+  // ---------- Jednorazowa zmiana nicka ----------
+
+  function canChangeUsername() {
+    return state.status === "signedIn" && Boolean(state.profile?.id) && !state.profile?.username_changed_at;
+  }
+
+  async function changeUsername(newName) {
+    const invalid = validateUsername(newName);
+
+    if (invalid) {
+      return { ok: false, error: invalid };
+    }
+
+    if (!client || state.status !== "signedIn") {
+      return { ok: false, error: "Zaloguj się, aby zmienić nick." };
+    }
+
+    if (!canChangeUsername()) {
+      return { ok: false, error: "Nick można zmienić tylko raz." };
+    }
+
+    try {
+      const value = String(newName).trim();
+      const { error } = await client.rpc("idler_change_username", { p_new: value });
+
+      if (error) {
+        const text = String(error.message || "");
+
+        if (/could not find the function|schema cache/i.test(text)) {
+          return { ok: false, error: "Zmiana nicka nie jest jeszcze włączona na serwerze (brak aktualizacji bazy)." };
+        }
+
+        return { ok: false, error: /[ąćęłńóśźż]|nick|nazwa/i.test(text) ? text : translateError(error) };
+      }
+
+      const profile = await loadProfile(state.user);
+
+      if (profile) {
+        setState({ profile });
+      } else {
+        setState({ profile: Object.assign({}, state.profile, { username: value, username_changed_at: new Date().toISOString() }) });
+      }
+
+      return { ok: true };
+    } catch (error) {
+      return { ok: false, error: translateError(error) };
+    }
+  }
+
   // Klient Supabase dla innych modułów online (zapis w chmurze, ranking).
   function getClient() {
     return client;
@@ -562,6 +611,8 @@ const IdlerAccounts = (function () {
     signUp,
     signIn,
     signOut,
+    changeUsername,
+    canChangeUsername,
     sendPasswordReset,
     updatePassword,
     validateEmail,

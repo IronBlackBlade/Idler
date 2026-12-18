@@ -341,6 +341,7 @@ function resetPlayer() {
     delete player.dailyQuests;
     delete player.travelingMerchant;
     delete player.selectedTitleId;
+    delete player.professionSkills;
     delete player.dungeonReturnActivity;
     delete player.dungeonPreparationId;
 

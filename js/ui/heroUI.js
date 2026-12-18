@@ -285,6 +285,13 @@ function refreshCurrentHeroTab() {
 function showHeroTab(tabName) {
     currentHeroTab = tabName;
 
+    if (
+        tabName === "skills" &&
+        typeof renderProfessionSkillsCards === "function"
+    ) {
+        renderProfessionSkillsCards();
+    }
+
     const panels =
         document.querySelectorAll(
             ".hero-tab-panel"

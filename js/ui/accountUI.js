@@ -73,6 +73,24 @@
       logout.addEventListener("click", handleSignOut);
       actions.appendChild(logout);
 
+      if (state.status === "signedIn") {
+        const changePassword = el("button", "", "🔑 Zmień hasło");
+        changePassword.type = "button";
+        changePassword.addEventListener("click", () => openDialog("recovery"));
+        actions.appendChild(changePassword);
+      }
+
+      if (state.status === "signedIn" && state.profile?.id) {
+        if (accounts.canChangeUsername && accounts.canChangeUsername()) {
+          const rename = el("button", "", "✏️ Zmień nick (jednorazowo)");
+          rename.type = "button";
+          rename.addEventListener("click", openChangeUsername);
+          actions.appendChild(rename);
+        } else if (state.profile.username_changed_at) {
+          hint.textContent = (hint.textContent ? hint.textContent + ". " : "") + "Nick został już zmieniony (zmiana jest jednorazowa).";
+        }
+      }
+
       if (state.status === "recovery") {
         const change = el("button", "", "🔑 Ustaw nowe hasło");
         change.type = "button";
@@ -620,7 +638,97 @@
     }
   }
 
-  window.IdlerAccountUI = { renderCard };
+  // ---------- Zmiana nicka (jednorazowa) ----------
+
+  function openChangeUsername() {
+    const accounts = getAccounts();
+
+    if (!accounts || !accounts.canChangeUsername || !accounts.canChangeUsername()) {
+      return;
+    }
+
+    document.querySelectorAll(".change-username-overlay").forEach((node) => node.remove());
+
+    const overlayNode = el("div", "game-dialog-overlay change-username-overlay");
+    const dialog = el("section", "game-dialog");
+    dialog.setAttribute("role", "dialog");
+    dialog.setAttribute("aria-modal", "true");
+    dialog.appendChild(el("h2", "game-dialog-title", "Zmiana nicka"));
+
+    const message = el("div", "game-dialog-message");
+    message.appendChild(el("p", "", "Nick możesz zmienić tylko RAZ. Nowy nick zobaczą inni w rankingu, wiadomościach i przy logowaniu. Stare wiadomości na czacie i forum zostaną z dawnym nickiem."));
+    message.appendChild(el("p", "", "Obecny nick: " + (accounts.getUsername() || "")));
+
+    const input = el("input", "");
+    input.type = "text";
+    input.maxLength = 20;
+    input.placeholder = "Nowy nick (3–20 znaków)";
+    input.autocomplete = "off";
+    input.setAttribute("aria-label", "Nowy nick");
+    message.appendChild(input);
+
+    const error = el("p", "account-card-hint");
+    error.setAttribute("role", "alert");
+    message.appendChild(error);
+    dialog.appendChild(message);
+
+    const actions = el("div", "game-dialog-actions");
+    const cancel = el("button", "game-dialog-cancel", "Anuluj");
+    cancel.type = "button";
+    const confirm = el("button", "game-dialog-confirm", "Zmień nick");
+    confirm.type = "button";
+    actions.append(cancel, confirm);
+    dialog.appendChild(actions);
+
+    const close = () => overlayNode.remove();
+    cancel.addEventListener("click", close);
+
+    confirm.addEventListener("click", async () => {
+      const value = input.value.trim();
+      const invalid = accounts.validateUsername(value);
+
+      if (invalid) {
+        error.textContent = invalid;
+        return;
+      }
+
+      const sure =
+        typeof showGameConfirm === "function"
+          ? await showGameConfirm('Zmienić nick na „' + value + '”? Później nie da się tego zrobić ponownie.', {
+              title: "Potwierdź zmianę nicka",
+              confirmText: "Zmień nick",
+            })
+          : true;
+
+      if (!sure) {
+        return;
+      }
+
+      confirm.disabled = true;
+      error.textContent = "";
+      const result = await accounts.changeUsername(value);
+      confirm.disabled = false;
+
+      if (!result.ok) {
+        error.textContent = result.error;
+        return;
+      }
+
+      close();
+      notify("Nick zmieniony na: " + value);
+    });
+
+    overlayNode.appendChild(dialog);
+    overlayNode.addEventListener("click", (event) => {
+      if (event.target === overlayNode) {
+        close();
+      }
+    });
+    document.body.appendChild(overlayNode);
+    input.focus();
+  }
+
+  window.IdlerAccountUI = { renderCard, openChangeUsername };
 
   // ---------- Start ----------
 

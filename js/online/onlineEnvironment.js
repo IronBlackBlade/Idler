@@ -97,5 +97,22 @@
 
     if (document.body) addBadge();
     else document.addEventListener("DOMContentLoaded", addBadge);
+
+    // Osobna aplikacja testowa na telefonie: inny manifest (inna tożsamość, nazwa i adres startowy),
+    // dzięki czemu „Zainstaluj" / „Dodaj do ekranu" tworzy drugą aplikację, a nie zwykłą.
+    const useTestManifest = () => {
+      const link = document.querySelector('link[rel="manifest"]');
+      if (link) link.setAttribute("href", "manifest-test.webmanifest");
+      const appTitle = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+      if (appTitle) appTitle.setAttribute("content", "Velmora TEST");
+      if (document.title === "Velmora") document.title = "Velmora TEST";
+      const touchIcon = document.querySelector('link[rel="apple-touch-icon"]');
+      if (touchIcon) touchIcon.setAttribute("href", "icons/apple-touch-icon-test.png");
+      const favicon = document.querySelector('link[rel="icon"]');
+      if (favicon) favicon.setAttribute("href", "icons/icon-test-192.png");
+    };
+
+    if (document.head) useTestManifest();
+    else document.addEventListener("DOMContentLoaded", useTestManifest);
   }
 })();

@@ -116,3 +116,71 @@
 @media (prefers-reduced-motion: reduce) {
   .avatar-option, .side-hero-avatar.avatar-changeable, .mobile-topbar-avatar { transition: none; }
 }
+
+/* Zakładki avatar / tytuł w oknie wyboru */
+.avatar-picker-tabs {
+    display: flex;
+    gap: 8px;
+    margin: 0 0 12px;
+}
+
+.avatar-picker-tabs button {
+    flex: 1;
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid var(--vm-control-border, rgba(130, 170, 160, .32));
+    border-radius: 9px;
+    color: var(--vm-text, #e6e1d3);
+    background: var(--vm-button-bg, #293b40);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.avatar-picker-tabs button.active {
+    background: var(--vm-button-primary, #477f70);
+    border-color: var(--vm-primary-border, rgba(130, 190, 174, .58));
+}
+
+.avatar-picker-pane[hidden] { display: none; }
+
+.avatar-title-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 52vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.avatar-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 11px;
+    border: 1px solid var(--vm-control-border, rgba(130, 170, 160, .32));
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .03);
+}
+
+.avatar-title-row.selected { border-color: var(--vm-primary-border, rgba(130, 190, 174, .58)); }
+.avatar-title-row.locked { opacity: .6; }
+.avatar-title-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.avatar-title-info strong { color: var(--vm-gold-bright, #dfc58e); }
+.avatar-title-info span { font-size: 12px; opacity: .8; overflow-wrap: anywhere; }
+
+.avatar-title-row button {
+    flex: 0 0 auto;
+    min-height: 38px;
+    min-width: 76px;
+    padding: 6px 12px;
+    border: 1px solid var(--vm-control-border, rgba(130, 170, 160, .32));
+    border-radius: 9px;
+    color: var(--vm-text, #e6e1d3);
+    background: var(--vm-button-bg, #293b40);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.avatar-title-row.selected button { background: var(--vm-button-primary, #477f70); }
+.avatar-title-row button:disabled { cursor: default; opacity: .7; }

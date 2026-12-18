@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="css/chat.css?v=f2ddfbd0">
     <link rel="stylesheet" href="css/dm.css?v=8b7cb872">
     <link rel="stylesheet" href="css/bottomBar.css?v=f153e882">
-    <link rel="stylesheet" href="css/avatars.css?v=bf181f5d">
+    <link rel="stylesheet" href="css/avatars.css?v=08b0ee37">
     <link rel="stylesheet" href="css/tutorial.css?v=2f4bf803">
     <link rel="stylesheet" href="css/mobileCompact.css?v=5eb5613f">
     <link rel="stylesheet" href="css/nextGoal.css?v=812ee19d">
@@ -59,7 +59,7 @@
     <link rel="stylesheet" href="css/velmoraCombat.css?v=cdaf4302">
     <link rel="stylesheet" href="css/velmoraComponents.css?v=d9b173ba">
     <link rel="stylesheet" href="css/velmoraScreenHeaders.css?v=3b951aa8">
-    <link rel="stylesheet" href="css/velmoraDialogs.css?v=ca1fd7bc">
+    <link rel="stylesheet" href="css/velmoraDialogs.css?v=6d92c83a">
     <link rel="stylesheet" href="css/companions.css?v=d8980662">
     <link rel="stylesheet" href="css/velmoraCookingQueue.css?v=50988888">
     <link rel="stylesheet" href="css/velmoraFishingReadable.css?v=48f9b997">
@@ -77,6 +77,7 @@
     <link rel="stylesheet" href="css/velmoraAreaAccordion.css?v=b5524062">
     <link rel="stylesheet" href="css/velmoraCookingTabs.css?v=2ca4ea56">
     <link rel="stylesheet" href="css/velmoraCraftingCollapse.css?v=755d23a9">
+    <link rel="stylesheet" href="css/professionSkills.css?v=c544d125">
     <!-- ASSETS:CSS:END -->
     <link rel="stylesheet" href="css/velmoraCookingFishingHotfix.css?v=20261212c">
     <link rel="stylesheet" href="css/velmoraSkillsDialogs.css?v=20261212a">
@@ -1512,6 +1513,10 @@
                     </div>
                 </div>
                 <div class="hero-tab-panel" data-hero-panel="skills">
+                    <div class="game-card profession-skills-card">
+                        <div class="card-header">🛠️ Drzewka zawodów</div>
+                        <div id="profession-skills-card-body"></div>
+                    </div>
                     <div class="game-card skills-panel">
                         <div class="card-header">
                             🌳 Drzewka umiejętności
@@ -1835,8 +1840,8 @@
     </div>
     <!-- ASSETS:JS:BEGIN -->
     <script src="js/online/testConfig.js?v=02c866a5"></script>
-    <script src="js/online/onlineEnvironment.js?v=e029f035"></script>
-    <script src="js/version.js?v=ad982c5d"></script>
+    <script src="js/online/onlineEnvironment.js?v=f87b13af"></script>
+    <script src="js/version.js?v=81b5c681"></script>
     <script src="js/data/locations/forest.js?v=29520caf"></script>
     <script src="js/data/locations/cave.js?v=bd89f2a2"></script>
     <script src="js/data/locations/ruins.js?v=981a666e"></script>
@@ -1902,7 +1907,7 @@
     <script src="js/data/economy/materialPrices.js?v=1e3338e0"></script>
     <script src="js/data/economy/processedMaterialPrices.js?v=c49ab4af"></script>
     <script src="js/core/progressionCore.js?v=398b87a3"></script>
-    <script src="js/player.js?v=5c980295"></script>
+    <script src="js/player.js?v=bab55464"></script>
     <script src="js/characterClasses.js?v=e66f19bb"></script>
     <script src="js/core/combatCore.js?v=bcdef9b5"></script>
     <script src="js/core/signatureCore.js?v=6fa553de"></script>
@@ -1910,6 +1915,8 @@
     <script src="js/locationMastery.js?v=7cfa306a"></script>
     <script src="js/attributes.js?v=d59094c4"></script>
     <script src="js/skills.js?v=2d4e64c9"></script>
+    <script src="js/data/professionSkillsData.js?v=02259714"></script>
+    <script src="js/professionSkills.js?v=5891d0c3"></script>
     <script src="js/skillPlanner.js?v=f4090344"></script>
     <script src="js/classAbilities.js?v=2f5b1638"></script>
     <script src="js/equipmentSetCombat.js?v=bf017a4e"></script>
@@ -1936,23 +1943,23 @@
     <script src="js/dungeons.js?v=81ce28a7"></script>
     <script src="js/subclassSignatures.js?v=7f53c2ce"></script>
     <script src="js/battle.js?v=9efea5a0"></script>
-    <script src="js/mining.js?v=21ccef4e"></script>
-    <script src="js/herbalism.js?v=4d16977e"></script>
+    <script src="js/mining.js?v=e4b9b583"></script>
+    <script src="js/herbalism.js?v=1b110ff8"></script>
     <script src="js/fishing.js?v=e1101657"></script>
     <script src="js/alchemy.js?v=09c472d2"></script>
     <script src="js/cooking.js?v=c393ed46"></script>
     <script src="js/tavern.js?v=754ef4d2"></script>
     <script src="js/garden.js?v=37bb9803"></script>
     <script src="js/core/offlineCore.js?v=3cd20d95"></script>
-    <script src="js/offline/offlineMining.js?v=215064e0"></script>
-    <script src="js/offline/offlineHerbalism.js?v=b1f04e4b"></script>
+    <script src="js/offline/offlineMining.js?v=81501e61"></script>
+    <script src="js/offline/offlineHerbalism.js?v=1e84f88b"></script>
     <script src="js/offline/offlineGarden.js?v=fdbd0069"></script>
     <script src="js/offline/offlineFishing.js?v=98a33f7f"></script>
     <script src="js/offline/offlineAlchemy.js?v=e8924cf3"></script>
     <script src="js/offline/offlineCooking.js?v=4231f4de"></script>
     <script src="js/offline/offlineCrafting.js?v=e0750396"></script>
     <script src="js/offline/offlineCombat.js?v=305019d3"></script>
-    <script src="js/offline/offlineDungeons.js?v=330c89ad"></script>
+    <script src="js/offline/offlineDungeons.js?v=4b2146c6"></script>
     <script src="js/offline/offlineManager.js?v=04643e00"></script>
     <script src="js/numberFormat.js?v=1878594b"></script>
     <script src="js/ui/hudUI.js?v=41fe16f4"></script>
@@ -1964,7 +1971,7 @@
     <script src="js/ui/heroBonusesUI.js?v=527fc747"></script>
     <script src="js/ui/heroAttributesUI.js?v=62931441"></script>
     <script src="js/ui/heroClassUI.js?v=8409401c"></script>
-    <script src="js/ui/heroUI.js?v=9900d15f"></script>
+    <script src="js/ui/heroUI.js?v=1eaa3441"></script>
     <script src="js/ui/equipmentFiltersUI.js?v=dc2e864c"></script>
     <script src="js/ui/equipmentComparisonUI.js?v=8e8ee23a"></script>
     <script src="js/ui/equipmentUI.js?v=887c7e47"></script>
@@ -1983,8 +1990,9 @@
     <script src="js/ui/craftingQueueUI.js?v=5f53486a"></script>
     <script src="js/ui/skillsUI.js?v=94f29c5f"></script>
     <script src="js/activityExpEstimate.js?v=1d4b60b4"></script>
-    <script src="js/ui/miningUI.js?v=0352f684"></script>
-    <script src="js/ui/herbalismUI.js?v=0f77e39a"></script>
+    <script src="js/ui/miningUI.js?v=b2410f57"></script>
+    <script src="js/ui/professionSkillsUI.js?v=296fc38f"></script>
+    <script src="js/ui/herbalismUI.js?v=8edfabe6"></script>
     <script src="js/ui/fishingUI.js?v=65317b53"></script>
     <script src="js/ui/alchemyUI.js?v=8e68d153"></script>
     <script src="js/ui/cookingUI.js?v=f2c37823"></script>
@@ -1995,9 +2003,9 @@
     <script src="js/ui/offlineSummaryUI.js?v=86331e0b"></script>
     <script src="js/ui/journalBestiaryUI.js?v=0cbe0d96"></script>
     <script src="js/ui/journalAchievementsUI.js?v=3c60ccb4"></script>
-    <script src="js/titles.js?v=47830aa5"></script>
-    <script src="js/avatars.js?v=f9276be6"></script>
-    <script src="js/tutorial.js?v=899e7d94"></script>
+    <script src="js/titles.js?v=2f86f9bc"></script>
+    <script src="js/avatars.js?v=fb3c5f4a"></script>
+    <script src="js/tutorial.js?v=52a3d4ee"></script>
     <script src="js/ui/attributeCompact.js?v=11afa989"></script>
     <script src="js/saveTransfer.js?v=76d38680"></script>
     <script src="js/core/backupReminderCore.js?v=3816b5e6"></script>
@@ -2005,10 +2013,10 @@
     <script src="js/vendor/supabase-js-2.45.4.js?v=34035ac7"></script>
     <script src="js/online/onlineConfig.js?v=735cb60e"></script>
     <script src="js/online/onlineEnvironmentApply.js?v=c47b8a67"></script>
-    <script src="js/online/accounts.js?v=b7afb75d"></script>
-    <script src="js/ui/accountUI.js?v=a73f0be6"></script>
+    <script src="js/online/accounts.js?v=e53c23df"></script>
+    <script src="js/ui/accountUI.js?v=b6deef11"></script>
     <script src="js/online/cloudSave.js?v=5c8e6dd7"></script>
-    <script src="js/ui/cloudSaveUI.js?v=304bbed4"></script>
+    <script src="js/ui/cloudSaveUI.js?v=ffd52d3d"></script>
     <script src="js/ui/rankingUI.js?v=20fce56b"></script>
     <script src="js/ui/bugReportUI.js?v=ffde5315"></script>
     <script src="js/online/testWelcome.js?v=1501c54e"></script>

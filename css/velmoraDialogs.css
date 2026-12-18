@@ -179,3 +179,37 @@
         flex: 1 1 120px;
     }
 }
+
+/* Wybór zapisu (chmura / to urządzenie): przyciski w nowym stylu, jak reszta okien */
+.cloud-option button {
+    min-height: 40px;
+    padding: 9px 16px;
+    border: 1px solid var(--vm-control-border, rgba(130, 170, 160, .32));
+    border-radius: 9px;
+    color: var(--vm-text, #e6e1d3);
+    background: var(--vm-button-bg, #293b40);
+    cursor: pointer;
+}
+
+.cloud-option button.game-dialog-confirm {
+    color: var(--vm-text-strong, #f0eee3);
+    background: var(--vm-button-primary, #477f70);
+    border-color: var(--vm-primary-border, rgba(130, 190, 174, .58));
+}
+
+.cloud-option button:hover:not(:disabled) {
+    filter: brightness(1.12);
+}
+
+/* Zmiana nicka: pole tekstowe na całą szerokość okna */
+.change-username-overlay input {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 42px;
+    padding: 8px 12px;
+    font-size: 16px;
+    color: var(--vm-text, #e6e1d3);
+    background: rgba(0, 0, 0, .25);
+    border: 1px solid var(--vm-control-border, rgba(130, 170, 160, .32));
+    border-radius: 9px;
+}

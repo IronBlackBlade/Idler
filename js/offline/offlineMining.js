@@ -89,7 +89,8 @@ function processOfflineMiningProgress(
                         setMiningSpeedBonus
                     ) || 0
                 ) +
-                skillGatheringSpeedBonus
+                skillGatheringSpeedBonus +
+                (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("mining", "speedPercent") : 0)
         });
 
     /*
@@ -108,8 +109,21 @@ function processOfflineMiningProgress(
         return null;
     }
 
+    /* Drzewko górnictwa: natychmiastowe dodatkowe cykle. */
+    cycleProgress.completedCycles +=
+        getOfflineOccurrenceCount(
+            cycleProgress.completedCycles,
+            typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("mining", "instantCycleChancePercent") : 0
+        );
+
     const basicDropCount =
         cycleProgress.completedCycles;
+
+    const professionExtraOreCount =
+        getOfflineOccurrenceCount(
+            cycleProgress.completedCycles,
+            typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("mining", "extraOreChancePercent") : 0
+        );
 
     if (typeof recordOfflineCompanionStats === "function") {
         recordOfflineCompanionStats({ cycles: cycleProgress.completedCycles });
@@ -118,9 +132,10 @@ function processOfflineMiningProgress(
     const rareDropCount =
         getOfflineOccurrenceCount(
             cycleProgress.completedCycles,
-            typeof getCompanionGatherRareChance === "function"
+            (typeof getCompanionGatherRareChance === "function"
                 ? getCompanionGatherRareChance(area.rareChance)
-                : area.rareChance
+                : area.rareChance)
+            + (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("mining", "rareChanceBonus") : 0)
         );
 
     /* Niedźwiedź (talent): dodatkowe zwykłe materiały, bez EXP-a (jak dodatkowy surowiec z narzędzia). */
@@ -135,7 +150,7 @@ function processOfflineMiningProgress(
     const exceptionalDropCount =
         getOfflineOccurrenceCount(
             cycleProgress.completedCycles,
-            area.exceptionalChance
+            (area.exceptionalChance || 0) + (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("mining", "exceptionalChanceBonus") : 0)
         );
 
     const basicRewards =
@@ -152,6 +167,13 @@ function processOfflineMiningProgress(
         ...distributeOfflineDrops(
             area.basicDrops,
             companionExtraCount,
+            "basic",
+            "noExperience"
+        ),
+
+        ...distributeOfflineDrops(
+            area.basicDrops,
+            professionExtraOreCount,
             "basic",
             "noExperience"
         ),
@@ -200,9 +222,16 @@ function processOfflineMiningProgress(
         reward.experienceQuantity =
             baseQuantity;
 
+        const doubleQuantity =
+            getOfflineOccurrenceCount(
+                baseQuantity,
+                typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("mining", "doubleYieldChancePercent") : 0
+            );
+
         reward.quantity =
             baseQuantity +
-            bonusQuantity;
+            bonusQuantity +
+            doubleQuantity;
     });
 
     /*

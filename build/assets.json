@@ -63,7 +63,8 @@
     "css/velmoraDesktopFixes.css",
     "css/velmoraAreaAccordion.css",
     "css/velmoraCookingTabs.css",
-    "css/velmoraCraftingCollapse.css"
+    "css/velmoraCraftingCollapse.css",
+    "css/professionSkills.css"
   ],
   "js": [
     "js/online/testConfig.js",
@@ -142,6 +143,8 @@
     "js/locationMastery.js",
     "js/attributes.js",
     "js/skills.js",
+    "js/data/professionSkillsData.js",
+    "js/professionSkills.js",
     "js/skillPlanner.js",
     "js/classAbilities.js",
     "js/equipmentSetCombat.js",
@@ -216,6 +219,7 @@
     "js/ui/skillsUI.js",
     "js/activityExpEstimate.js",
     "js/ui/miningUI.js",
+    "js/ui/professionSkillsUI.js",
     "js/ui/herbalismUI.js",
     "js/ui/fishingUI.js",
     "js/ui/alchemyUI.js",

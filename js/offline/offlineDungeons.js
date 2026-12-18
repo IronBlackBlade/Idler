@@ -87,6 +87,7 @@ function grantOfflineDungeonRoomReward(room) {
         encounterType: room.isBoss ? "dungeon_boss" : "dungeon",
         isDungeonEncounter: true,
         isOfflineKill: true,
+        gold: Number(room.gold) || 0,
         dungeonBaseGold: Number(room.gold) || 0,
         eagleScoutMarked: room.eagleScoutMarked === true,
         eagleScoutBonusPercent: Number(room.eagleScoutBonusPercent) || 0,

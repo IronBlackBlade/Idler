@@ -144,18 +144,49 @@ function openAvatarPicker() {
     dialog.className = "game-dialog avatar-picker";
     dialog.setAttribute("role", "dialog");
     dialog.setAttribute("aria-modal", "true");
-    dialog.setAttribute("aria-label", "Wybór avatara");
+    dialog.setAttribute("aria-label", "Wybór avatara i tytułu");
 
     const title = document.createElement("h2");
     title.className = "game-dialog-title";
     title.textContent = "Wybierz avatar";
     dialog.appendChild(title);
 
+    const tabs = document.createElement("div");
+    tabs.className = "avatar-picker-tabs";
+    const avatarTab = document.createElement("button");
+    avatarTab.type = "button";
+    avatarTab.textContent = "🖼️ Avatary";
+    const titleTab = document.createElement("button");
+    titleTab.type = "button";
+    titleTab.textContent = "🎖️ Tytuły";
+    tabs.appendChild(avatarTab);
+    tabs.appendChild(titleTab);
+    dialog.appendChild(tabs);
+
+    const avatarPane = document.createElement("div");
+    avatarPane.className = "avatar-picker-pane";
+    const titlePane = document.createElement("div");
+    titlePane.className = "avatar-picker-pane";
+    titlePane.hidden = true;
+    dialog.appendChild(avatarPane);
+    dialog.appendChild(titlePane);
+
+    const showTab = (name) => {
+        const titles = name === "titles";
+        avatarPane.hidden = titles;
+        titlePane.hidden = !titles;
+        avatarTab.classList.toggle("active", !titles);
+        titleTab.classList.toggle("active", titles);
+        title.textContent = titles ? "Wybierz tytuł" : "Wybierz avatar";
+    };
+    avatarTab.addEventListener("click", () => showTab("avatars"));
+    titleTab.addEventListener("click", () => showTab("titles"));
+
     const unlockedCount = AVATARS.filter(isAvatarUnlocked).length;
     const summary = document.createElement("p");
     summary.className = "avatar-picker-summary";
     summary.textContent = "Wybierz portret swojego bohatera. Dostępne: " + unlockedCount + " z " + AVATARS.length + ".";
-    dialog.appendChild(summary);
+    avatarPane.appendChild(summary);
 
     const current = getPlayerAvatarId();
     const grid = document.createElement("div");
@@ -206,7 +237,63 @@ function openAvatarPicker() {
         grid.appendChild(button);
     });
 
-    dialog.appendChild(grid);
+    avatarPane.appendChild(grid);
+
+    const titleEntries = typeof getTitleEntries === "function" ? getTitleEntries() : [];
+    const unlockedTitles = titleEntries.filter(entry => entry.unlocked).length;
+    const titleSummary = document.createElement("p");
+    titleSummary.className = "avatar-picker-summary";
+    titleSummary.textContent = "Tytuł pokazuje się pod nazwą bohatera. Dostępne: " + unlockedTitles + " z " + titleEntries.length + ". Odblokowujesz je osiągnięciami.";
+    titlePane.appendChild(titleSummary);
+
+    const titleList = document.createElement("div");
+    titleList.className = "avatar-title-list";
+
+    const addTitleRow = (label, detail, state, onClick, buttonText) => {
+        const row = document.createElement("div");
+        row.className = "avatar-title-row" + (state === "locked" ? " locked" : "") + (state === "selected" ? " selected" : "");
+        const info = document.createElement("div");
+        info.className = "avatar-title-info";
+        const name = document.createElement("strong");
+        name.textContent = label;
+        const sub = document.createElement("span");
+        sub.textContent = detail;
+        info.appendChild(name);
+        info.appendChild(sub);
+        row.appendChild(info);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = buttonText;
+        button.disabled = state === "locked";
+        button.addEventListener("click", onClick);
+        row.appendChild(button);
+        titleList.appendChild(row);
+    };
+
+    addTitleRow("Bez tytułu", "Nie pokazuj tytułu pod nazwą.", player.selectedTitleId ? "" : "selected", () => {
+        selectTitle(null);
+        closeAvatarPicker();
+    }, player.selectedTitleId ? "Wybierz" : "Wybrany");
+
+    titleEntries
+        .sort((a, b) => Number(b.unlocked) - Number(a.unlocked))
+        .forEach(entry => {
+            const detail = entry.unlocked
+                ? "Osiągnięcie: " + entry.achievementName
+                : "Zdobądź: " + entry.achievementName + (entry.description ? " (" + entry.description + ")" : "");
+            addTitleRow(
+                "« " + entry.title + " »",
+                detail,
+                !entry.unlocked ? "locked" : entry.selected ? "selected" : "",
+                () => {
+                    selectTitle(entry.id);
+                    closeAvatarPicker();
+                },
+                !entry.unlocked ? "🔒" : entry.selected ? "Wybrany" : "Wybierz"
+            );
+        });
+
+    titlePane.appendChild(titleList);
 
     const actions = document.createElement("div");
     actions.className = "game-dialog-actions";

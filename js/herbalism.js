@@ -684,7 +684,8 @@ function beginHerbalismCycle(
                 setHerbalismSpeedBonus
             ) || 0
         ) +
-        skillGatheringSpeedBonus;
+        skillGatheringSpeedBonus +
+        (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("herbalism", "speedPercent") : 0);
 
     const speedMultiplier =
         1 +
@@ -758,6 +759,12 @@ function updateHerbalism() {
         completeHerbalismCycle(
             area
         );
+
+        /* Drzewko zielarstwa: szansa na natychmiastowy, darmowy dodatkowy cykl. */
+        const instantCycleChance = typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("herbalism", "instantCycleChancePercent") : 0;
+        if (Math.random() * 100 < instantCycleChance) {
+            completeHerbalismCycle(area);
+        }
 
         beginHerbalismCycle(
             area
@@ -983,6 +990,7 @@ function completeHerbalismCycle(
                 "extraHerbChancePercent"
             )
             : 0;
+    const professionExtraHerbChance = typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("herbalism", "extraOreChancePercent") : 0;
 
     const didFindExtraHerb =
         basicDrop &&
@@ -992,7 +1000,7 @@ function completeHerbalismCycle(
             Number(
                 extraHerbChance
             ) || 0
-        );
+        ) + professionExtraHerbChance;
 
     if (didFindExtraHerb) {
         foundIngredients.push({
@@ -1020,7 +1028,8 @@ function completeHerbalismCycle(
         Math.random() * 100 <
         (typeof getCompanionGatherRareChance === "function"
             ? getCompanionGatherRareChance(area.rareChance || 0)
-            : (area.rareChance || 0))
+            : (area.rareChance || 0)) +
+        (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("herbalism", "rareChanceBonus") : 0)
     ) {
         const rareDrop =
             chooseWeightedHerbalismDrop(
@@ -1038,8 +1047,8 @@ function completeHerbalismCycle(
     if (
         Math.random() * 100 <
         (
-            area.exceptionalChance ||
-            0
+            (area.exceptionalChance || 0) +
+            (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("herbalism", "exceptionalChanceBonus") : 0)
         )
     ) {
         const exceptionalDrop =
@@ -1075,12 +1084,20 @@ function completeHerbalismCycle(
                             : 1
                     );
 
+            /* Drzewko zielarstwa: szansa na podwójny uzysk (dodatkowa sztuka). */
+            const professionDoubleChance = typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("herbalism", "doubleYieldChancePercent") : 0;
+            const doubleBonus =
+                !ingredient.isToolBonus &&
+                Math.random() * 100 < professionDoubleChance
+                    ? 1
+                    : 0;
+
             ingredient.quantity =
-                ingredientQuantity;
+                ingredientQuantity + doubleBonus;
 
             addItemToInventory(
                 ingredient.itemId,
-                ingredientQuantity
+                ingredient.quantity
             );
 
             /* Nasiona zwykłych ziół już nie wypadają (0.2.43) – ogród ma własne rośliny. */
@@ -1229,6 +1246,8 @@ function addHerbalismExp(
     amount
 ) {
     amount = scaleProfessionExp(amount);
+    /* Drzewko zielarstwa: premia do EXP zielarstwa. */
+    amount *= 1 + (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("herbalism", "expPercent") : 0) / 100;
     ensureHerbalismState();
 
     const gainedExp =

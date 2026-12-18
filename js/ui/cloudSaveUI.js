@@ -174,7 +174,7 @@ const IdlerCloudSaveUI = (function () {
       option.appendChild(el("div", "cloud-option-note", config.note));
     }
 
-    const button = el("button", config.primary ? "game-dialog-confirm" : "", config.button);
+    const button = el("button", config.primary ? "game-dialog-confirm" : "game-dialog-cancel", config.button);
     button.type = "button";
     button.addEventListener("click", () => config.onClick(button));
     option.appendChild(button);

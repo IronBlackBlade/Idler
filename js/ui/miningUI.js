@@ -301,6 +301,9 @@ function renderMiningActivity(container) {
             ></div>
         </div>
 
+        <button type="button" class="profession-skills-open-button"
+            onclick="openProfessionSkillsPanel('mining')">🌳 Umiejętności górnictwa</button>
+
         <button
             class="mining-toggle-button ${player.mining.isMining
             ? "mining-stop-button"

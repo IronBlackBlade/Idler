@@ -44,3 +44,24 @@ test("powiadomienia: przycisk testu pojawia się po włączeniu, a bez włączen
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });
+
+test("środowisko testowe: manifest aplikacji testowej ma osobną tożsamość, zwykły startuje w trybie prod", async () => {
+    const fs = require("node:fs");
+    const prod = JSON.parse(fs.readFileSync("manifest.webmanifest", "utf8"));
+    const test = JSON.parse(fs.readFileSync("manifest-test.webmanifest", "utf8"));
+    assert.notEqual(prod.id, test.id);
+    assert.equal(test.start_url, "./?env=test");
+    assert.equal(prod.start_url, "./?env=prod");
+    assert.notEqual(prod.name, test.name);
+});
+
+test("środowisko testowe: ikony aplikacji testowej istnieją i są w manifeście testowym", () => {
+    const fs = require("node:fs");
+    const test = JSON.parse(fs.readFileSync("manifest-test.webmanifest", "utf8"));
+    assert.ok(test.icons.length >= 3);
+    for (const icon of test.icons) {
+        assert.ok(fs.existsSync(icon.src), icon.src);
+        assert.match(icon.src, /icon-test-/);
+    }
+    assert.ok(fs.existsSync("icons/apple-touch-icon-test.png"));
+});

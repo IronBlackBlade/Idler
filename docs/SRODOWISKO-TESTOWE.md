@@ -77,3 +77,10 @@ skasować i założyć od nowa (krok 1–4).
 - Zapisy zwykłego i testowego środowiska są rozdzielone w tej samej przeglądarce, ale konto testowe i zwykłe
   to osobne konta w osobnych bazach (rejestrujesz się osobno).
 - Darmowy plan Supabase usypia projekt po tygodniu bez ruchu. Wystarczy go wznowić w panelu.
+
+## Osobna aplikacja testowa na telefonie
+
+Wejście na adres z `?env=test` ładuje manifest `manifest-test.webmanifest` (nazwa „Velmora TEST", osobna tożsamość i adres startowy `./?env=test`). Dzięki temu „Zainstaluj aplikację" / „Dodaj do ekranu głównego" tworzy **drugą** aplikację obok zwykłej. Zwykły manifest startuje z `?env=prod`, więc zainstalowana zwykła aplikacja zawsze otwiera zwykły projekt, nawet gdy w przeglądarce wybrano test.
+Jak zainstalować: otwórz w przeglądarce telefonu `https://twoja-gra.pl/?env=test` (fioletowa etykieta „ŚRODOWISKO TESTOWE" na górze potwierdza tryb), potem menu przeglądarki → „Zainstaluj aplikację" (Android) albo Udostępnij → „Dodaj do ekranu początkowego" (iPhone). Jeśli wcześniej dodałeś zwykłą, a nowa się nie pojawia: usuń starą ikonę testową i zainstaluj ponownie po odświeżeniu strony.
+
+Aplikacja testowa ma własną ikonę (fioletowe tło i pasek „TEST”): `icons/icon-test-*.png`, `icons/apple-touch-icon-test.png`. Generuje je `node tools/makeIcons.js` razem ze zwykłymi.

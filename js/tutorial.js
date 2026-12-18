@@ -20,9 +20,18 @@ const TUTORIAL_STEPS = Object.freeze([
         title: "Polowanie",
         text: [
             "W zakładce Polowanie wybierasz lokację. Walka z potworami daje EXP, złoto i łupy.",
-            "Nowe lokacje odblokowują się wraz z poziomem. Pokonanie bossa lokacji daje wyjątkowe nagrody."
+            "Nowe lokacje odblokowują się wraz z poziomem. Pokonanie bossa lokacji daje wyjątkowe nagrody, a czasem klucz do lochu lub jajo towarzysza."
         ],
         action: { label: "Pokaż Polowanie", run: () => typeof openHuntingScreen === "function" && openHuntingScreen() }
+    },
+    {
+        icon: "🧪",
+        title: "Leczenie w walce",
+        text: [
+            "Na ekranie walki ustawisz automatyczne leczenie: wybierz miksturę i próg HP (od 1 do 99%). Gdy zdrowie spadnie poniżej progu, mikstury pije się same, bez czekania.",
+            "Mikstury kupisz u kupca albo uwarzysz w Alchemii. Ratownicze zdolności towarzyszy działają dodatkowo."
+        ],
+        action: { label: "Pokaż walkę", run: () => typeof showScreen === "function" && showScreen("screen-combat") }
     },
     {
         icon: "💪",
@@ -34,10 +43,19 @@ const TUTORIAL_STEPS = Object.freeze([
         action: { label: "Pokaż Atrybuty", run: () => typeof openHeroTab === "function" && openHeroTab("attributes") }
     },
     {
+        icon: "✨",
+        title: "Umiejętności i klasa",
+        text: [
+            "W Bohater → Umiejętności wybierasz czary używane w walce i rozdajesz punkty umiejętności.",
+            "Na poziomie " + (typeof SUBCLASS_UNLOCK_LEVEL !== "undefined" ? SUBCLASS_UNLOCK_LEVEL : 50) + " wybierzesz podklasę, która dodaje nowy styl gry."
+        ],
+        action: { label: "Pokaż Umiejętności", run: () => typeof openHeroTab === "function" && openHeroTab("skills") }
+    },
+    {
         icon: "🛡️",
         title: "Wyposażenie i plecak",
         text: [
-            "Przedmioty z łupów trafiają do Plecaka. Lepszy sprzęt zakładasz w Wyposażeniu.",
+            "Przedmioty z łupów trafiają do Plecaka. W Wyposażeniu kliknij kafelek slotu (np. Hełm), a wysunie się lista pasujących przedmiotów z porównaniem statystyk i przyciskiem „Załóż”.",
             "Zbędne rzeczy sprzedasz w Sklepie (Miasto), a w Plecaku możesz je wyszukiwać i sortować."
         ],
         action: { label: "Pokaż Wyposażenie", run: () => typeof openHeroTab === "function" && openHeroTab("equipment") }
@@ -47,7 +65,7 @@ const TUTORIAL_STEPS = Object.freeze([
         title: "Zawody i materiały",
         text: [
             "Kopalnia, Zielarstwo, Ogród i Łowienie dają materiały. Przydadzą się w Rzemiośle, Alchemii i Gotowaniu.",
-            "Zawody zdobywają własne poziomy, więc warto je rozwijać obok walki."
+            "Zawody zdobywają własne poziomy, więc warto je rozwijać obok walki. Nie wiesz, skąd wziąć materiał? Sprawdź Dziennik → Materiały."
         ],
         action: { label: "Pokaż Kopalnię", run: () => typeof openMiningScreen === "function" && openMiningScreen() }
     },
@@ -61,13 +79,40 @@ const TUTORIAL_STEPS = Object.freeze([
         action: { label: "Pokaż Rzemiosło", run: () => typeof showScreen === "function" && showScreen("screen-crafting") }
     },
     {
+        icon: "⚗️",
+        title: "Alchemia i Gotowanie",
+        text: [
+            "Alchemia warzy mikstury, a Gotowanie przygotowuje potrawy. Oba zawody mają kolejkę: ustawiasz kilka pozycji naraz i czekasz.",
+            "Warzenie i gotowanie trwa także wtedy, gdy gra jest zamknięta."
+        ],
+        action: { label: "Pokaż Alchemię", run: () => typeof openAlchemyScreen === "function" && openAlchemyScreen() }
+    },
+    {
         icon: "🗝️",
         title: "Lochy",
         text: [
-            "Boss lokacji może upuścić klucz do lochu. Wyprawa kosztuje klucz i trochę złota, ale kończy się cennymi trofeami.",
+            "Boss lokacji może upuścić klucz do lochu. Wejdź do lochu z panelu Lochy, przygotuj się (czary, mikstury), a dopiero potem rozpocznij wyprawę. Klucz i opłata schodzą dopiero na starcie.",
             "Porażka albo opuszczenie lochu kończy wyprawę, więc wchodź dobrze przygotowany."
         ],
         action: { label: "Pokaż Lochy", run: () => typeof showScreen === "function" && showScreen("screen-dungeons") }
+    },
+    {
+        icon: "🐾",
+        title: "Towarzysze",
+        text: [
+            "Jaja towarzyszy wypadają z bossów i lochów. Z jaja wykluwa się zwierzak, który pomaga w walce lub w zawodach i zdobywa własne poziomy.",
+            "Aktywnego towarzysza karmisz przyciskiem „Nakarm”, co daje mu Dobry nastrój i premie."
+        ],
+        action: { label: "Pokaż Towarzyszy", run: () => typeof showScreen === "function" && showScreen("screen-companions") }
+    },
+    {
+        icon: "🍺",
+        title: "Karczma",
+        text: [
+            "W Mieście → Karczma realizujesz zamówienia gości, budujesz renomę i zlecasz kontrakty specjalistom.",
+            "Gdy kontrakt się skończy, odbierz nagrodę w Karczmie."
+        ],
+        action: { label: "Pokaż Karczmę", run: () => typeof openTavernScreen === "function" && openTavernScreen() }
     },
     {
         icon: "📜",
@@ -77,6 +122,15 @@ const TUTORIAL_STEPS = Object.freeze([
             "Osiągnięcia odblokowują tytuły i avatary."
         ],
         action: { label: "Pokaż Dziennik", run: () => typeof openJournal === "function" && openJournal() }
+    },
+    {
+        icon: "🔔",
+        title: "Powiadomienia",
+        text: [
+            "W Ustawieniach → Powiadomienia włączysz alerty o końcu kolejek, kontrakcie z karczmy i nowych wiadomościach, także gdy gra jest zamknięta (wymaga konta online).",
+            "Przycisk „Sprawdź powiadomienia” pozwala od razu sprawdzić, czy działają."
+        ],
+        action: { label: "Pokaż Ustawienia", run: () => typeof showScreen === "function" && showScreen("screen-settings") }
     },
     {
         icon: "💾",

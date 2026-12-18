@@ -568,7 +568,8 @@ function beginMiningCycle(area) {
                 setMiningSpeedBonus
             ) || 0
         ) +
-        skillGatheringSpeedBonus;
+        skillGatheringSpeedBonus +
+        (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("mining", "speedPercent") : 0);
 
     const speedMultiplier =
         1 +
@@ -625,6 +626,13 @@ function updateMining() {
         player.mining.cycleDurationMs
     ) {
         completeMiningCycle(area);
+
+        /* Drzewko górnictwa: szansa na natychmiastowy, darmowy dodatkowy cykl. */
+        const instantCycleChance = typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("mining", "instantCycleChancePercent") : 0;
+        if (Math.random() * 100 < instantCycleChance) {
+            completeMiningCycle(area);
+        }
+
         beginMiningCycle(area);
 
         saveGame();
@@ -674,6 +682,7 @@ function completeMiningCycle(area) {
                 "extraOreChancePercent"
             )
             : 0;
+    const professionExtraOreChance = typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("mining", "extraOreChancePercent") : 0;
 
     const didFindExtraOre =
         basicDrop &&
@@ -683,7 +692,7 @@ function completeMiningCycle(area) {
             Number(
                 extraOreChance
             ) || 0
-        );
+        ) + professionExtraOreChance;
 
     if (didFindExtraOre) {
         foundResources.push({
@@ -735,7 +744,8 @@ function completeMiningCycle(area) {
         Math.random() * 100 <
         (typeof getCompanionGatherRareChance === "function"
             ? getCompanionGatherRareChance(area.rareChance || 0)
-            : (area.rareChance || 0))
+            : (area.rareChance || 0)) +
+        (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("mining", "rareChanceBonus") : 0)
     ) {
         const rareDrop =
             chooseWeightedMiningDrop(area.rareDrops);
@@ -750,7 +760,7 @@ function completeMiningCycle(area) {
 
     if (
         Math.random() * 100 <
-        (area.exceptionalChance || 0)
+        ((area.exceptionalChance || 0) + (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("mining", "exceptionalChanceBonus") : 0))
     ) {
         const exceptionalDrop =
             chooseWeightedMiningDrop(
@@ -782,12 +792,20 @@ function completeMiningCycle(area) {
                         : 1
                 );
 
+        /* Drzewko górnictwa: szansa na podwójny uzysk (dodatkowa sztuka). */
+        const professionDoubleChance = typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("mining", "doubleYieldChancePercent") : 0;
+        const doubleBonus =
+            !resource.isToolBonus &&
+            Math.random() * 100 < professionDoubleChance
+                ? 1
+                : 0;
+
         resource.quantity =
-            resourceQuantity;
+            resourceQuantity + doubleBonus;
 
         addItemToInventory(
             resource.itemId,
-            resourceQuantity
+            resource.quantity
         );
 
         /*
@@ -863,6 +881,8 @@ function chooseWeightedMiningDrop(dropList) {
 
 function addMiningExp(amount) {
     amount = scaleProfessionExp(amount);
+    /* Drzewko górnictwa: premia do EXP kopania. */
+    amount *= 1 + (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("mining", "expPercent") : 0) / 100;
     ensureMiningState();
 
     const gainedExp =
