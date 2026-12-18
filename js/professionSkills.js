@@ -1,7 +1,7 @@
 /*
  * Drzewka umiejętności zawodów: logika (dane w js/data/professionSkillsData.js).
  *
- * Punkty zawodu NIE są przechowywane: dostępne = (poziom zawodu - 1) - suma kosztów nauczonych
+ * Punkty zawodu NIE są przechowywane: dostępne = floor(poziom/3) + floor(poziom/10) - suma kosztów nauczonych
  * umiejętności tego zawodu. Dzięki temu reset jest darmowy, a punkty nigdy się nie rozjeżdżają.
  * Zapis: player.professionSkills = { "<id umiejętności>": poziom }.
  */
@@ -51,8 +51,29 @@ function getProfessionSkillLevel(skillId) {
     return Math.max(0, Math.min(found.skill.maxLevel, saved));
 }
 
+/* 1 punkt zawodu za każde 3 poziomy zawodu (3, 6, 9, ...) + dodatkowy punkt za każde 10 poziomów. */
+const PROFESSION_SKILL_LEVELS_PER_POINT = 3;
+const PROFESSION_SKILL_LEVELS_PER_BONUS_POINT = 10;
+
+function getProfessionSkillPointsForLevel(level) {
+    const safeLevel = Math.max(0, Math.floor(Number(level) || 0));
+    return Math.floor(safeLevel / PROFESSION_SKILL_LEVELS_PER_POINT) +
+        Math.floor(safeLevel / PROFESSION_SKILL_LEVELS_PER_BONUS_POINT);
+}
+
+/* Ile poziomów zawodu brakuje do następnego punktu. */
+function getProfessionLevelsToNextPoint(treeId) {
+    const level = getProfessionLevel(treeId);
+    const current = getProfessionSkillPointsForLevel(level);
+    let next = level + 1;
+    while (getProfessionSkillPointsForLevel(next) <= current && next < level + 20) {
+        next++;
+    }
+    return next - level;
+}
+
 function getProfessionSkillPointsEarned(treeId) {
-    return Math.max(0, getProfessionLevel(treeId) - 1);
+    return getProfessionSkillPointsForLevel(getProfessionLevel(treeId));
 }
 
 function getProfessionSkillPointsSpent(treeId) {
@@ -135,4 +156,78 @@ function getProfessionSkillBonus(treeId, effectKey) {
         const perLevel = Number(skill.effect && skill.effect[effectKey]) || 0;
         return perLevel ? sum + perLevel * getProfessionSkillLevel(skill.id) : sum;
     }, 0);
+}
+
+/*
+ * Jednorazowa migracja zapisów: stara gałąź „Zbieractwo” w drzewku Eksploracji została zastąpiona
+ * drzewkami zawodów. Zwracamy punkty umiejętności i złoto wydane na te trzy umiejętności.
+ */
+const REMOVED_GATHERING_SKILLS = {
+    experienced_gatherer: { costPerLevel: 1, goldCosts: [500, 1200, 3000, 7500, 18000] },
+    skilled_hands: { costPerLevel: 1, goldCosts: [2500, 6000, 15000, 35000, 80000] },
+    bountiful_harvest: { costPerLevel: 3, goldCosts: [150000] }
+};
+
+function migrateRemovedGatheringSkills() {
+    if (!player || player.gatheringBranchMigrated === true) {
+        return false;
+    }
+
+    let refundedPoints = 0;
+    let refundedGold = 0;
+
+    Object.keys(REMOVED_GATHERING_SKILLS).forEach(skillId => {
+        const definition = REMOVED_GATHERING_SKILLS[skillId];
+        const level = Math.max(0, Math.floor(Number(player.skills?.[skillId]) || 0));
+
+        refundedPoints += level * definition.costPerLevel;
+
+        for (let i = 0; i < level; i++) {
+            refundedGold += Number(definition.goldCosts[i]) || 0;
+        }
+
+        if (player.skills) {
+            delete player.skills[skillId];
+        }
+    });
+
+    if (refundedPoints > 0) {
+        player.skillPoints = Math.max(0, Number(player.skillPoints) || 0) + refundedPoints;
+        player.skillGoldSpent = Math.max(0, (Number(player.skillGoldSpent) || 0) - refundedGold);
+
+        if (typeof addLog === "function") {
+            addLog(
+                "🌳 Zbieractwo przeniesione do drzewek zawodów: zwrócono " + refundedPoints +
+                " pkt umiejętności."
+            );
+        }
+    }
+
+    player.gatheringBranchMigrated = true;
+
+    return refundedPoints > 0;
+}
+
+/*
+ * Po zmianie zasad punktów (1 pkt / 5 poziomów) niektóre zapisy mogą mieć wydane więcej punktów,
+ * niż teraz przysługuje. Takie drzewko resetujemy za darmo, żeby gracz mógł rozdać punkty od nowa.
+ */
+function sanitizeProfessionSkills() {
+    if (!player || typeof professionSkillTrees === "undefined") {
+        return false;
+    }
+
+    let changed = false;
+
+    Object.keys(professionSkillTrees).forEach(treeId => {
+        if (getProfessionSkillPointsSpent(treeId) > getProfessionSkillPointsEarned(treeId)) {
+            const state = ensureProfessionSkillsState();
+            professionSkillTrees[treeId].skills.forEach(skill => {
+                delete state[skill.id];
+            });
+            changed = true;
+        }
+    });
+
+    return changed;
 }

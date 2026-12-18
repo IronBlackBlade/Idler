@@ -285,6 +285,9 @@ function renderFishingActivity(container) {
                 </div>
             </div>
 
+            <button type="button" class="profession-skills-open-button"
+                onclick="openProfessionSkillsPanel('fishing')">🌳 Umiejętności łowienia</button>
+
             <button
                 class="fishing-toggle-button ${isFishingHere
             ? "fishing-stop-button"

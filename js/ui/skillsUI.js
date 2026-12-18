@@ -1760,13 +1760,6 @@ function createExplorationSkillTreeLayout(
                 "Więcej przedmiotów, skrzyń i rzadkich znalezisk."
         },
         {
-            id: "gathering",
-            icon: "🌿",
-            name: "Zbieractwo",
-            description:
-                "Lepsze wydobycie, zbiory i łowienie ryb."
-        },
-        {
             id: "survival",
             icon: "🥾",
             name: "Przetrwanie",

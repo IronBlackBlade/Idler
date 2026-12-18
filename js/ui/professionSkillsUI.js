@@ -44,6 +44,9 @@ function renderProfessionSkillsPanel() {
         document.body.appendChild(overlay);
     }
 
+    const previousBody = overlay.querySelector(".profession-skills-body");
+    const savedScroll = previousBody ? previousBody.scrollTop : 0;
+
     const level = getProfessionLevel(tree.id);
     const available = getProfessionSkillPointsAvailable(tree.id);
     const earned = getProfessionSkillPointsEarned(tree.id);
@@ -84,14 +87,19 @@ function renderProfessionSkillsPanel() {
             </header>
             <div class="profession-skills-points">
                 <span>Poziom zawodu: <strong>${level}</strong></span>
-                <span>Punkty zawodu: <strong data-profession-points>${available}</strong> / ${earned}</span>
+                <span>Punkty zawodu: <strong data-profession-points>${available}</strong> / ${earned} <small>(kolejny za ${getProfessionLevelsToNextPoint(tree.id)} lvl)</small></span>
             </div>
             <div class="profession-skills-body">${branchesHtml}</div>
             <footer class="profession-skills-footer">
-                <small>Każdy poziom zawodu daje 1 punkt. Reset jest darmowy.</small>
+                <small>1 punkt co 3 poziomy zawodu + 1 dodatkowy co 10. Reset jest darmowy.</small>
                 <button type="button" class="game-dialog-cancel" data-profession-reset>Resetuj drzewko</button>
             </footer>
         </section>`;
+
+    const newBody = overlay.querySelector(".profession-skills-body");
+    if (newBody && savedScroll > 0) {
+        newBody.scrollTop = savedScroll;
+    }
 
     overlay.querySelector("[data-profession-close]").onclick = closeProfessionSkillsPanel;
     overlay.querySelectorAll("[data-profession-learn]").forEach(button => {

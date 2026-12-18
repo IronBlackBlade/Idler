@@ -364,6 +364,9 @@ function renderGarden() {
         </button>
     </div>
 
+    <button type="button" class="profession-skills-open-button"
+        onclick="openProfessionSkillsPanel('garden')">🌳 Umiejętności ogrodu</button>
+
     <button
         type="button"
         class="garden-action-button garden-harvest-all-button"

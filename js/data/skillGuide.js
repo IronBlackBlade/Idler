@@ -49,9 +49,6 @@
         protection_adept: ["survival"],
         swift_return: ["survival", "offline"],
         unyielding_explorer: ["survival"],
-        experienced_gatherer: ["farming", "offline"],
-        skilled_hands: ["farming", "offline"],
-        bountiful_harvest: ["farming", "offline"],
         keen_eye: ["farming", "offline"],
         treasure_hunter: ["farming", "offline"],
         rarity_expert: ["farming", "offline"],
@@ -257,11 +254,6 @@
             id: "trade_orders", classId: null, icon: "📜", name: "Zlecenia", roles: ["trade"],
             summary: "Lepsze nagrody za zlecenia handlowe. Finał trwale blokuje pozostałe finały Handlu.",
             steps: [step("trade_fundamentals", 3), step("merchant_reputation", 3), step("experienced_contractor", 3), step("timely_completion_bonus", 5), step("trade_orders_capstone", 1)]
-        },
-        {
-            id: "explore_gatherer", classId: null, icon: "🌿", name: "Zbieracz (offline)", roles: ["farming", "offline"],
-            summary: "Więcej EXP-a i szybsze kopanie, zielarstwo i łowienie, także gdy gry nie ma na ekranie.",
-            steps: [step("keen_eye", 3), step("experienced_gatherer", 5), step("skilled_hands", 5), step("bountiful_harvest", 1)]
         },
         {
             id: "explore_survival", classId: null, icon: "🧭", name: "Podróżnik", roles: ["survival", "offline"],

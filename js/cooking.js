@@ -523,7 +523,12 @@ function getCookingPortionSeconds(recipe) {
 }
 
 function getCookingPortionDurationMs(recipe) {
-    return getCookingPortionSeconds(recipe) * 1000;
+    const speedBonus = typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("cooking", "speedPercent") : 0;
+
+    return Math.max(
+        1000,
+        Math.round(getCookingPortionSeconds(recipe) * 1000 / (1 + speedBonus / 100))
+    );
 }
 
 function getCookingQueue() {
@@ -608,8 +613,9 @@ function getCookingToolBonuses() {
     };
 
     return {
-        expPercent: read("cookingTools", "cookingExpPercent"),
-        extraMealChance: Math.min(100, read("cookingTools", "extraMealChancePercent"))
+        expPercent: read("cookingTools", "cookingExpPercent") + (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("cooking", "expPercent") : 0),
+        extraMealChance: Math.min(100, read("cookingTools", "extraMealChancePercent") + (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("cooking", "extraPotionChancePercent") : 0)),
+        ingredientSaveChance: Math.min(100, typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("cooking", "ingredientSaveChancePercent") : 0)
     };
 }
 
@@ -636,6 +642,7 @@ function advanceCookingQueueTo(targetTime) {
         lastRecipe: null
     };
     const totals = new Map();
+    const savedIngredients = new Map();
     const statistics = cooking.statistics;
     const bonuses = getCookingToolBonuses();
     let guard = 0;
@@ -670,6 +677,16 @@ function advanceCookingQueueTo(targetTime) {
         const meals = 1 + extra;
         const baseExp = Math.max(0, Number(recipe.cookingExp) || 0);
 
+        /* Drzewko gotowania: szansa na odzyskanie składników użytych do porcji. */
+        if (Math.random() * 100 < bonuses.ingredientSaveChance && Array.isArray(recipe.ingredients)) {
+            recipe.ingredients.forEach(ingredient => {
+                savedIngredients.set(
+                    ingredient.itemId,
+                    (savedIngredients.get(ingredient.itemId) || 0) + Math.max(1, Number(ingredient.quantity) || 1)
+                );
+            });
+        }
+
         totals.set(recipe.resultItemId, (totals.get(recipe.resultItemId) || 0) + meals);
         result.portions += 1;
         result.meals += meals;
@@ -695,6 +712,10 @@ function advanceCookingQueueTo(targetTime) {
     totals.forEach((quantity, itemId) => {
         addItemToInventory(itemId, quantity);
         result.items.push({ itemId, quantity });
+    });
+
+    savedIngredients.forEach((quantity, itemId) => {
+        addItemToInventory(itemId, quantity);
     });
 
     if (result.exp > 0) {

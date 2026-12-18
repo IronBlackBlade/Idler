@@ -572,7 +572,7 @@ function completeAlchemyCrafting(completedAtArg) {
             Number(
                 extraPotionChance
             ) || 0
-        );
+        ) + (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("alchemy", "extraPotionChancePercent") : 0);
 
     const resultQuantity =
         baseResultQuantity +
@@ -586,6 +586,19 @@ function completeAlchemyCrafting(completedAtArg) {
         recipe.resultItemId,
         resultQuantity
     );
+
+    /* Drzewko alchemii: szansa na odzyskanie składników użytych do tej mikstury. */
+    if (
+        Array.isArray(recipe.ingredients) &&
+        Math.random() * 100 < (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("alchemy", "ingredientSaveChancePercent") : 0)
+    ) {
+        recipe.ingredients.forEach(ingredient => {
+            addItemToInventory(
+                ingredient.itemId,
+                Math.max(1, Math.floor(Number(ingredient.quantity) || 1))
+            );
+        });
+    }
 
     const gainedExp =
         getAlchemyRecipeExp(recipe);
@@ -1043,6 +1056,8 @@ function getAlchemyRecipeExp(recipe) {
 
 function addAlchemyExp(amount) {
     amount = scaleProfessionExp(amount);
+    /* Drzewko alchemii: premia do EXP alchemii. */
+    amount *= 1 + (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("alchemy", "expPercent") : 0) / 100;
     ensureAlchemyState();
 
     const gainedExp =
@@ -1178,7 +1193,8 @@ function getAlchemyRecipeDurationMs(
         1 +
         (
             safeAlchemySpeedBonus +
-            potionAlchemySpeedBonus
+            potionAlchemySpeedBonus +
+            (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("alchemy", "speedPercent") : 0)
         ) /
         100;
 

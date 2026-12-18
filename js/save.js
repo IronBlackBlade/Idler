@@ -794,6 +794,14 @@ function loadGame() {
         migrateLegacyClassSkills();
     }
 
+    if (typeof migrateRemovedGatheringSkills === "function") {
+        migrateRemovedGatheringSkills();
+    }
+
+    if (typeof sanitizeProfessionSkills === "function") {
+        sanitizeProfessionSkills();
+    }
+
     if (typeof migrateMageOnlySpells === "function") {
         migrateMageOnlySpells();
     }

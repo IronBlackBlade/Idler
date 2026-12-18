@@ -35,9 +35,9 @@ test("role pasują do sensu gałęzi (Rzemiosło, Handel, Przetrwanie, Offline)"
     assert.deepEqual(guide.getSkillRoleIds(skills.efficient_workshop), ["crafting"]);
     assert.deepEqual(guide.getSkillRoleIds(skills.bargaining), ["trade"]);
     assert.ok(guide.getSkillRoleIds(skills.grd_stand_firm).includes("survival"));
-    assert.ok(guide.getSkillRoleIds(skills.skilled_hands).includes("offline"));
+    assert.ok(guide.getSkillRoleIds(skills.enduring_traveler).includes("survival"));
     assert.equal(guide.getSkillRoleIds(skills.war_rend)[0], "boss");
-    assert.match(guide.formatSkillRoles(skills.skilled_hands), /🧭 Farmienie · 🌙 Offline/);
+    assert.match(guide.formatSkillRoles(skills.enduring_traveler), /Przetrwanie/);
 });
 
 test("warstwy: każde drzewko klasy ma Podstawę, Specjalizacje i Finał we właściwej kolejności", () => {

@@ -57,7 +57,8 @@ function processOfflineFishingProgress(
                         toolFishingSpeedBonus
                     ) || 0
                 ) +
-                skillGatheringSpeedBonus
+                skillGatheringSpeedBonus +
+                (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("fishing", "speedPercent") : 0)
         });
 
     player.fishing.cycleStartedAt =
@@ -70,6 +71,13 @@ function processOfflineFishingProgress(
     ) {
         return null;
     }
+
+    /* Drzewko łowienia: natychmiastowe dodatkowe połowy. */
+    cycleProgress.completedCycles +=
+        getOfflineOccurrenceCount(
+            cycleProgress.completedCycles,
+            typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("fishing", "instantCycleChancePercent") : 0
+        );
 
     const completedCycles =
         cycleProgress.completedCycles;
@@ -87,9 +95,10 @@ function processOfflineFishingProgress(
     const baitSaveRatio =
         Math.min(
             0.9,
-            (typeof getCompanionBonus === "function"
+            ((typeof getCompanionBonus === "function"
                 ? getCompanionBonus("baitSave")
-                : 0) / 100
+                : 0) +
+            (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("fishing", "baitSaveChancePercent") : 0)) / 100
         );
     const baitedCycles = Math.min(
         completedCycles,
@@ -123,7 +132,8 @@ function processOfflineFishingProgress(
             getOfflineOccurrenceCount(
                 cycleCount,
                 area.rareChance +
-                (bait?.rareChanceBonus || 0)
+                (bait?.rareChanceBonus || 0) +
+                (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("fishing", "rareChanceBonus") : 0)
             );
         const treasureDropCount =
             getOfflineOccurrenceCount(
@@ -131,10 +141,12 @@ function processOfflineFishingProgress(
                 typeof getCompanionFishTreasureChance === "function"
                     ? getCompanionFishTreasureChance(
                         area.treasureChance +
-                        (bait?.treasureChanceBonus || 0)
+                        (bait?.treasureChanceBonus || 0) +
+                        (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("fishing", "treasureChanceBonus") : 0)
                     )
                     : area.treasureChance +
-                    (bait?.treasureChanceBonus || 0)
+                    (bait?.treasureChanceBonus || 0) +
+                    (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("fishing", "treasureChanceBonus") : 0)
             );
         const sizeMultiplier =
             1 +
@@ -146,6 +158,15 @@ function processOfflineFishingProgress(
                 cycleCount,
                 "basic",
                 "fishingExp"
+            ),
+            ...distributeOfflineDrops(
+                area.basicDrops,
+                getOfflineOccurrenceCount(
+                    cycleCount,
+                    typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("fishing", "extraOreChancePercent") : 0
+                ),
+                "basic",
+                "noExperience"
             ),
             ...distributeOfflineDrops(
                 area.rareDrops,
@@ -235,9 +256,18 @@ function processOfflineFishingProgress(
         reward.experienceQuantity =
             baseQuantity;
 
+        const doubleQuantity =
+            reward.rarityGroup === "treasure"
+                ? 0
+                : getOfflineOccurrenceCount(
+                    baseQuantity,
+                    typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("fishing", "doubleYieldChancePercent") : 0
+                );
+
         reward.quantity =
             baseQuantity +
-            bonusQuantity;
+            bonusQuantity +
+            doubleQuantity;
     });
 
     if (

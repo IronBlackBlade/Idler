@@ -741,6 +741,7 @@ function beginFishingCycle(area) {
     const totalFishingSpeedBonus =
         safeFishingSpeedBonus +
         skillGatheringSpeedBonus +
+        (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("fishing", "speedPercent") : 0) +
         potionFishingSpeedBonus;
 
     const speedMultiplier =
@@ -811,6 +812,12 @@ function updateFishing() {
         player.fishing.cycleDurationMs
     ) {
         completeFishingCycle(area);
+
+        /* Drzewko łowienia: szansa na natychmiastowy, darmowy dodatkowy połów. */
+        if (Math.random() * 100 < (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("fishing", "instantCycleChancePercent") : 0)) {
+            completeFishingCycle(area);
+        }
+
         beginFishingCycle(area);
         saveGame();
 
@@ -992,11 +999,13 @@ function completeFishingCycle(area) {
             Number(
                 toolRareFishChance
             ) || 0
-        );
+        ) +
+        (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("fishing", "rareChanceBonus") : 0);
     const baseTreasureChance =
         (area.treasureChance || 0) +
         (usedBait?.treasureChanceBonus ||
-            0);
+            0) +
+        (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("fishing", "treasureChanceBonus") : 0);
     const treasureChance =
         typeof getCompanionFishTreasureChance === "function"
             ? getCompanionFishTreasureChance(baseTreasureChance)
@@ -1049,6 +1058,19 @@ function completeFishingCycle(area) {
         }
     }
 
+    /* Drzewko łowienia: szansa na dodatkową rybę tego samego gatunku (bez EXP). */
+    if (
+        basicDrop &&
+        Math.random() * 100 < (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("fishing", "extraOreChancePercent") : 0)
+    ) {
+        catches.push({
+            ...basicDrop,
+            rarityGroup: "basic",
+            isBonusCatch: true,
+            fishingExp: 0
+        });
+    }
+
     /* Wydra (Szczęśliwy połów): dodatkowa ryba tego samego gatunku i/lub przedmiot z łowiska. */
     const otterLuck =
         typeof rollOtterLuckyCatch === "function"
@@ -1095,8 +1117,9 @@ function completeFishingCycle(area) {
             typeof getCompanionBonus === "function"
                 ? getCompanionBonus("baitSave")
                 : 0;
+        const professionBaitSave = typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("fishing", "baitSaveChancePercent") : 0;
 
-        if (Math.random() * 100 >= baitSaveChance) {
+        if (Math.random() * 100 >= baitSaveChance + professionBaitSave) {
             consumeFishingBait(
                 usedBait.itemId
             );
@@ -1122,12 +1145,20 @@ function completeFishingCycle(area) {
                         : 1
                 );
 
+        /* Drzewko łowienia: szansa na podwójny połów (tylko zwykłe ryby i rzadkie). */
+        const doubleBonus =
+            catchItem.rarityGroup !== "treasure" &&
+            catchItem.isBonusCatch !== true &&
+            Math.random() * 100 < (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("fishing", "doubleYieldChancePercent") : 0)
+                ? 1
+                : 0;
+
         catchItem.quantity =
-            catchQuantity;
+            catchQuantity + doubleBonus;
 
         addItemToInventory(
             catchItem.itemId,
-            catchQuantity
+            catchItem.quantity
         );
 
         /*
@@ -1294,6 +1325,8 @@ function recordFishingProgress(
 
 function addFishingExp(amount) {
     amount = scaleProfessionExp(amount);
+    /* Drzewko łowienia: premia do EXP łowienia. */
+    amount *= 1 + (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("fishing", "expPercent") : 0) / 100;
     ensureFishingState();
 
     const gainedExp =

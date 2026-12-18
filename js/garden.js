@@ -188,6 +188,8 @@ function getGardenUnlockedPlotCount() {
 
 function addGardenExp(amount) {
     amount = scaleProfessionExp(amount);
+    /* Drzewko ogrodu: premia do EXP ogrodu. */
+    amount *= 1 + (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("garden", "expPercent") : 0) / 100;
     ensureGardenState();
 
     const gainedExp = Math.max(
@@ -523,8 +525,12 @@ function getGardenRegrowSeconds(seedItem) {
         );
 
     const extraSpeed =
-        greenhouseLevel *
-        GARDEN_GREENHOUSE_REGROW_SPEED_PER_LEVEL;
+        Math.min(
+            90,
+            greenhouseLevel *
+            GARDEN_GREENHOUSE_REGROW_SPEED_PER_LEVEL +
+            (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("garden", "regrowSpeedPercent") : 0)
+        );
 
     return Math.max(
         1,
@@ -605,8 +611,12 @@ function getGardenGrowthSeconds(seedItem) {
         );
 
     const speedBonusPercent =
-        greenhouseLevel *
-        GARDEN_GREENHOUSE_SPEED_PER_LEVEL;
+        Math.min(
+            90,
+            greenhouseLevel *
+            GARDEN_GREENHOUSE_SPEED_PER_LEVEL +
+            (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("garden", "growthSpeedPercent") : 0)
+        );
 
     return Math.max(
         1,
@@ -663,7 +673,8 @@ function getGardenYieldQuantity(seedItem) {
 
     const bonusChance =
         soilLevel *
-        GARDEN_SOIL_BONUS_CHANCE_PER_LEVEL;
+        GARDEN_SOIL_BONUS_CHANCE_PER_LEVEL +
+        (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("garden", "yieldBonusChancePercent") : 0);
 
     const bonusYield =
         Math.random() * 100 < bonusChance
@@ -676,11 +687,16 @@ function getGardenYieldQuantity(seedItem) {
 function getGardenSeedRecoveryChance() {
     ensureGardenState();
 
+    /* Drzewko ogrodu dodaje się już po limicie ulepszeń (maks. 95%). */
     return Math.min(
-        GARDEN_SEED_RECOVERY_MAX_CHANCE,
-        GARDEN_SEED_RECOVERY_CHANCE +
-        player.garden.upgrades.seedChestLevel *
-        GARDEN_SEED_CHEST_RECOVERY_BONUS_PER_LEVEL
+        95,
+        Math.min(
+            GARDEN_SEED_RECOVERY_MAX_CHANCE,
+            GARDEN_SEED_RECOVERY_CHANCE +
+            player.garden.upgrades.seedChestLevel *
+            GARDEN_SEED_CHEST_RECOVERY_BONUS_PER_LEVEL
+        ) +
+        (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("garden", "seedRecoveryChancePercent") : 0)
     );
 }
 

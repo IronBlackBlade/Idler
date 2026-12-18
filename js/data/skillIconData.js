@@ -9,7 +9,7 @@ const SKILL_ICON_BY_ID = {
     fireball: "🔥", frost_bolt: "❄️", arcane_missiles: "🔮", ignite: "🕯️", meteor: "☄️",
     healing: "💚", arcane_barrier: "🔰", mana_shield: "🛡️", regeneration: "🌱", mirror_image: "🪞",
     // zwiadowca / ogólne
-    skilled_hands: "🖐️", unyielding_explorer: "🧭",
+    unyielding_explorer: "🧭",
     // bronie
     evasive_archery: "💨", rapid_draw: "⚡", blade_rhythm: "⚡", mana_weaving: "🌀",
     mana_resonance: "🔮", deep_reserves: "💧", blunt_capstone: "💪", steady_mechanism: "🎯",
