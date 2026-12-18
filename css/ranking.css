@@ -29,9 +29,13 @@
 .ranking-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ranking-level { opacity: .75; font-size: .9em; }
 .ranking-value { font-weight: 700; text-align: right; min-width: 56px; }
+.ranking-extra { font-size: .9em; opacity: .9; white-space: nowrap; }
+.ranking-row.has-extra { grid-template-columns: 52px 1fr auto auto auto; }
 @media (max-width: 480px) {
   .ranking-row { grid-template-columns: 44px 1fr auto; }
   .ranking-level { display: none; }
+  .ranking-row.has-extra { grid-template-columns: 44px 1fr auto; }
+  .ranking-row.has-extra .ranking-extra { grid-column: 2 / -1; grid-row: 2; opacity: .75; }
 }
 .ranking-row span { background: none !important; box-shadow: none !important; padding: 0 !important; }
 

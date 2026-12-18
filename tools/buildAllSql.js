@@ -5,7 +5,7 @@ const path = require("path");
 
 const order = [
   "schema", "username_spaces", "cloud_saves", "anticheat_ranking", "chat", "avatars",
-  "bug_reports", "forum", "admin", "dm", "dm_reports", "login_by_username", "server_time", "ranking_activities", "push", "username_change",
+  "bug_reports", "forum", "admin", "dm", "dm_reports", "login_by_username", "server_time", "ranking_activities", "ranking_biggest_fish", "push", "username_change",
 ];
 const dir = path.join(__dirname, "..", "supabase");
 let out =

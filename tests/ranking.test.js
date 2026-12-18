@@ -50,3 +50,41 @@ test("ranking: grupa Aktywności pyta serwer o właściwy wskaźnik i pokazuje p
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });
+
+test("ranking łowienia: ta sama tabela pokazuje największą rybę gracza", async () => {
+    const g = await openGame();
+    await g.page.setViewportSize({ width: 390, height: 844 });
+    const r = await g.evaluate(async () => {
+        const fishId = Object.keys(items)[0];
+        window.IdlerAccounts = {
+            getState: () => ({ status: "signedIn" }),
+            getClient: () => ({
+                rpc: async (name) => {
+                    if (name === "idler_get_ranking") {
+                        return { data: [
+                            { rank: 1, username: "Wedkarz", value: 20, level: 30, is_me: false, avatar_id: null, detail: fishId + "|63.5" },
+                            { rank: 2, username: "Nowy", value: 3, level: 5, is_me: false, avatar_id: null, detail: null }
+                        ] };
+                    }
+                    return { data: [{ rank: 1, value: 20, flagged: false, total_players: 2 }] };
+                },
+            }),
+            subscribe: () => {},
+        };
+        openRankingScreen();
+        await new Promise(r => setTimeout(r, 50));
+        [...document.querySelectorAll(".ranking-group-tabs .ranking-tab")].find(b => b.textContent.includes("Aktywności")).click();
+        await new Promise(r => setTimeout(r, 50));
+        [...document.querySelectorAll(".ranking-metric-tabs .ranking-tab")].find(b => b.textContent.includes("Łowienie")).click();
+        await new Promise(r => setTimeout(r, 50));
+        const extras = [...document.querySelectorAll(".ranking-extra")].map(e => e.textContent);
+        return { extras, fishName: items[fishId].name, value: document.querySelector(".ranking-value")?.textContent };
+    });
+    assert.equal(r.extras.length, 2);
+    assert.ok(r.extras[0].includes(r.fishName));
+    assert.match(r.extras[0], /63,5\s*cm/);
+    assert.equal(r.extras[1], "🐟 –");
+    assert.equal(r.value, "poz. 20");
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});

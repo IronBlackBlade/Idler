@@ -50,6 +50,24 @@
     return Number.isFinite(number) ? number.toLocaleString("pl-PL") : String(value);
   }
 
+  /* "id_ryby|cm" → { name, cm } albo null, gdy gracz nie ma jeszcze rekordu. */
+  function parseBiggestFish(detail) {
+    if (!detail || typeof detail !== "string") {
+      return null;
+    }
+
+    const [itemId, size] = detail.split("|");
+    const cm = Number(size);
+
+    if (!itemId || !Number.isFinite(cm) || cm <= 0) {
+      return null;
+    }
+
+    const item = typeof items !== "undefined" ? items[itemId] : null;
+
+    return { name: item?.name || itemId, cm };
+  }
+
   function getClient() {
     return window.IdlerAccounts?.getClient?.() || null;
   }
@@ -205,6 +223,21 @@
             (currentMetric.group === "activities" ? "bohater " : "") + "poz. " + row.level,
           ),
         );
+
+        /* Łowienie: dodatkowa kolumna z największą rybą gracza (detail = "id_ryby|cm"). */
+        const biggestFish = currentMetric.id === "fishing" ? parseBiggestFish(row.detail) : null;
+
+        if (currentMetric.id === "fishing") {
+          item.classList.add("has-extra");
+          item.appendChild(
+            el(
+              "span",
+              "ranking-extra",
+              biggestFish ? "🐟 " + biggestFish.name + " " + formatNumber(biggestFish.cm) + " cm" : "🐟 –",
+            ),
+          );
+        }
+
         item.appendChild(
           el("span", "ranking-value", currentMetric.unit + formatNumber(row.value)),
         );
