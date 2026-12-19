@@ -95,7 +95,30 @@ function renderCraftingActivity(container) {
         ${formatCraftingTime(remainingSeconds)}
       </strong>
     </div>
+
+    <div class="crafting-activity-actions">
+      <span
+        data-crafting-total-queue-time
+      >Łącznie: ${formatCraftingTime(
+        typeof getCraftingTotalQueueRemainingSeconds === "function"
+          ? getCraftingTotalQueueRemainingSeconds()
+          : remainingSeconds,
+      )}</span>
+      <button
+        type="button"
+        class="crafting-queue-cancel"
+        data-crafting-activity-cancel
+      >Anuluj</button>
+    </div>
   `;
+
+  activity
+    .querySelector("[data-crafting-activity-cancel]")
+    .addEventListener("click", () => {
+      if (cancelCraftingQueueJob(job.id)) {
+        renderCrafting();
+      }
+    });
 
   container.appendChild(activity);
 }
@@ -315,7 +338,11 @@ function renderCraftingQueue(container) {
 
   const queue = getCraftingQueue();
 
-  if (queue.length === 0) {
+  /*
+   * Zadanie nr 0 jest pokazane w kafelku „Aktywna praca”,
+   * więc kolejka zawiera tylko oczekujące zadania.
+   */
+  if (queue.length <= 1) {
     return;
   }
 
@@ -327,13 +354,17 @@ function renderCraftingQueue(container) {
 
   header.innerHTML = `
     <strong>📋 Kolejka prac</strong>
-    <span>${queue.length}</span>
+    <span>${queue.length - 1}</span>
   `;
 
   const list = document.createElement("div");
   list.className = "crafting-queue-list";
 
   queue.forEach((job, index) => {
+    if (index === 0) {
+      return;
+    }
+
     const recipe =
       getCraftingRecipeById(job.recipeId);
 

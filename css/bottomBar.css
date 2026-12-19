@@ -14,7 +14,7 @@ html body { padding-bottom: 44px; }
   height: 44px;
   padding: 4px 12px 0;
   box-sizing: border-box;
-  background: linear-gradient(#2a1d13, #1b120b);
+  background: var(--vm-surface-bg);
   border-top: 2px solid #6b5b2e;
   box-shadow: 0 -6px 18px #0008;
 }
@@ -28,17 +28,17 @@ html body { padding-bottom: 44px; }
   padding: 0 18px;
   font-size: 15px;
   color: #f6e8cc;
-  background: linear-gradient(#4b392a, #392a1e);
+  background: var(--vm-button-bg);
   border: 0;
   border-radius: 8px 8px 0 0;
   box-shadow: inset 0 0 0 1px #6a4a30;
   cursor: pointer;
   white-space: nowrap;
 }
-.bottom-tab:hover { background: linear-gradient(#5a4531, #43321f); }
+.bottom-tab:hover { background: var(--vm-button-bg-hover); }
 .bottom-tab.active,
 .bottom-tab[aria-expanded="true"] {
-  background: linear-gradient(#a03b2f, #6f241c);
+  background: var(--vm-button-primary);
   box-shadow: inset 0 0 0 1px #e3c27a;
 }
 .bottom-tab span { background: none !important; box-shadow: none !important; padding: 0 !important; }

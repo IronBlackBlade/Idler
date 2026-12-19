@@ -12,25 +12,11 @@ const { chromium } = require("playwright");
 const root = path.resolve(__dirname, "..");
 const svg = fs.readFileSync(path.join(root, "icons", "icon.svg"), "utf8");
 
-/* Wersja testowa: fioletowe tło i pasek „TEST” u dołu (osobna ikona aplikacji testowej). */
-const testSvg = svg
-    .replace('stop-color="#3a2a1d"', 'stop-color="#5a2a8a"')
-    .replace('stop-color="#1c120b"', 'stop-color="#2a1245"')
-    .replace(
-        "</svg>",
-        '<rect x="0" y="424" width="512" height="88" fill="#8a2be2"/>' +
-        '<text x="256" y="490" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="64" letter-spacing="6" fill="#ffffff">TEST</text></svg>'
-    );
-
 const TARGETS = [
     { file: "icon-192.png", size: 192, scale: 1 },
     { file: "icon-512.png", size: 512, scale: 1 },
     { file: "icon-maskable-512.png", size: 512, scale: 0.8 },
-    { file: "apple-touch-icon.png", size: 180, scale: 1 },
-    { file: "icon-test-192.png", size: 192, scale: 1, svg: testSvg },
-    { file: "icon-test-512.png", size: 512, scale: 1, svg: testSvg },
-    { file: "icon-test-maskable-512.png", size: 512, scale: 0.8, svg: testSvg },
-    { file: "apple-touch-icon-test.png", size: 180, scale: 1, svg: testSvg }
+    { file: "apple-touch-icon.png", size: 180, scale: 1 }
 ];
 
 async function main() {

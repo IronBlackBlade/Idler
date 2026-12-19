@@ -42,10 +42,6 @@ Push działa tylko w grze dodanej do ekranu głównego (Udostępnij → Dodaj do
 
 Gra co ok. 20 s (i przy schowaniu karty) zapisuje na serwerze godzinę końca kolejek i kontraktu (`idler_push_set`). Funkcja `idler-push` co minutę wysyła zaległe powiadomienia. Wiadomości prywatne trafiają do kolejki triggerem na `dm_messages`. Wyłączenie powiadomień usuwa subskrypcję urządzenia.
 
-## Serwer testowy
-
-Środowisko testowe to **osobny projekt Supabase**, więc push trzeba skonfigurować w nim osobno (kroki 2–5 wykonaj w projekcie testowym: własne SQL, sekrety, funkcja i harmonogram z adresem projektu testowego). Plik `supabase/_wszystko.sql` zawiera już `push.sql`, więc nowy projekt testowy dostaje tabele od razu. Klucz VAPID może być ten sam co w zwykłym projekcie (gra przenosi `vapidPublicKey` do środowiska testowego); można też wpisać inny w `js/online/testConfig.js` jako `vapidPublicKey`. Powiadomienia zapisują się na koncie danego projektu, więc subskrypcji z testu nie widać w zwykłym projekcie.
-
 ## Test w grze
 
 W karcie powiadomień przycisk **🧪 Sprawdź powiadomienia** wysyła testowe powiadomienie po ok. minucie (z serwera, jeśli jesteś zalogowany i push jest skonfigurowany; inaczej lokalne, wtedy schowaj kartę gry). Wymaga aktualnego `push.sql` i funkcji `idler-push` (rodzaj `test`).

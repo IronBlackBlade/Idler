@@ -4,7 +4,7 @@
   "short_name": "Velmora",
   "description": "Przeglądarkowa gra idle RPG: walka, zawody, lochy i rozwój postaci.",
   "lang": "pl",
-  "start_url": "./?env=prod",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#171d22",

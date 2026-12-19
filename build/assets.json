@@ -67,8 +67,6 @@
     "css/professionSkills.css"
   ],
   "js": [
-    "js/online/testConfig.js",
-    "js/online/onlineEnvironment.js",
     "js/version.js",
     "js/data/locations/forest.js",
     "js/data/locations/cave.js",
@@ -248,7 +246,6 @@
     "js/ui/cloudSaveUI.js",
     "js/ui/rankingUI.js",
     "js/ui/bugReportUI.js",
-    "js/online/testWelcome.js",
     "js/ui/adminUI.js",
     "js/ui/forumUI.js",
     "js/ui/orientationFix.js",
