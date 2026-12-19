@@ -73,29 +73,46 @@ h1 {
     margin-bottom: 10px;
 }
 
+/*
+ * Domyślny wygląd KAŻDEGO przycisku = nowy styl Velmora (tokeny z velmoraPalette.css).
+ * Dzięki temu przycisk bez własnych reguł nigdy nie wraca do starego, szarego wyglądu.
+ * Konkretne klasy (np. .mining-toggle-button) nadal mogą to nadpisać swoim stylem.
+ */
 button {
-    background: linear-gradient(#4a4a4a, #2b2b2b);
-    color: #f5f5f5;
-    border: 2px solid #8b6f2b;
-    border-radius: 10px;
+    background: var(--vm-button-bg, linear-gradient(145deg, #344b50, #22343a));
+    color: var(--vm-text, #e8e3d5);
+    border: 1px solid var(--vm-control-border, rgba(130, 170, 160, .32));
+    border-radius: var(--vm-radius-control, 7px);
     padding: 12px 18px;
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
 
     transition:
-        background 0.2s ease,
-        border-color 0.2s ease,
-        box-shadow 0.2s ease;
+        background var(--vm-motion-fast, .16s ease),
+        border-color var(--vm-motion-fast, .16s ease),
+        filter var(--vm-motion-fast, .16s ease);
 
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    box-shadow: none;
 }
 
-button:hover {
-    background: linear-gradient(#5c5c5c, #3b3b3b);
-    border-color: gold;
+button:hover:not(:disabled) {
+    background: var(--vm-button-bg-hover, linear-gradient(145deg, #3a5557, #263d42));
+    border-color: var(--vm-control-hover-border, rgba(117, 170, 154, .72));
 }
 
-button:active {
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+button:active:not(:disabled) {
+    filter: brightness(.94);
+}
+
+button:focus-visible {
+    outline: none;
+    box-shadow: var(--vm-focus-ring, 0 0 0 2px rgba(117, 170, 154, .28));
+}
+
+button:disabled {
+    background: var(--vm-button-disabled, #202a2e);
+    color: var(--vm-text-disabled, #788782);
+    border-color: var(--vm-control-border, rgba(130, 170, 160, .32));
+    cursor: not-allowed;
 }

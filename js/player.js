@@ -666,8 +666,13 @@ function resetPlayer() {
         combat: null,
         mining: null,
         herbalism: null,
-        hunting: null
+        hunting: null,
+        fishing: null,
+        alchemy: null,
+        cooking: null,
+        crafting: null
     };
+    delete player.equipmentLoadoutSettings;
 
     const derived = getDerivedStats();
 

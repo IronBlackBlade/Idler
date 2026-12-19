@@ -35,6 +35,30 @@ const equipmentLoadoutDefinitions = [
         name: "Polowanie",
         icon: "🏹",
         description: "Komplet do polowania"
+    },
+    {
+        id: "fishing",
+        name: "Łowienie",
+        icon: "🎣",
+        description: "Komplet do łowienia"
+    },
+    {
+        id: "alchemy",
+        name: "Alchemia",
+        icon: "🧪",
+        description: "Komplet do warzenia mikstur"
+    },
+    {
+        id: "cooking",
+        name: "Gotowanie",
+        icon: "🍳",
+        description: "Komplet do gotowania"
+    },
+    {
+        id: "crafting",
+        name: "Wytwarzanie",
+        icon: "🔨",
+        description: "Komplet do wytwarzania"
     }
 ];
 
@@ -99,9 +123,16 @@ function ensureEquipmentLoadouts() {
                 }
             );
 
+            /* Komplet bez przedmiotów zostaje, jeśli ma zapisane ustawienia (narzędzia, towarzysz...). */
+            const hasSettings =
+                typeof getEquipmentLoadoutSettings === "function" &&
+                getEquipmentLoadoutSettingsSummary(
+                    getEquipmentLoadoutSettings(definition.id)
+                ).total > 0;
+
             player.equipmentLoadouts[
                 definition.id
-            ] = savedPieceCount > 0
+            ] = savedPieceCount > 0 || hasSettings
                 ? normalizedLoadout
                 : null;
         }
@@ -390,9 +421,18 @@ function renderEquipmentLoadouts() {
                     getEquipmentLoadoutSavedPieceCount(
                         loadout
                     );
+                const loadoutSettings =
+                    getEquipmentLoadoutSettings(
+                        definition.id
+                    );
+                const settingsText =
+                    formatEquipmentLoadoutSettingsSummary(
+                        loadoutSettings
+                    );
                 const isActive =
-                    isEquipmentLoadoutActive(
-                        loadout
+                    isEquipmentLoadoutFullyActive(
+                        loadout,
+                        loadoutSettings
                     );
                 const validation =
                     getEquipmentLoadoutValidation(
@@ -447,7 +487,10 @@ function renderEquipmentLoadouts() {
                         <div class="equipment-loadout-meta">
                             ${loadout
                                 ? savedPieceCount + " elementów zapisanych"
-                                : "Zapisz aktualnie założone przedmioty"}
+                                : "Zapisz założone przedmioty i ustawienia"}
+                            ${settingsText
+                                ? "<br><small>" + settingsText + "</small>"
+                                : ""}
                         </div>
 
                         <div class="equipment-loadout-actions">
@@ -499,13 +542,19 @@ function saveEquipmentLoadout(loadoutId) {
             snapshot
         );
 
-    if (savedPieceCount <= 0) {
+    const settingsToSave = captureEquipmentLoadoutSettings();
+    const hasSettingsToSave =
+        getEquipmentLoadoutSettingsSummary(
+            normalizeEquipmentLoadoutSettings(settingsToSave)
+        ).total > 0;
+
+    if (savedPieceCount <= 0 && !hasSettingsToSave) {
         if (
             typeof showNotification ===
             "function"
         ) {
             showNotification(
-                "Załóż przynajmniej jeden przedmiot przed zapisaniem kompletu.",
+                "Załóż przynajmniej jeden przedmiot albo wybierz narzędzie, towarzysza lub czar przed zapisaniem kompletu.",
                 "error"
             );
         }
@@ -551,6 +600,9 @@ function commitEquipmentLoadout(
         loadoutId
     ] = snapshot;
 
+    ensureEquipmentLoadoutSettingsState()[loadoutId] =
+        captureEquipmentLoadoutSettings();
+
     if (typeof saveGame === "function") {
         saveGame();
     }
@@ -566,7 +618,7 @@ function commitEquipmentLoadout(
                 definition.name +
                 "” — " +
                 savedPieceCount +
-                " elementów.",
+                " elementów i ustawienia.",
             "success"
         );
     }
@@ -583,7 +635,116 @@ function commitEquipmentLoadout(
     return true;
 }
 
+function isEquipmentLoadoutFullyActive(loadout, settings) {
+    if (!loadout) {
+        return false;
+    }
+
+    const itemsActive =
+        getEquipmentLoadoutSavedPieceCount(loadout) === 0 ||
+        isEquipmentLoadoutActive(loadout);
+
+    return itemsActive && isEquipmentLoadoutSettingsApplied(settings);
+}
+
+/* Zakłada komplet: przedmioty (jeśli zapisano) i ustawienia (narzędzia, towarzysz, czary...). */
 function equipEquipmentLoadout(loadoutId) {
+    const definition =
+        getEquipmentLoadoutDefinition(
+            loadoutId
+        );
+
+    if (!definition) {
+        return false;
+    }
+
+    ensureEquipmentLoadouts();
+
+    const loadout =
+        player.equipmentLoadouts[
+            loadoutId
+        ];
+
+    if (!loadout) {
+        return false;
+    }
+
+    const settings =
+        getEquipmentLoadoutSettings(
+            loadoutId
+        );
+
+    if (isEquipmentLoadoutFullyActive(loadout, settings)) {
+        return false;
+    }
+
+    const hasItems =
+        getEquipmentLoadoutSavedPieceCount(
+            loadout
+        ) > 0;
+    let itemsResult = null;
+
+    if (hasItems && !isEquipmentLoadoutActive(loadout)) {
+        itemsResult =
+            equipEquipmentLoadoutItems(
+                loadoutId
+            );
+
+        if (!itemsResult) {
+            return false;
+        }
+    }
+
+    const settingsResult =
+        applyEquipmentLoadoutSettings(
+            settings
+        );
+
+    if (
+        settingsResult.applied.length > 0 ||
+        settingsResult.skipped.length > 0
+    ) {
+        if (typeof showNotification === "function") {
+            showNotification(
+                settingsResult.skipped.length > 0
+                    ? "Komplet „" + definition.name + "”: pominięto " +
+                        settingsResult.skipped.slice(0, 3).join(", ") + "."
+                    : "Ustawiono komplet „" + definition.name + "”.",
+                settingsResult.skipped.length > 0 ? "error" : "success"
+            );
+        }
+
+        if (typeof saveGame === "function") {
+            saveGame();
+        }
+
+        if (typeof render === "function") {
+            render();
+        }
+
+        if (typeof refreshProfessionToolsView === "function") {
+            refreshProfessionToolsView();
+        }
+
+        if (typeof refreshCompanionsScreen === "function") {
+            refreshCompanionsScreen();
+        }
+
+        renderEquipmentLoadouts();
+    }
+
+    return {
+        loadoutId,
+        equippedCount:
+            getEquipmentLoadoutSavedPieceCount(
+                loadout
+            ),
+        settingsApplied: settingsResult.applied,
+        settingsSkipped: settingsResult.skipped
+    };
+}
+
+function equipEquipmentLoadoutItems(loadoutId) {
     const definition =
         getEquipmentLoadoutDefinition(
             loadoutId
