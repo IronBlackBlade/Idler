@@ -340,9 +340,6 @@
 }
 
 @media (max-width: 1050px) {
-    .alchemy-layout {
-        grid-template-columns: 1fr;
-    }
 
     .alchemy-progress-panel {
         position: static;
@@ -798,29 +795,6 @@
 .alchemy-subcategory-tab.active {
     background: #302037;
     color: #f1d7fb;
-}
-
-.alchemy-potion-effect-preview {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 14px;
-    margin: 10px 0;
-    padding: 10px 12px;
-
-    border: 1px solid rgba(150, 110, 255, 0.35);
-
-    border-radius: 8px;
-
-    background:
-        rgba(85, 55, 140, 0.14);
-}
-
-.alchemy-potion-effect-preview strong {
-    color: #d7c1ff;
-}
-
-.alchemy-potion-effect-preview span {
-    color: #f2ecff;
 }
 
 .alchemy-potion-compact-box {

@@ -1,0 +1,51 @@
+/* VELMORA — mniej kafelków w kafelkach: walka, bohater, dziennik.
+   Wewnętrzne sekcje tracą ramkę i tło, rozdziela je cienka linia. */
+
+/* WALKA: sloty zaklęć / leczenia / potrawy to zwykłe sekcje karty wroga */
+html body #screen-combat .combat-spell-slot {
+    background: transparent !important;
+    border: 0 !important;
+    border-top: 1px solid var(--vm-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+}
+html body #screen-combat .combat-spell-slot .auto-healing-threshold-field,
+html body #screen-combat .combat-spell-slot .combat-food-active-effect {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/* BOHATER: grupy statystyk bez własnej ramki, same kafelki statystyk zostają */
+html body #screen-hero .hero-summary-group {
+    background: transparent !important;
+    border: 0 !important;
+    border-top: 1px solid var(--vm-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+html body #screen-hero .hero-summary-group:first-of-type {
+    border-top: 0 !important;
+}
+
+/* DZIENNIK: nagłówek panelu i podsumowanie ukrytych wrogów jako zwykły tekst */
+html body #screen-journal #journal-bestiary-list .journal-bestiary-card.journal-bestiary-locked-summary,
+html body #screen-journal .journal-panel .journal-panel-header,
+html body #screen-journal .journal-panel-header,
+html body #screen-journal .journal-bestiary-locked-summary {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+}
+html body #screen-journal .journal-bestiary-locked-summary {
+    color: var(--vm-muted);
+    font-size: 13px;
+}

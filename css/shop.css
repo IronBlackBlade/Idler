@@ -59,11 +59,6 @@
     padding: 14px;
 }
 
-.shop-item-locked {
-    opacity: 0.55;
-    filter: grayscale(0.7);
-}
-
 .empty-category {
     color: #aaa;
     font-style: italic;
@@ -74,73 +69,15 @@
     padding: 12px;
 }
 
-.shop-item-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 10px;
-}
-
-.shop-item-header strong {
-    font-size: 16px;
-}
-
 .shop-buy-btn {
     padding: 5px 10px;
     font-size: 13px;
     min-width: 70px;
 }
 
-.shop-item-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-
-    margin-top: 8px;
-}
-
-.shop-item-tags span {
-    padding: 4px 8px;
-
-    border: 1px solid #444;
-    border-radius: 999px;
-
-    background: #222;
-
-    color: #ddd;
-    font-size: 13px;
-}
-
 /* ========================================
    PORÓWNANIE Z WYPOSAŻENIEM
 ======================================== */
-
-.shop-comparison-target {
-    margin-top: 12px;
-    padding-top: 9px;
-
-    border-top: 1px solid #303030;
-
-    color: #888;
-    font-size: 12px;
-}
-
-.shop-comparison-target strong {
-    color: #d8c27d;
-}
-
-.shop-item-stats {
-    display: grid;
-
-    grid-template-columns:
-        repeat(2,
-            minmax(0, 1fr));
-
-    gap: 6px;
-
-    margin-top: 7px;
-}
 
 .shop-comparison-stat {
     display: grid;
@@ -233,25 +170,6 @@
    RESPONSYWNY NAGŁÓWEK PRZEDMIOTU KUPCA
 ======================================== */
 
-.shop-item-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-
-    flex-wrap: wrap;
-    gap: 8px;
-
-    min-width: 0;
-}
-
-.shop-item-header>strong {
-    flex: 1 1 105px;
-
-    min-width: 0;
-
-    overflow-wrap: anywhere;
-}
-
 .shop-buy-btn {
     flex: 0 0 auto;
 
@@ -279,9 +197,6 @@
 }
 
 @media (max-width: 520px) {
-    .shop-item-stats {
-        grid-template-columns: 1fr;
-    }
 
     .shop-comparison-stat {
         grid-template-columns:
@@ -292,43 +207,6 @@
 /* ========================================
    PRZYCISKI KUPCA
 ======================================== */
-
-.shop-item-actions {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 6px;
-
-    flex: 0 1 auto;
-
-    max-width: 100%;
-}
-
-.shop-item-actions .shop-buy-btn {
-    width: auto;
-    min-width: 88px;
-
-    padding: 6px 9px;
-
-    font-size: 12px;
-}
-
-.shop-item-actions .shop-buy-equip-btn {
-    min-width: 112px;
-
-    border-color: #8a702e;
-
-    background: #2b2515;
-
-    color: #ffe09a;
-}
-
-.shop-item-actions .shop-buy-equip-btn:hover:not(:disabled) {
-    border-color: #c39c36;
-
-    background: #3a3018;
-}
 
 .shop-buy-btn:disabled {
     cursor: not-allowed;
@@ -344,32 +222,11 @@
  * Na średniej szerokości oba przyciski
  * zajmują równą część wiersza.
  */
-@media (max-width: 700px) {
-    .shop-item-actions {
-        display: grid;
-
-        grid-template-columns:
-            repeat(2,
-                minmax(0, 1fr));
-
-        width: 100%;
-    }
-
-    .shop-item-actions .shop-buy-btn {
-        width: 100%;
-        min-width: 0;
-    }
-}
 
 /*
  * Na bardzo wąskiej karcie
  * przyciski ustawiają się pionowo.
  */
-@media (max-width: 460px) {
-    .shop-item-actions {
-        grid-template-columns: 1fr;
-    }
-}
 
 /* ========================================
    POSIADANE PRZEDMIOTY U KUPCA
@@ -464,25 +321,6 @@
    OCENA PRZEDMIOTU U KUPCA
 ======================================== */
 
-.shop-item-title {
-    display: flex;
-    flex: 1 1 120px;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 5px;
-
-    min-width: 0;
-}
-
-.shop-item-title>strong {
-    display: block;
-
-    width: 100%;
-    min-width: 0;
-
-    overflow-wrap: anywhere;
-}
-
 .shop-upgrade-badge {
     display: inline-flex;
     align-items: center;
@@ -535,10 +373,6 @@
     color: #e58a8a;
 }
 
-.shop-item-locked .shop-upgrade-badge {
-    filter: grayscale(0.5);
-}
-
 /* ========================================
    KOMPAKTOWE KARTY KUPCA
 ======================================== */
@@ -564,34 +398,6 @@
     box-sizing: border-box;
 }
 
-.shop-item-header {
-    align-items: flex-start;
-
-    gap: 6px;
-
-    margin-bottom: 6px;
-}
-
-.shop-item-title {
-    flex: 1 1 110px;
-
-    gap: 4px;
-
-    min-width: 0;
-}
-
-.shop-item-title>strong {
-    flex: none;
-
-    width: auto;
-    min-height: 0;
-
-    margin: 0;
-
-    font-size: 14px;
-    line-height: 1.2;
-}
-
 .shop-upgrade-badge {
     min-height: 19px;
 
@@ -601,23 +407,6 @@
 }
 
 /* Przyciski */
-
-.shop-item-actions {
-    gap: 5px;
-}
-
-.shop-item-actions .shop-buy-btn {
-    min-width: 72px;
-    min-height: 27px;
-
-    padding: 4px 7px;
-
-    font-size: 12px;
-}
-
-.shop-item-actions .shop-buy-equip-btn {
-    min-width: 96px;
-}
 
 /* Informacja o posiadaniu */
 
@@ -637,32 +426,7 @@
 
 /* Podstawowe informacje */
 
-.shop-item-tags {
-    gap: 4px;
-
-    margin-top: 5px;
-}
-
-.shop-item-tags span {
-    padding: 3px 6px;
-
-    font-size: 12px;
-}
-
 /* Porównanie */
-
-.shop-comparison-target {
-    margin-top: 8px;
-    padding-top: 6px;
-
-    font-size: 12px;
-}
-
-.shop-item-stats {
-    gap: 4px;
-
-    margin-top: 5px;
-}
 
 .shop-comparison-stat {
     gap: 4px;
@@ -683,14 +447,6 @@
 /* ========================================
    ZAKŁADKI KATEGORII KUPCA
 ======================================== */
-
-.shop-tabs {
-    margin-bottom: 10px;
-}
-
-.shop-tab-button {
-    white-space: nowrap;
-}
 
 .shop-category-tab-panel {
     margin: 0;
@@ -726,64 +482,12 @@
     padding: 14px;
 }
 
-.shop-item-header {
-    gap: 10px;
-    margin-bottom: 10px;
-}
-
-.shop-item-title {
-    gap: 6px;
-}
-
-.shop-item-title>strong {
-    font-size: 16px;
-    line-height: 1.3;
-}
-
 .shop-upgrade-badge,
 .shop-ownership-badge {
     min-height: 22px;
     padding: 3px 8px;
 
     font-size: 12px;
-}
-
-.shop-item-actions {
-    gap: 7px;
-}
-
-.shop-item-actions .shop-buy-btn {
-    min-height: 34px;
-    padding: 6px 10px;
-
-    font-size: 12px;
-}
-
-.shop-item-actions .shop-buy-equip-btn {
-    min-width: 112px;
-}
-
-.shop-item-tags {
-    gap: 6px;
-    margin-top: 8px;
-}
-
-.shop-item-tags span {
-    padding: 4px 8px;
-
-    font-size: 12px;
-}
-
-.shop-comparison-target {
-    margin-top: 12px;
-    padding-top: 9px;
-
-    font-size: 12px;
-}
-
-.shop-item-stats {
-    gap: 6px;
-    margin-top: 7px;
 }
 
 .shop-comparison-stat {
@@ -892,60 +596,9 @@
    KAFELKI KUPCA NA TELEFONIE
 ======================================== */
 
-@media (max-width: 760px) {
-    .shop-item-header {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .shop-item-title {
-        flex: 0 0 auto;
-
-        width: 100%;
-        min-height: 0;
-    }
-
-    .shop-item-actions {
-        flex: 0 0 auto;
-
-        width: 100%;
-        margin-top: 0;
-    }
-}
-
 /* ========================================
    ZNIŻKA Z DRZEWKA HANDEL
 ======================================== */
-
-.shop-price-discounted {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-
-    border-color: #557b48 !important;
-
-    background: #182218 !important;
-}
-
-.shop-price-discounted del {
-    color: #8b8b8b;
-    font-size: 12px;
-}
-
-.shop-price-discounted strong {
-    color: #8fdb7f;
-    font-size: 12px;
-}
-
-.shop-trade-discount {
-    border-color: #5d824e !important;
-
-    background: #1b2919 !important;
-
-    color: #91dd80 !important;
-
-    font-weight: 700;
-}
 
 .shop-category-tab-panel[hidden] {
     display: none !important;
@@ -1268,18 +921,6 @@
 .shop-rpg-comparison-target strong {
 
     color: #d8c27d;
-
-}
-
-
-
-.shop-rpg-comparison-stats {
-
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 6px;
 
 }
 
@@ -1845,22 +1486,6 @@
 
 }
 
-.damage-value {
-    color:#ff8a65;
-}
-
-.armor-value {
-    color:#64b5f6;
-}
-
-.magic-value {
-    color:#ba68c8;
-}
-
-.bonus-value {
-    color:#81c784;
-}
-
 .shop-stat-value.positive {
 
     color:#6ee16e;
@@ -2151,8 +1776,7 @@
 #screen-shop .shop-rpg-title-area { min-width: 0; }
 #screen-shop .shop-rpg-name { font-size: 16px; line-height: 1.25; overflow-wrap: anywhere; }
 
-#screen-shop .shop-rpg-info span,
-#screen-shop .shop-item-tags span {
+#screen-shop .shop-rpg-info span {
   border: 1px solid rgba(103,145,132,.32) !important;
   border-radius: 5px !important;
   background: #19242a !important;
@@ -2389,8 +2013,6 @@
 /* ETAP 9B – ostatnie neutralizowanie brązowych powierzchni w panelu kupca */
 #screen-shop .shop-rpg-info,
 #screen-shop .shop-rpg-info span,
-#screen-shop .shop-item-tags,
-#screen-shop .shop-item-tags span,
 #screen-shop .shop-rpg-section-title,
 #screen-shop .shop-rpg-comparison-title,
 #screen-shop .shop-rpg-comparison-target,

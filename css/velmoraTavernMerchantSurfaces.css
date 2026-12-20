@@ -23,10 +23,6 @@ html body #screen-tavern #tavern-adventurers-panel {
 
 html body #screen-tavern .tavern-dashboard-section,
 html body #screen-tavern .tavern-card,
-html body #screen-tavern .tavern-adventurer-card,
-html body #screen-tavern .tavern-active-card,
-html body #screen-tavern .tavern-last-return-card,
-html body #screen-tavern .tavern-keeper-card,
 html body #screen-tavern .tavern-order-card {
     color: var(--vm-text, #e8e3d5);
     background: var(--vm-surface-bg, #1b292e);
@@ -35,8 +31,7 @@ html body #screen-tavern .tavern-order-card {
     box-shadow: var(--vm-surface-shadow, 0 6px 16px rgba(0, 0, 0, .14));
 }
 
-html body #screen-tavern .tavern-order-card.is-ready,
-html body #screen-tavern .tavern-active-card.is-active {
+html body #screen-tavern .tavern-order-card.is-ready {
     border-color: rgba(117, 190, 154, .62);
 }
 

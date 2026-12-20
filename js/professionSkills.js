@@ -146,6 +146,50 @@ function resetProfessionSkills(treeId) {
     return true;
 }
 
+/*
+ * Reset z opłatą (przycisk w drzewku). Pierwszy reset każdego drzewka jest darmowy,
+ * kolejne kosztują tyle samo co reset drzewka umiejętności:
+ * 1000 + (wydane punkty)² × 250 + 25000 za każdy wcześniejszy płatny reset.
+ */
+function getProfessionSkillResetCount(treeId) {
+    const counts = player && player.professionSkillResets;
+    return Math.max(0, Math.floor(Number(counts && counts[treeId]) || 0));
+}
+
+function getProfessionSkillResetCost(treeId) {
+    const spent = getProfessionSkillPointsSpent(treeId);
+    const count = getProfessionSkillResetCount(treeId);
+    if (spent <= 0 || count === 0) {
+        return 0;
+    }
+    return Math.floor(1000 + spent * spent * 250 + (count - 1) * 25000);
+}
+
+function resetProfessionSkillsWithCost(treeId) {
+    const tree = getProfessionSkillTree(treeId);
+    if (!tree) {
+        return { ok: false, reason: "Nie ma takiego drzewka." };
+    }
+    if (getProfessionSkillPointsSpent(treeId) <= 0) {
+        return { ok: false, reason: "Nie masz wydanych punktów w tym drzewku." };
+    }
+    const cost = getProfessionSkillResetCost(treeId);
+    const gold = Math.max(0, Number(player.gold) || 0);
+    if (gold < cost) {
+        return { ok: false, reason: "Potrzebujesz " + cost.toLocaleString("pl-PL") + " złota na reset drzewka." };
+    }
+    player.gold = gold - cost;
+    if (!player.professionSkillResets || typeof player.professionSkillResets !== "object") {
+        player.professionSkillResets = {};
+    }
+    player.professionSkillResets[treeId] = getProfessionSkillResetCount(treeId) + 1;
+    resetProfessionSkills(treeId);
+    if (typeof updateUI === "function") {
+        updateUI();
+    }
+    return { ok: true, cost, reason: "" };
+}
+
 /* Suma bonusów danego klucza ze wszystkich nauczonych umiejętności drzewka. */
 function getProfessionSkillBonus(treeId, effectKey) {
     const tree = getProfessionSkillTree(treeId);

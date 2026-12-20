@@ -1103,19 +1103,6 @@
 
 }
 
-.crafting-queue-hidden {
-  padding: 7px 10px;
-
-  background: #181818;
-  border: 1px dashed #4d432b;
-  border-radius: 7px;
-
-  color: #a98b42;
-  font-size: 12px;
-  font-weight: 700;
-  text-align: center;
-}
-
 .crafting-queue-list::-webkit-scrollbar {
   width: 7px;
 }
@@ -2056,8 +2043,7 @@ span:last-child:nth-of-type(odd) {
     gap: 3px;
   }
 
-  #screen-crafting .crafting-weapon-damage-comparison,
-  #screen-crafting .crafting-armor-comparison {
+  #screen-crafting .crafting-weapon-damage-comparison {
     margin-top: 6px;
     padding: 6px 8px;
   }
@@ -2185,10 +2171,8 @@ span:last-child:nth-of-type(odd) {
 @media (max-width: 700px) {
   #crafting-list .crafting-item.crafting-collapsed .equipment-upgrade-path,
   #crafting-list .crafting-item.crafting-collapsed .crafting-weapon-damage-comparison,
-  #crafting-list .crafting-item.crafting-collapsed .crafting-armor-comparison,
   #crafting-list .crafting-item.crafting-collapsed .crafting-item-stats,
-  #crafting-list .crafting-item.crafting-collapsed .crafting-set-context,
-  #crafting-list .crafting-item.crafting-collapsed .crafting-item-description {
+  #crafting-list .crafting-item.crafting-collapsed .crafting-set-context {
     display: none !important;
   }
 

@@ -221,8 +221,7 @@
         white-space: normal;
         overflow-wrap: anywhere;
     }
-    html body #screen-tavern .tavern-adventurer-row,
-    html body #screen-tavern .tavern-adventurer-card {
+    html body #screen-tavern .tavern-adventurer-row {
         min-width: 0;
         max-width: 100%;
         box-sizing: border-box;

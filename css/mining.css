@@ -1,30 +1,3 @@
-#screen-mining {
-    gap: 18px;
-}
-
-.mining-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 16px;
-}
-
-.mining-header h2 {
-    margin: 0 0 6px;
-}
-
-.mining-header p {
-    margin: 0;
-    color: #a99e7d;
-}
-
-.mining-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 340px;
-    gap: 18px;
-    align-items: start;
-}
-
 .mining-areas-list {
     display: grid;
 
@@ -380,96 +353,7 @@
    PODSUMOWANIE POZIOMU KOPANIA
 ======================================== */
 
-.mining-overview-card {
-    grid-column: 1 / -1;
-
-    display: grid;
-    grid-template-columns:
-        minmax(150px, auto) minmax(200px, 1fr);
-
-    align-items: center;
-    gap: 14px;
-
-    padding: 10px 12px;
-
-    background: #151515;
-    border: 1px solid #514523;
-    border-radius: 10px;
-
-    box-sizing: border-box;
-}
-
-.mining-overview-level {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-
-    color: #a99e7d;
-    font-size: 12px;
-}
-
-.mining-overview-level strong {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    min-width: 38px;
-    height: 30px;
-
-    background: #1c1a13;
-    border: 1px solid #6b5b2e;
-    border-radius: 7px;
-
-    color: #ffd166;
-    font-size: 18px;
-}
-
-.mining-overview-exp {
-    min-width: 0;
-}
-
-.mining-overview-exp-label {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-
-    margin-bottom: 5px;
-
-    color: #8f876f;
-    font-size: 12px;
-}
-
-.mining-overview-exp-label strong {
-    color: #d7cfb0;
-}
-
-.mining-overview-exp-bar {
-    height: 8px;
-
-    overflow: hidden;
-
-    background: #0c0c0c;
-    border: 1px solid #403720;
-    border-radius: 999px;
-}
-
-.mining-overview-exp-fill {
-    height: 100%;
-
-    background:
-        linear-gradient(90deg,
-            #725f2c,
-            #c6a952);
-
-    transition:
-        width 0.2s ease;
-}
-
 @media (max-width: 1050px) {
-    .mining-layout {
-        grid-template-columns: 1fr;
-    }
 
     .mining-activity-card {
         position: static;
@@ -479,19 +363,6 @@
 @media (max-width: 768px) {
     .mining-areas-list {
         grid-template-columns: 1fr;
-    }
-
-    .mining-overview-card {
-        grid-template-columns: 1fr;
-        gap: 8px;
-    }
-
-    .mining-overview-level {
-        justify-content: flex-start;
-    }
-
-    .mining-overview-level strong {
-        margin-left: auto;
     }
 
     .mining-area-info {

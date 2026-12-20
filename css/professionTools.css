@@ -352,40 +352,6 @@
    PRZYCISKI
 ======================================== */
 
-.profession-tool-actions {
-    display: flex;
-    justify-content: flex-end;
-
-    margin-top: auto;
-    padding-top: 10px;
-}
-
-.profession-tool-actions button {
-    width: 100%;
-    min-width: 0;
-    min-height: 30px;
-
-    padding: 6px 9px;
-
-    border-radius: 8px;
-
-    font-size: 12px;
-}
-
-.profession-tool-remove-button {
-    border-color: #685336;
-
-    background: #261e14;
-    color: #ddc28b;
-}
-
-.profession-tool-remove-button:hover {
-    border-color: #95723c;
-
-    background: #312518;
-    color: #f0d59a;
-}
-
 
 /* ========================================
    KOLORY RZADKOŚCI

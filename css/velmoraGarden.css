@@ -50,9 +50,7 @@
 #screen-garden .garden-bulk-actions,
 #screen-garden .garden-plots,
 #screen-garden .garden-upgrades-grid,
-#screen-garden .garden-upgrade-panel,
-#screen-garden .garden-upgrade-card,
-#screen-garden .garden-greenhouse-upgrade {
+#screen-garden .garden-upgrade-card {
     background-color: #20272b !important;
     background-image: none !important;
     border-color: #3b574f !important;
@@ -164,33 +162,18 @@
     display: none !important;
 }
 
-#screen-garden .garden-plot-header strong,
 #screen-garden .garden-plant-main strong,
 #screen-garden .garden-plot-empty > strong {
     color: #d8c8a8 !important;
 }
 
-#screen-garden .garden-plot-header span {
-    border-color: #405b52 !important;
-    background: #1b2425 !important;
-    color: #a9c2ad !important;
-}
-
 #screen-garden .garden-plant-time,
-#screen-garden .garden-plant-harvests,
-#screen-garden .garden-growing-info span {
+#screen-garden .garden-plant-harvests {
     color: #a9b5a8 !important;
 }
 
 #screen-garden .garden-plot-ready .garden-plant-time {
     color: #91c69d !important;
-}
-
-#screen-garden .garden-growing-info {
-    border: 1px solid #3b514a !important;
-    border-radius: 9px !important;
-    background: #1b2428 !important;
-    color: #d8c8a8 !important;
 }
 
 /* Przyciski sadzenia, zbioru i zbioru wszystkich. */
@@ -581,42 +564,24 @@ html body #screen-garden .garden-plot::before {
     display: none !important;
 }
 
-html body #screen-garden .garden-plot-header,
 html body #screen-garden .garden-plant-main {
     background: transparent !important;
     border: 0 !important;
     box-shadow: none !important;
 }
 
-html body #screen-garden .garden-plot-header strong,
 html body #screen-garden .garden-plant-main strong,
 html body #screen-garden .garden-plot-empty > strong {
     color: var(--vm-garden-gold) !important;
 }
 
-html body #screen-garden .garden-plot-header span {
-    color: #b7cbbd !important;
-    background: #1b292d !important;
-    border: 1px solid var(--vm-garden-line) !important;
-    border-radius: 7px !important;
-}
-
 html body #screen-garden .garden-plant-time,
-html body #screen-garden .garden-plant-harvests,
-html body #screen-garden .garden-growing-info,
-html body #screen-garden .garden-growing-info span {
+html body #screen-garden .garden-plant-harvests {
     color: var(--vm-garden-muted) !important;
 }
 
 html body #screen-garden .garden-plot-ready .garden-plant-time {
     color: #91c69d !important;
-}
-
-html body #screen-garden .garden-growing-info {
-    padding: 8px !important;
-    background: #1b292d !important;
-    border: 1px solid rgba(117,153,147,.28) !important;
-    border-radius: 8px !important;
 }
 
 /* Jeden styl dla przycisków sadzenia, zbioru i ulepszeń. */

@@ -91,7 +91,7 @@ function renderProfessionSkillsPanel() {
             </div>
             <div class="profession-skills-body">${branchesHtml}</div>
             <footer class="profession-skills-footer">
-                <small>1 punkt co 3 poziomy zawodu + 1 dodatkowy co 10. Reset jest darmowy.</small>
+                <small>1 punkt co 3 poziomy zawodu + 1 dodatkowy co 10. Pierwszy reset drzewka jest darmowy, kolejne kosztują złoto.</small>
                 <button type="button" class="game-dialog-cancel" data-profession-reset>Resetuj drzewko</button>
             </footer>
         </section>`;
@@ -110,11 +110,15 @@ function renderProfessionSkillsPanel() {
         };
     });
     overlay.querySelector("[data-profession-reset]").onclick = async () => {
+        const cost = getProfessionSkillResetCost(tree.id);
         const ok = typeof showGameConfirm === "function"
-            ? await showGameConfirm("Zresetować drzewko „" + tree.name + "”? Wszystkie punkty wrócą do puli (za darmo).", { confirmText: "Resetuj" })
+            ? await showGameConfirm("Zresetować drzewko „" + tree.name + "”? Wszystkie punkty wrócą do puli.\nKoszt: " + (cost > 0 ? cost.toLocaleString("pl-PL") + " złota." : "za darmo (pierwszy reset tego drzewka)."), { confirmText: "Resetuj" })
             : true;
         if (ok) {
-            resetProfessionSkills(tree.id);
+            const result = resetProfessionSkillsWithCost(tree.id);
+            if (!result.ok && typeof showNotification === "function") {
+                showNotification(result.reason, "error");
+            }
             renderProfessionSkillsPanel();
             renderProfessionSkillsCards();
         }

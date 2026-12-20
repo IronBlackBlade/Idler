@@ -394,6 +394,18 @@ function getEquipmentLoadoutPreviewHtml(
     return previewItems.join("");
 }
 
+const expandedEquipmentLoadouts = new Set();
+
+function toggleEquipmentLoadoutCard(loadoutId) {
+    if (expandedEquipmentLoadouts.has(loadoutId)) {
+        expandedEquipmentLoadouts.delete(loadoutId);
+    } else {
+        expandedEquipmentLoadouts.add(loadoutId);
+    }
+
+    renderEquipmentLoadouts();
+}
+
 function renderEquipmentLoadouts() {
     if (typeof document === "undefined") {
         return;
@@ -468,8 +480,14 @@ function renderEquipmentLoadouts() {
                 }
 
                 return `
-                    <article class="equipment-loadout-card ${statusClass}">
-                        <header>
+                    <article class="equipment-loadout-card ${statusClass} ${expandedEquipmentLoadouts.has(definition.id) ? "is-expanded" : "is-collapsed"}">
+                        <header
+                            onclick="toggleEquipmentLoadoutCard('${definition.id}')"
+                            role="button"
+                            tabindex="0"
+                            aria-expanded="${expandedEquipmentLoadouts.has(definition.id)}"
+                            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleEquipmentLoadoutCard('${definition.id}')}"
+                        >
                             <span class="equipment-loadout-icon">
                                 ${definition.icon}
                             </span>
@@ -478,6 +496,7 @@ function renderEquipmentLoadouts() {
                                 <span>${definition.description}</span>
                             </div>
                             <small>${statusLabel}</small>
+                            <span class="equipment-loadout-chevron" aria-hidden="true">${expandedEquipmentLoadouts.has(definition.id) ? "▴" : "▾"}</span>
                         </header>
 
                         <div class="equipment-loadout-preview">

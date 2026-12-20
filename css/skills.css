@@ -1815,27 +1815,6 @@
  * Linia wychodząca z nagłówka
  * "Podstawy magii".
  */
-.warrior-tree-layout[data-tree="magic"] .magic-tree-root-heading {
-    position: relative;
-    z-index: 3;
-}
-
-.warrior-tree-layout[data-tree="magic"] .magic-tree-root-heading::after {
-    content: "";
-
-    position: absolute;
-    top: 100%;
-    left: 50%;
-
-    width: 2px;
-    height: 32px;
-
-    background:
-        var(--warrior-tree-line);
-
-    transform:
-        translateX(-50%);
-}
 
 /*
  * Dwie równe kolumny.
@@ -1843,115 +1822,30 @@
  * Obie mają taką samą szerokość
  * jak dalsze gałęzie.
  */
-.warrior-tree-layout[data-tree="magic"] .magic-tree-paths {
-    position: relative;
-
-    display: grid;
-    grid-template-columns:
-        repeat(2,
-            minmax(0, 1fr));
-
-    gap: 18px;
-
-    width: min(100%,
-            920px);
-
-    margin: 0 auto;
-    padding-top: 32px;
-
-    box-sizing: border-box;
-}
 
 /*
  * Pozioma linia rozdzielająca
  * Podstawy magii na dwie ścieżki.
  */
-.warrior-tree-layout[data-tree="magic"] .magic-tree-paths::before {
-    content: "";
-
-    position: absolute;
-    top: 0;
-    left: 25%;
-    right: 25%;
-
-    height: 2px;
-
-    background:
-        var(--warrior-tree-line);
-}
-
-.warrior-tree-layout[data-tree="magic"] .magic-tree-path {
-    position: relative;
-    min-width: 0;
-}
 
 /*
  * Pionowa linia od rozgałęzienia
  * do każdego Adepta.
  */
-.warrior-tree-layout[data-tree="magic"] .magic-tree-path::before {
-    content: "";
-
-    position: absolute;
-    top: -32px;
-    left: 50%;
-
-    width: 2px;
-    height: 32px;
-
-    background:
-        var(--warrior-tree-line);
-
-    transform:
-        translateX(-50%);
-}
 
 /*
  * Adept zajmuje całą szerokość
  * swojej kolumny.
  */
-.warrior-tree-layout[data-tree="magic"] .magic-tree-adept-cards {
-    position: relative;
-
-    width: 100%;
-    margin-bottom: 46px;
-}
 
 /*
  * Linia łącząca Adepta
  * z nagłówkiem jego gałęzi.
  */
-.warrior-tree-layout[data-tree="magic"] .magic-tree-adept-cards::after {
-    content: "";
-
-    position: absolute;
-    top: 100%;
-    left: 50%;
-
-    width: 2px;
-    height: 46px;
-
-    background:
-        var(--warrior-tree-line);
-
-    transform:
-        translateX(-50%);
-}
-
-.warrior-tree-layout[data-tree="magic"] .magic-tree-adept-cards .warrior-tree-node {
-    height: 100%;
-}
 
 /*
  * Kolory nagłówków gałęzi.
  */
-.warrior-tree-layout[data-tree="magic"] .magic-tree-path[data-branch="offensive_spells"] .warrior-tree-branch-heading {
-    border-color: #84493e;
-}
-
-.warrior-tree-layout[data-tree="magic"] .magic-tree-path[data-branch="defensive_spells"] .warrior-tree-branch-heading {
-    border-color: #466d94;
-}
 
 /*
  * Czary Magii zawsze pozostają
@@ -2000,41 +1894,11 @@
  * czary ochronne
  */
 @media (max-width: 700px) {
-    .warrior-tree-layout[data-tree="magic"] .magic-tree-paths {
-        grid-template-columns: 1fr;
-        gap: 46px;
-
-        width: 100%;
-    }
 
     /*
      * Zamiast łamanej linii po lewej
      * używamy jednej linii na środku.
      */
-    .warrior-tree-layout[data-tree="magic"] .magic-tree-paths::before {
-        top: 0;
-        right: auto;
-        bottom: 0;
-        left: 50%;
-
-        width: 2px;
-        height: auto;
-
-        transform:
-            translateX(-50%);
-    }
-
-    .warrior-tree-layout[data-tree="magic"] .magic-tree-path::before {
-        display: none;
-    }
-
-    .warrior-tree-layout[data-tree="magic"] .magic-tree-adept-cards {
-        margin-bottom: 40px;
-    }
-
-    .warrior-tree-layout[data-tree="magic"] .magic-tree-adept-cards::after {
-        height: 40px;
-    }
 }
 
 /*
@@ -2963,8 +2827,7 @@
     border-color: var(--vm-control-hover-border, rgba(117, 170, 154, .72));
 }
 
-.skills-panel .skill-card h4,
-.skills-panel .skill-card .skill-name {
+.skills-panel .skill-card h4 {
     color: var(--vm-gold-bright, #dfc58e);
 }
 

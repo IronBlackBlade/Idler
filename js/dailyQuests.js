@@ -421,6 +421,9 @@ function getDailyQuestClaimableCount() {
     if (!state.bonusClaimed && state.daily.every((e) => e.claimed)) {
         count++;
     }
+    if (typeof isLoginRewardAvailable === "function" && isLoginRewardAvailable()) {
+        count++;
+    }
     return count;
 }
 
@@ -501,6 +504,10 @@ function renderDailyQuests() {
         '<div class="daily-quest-grid">' +
         state.weekly.map((e, i) => renderDailyQuestCard("weekly", e, i)).join("") +
         "</div></section>";
+
+    if (typeof renderLoginRewards === "function") {
+        renderLoginRewards();
+    }
 }
 
 function updateDailyQuestMenuBadge() {

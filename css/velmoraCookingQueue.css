@@ -100,7 +100,6 @@ html body #screen-cooking .alchemy-active-cancel-button:hover {
     border-color: rgba(205, 115, 108, .72) !important;
 }
 
-html body #screen-cooking .alchemy-queue-empty,
 html body #screen-cooking .alchemy-empty-queue {
     background: rgba(20, 32, 37, .65) !important;
     border-color: rgba(82, 125, 112, .32) !important;

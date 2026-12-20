@@ -1,5 +1,4 @@
-#screen-herbalism-locations,
-#screen-herbalism-area {
+#screen-herbalism-locations {
     gap: 18px;
 }
 
@@ -391,108 +390,9 @@
    PODSUMOWANIE POZIOMU ZIELARSTWA
 ======================================== */
 
-.herbalism-overview-card {
-    grid-column: 1 / -1;
-
-    display: grid;
-    grid-template-columns:
-        minmax(160px, auto) minmax(200px, 1fr);
-
-    align-items: center;
-    gap: 14px;
-
-    padding: 10px 12px;
-
-    background: #151815;
-    border: 1px solid #48603f;
-    border-radius: 10px;
-
-    box-sizing: border-box;
-}
-
-.herbalism-overview-level {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-
-    color: #9ba993;
-    font-size: 12px;
-}
-
-.herbalism-overview-level strong {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    min-width: 38px;
-    height: 30px;
-
-    background: #182017;
-    border: 1px solid #617c54;
-    border-radius: 7px;
-
-    color: #b9e19f;
-    font-size: 18px;
-}
-
-.herbalism-overview-exp {
-    min-width: 0;
-}
-
-.herbalism-overview-exp-label {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-
-    margin-bottom: 5px;
-
-    color: #84917e;
-    font-size: 12px;
-}
-
-.herbalism-overview-exp-label strong {
-    color: #c7d5bd;
-}
-
-.herbalism-overview-exp-bar {
-    height: 8px;
-
-    overflow: hidden;
-
-    background: #0c0f0b;
-    border: 1px solid #35462f;
-    border-radius: 999px;
-}
-
-.herbalism-overview-exp-fill {
-    height: 100%;
-
-    background:
-        linear-gradient(90deg,
-            #49653e,
-            #8fb776);
-
-    transition:
-        width 0.2s ease;
-}
-
 @media (max-width: 768px) {
     .herbalism-areas-list {
         grid-template-columns: 1fr;
-    }
-
-    .herbalism-overview-card {
-        grid-template-columns: 1fr;
-        gap: 8px;
-    }
-
-    .herbalism-overview-level {
-        justify-content: flex-start;
-    }
-
-    .herbalism-overview-level strong {
-        margin-left: auto;
     }
 
     .herbalism-area-info {

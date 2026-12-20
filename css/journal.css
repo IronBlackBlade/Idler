@@ -609,42 +609,6 @@
 
 /* SZCZEGÓŁY NAGRÓD BOSSA */
 
-.journal-boss-first-reward-details {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-
-    margin-top: 5px;
-    padding: 7px;
-
-    border: 1px solid #3e3625;
-    border-radius: 7px;
-
-    background: #121212;
-}
-
-.journal-boss-first-reward-details span {
-    padding: 4px 6px;
-
-    border: 1px solid #4c4025;
-    border-radius: 999px;
-
-    background: #1d1910;
-    color: #cdb974;
-
-    font-size: 12px;
-}
-
-.journal-boss-first-reward-details.claimed {
-    border-color: #3f5232;
-}
-
-.journal-boss-first-reward-details.claimed span {
-    border-color: #4d673a;
-    background: #151c12;
-    color: #a8cb82;
-}
-
 .journal-boss-loot {
     margin-top: 8px;
     padding-top: 8px;
@@ -1270,8 +1234,7 @@
 
 #screen-journal .journal-boss-status,
 #screen-journal .journal-boss-first-reward span,
-#screen-journal .journal-boss-first-reward strong,
-#screen-journal .journal-boss-first-reward-details span {
+#screen-journal .journal-boss-first-reward strong {
     font-size: 12px;
 }
 
@@ -2035,16 +1998,6 @@
 
 #screen-journal .journal-boss-first-reward span,
 #screen-journal .journal-boss-first-reward strong {
-    font-size: 12px;
-}
-
-#screen-journal .journal-boss-first-reward-details {
-    gap: 7px;
-    padding: 10px;
-}
-
-#screen-journal .journal-boss-first-reward-details span {
-    padding: 6px 8px;
     font-size: 12px;
 }
 

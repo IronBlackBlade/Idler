@@ -340,7 +340,6 @@ html body #screen-alchemy .alchemy-active-cancel-button:hover {
     border-color: rgba(205, 115, 108, .72) !important;
 }
 
-html body #screen-alchemy .alchemy-queue-empty,
 html body #screen-alchemy .alchemy-empty-queue {
     background: rgba(20, 32, 37, .65) !important;
     border-color: rgba(82, 125, 112, .32) !important;
@@ -520,19 +519,16 @@ html body #screen-alchemy .alchemy-recipe-info strong {
     color: #e1d2b1 !important;
 }
 
-html body #screen-alchemy .alchemy-potion-effect-preview,
 html body #screen-alchemy .alchemy-potion-compact-box {
     background: linear-gradient(145deg, rgba(37, 44, 50, .78), rgba(29, 36, 39, .84)) !important;
     border: 1px solid rgba(82, 125, 112, .34) !important;
     border-radius: 8px !important;
 }
 
-html body #screen-alchemy .alchemy-potion-effect-preview strong,
 html body #screen-alchemy .alchemy-potion-compact-row strong {
     color: #D4DDD1 !important;
 }
 
-html body #screen-alchemy .alchemy-potion-effect-preview span,
 html body #screen-alchemy .alchemy-potion-compact-row span:last-child {
     color: #e2e9df !important;
 }
@@ -836,8 +832,7 @@ html body #screen-alchemy #alchemy-recipes-list .alchemy-recipe-info span {
 html body #screen-alchemy #alchemy-recipes-list .alchemy-recipe-info strong {
     color: #D8C8A8 !important;
 }
-html body #screen-alchemy #alchemy-recipes-list .alchemy-potion-compact-box,
-html body #screen-alchemy #alchemy-recipes-list .alchemy-potion-effect-preview {
+html body #screen-alchemy #alchemy-recipes-list .alchemy-potion-compact-box {
     background: #20272B !important;
     border: 1px solid rgba(82, 125, 112, .32) !important;
     box-shadow: none !important;
@@ -958,9 +953,6 @@ html body #screen-alchemy .alchemy-queue-list::-webkit-scrollbar-track {
 }
 
 /* Kolor Przepływu zostaje tylko jako delikatny akcent w magicznym efekcie. */
-html body #screen-alchemy .alchemy-potion-effect-preview {
-    border-left: 2px solid #397D9B !important;
-}
 
 
 /* =====================================================================

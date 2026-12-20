@@ -441,13 +441,6 @@ button[data-filter="crafting_material"].active {
     color: #d9cc96;
 }
 
-.inventory-sell-all-bar {
-    display: flex;
-    justify-content: flex-end;
-
-    margin: 0 0 12px;
-}
-
 .inventory-sell-all-button {
     width: auto;
     min-width: 170px;

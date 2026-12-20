@@ -370,7 +370,6 @@
 }
 
 #screen-journal .journal-boss-first-reward,
-#screen-journal .journal-boss-first-reward-details,
 #screen-journal .journal-location-mastery {
   border-color: rgba(117, 153, 147, .25);
   background: rgba(15, 25, 30, .58);
@@ -404,7 +403,6 @@
   color: #a9d2bd;
 }
 
-#screen-journal .journal-boss-first-reward-details span,
 #screen-journal .journal-location-chests span {
   border-color: rgba(117, 153, 147, .24);
   background: rgba(14, 23, 28, .68);
@@ -1192,7 +1190,6 @@ html body #screen-journal .journal-location-stats span {
 }
 
 html body #screen-journal .journal-boss-first-reward,
-html body #screen-journal .journal-boss-first-reward-details,
 html body #screen-journal .journal-location-reward {
   border-color: rgba(117, 153, 147, .27) !important;
   background: #1a2a30 !important;
@@ -1662,7 +1659,6 @@ html body #screen-journal .journal-boss-stats > div,
 html body #screen-journal .journal-boss-summary > div,
 html body #screen-journal .journal-location-mastery,
 html body #screen-journal .journal-boss-first-reward,
-html body #screen-journal .journal-boss-first-reward-details,
 html body #screen-journal .journal-location-chests span,
 html body #screen-journal .journal-location-reward {
   background: linear-gradient(145deg, #1b2d33, #14242a) !important;

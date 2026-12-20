@@ -339,9 +339,11 @@ function resetPlayer() {
     delete player.equipmentUpgrades;
     delete player.equipmentUpgradeSettings;
     delete player.dailyQuests;
+    delete player.loginRewards;
     delete player.travelingMerchant;
     delete player.selectedTitleId;
     delete player.professionSkills;
+    delete player.professionSkillResets;
     delete player.dungeonReturnActivity;
     delete player.dungeonPreparationId;
 

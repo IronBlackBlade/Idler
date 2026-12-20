@@ -2,7 +2,6 @@
 @media (max-width: 700px) {
     html body #screen-mining-locations .mining-activity-header.has-profession-tool-context,
     html body #screen-herbalism-locations .herbalism-activity-header.has-profession-tool-context,
-    html body #screen-fishing .fishing-activity-header.has-profession-tool-context,
     html body .fishing-activity-header.has-profession-tool-context {
         grid-template-columns: minmax(0, 1fr) !important;
         gap: 8px !important;
@@ -29,7 +28,6 @@
     }
 
     /* panel narzędzia: ciaśniej, bez zbędnych odstępów */
-    html body .has-profession-tool-context .profession-tool-context,
     html body .has-profession-tool-context .profession-tool-context-slot > * {
         padding: 9px !important;
         gap: 6px !important;

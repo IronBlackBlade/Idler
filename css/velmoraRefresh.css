@@ -38,55 +38,6 @@
   font-size: 15px;
 }
 
-.location-screen-intro {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  max-width: 900px;
-  margin: 0 auto 20px;
-  padding: 13px 18px;
-  border: 1px solid rgba(91, 151, 143, .34);
-  border-radius: 10px;
-  background: linear-gradient(100deg, rgba(49, 102, 96, .22), rgba(20, 30, 35, .58));
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
-}
-
-.location-screen-intro-mark {
-  display: grid;
-  flex: 0 0 42px;
-  width: 42px;
-  height: 42px;
-  place-items: center;
-  border: 1px solid rgba(196,163,106,.55);
-  border-radius: 50%;
-  color: var(--vm-gold-bright);
-  font-size: 22px;
-  background: rgba(12,20,24,.65);
-}
-
-.location-screen-intro strong,
-.location-screen-eyebrow,
-.location-screen-intro p { display: block; }
-.location-screen-eyebrow {
-  margin-bottom: 2px;
-  color: #82b8ac;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .17em;
-}
-.location-screen-intro strong {
-  color: var(--vm-text);
-  font-family: var(--font-head, Georgia, serif);
-  font-size: 17px;
-  font-weight: 400;
-}
-.location-screen-intro p {
-  margin: 2px 0 0;
-  color: var(--vm-muted);
-  font-size: 13px;
-  line-height: 1.35;
-}
-
 #locations-list.locations-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
@@ -219,10 +170,6 @@
 }
 @media (max-width: 699px) {
   #screen-hunting { padding: 12px; border-radius: 9px; }
-  .location-screen-intro { gap: 10px; margin-bottom: 14px; padding: 11px; }
-  .location-screen-intro-mark { flex-basis: 34px; width: 34px; height: 34px; }
-  .location-screen-intro strong { font-size: 15px; }
-  .location-screen-intro p { font-size: 12px; }
   #locations-list.locations-grid { grid-template-columns: minmax(0,1fr); gap: 13px; }
   #locations-list .location-art { height: 126px; }
   #locations-list .location-card { padding-left: 11px; padding-right: 11px; }

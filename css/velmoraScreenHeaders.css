@@ -55,8 +55,6 @@ html body #screen-admin > .game-card > .card-header,
 html body #screen-bugreport > .game-card > .card-header,
 html body #screen-ranking > .game-card > .card-header,
 html body #screen-forum > .game-card > .card-header,
-html body #screen-attributes > .game-card > .card-header,
-html body #screen-tools > .game-card > .card-header,
 html body #screen-companions > .screen-header h1 {
   color: var(--vm-gold-bright, #dfc58e);
   font-family: var(--vm-font-display, Georgia, serif);
@@ -79,8 +77,6 @@ html body #screen-companions > .screen-header h1 {
   html body #screen-bugreport > .game-card > .card-header,
   html body #screen-ranking > .game-card > .card-header,
   html body #screen-forum > .game-card > .card-header,
-  html body #screen-attributes > .game-card > .card-header,
-  html body #screen-tools > .game-card > .card-header,
   html body #screen-companions > .screen-header h1 {
     font-size: 21px;
   }

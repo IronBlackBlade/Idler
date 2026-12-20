@@ -13,8 +13,7 @@ html body #screen-garden.screen {
 }
 
 html body #screen-garden .garden-card,
-html body #screen-garden .garden-level-panel,
-html body #screen-garden .garden-upgrade-panel {
+html body #screen-garden .garden-level-panel {
     background: var(--vm-surface-raised-bg);
     border: 1px solid var(--vm-surface-border);
     border-radius: var(--vm-radius-panel);
@@ -22,8 +21,7 @@ html body #screen-garden .garden-upgrade-panel {
 }
 
 html body #screen-garden .garden-plot,
-html body #screen-garden .garden-upgrade-card,
-html body #screen-garden .garden-greenhouse-upgrade {
+html body #screen-garden .garden-upgrade-card {
     border-radius: var(--vm-radius-card);
     box-shadow: var(--vm-surface-shadow);
 }
@@ -43,7 +41,6 @@ html body #screen-garden .garden-plot-ready {
     border-color: rgba(105, 177, 105, .72);
 }
 
-html body #screen-garden .garden-growing-info,
 html body #screen-garden .garden-bulk-actions,
 html body #screen-garden .garden-upgrades-grid {
     border-radius: 8px;

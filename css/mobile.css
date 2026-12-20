@@ -27,27 +27,6 @@
   }
 
   /* HUD gracza */
-  #player-bar {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-    padding: 10px;
-  }
-
-  .player-avatar {
-    text-align: center;
-    font-size: 36px;
-  }
-
-  .hud-main {
-    padding: 10px;
-  }
-
-  .hud-top {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-  }
 
   .bar {
     height: 18px;
@@ -108,10 +87,6 @@
   }
 
   /* Lokacje */
-  .cards-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
 
   .location-card {
     width: 100%;
@@ -119,19 +94,6 @@
   }
 
   /* Walka */
-  .monster-display {
-    flex-direction: column;
-    text-align: center;
-    gap: 10px;
-  }
-
-  .monster-icon {
-    font-size: 44px;
-  }
-
-  .monster-info {
-    width: 100%;
-  }
 
   #fight-btn {
     width: 100%;
@@ -171,36 +133,12 @@
     padding: 10px;
   }
 
-  .shop-item-header {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 8px;
-  }
-
   .shop-buy-btn {
     width: 100%;
     min-height: 38px;
   }
 
-  .shop-item-tags,
-  .shop-item-stats {
-    gap: 5px;
-  }
-
-  .shop-item-tags span,
-  .shop-item-stats span {
-    font-size: 12px;
-    padding: 4px 7px;
-  }
-
   /* Zadania */
-  .quest-card {
-    padding: 12px;
-  }
-
-  .quest-card h3 {
-    font-size: 17px;
-  }
 
   /* Bohater */
   #screen-hero .game-card {
@@ -330,31 +268,12 @@
 }
 
 @media (max-width: 768px) {
-  #top-hud {
-    padding: 8px;
-  }
 
   .hero-hud-card {
     max-width: 100%;
     padding: 9px;
     gap: 10px;
     border-radius: 14px;
-  }
-
-  .hud-avatar {
-    width: 42px;
-    height: 42px;
-    min-width: 42px;
-    font-size: 22px;
-  }
-
-  .hud-bars {
-    grid-template-columns: 1fr;
-    gap: 6px;
-  }
-
-  .hud-stat strong {
-    font-size: 14px;
   }
 }
 
@@ -393,8 +312,7 @@
   }
 
   #content,
-  main,
-  #game {
+  main {
     padding: 12px;
   }
 

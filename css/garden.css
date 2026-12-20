@@ -61,38 +61,7 @@
 
 /* Nagłówek grządki */
 
-.garden-plot-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-}
-
-.garden-plot-header strong {
-    color: #352914;
-    font-size: 15px;
-}
-
-.garden-plot-header span {
-    padding: 4px 8px;
-    border: 1px solid rgba(54, 79, 34, 0.35);
-    border-radius: 999px;
-    background: rgba(225, 239, 190, 0.78);
-    color: #38502b;
-    font-size: 12px;
-    font-weight: 800;
-}
-
 /* Informacje o roślinie */
-
-.garden-growing-info strong {
-    color: #2f5126;
-    font-size: 14px;
-}
-
-.garden-growing-info span {
-    color: #5e553d;
-}
 
 /* Lista nasion */
 
@@ -125,10 +94,6 @@
         min-width: 0;
         padding: 11px;
         border-radius: 14px;
-    }
-
-    .garden-growing-info {
-        padding: 7px;
     }
 }
 
@@ -369,22 +334,6 @@
     border-radius: 18px;
 }
 
-.garden-growing-info {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    justify-content: center;
-    gap: 5px;
-    padding: 9px;
-    border: 1px solid rgba(88, 68, 38, 0.3);
-    border-radius: 11px;
-    background: rgba(255, 248, 213, 0.58);
-    color: #4c3b25;
-    font-size: 12px;
-    text-align: center;
-    min-height: 62px;
-}
-
 /* Kompaktowe grządki */
 
 #screen-garden .garden-plots {
@@ -610,52 +559,13 @@
 }
 
 @media (max-width: 600px) {
-    .garden-upgrade-panel {
-        align-items: stretch;
-        flex-direction: column;
-    }
 
     .garden-upgrade-button {
         width: 100%;
     }
 }
 
-.garden-upgrade-panel {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 18px 22px;
-    border: 1px solid #607a43;
-    border-radius: 18px;
-    background: linear-gradient(135deg,
-            #273720,
-            #1b2918);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06),
-        0 7px 18px rgba(0, 0, 0, 0.2);
-}
-
-.garden-upgrade-panel>div {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-}
-
-.garden-upgrade-panel strong {
-    color: #b9d88b;
-    font-size: 16px;
-}
-
-.garden-upgrade-panel span {
-    color: #8faf72;
-    font-size: 13px;
-}
-
 @media (max-width: 650px) {
-    .garden-upgrade-panel {
-        align-items: stretch;
-        flex-direction: column;
-    }
 
     .garden-upgrade-button {
         width: 100%;
@@ -721,18 +631,6 @@
     cursor: not-allowed;
     box-shadow: none;
     opacity: 0.7;
-}
-
-.garden-upgrades {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin-top: 18px;
-}
-
-.garden-greenhouse-upgrade {
-    position: static;
-    width: 100%;
 }
 
 #screen-garden .garden-upgrade-card {

@@ -315,19 +315,6 @@
 
 /* Starsze klasy - neutralizacja, gdyby gdzieś zostały */
 
-.tavern-adventurers-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.tavern-adventurer-card,
-.tavern-active-card,
-.tavern-last-return-card,
-.tavern-keeper-card {
-    margin: 0;
-}
-
 /* Responsywność */
 
 @media (max-width: 900px) {

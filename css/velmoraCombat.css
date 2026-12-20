@@ -671,7 +671,6 @@
   background: linear-gradient(90deg, transparent, #659487, #c4a36a, transparent);
   animation: velmoraEnemySearchSweep 1.25s ease-in-out infinite;
 }
-#screen-combat .enemy-searching-rivet { display: none; }
 #screen-combat .enemy-card.enemy-searching > .enemy-card-top,
 #screen-combat .enemy-card.enemy-searching > .enemy-modifier-description,
 #screen-combat .enemy-card.enemy-searching > .enemy-hp-section,
@@ -691,10 +690,6 @@
 @keyframes velmoraEnemySearchSweep {
   from { transform: translateX(-120%); }
   to { transform: translateX(320%); }
-}
-
-@media (max-width: 760px) {
-  #screen-combat .enemy-column { width: 100%; }
 }
 
 /* ETAP 15 – czytelny komunikat o śmierci i czasie powrotu do walki.

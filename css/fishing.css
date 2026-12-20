@@ -2,13 +2,6 @@
     gap: 18px;
 }
 
-.fishing-areas-list {
-    display: grid;
-    grid-template-columns:
-        repeat(auto-fit, minmax(240px, 1fr));
-    gap: 10px;
-}
-
 .fishing-area-card,
 .fishing-activity-card {
     box-sizing: border-box;
@@ -739,9 +732,6 @@
 }
 
 @media (max-width: 700px) {
-    .fishing-areas-list {
-        grid-template-columns: 1fr;
-    }
 
     .fishing-statistics {
         display: grid;

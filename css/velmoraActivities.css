@@ -14,9 +14,7 @@
 }
 
 /* Wspólne powierzchnie ekranów aktywności. */
-#screen-mining,
 #screen-mining-locations,
-#screen-herbalism,
 #screen-herbalism-locations,
 #screen-garden,
 #screen-crafting {
@@ -27,13 +25,8 @@
 /* Kopalnia – obszary, panel aktywności i informacje o wydobyciu. */
 .mining-area-card,
 .mining-activity-card,
-.mining-tool-card,
-.mining-tool-upgrade-card,
 .mining-area-info,
 .mining-drop-group,
-.mining-statistics,
-.mining-overview-card,
-#screen-mining .game-card,
 #screen-mining-locations .game-card {
   background: linear-gradient(145deg, var(--vm-activity-surface-raised), var(--vm-activity-surface-deep)) !important;
   border-color: var(--vm-activity-line) !important;
@@ -43,11 +36,8 @@
 /* Zielarstwo – karty lokacji i panel zbierania. */
 .herbalism-area-card,
 .herbalism-activity-card,
-.herbalism-overview-card,
 .herbalism-area-info,
 .herbalism-drop-group,
-.herbalism-statistics,
-#screen-herbalism .game-card,
 #screen-herbalism-locations .game-card {
   background: linear-gradient(145deg, var(--vm-activity-surface-raised), var(--vm-activity-surface-deep)) !important;
   border-color: var(--vm-activity-line) !important;
@@ -58,12 +48,8 @@
 #screen-garden .garden-card,
 #screen-garden .game-card,
 #screen-garden .garden-level-panel,
-#screen-garden .garden-upgrade-panel,
 #screen-garden .garden-upgrade-card,
-#screen-garden .garden-greenhouse-upgrade,
-#screen-garden .garden-plot,
-#screen-garden .garden-growing-info,
-#screen-garden .garden-plot-header span {
+#screen-garden .garden-plot {
   background: linear-gradient(145deg, var(--vm-activity-surface-raised), var(--vm-activity-surface-deep)) !important;
   border-color: var(--vm-activity-line) !important;
   color: #e8e3d5;
@@ -129,26 +115,18 @@
 }
 
 /* Nagłówki i etykiety zachowują złoty akcent, bez brązowych prostokątów. */
-#screen-mining h2,
-#screen-herbalism h2,
 #screen-garden h2,
 #screen-crafting h2,
-#screen-mining h3,
-#screen-herbalism h3,
 #screen-garden h3,
 #screen-crafting h3 {
   color: #dfc58e;
 }
 
 /* Zachowujemy osobne semantyczne kolory stanów: gotowe, brakujące, blokady. */
-#screen-mining .material-missing,
-#screen-herbalism .material-missing,
 #screen-crafting .material-missing {
   color: #e29a88;
 }
 
-#screen-mining .is-ready,
-#screen-herbalism .is-ready,
 #screen-garden .is-ready,
 #screen-crafting .is-ready {
   color: #8fc69b;

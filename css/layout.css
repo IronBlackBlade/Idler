@@ -22,13 +22,6 @@ main {
     box-sizing: border-box;
 }
 
-#game {
-    min-width: 0;
-    width: 100%;
-    padding: 18px;
-    box-sizing: border-box;
-}
-
 #layout {
     display: grid;
     grid-template-columns: 260px minmax(0, 1fr) 310px;

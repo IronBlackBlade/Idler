@@ -1,0 +1,82 @@
+/* VELMORA — nagroda za logowanie (ekran Zadania) */
+#login-rewards {
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 11px;
+}
+#login-rewards .login-rewards-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 14px;
+    border: 1px solid var(--vm-line);
+    border-radius: var(--vm-radius-panel);
+    background: var(--vm-surface-bg);
+}
+#login-rewards .login-rewards-section h3 {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    padding: 0 0 8px;
+    border-bottom: 1px solid var(--vm-line);
+    color: var(--vm-gold-bright);
+    font-size: 17px;
+    font-weight: 500;
+}
+#login-rewards .login-rewards-section h3 small {
+    margin: 0;
+    color: var(--vm-muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+#login-rewards .daily-quests-streak {
+    align-self: flex-start;
+    margin: 0;
+    padding: 5px 9px;
+    border: 1px solid var(--vm-line);
+    border-radius: 999px;
+    color: var(--vm-muted);
+    font-size: 12px;
+}
+#login-rewards .login-reward-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+#login-rewards .login-reward-day {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid var(--vm-line);
+    border-radius: var(--vm-radius-card);
+    background: var(--vm-surface-raised-bg);
+    color: var(--vm-muted);
+    font-size: 12px;
+    line-height: 1.3;
+}
+#login-rewards .login-reward-day strong {
+    color: var(--vm-text);
+    font-size: 12px;
+}
+#login-rewards .login-reward-day:last-child {
+    grid-column: span 2;
+}
+#login-rewards .login-reward-day.current {
+    border-color: var(--vm-gold-bright);
+    box-shadow: 0 0 0 1px var(--vm-gold-bright) inset;
+}
+#login-rewards .login-reward-day.current strong {
+    color: var(--vm-gold-bright);
+}
+#login-rewards .login-reward-day.claimed {
+    opacity: .55;
+}
+#login-rewards .login-reward-button {
+    width: 100%;
+    margin: 0;
+}

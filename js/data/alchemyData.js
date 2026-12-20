@@ -13,7 +13,7 @@ const alchemyRecipes = [
             "Mikstura natychmiast przywracająca zdrowie bohatera.",
 
         requiredAlchemyLevel: 3,
-        craftingDurationSeconds: 90,
+        craftingDurationSeconds: 70,
 
         resultItemId:
             "small_health_potion",
@@ -49,7 +49,7 @@ const alchemyRecipes = [
             "Silniejsza mikstura natychmiast przywracająca zdrowie bohatera.",
 
         requiredAlchemyLevel: 20,
-        craftingDurationSeconds: 180,
+        craftingDurationSeconds: 115,
         alchemyExp: 465,
 
         resultItemId:
@@ -87,7 +87,7 @@ const alchemyRecipes = [
             "Potężna mikstura natychmiast przywracająca dużą część zdrowia.",
 
         requiredAlchemyLevel: 35,
-        craftingDurationSeconds: 360,
+        craftingDurationSeconds: 185,
         alchemyExp: 850,
 
         resultItemId:
@@ -129,7 +129,7 @@ const alchemyRecipes = [
         "Legendarny eliksir natychmiast odnawiający większość zdrowia bohatera.",
 
     requiredAlchemyLevel: 65,
-        craftingDurationSeconds: 600,
+        craftingDurationSeconds: 280,
         alchemyExp: 1630,
 
     resultItemId:
@@ -165,7 +165,7 @@ const alchemyRecipes = [
             "Mikstura zwiększająca szybkość kopania.",
 
         requiredAlchemyLevel: 1,
-        craftingDurationSeconds: 60,
+        craftingDurationSeconds: 45,
 
         resultItemId:
             "mining_speed_potion",
@@ -196,7 +196,7 @@ const alchemyRecipes = [
             "Mikstura zwiększająca szybkość zbierania ziół.",
 
         requiredAlchemyLevel: 1,
-        craftingDurationSeconds: 60,
+        craftingDurationSeconds: 45,
 
         resultItemId:
             "herbalism_speed_potion",
@@ -227,7 +227,7 @@ const alchemyRecipes = [
             "Mikstura zwiększająca szansę na zdobycie dodatkowego łupu.",
 
         requiredAlchemyLevel: 10,
-        craftingDurationSeconds: 120,
+        craftingDurationSeconds: 90,
         alchemyExp: 245,
 
         resultItemId:
@@ -259,7 +259,7 @@ const alchemyRecipes = [
             "Zwiększa obrażenia broni w zwarciu.",
 
         requiredAlchemyLevel: 10,
-        craftingDurationSeconds: 180,
+        craftingDurationSeconds: 115,
         alchemyExp: 235,
 
         resultItemId:
@@ -291,7 +291,7 @@ const alchemyRecipes = [
             "Mikstura zwiększająca obronę bohatera.",
 
         requiredAlchemyLevel: 20,
-        craftingDurationSeconds: 240,
+        craftingDurationSeconds: 140,
         alchemyExp: 620,
 
         resultItemId:
@@ -327,7 +327,7 @@ const alchemyRecipes = [
             "Mikstura przyspieszająca regenerację many.",
 
         requiredAlchemyLevel: 35,
-        craftingDurationSeconds: 300,
+        craftingDurationSeconds: 160,
         alchemyExp: 1080,
 
         resultItemId:
@@ -361,7 +361,7 @@ const alchemyRecipes = [
             "Zwiększa obrażenia łuków i kusz.",
 
         requiredAlchemyLevel: 10,
-        craftingDurationSeconds: 180,
+        craftingDurationSeconds: 115,
         alchemyExp: 235,
 
         resultItemId:
@@ -394,7 +394,7 @@ const alchemyRecipes = [
             "Zwiększa obrażenia zwykłych ataków różdżkami i kosturami.",
 
         requiredAlchemyLevel: 20,
-        craftingDurationSeconds: 240,
+        craftingDurationSeconds: 140,
         alchemyExp: 620,
 
         resultItemId:
@@ -431,7 +431,7 @@ const alchemyRecipes = [
             "Zwiększa obrażenia czarów ofensywnych.",
 
         requiredAlchemyLevel: 35,
-        craftingDurationSeconds: 300,
+        craftingDurationSeconds: 160,
         alchemyExp: 1080,
 
         resultItemId:
@@ -467,7 +467,7 @@ const alchemyRecipes = [
             "Potężny eliksir zmniejszający otrzymywane obrażenia.",
 
         requiredAlchemyLevel: 35,
-        craftingDurationSeconds: 360,
+        craftingDurationSeconds: 185,
         alchemyExp: 1300,
 
         resultItemId:
@@ -504,7 +504,7 @@ const alchemyRecipes = [
             "Potężny eliksir wzmacniający broń w zwarciu.",
 
         requiredAlchemyLevel: 50,
-        craftingDurationSeconds: 420,
+        craftingDurationSeconds: 210,
         alchemyExp: 1770,
 
         resultItemId:
@@ -543,7 +543,7 @@ const alchemyRecipes = [
             "Potężny eliksir wzmacniający łuki i kusze.",
 
         requiredAlchemyLevel: 50,
-        craftingDurationSeconds: 420,
+        craftingDurationSeconds: 210,
         alchemyExp: 1770,
 
         resultItemId:
@@ -582,7 +582,7 @@ const alchemyRecipes = [
             "Potężny eliksir wzmacniający różdżki i kostury.",
 
         requiredAlchemyLevel: 50,
-        craftingDurationSeconds: 420,
+        craftingDurationSeconds: 210,
         alchemyExp: 1770,
 
         resultItemId:
@@ -621,7 +621,7 @@ const alchemyRecipes = [
             "Legendarny eliksir wzmacniający czary ofensywne.",
 
         requiredAlchemyLevel: 50,
-        craftingDurationSeconds: 480,
+        craftingDurationSeconds: 235,
         alchemyExp: 2020,
 
         resultItemId:
@@ -655,7 +655,7 @@ const alchemyRecipes = [
         description:
             "Ekspercki eliksir przyspieszający wydobycie minerałów.",
         requiredAlchemyLevel: 65,
-        craftingDurationSeconds: 600,
+        craftingDurationSeconds: 280,
         alchemyExp: 1630,
         resultItemId: "prismatic_mining_elixir",
         resultQuantity: 1,
@@ -682,7 +682,7 @@ const alchemyRecipes = [
         description:
             "Ekspercki eliksir przyspieszający zbieranie ziół.",
         requiredAlchemyLevel: 65,
-        craftingDurationSeconds: 600,
+        craftingDurationSeconds: 280,
         alchemyExp: 1630,
         resultItemId: "lunar_herbalism_elixir",
         resultQuantity: 1,
@@ -709,7 +709,7 @@ const alchemyRecipes = [
         description:
             "Mistrzowska esencja nasycająca górnika siłą tytanów.",
         requiredAlchemyLevel: 85,
-        craftingDurationSeconds: 900,
+        craftingDurationSeconds: 400,
         alchemyExp: 2150,
         resultItemId: "titan_mining_essence",
         resultQuantity: 1,
@@ -736,7 +736,7 @@ const alchemyRecipes = [
         description:
             "Mistrzowska esencja przyspieszająca zbiory dzięki mocy eteru.",
         requiredAlchemyLevel: 85,
-        craftingDurationSeconds: 900,
+        craftingDurationSeconds: 400,
         alchemyExp: 2150,
         resultItemId: "aether_herbalism_essence",
         resultQuantity: 1,
@@ -763,7 +763,7 @@ const alchemyRecipes = [
             "Mikstura zwiększająca szybkość łowienia.",
 
         requiredAlchemyLevel: 10,
-        craftingDurationSeconds: 100,
+        craftingDurationSeconds: 75,
         alchemyExp: 200,
 
         resultItemId:
@@ -795,7 +795,7 @@ const alchemyRecipes = [
             "Mikstura skracająca czas wytwarzania przedmiotów.",
 
         requiredAlchemyLevel: 20,
-        craftingDurationSeconds: 120,
+        craftingDurationSeconds: 90,
         alchemyExp: 420,
 
         resultItemId:
@@ -827,7 +827,7 @@ const alchemyRecipes = [
             "Mikstura przyspieszająca warzenie mikstur.",
 
         requiredAlchemyLevel: 20,
-        craftingDurationSeconds: 120,
+        craftingDurationSeconds: 90,
         alchemyExp: 420,
 
         resultItemId:
@@ -859,7 +859,7 @@ const alchemyRecipes = [
             "Mikstura zwiększająca doświadczenie zdobywane podczas gotowania.",
 
         requiredAlchemyLevel: 10,
-        craftingDurationSeconds: 90,
+        craftingDurationSeconds: 70,
         alchemyExp: 230,
 
         resultItemId:
@@ -891,7 +891,7 @@ const alchemyRecipes = [
             "Mikstura zwiększająca szansę na trafienie krytyczne.",
 
         requiredAlchemyLevel: 35,
-        craftingDurationSeconds: 180,
+        craftingDurationSeconds: 115,
         alchemyExp: 900,
 
         resultItemId:
@@ -923,7 +923,7 @@ const alchemyRecipes = [
             "Mikstura zwiększająca szybkość ataku.",
 
         requiredAlchemyLevel: 35,
-        craftingDurationSeconds: 180,
+        craftingDurationSeconds: 115,
         alchemyExp: 900,
 
         resultItemId:

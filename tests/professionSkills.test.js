@@ -263,3 +263,41 @@ test("punkty zawodu: 1 co 3 poziomy, nadmiar po zmianie zasad resetuje drzewko, 
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });
+
+test("reset drzewka zawodu: pierwszy darmowy, kolejny płatny jak reset umiejętności", async () => {
+    const g = await openGame({ seed: 1 });
+    const r = await g.evaluate(() => {
+        player.mining.level = 40;
+        player.gold = 0;
+        const out = {};
+        learnProfessionSkill("mining_fundamentals");
+        learnProfessionSkill("mining_fundamentals");
+        out.cost1 = getProfessionSkillResetCost("mining");
+        out.res1 = resetProfessionSkillsWithCost("mining").ok;
+        out.after1 = getProfessionSkillPointsSpent("mining");
+        learnProfessionSkill("mining_fundamentals");
+        learnProfessionSkill("mining_fundamentals");
+        out.cost2 = getProfessionSkillResetCost("mining");
+        out.poor = resetProfessionSkillsWithCost("mining").ok;
+        out.still = getProfessionSkillPointsSpent("mining");
+        player.gold = 10000;
+        out.res2 = resetProfessionSkillsWithCost("mining").ok;
+        out.gold = player.gold;
+        learnProfessionSkill("mining_fundamentals");
+        out.cost3 = getProfessionSkillResetCost("mining");
+        out.otherTree = getProfessionSkillResetCost("herbalism");
+        return out;
+    });
+    assert.equal(r.cost1, 0);
+    assert.equal(r.res1, true);
+    assert.equal(r.after1, 0);
+    assert.equal(r.cost2, 2000);
+    assert.equal(r.poor, false);
+    assert.equal(r.still, 2);
+    assert.equal(r.res2, true);
+    assert.equal(r.gold, 8000);
+    assert.equal(r.cost3, 1000 + 250 + 25000);
+    assert.equal(r.otherTree, 0);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
