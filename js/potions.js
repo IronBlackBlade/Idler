@@ -532,6 +532,13 @@ function useHealingPotion(
             )
         );
 
+    if (!removeItemFromInventory(potionItemId, 1)) {
+        return {
+            used: false,
+            healing: 0
+        };
+    }
+
     player.hp =
         Math.min(
             maximumHp,
@@ -543,31 +550,10 @@ function useHealingPotion(
         player.hp -
         previousHp;
 
-    inventoryEntry.quantity -= 1;
-
-    if (
-        inventoryEntry.quantity <= 0
-    ) {
-        player.inventory =
-            player.inventory.filter(
-                entry => {
-                    return (
-                        entry.itemId !==
-                        potionItemId
-                    );
-                }
-            );
-    }
-
     player.autoHealing.cooldownUntil = 0;
 
     const remainingQuantity =
-        Math.max(
-            0,
-            Number(
-                inventoryEntry.quantity
-            ) || 0
-        );
+        getInventoryItemQuantity(potionItemId);
 
     if (
         typeof addCombatLog ===
@@ -765,6 +751,10 @@ function usePotion(potionItemId) {
         return;
     }
 
+    if (!removeItemFromInventory(potionItemId, 1)) {
+        return;
+    }
+
     if (
         !player.activeEffects ||
         typeof player.activeEffects !==
@@ -916,22 +906,6 @@ function usePotion(potionItemId) {
         expiresAt:
             nextExpiresAt
     };
-
-    inventoryEntry.quantity -= 1;
-
-    if (inventoryEntry.quantity <= 0) {
-        player.inventory =
-            player.inventory.filter(
-                entry => {
-                    return (
-                        entry.itemId !==
-                        potionItemId
-                    );
-                }
-            );
-    }
-
-
 
     if (
         typeof showNotification ===

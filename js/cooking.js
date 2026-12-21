@@ -687,11 +687,19 @@ function advanceCookingQueueTo(targetTime) {
             });
         }
 
+        // Rozliczaj każdą ukończoną porcję osobno: potrawa i EXP
+        // są przyznawane w tym samym kroku, w którym porcja kończy pracę.
+        addItemToInventory(recipe.resultItemId, meals);
+        const portionExp = Math.floor(baseExp * (1 + bonuses.expPercent / 100));
+        if (portionExp > 0) {
+            addCookingExp(portionExp);
+        }
+
         totals.set(recipe.resultItemId, (totals.get(recipe.resultItemId) || 0) + meals);
         result.portions += 1;
         result.meals += meals;
         result.extra += extra;
-        result.exp += Math.floor(baseExp * (1 + bonuses.expPercent / 100));
+        result.exp += portionExp;
         result.lastRecipe = recipe;
 
         statistics.totalMealsCooked += meals;
@@ -710,17 +718,13 @@ function advanceCookingQueueTo(targetTime) {
     }
 
     totals.forEach((quantity, itemId) => {
-        addItemToInventory(itemId, quantity);
+        // Przedmioty dodano już pojedynczo przy ukończeniu każdej porcji.
         result.items.push({ itemId, quantity });
     });
 
     savedIngredients.forEach((quantity, itemId) => {
         addItemToInventory(itemId, quantity);
     });
-
-    if (result.exp > 0) {
-        addCookingExp(result.exp);
-    }
 
     if (result.lastRecipe) {
         cooking.lastResult = {

@@ -106,6 +106,14 @@ html body #alchemy-recipes-list .alchemy-recipe-card.alchemy-collapsed {
 }
 
 /* GOTOWANIE: zwijane receptury – po zwinięciu widać tylko nagłówek */
+/* Kafelki w siatce mają własną wysokość; rozwinięcie jednego
+   nie rozciąga wizualnie pozostałych w tym samym wierszu. */
+html body #cooking-recipes-list {
+    align-items: start !important;
+}
+html body #cooking-recipes-list .cooking-recipe-card {
+    align-self: start !important;
+}
 html body #cooking-recipes-list .cooking-recipe-card > header {
     cursor: pointer;
     position: relative;

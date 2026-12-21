@@ -1073,7 +1073,7 @@ function enemyAttackPlayer() {
   }
 
   const dodgeRoll = Math.random() * 100;
-  const didDodge = dodgeRoll <= derived.dodgeChance;
+  const didDodge = dodgeRoll < derived.dodgeChance;
 
   if (didDodge) {
     addCombatLog("💨 Uniknąłeś ataku potwora.");
@@ -1234,13 +1234,6 @@ function enemyAttackPlayer() {
     );
   }
   
-  // Minimalne obrażenia nie mogą niwelować wartości pełnego pancerza.
-  // Bossy (lokacji i lochów) zadają zawsze co najmniej BOSS_MINIMUM_DAMAGE.
-  reducedDamage = Math.max(
-    isCurrentEnemyBoss() ? BOSS_MINIMUM_DAMAGE : 1,
-    reducedDamage,
-  );
-
   if (typeof applySignatureIncomingDamage === "function") {
     const signatureIncoming = applySignatureIncomingDamage(reducedDamage);
 
@@ -1250,6 +1243,13 @@ function enemyAttackPlayer() {
       addCombatLog("🛡️ Zasłona tarczą zablokowała połowę obrażeń.");
     }
   }
+
+  // Minimalne obrażenia bossów stosujemy na końcu wszystkich redukcji.
+  // Zwykłe trafienie nadal zadaje co najmniej 1 punkt obrażeń.
+  reducedDamage = Math.max(
+    isCurrentEnemyBoss() ? BOSS_MINIMUM_DAMAGE : 1,
+    reducedDamage,
+  );
 
   player.hp -= reducedDamage;
 

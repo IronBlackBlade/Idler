@@ -842,36 +842,32 @@ function addItemToInventory(
      * Zamieniamy przekazaną wartość
      * na bezpieczną liczbę całkowitą.
      */
-    const safeAmount =
-        Math.max(
-            0,
-            Math.floor(
-                Number(amount) || 0
-            )
-        );
-
-    if (safeAmount <= 0) {
+    const numericAmount = Number(amount);
+    if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
         return false;
     }
 
-    const existingItem =
-        player.inventory.find(
-            inventoryItem => {
-                return (
-                    inventoryItem.itemId ===
-                    itemId
-                );
-            }
-        );
+    const safeAmount = Math.floor(numericAmount);
+    if (!Number.isSafeInteger(safeAmount) || safeAmount <= 0) {
+        console.warn("Nieprawidłowa lub zbyt duża ilość przedmiotu:", itemId, amount);
+        return false;
+    }
+
+    if (typeof normalizeInventoryStacks === "function") {
+        normalizeInventoryStacks();
+    }
+
+    const existingItem = player.inventory.find((inventoryItem) => inventoryItem.itemId === itemId);
+    const currentQuantity = existingItem ? Number(existingItem.quantity) || 0 : 0;
+    if (currentQuantity + safeAmount > Number.MAX_SAFE_INTEGER) {
+        console.warn("Przekroczono maksymalną bezpieczną ilość przedmiotu:", itemId);
+        return false;
+    }
 
     if (existingItem) {
-        existingItem.quantity +=
-            safeAmount;
+        existingItem.quantity = currentQuantity + safeAmount;
     } else {
-        player.inventory.push({
-            itemId: itemId,
-            quantity: safeAmount
-        });
+        player.inventory.push({ itemId, quantity: safeAmount });
     }
 
     /*

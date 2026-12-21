@@ -291,12 +291,31 @@ function applyCompanionRestingRegen(seconds = 1) {
  */
 let offlineCompanionStats = { kills: 0, bossKills: 0, chests: 0, cycles: 0 };
 
-function beginOfflineCompanionStats() {
+function beginOfflineCompanionStats(awayMilliseconds = null) {
     offlineCompanionStats = { kills: 0, bossKills: 0, chests: 0, cycles: 0 };
     offlineFoxReport = null;
     offlineWolfRescues = 0;
     offlinePhoenixHeals = 0;
     offlineDragonReport = null;
+
+    // Średni mnożnik nastroju musi być aktywny PRZED rozliczeniem walki i profesji.
+    // Dzięki temu każdy moduł offline korzysta z tej samej proporcji czasu.
+    if (Number.isFinite(Number(awayMilliseconds)) && Number(awayMilliseconds) > 0) {
+        const state = getCompanionState();
+        const entry = state.activeId ? state.owned[state.activeId] : null;
+        const moodMs = entry ? getCompanionProgress(entry).moodMs : 0;
+        companionOfflineMoodShare = Math.min(1, moodMs / Number(awayMilliseconds));
+        companionOfflineMoodMultiplier = 1 + (COMPANION_RULES.moodBonusPercent / 100) * companionOfflineMoodShare;
+    } else {
+        companionOfflineMoodShare = 0;
+        companionOfflineMoodMultiplier = null;
+    }
+}
+
+
+function finishCompanionOfflineMood() {
+    companionOfflineMoodMultiplier = null;
+    companionOfflineMoodShare = 0;
 }
 
 function recordOfflineCompanionStats(partial) {
@@ -340,7 +359,8 @@ function applyCompanionOfflineProgress(awayMilliseconds, activityType = null, ow
     // 1. Dobry nastrój: bonus działał przez część nieobecności, potem czas mija aktywnemu.
     const activeEntry = state.activeId ? state.owned[state.activeId] : null;
     const moodBefore = activeEntry ? getCompanionProgress(activeEntry).moodMs : 0;
-    companionOfflineMoodShare = away > 0 ? Math.min(1, moodBefore / away) : 0;
+    // Udział nastroju został wyliczony przed rozliczeniem aktywności offline.
+    // Nie przeliczamy go po zużyciu czasu nastroju.
     if (moodBefore > 0 && away > 0) {
         advanceCompanionMood(state, away);
         const left = getCompanionProgress(activeEntry).moodMs;
@@ -430,7 +450,11 @@ function applyCompanionOfflineProgress(awayMilliseconds, activityType = null, ow
         }
     });
 
-    beginOfflineCompanionStats();
+    offlineCompanionStats = { kills: 0, bossKills: 0, chests: 0, cycles: 0 };
+    offlineFoxReport = null;
+    offlineWolfRescues = 0;
+    offlinePhoenixHeals = 0;
+    offlineDragonReport = null;
     return stats;
 }
 
@@ -448,7 +472,6 @@ function applyCompanionOfflineBonus(before, activityType, durationMilliseconds, 
     const state = getCompanionState();
     const def = getCompanionDefinition(state.activeId);
     const stats = progressStats.slice();
-    companionOfflineMoodMultiplier = 1 + (COMPANION_RULES.moodBonusPercent / 100) * companionOfflineMoodShare;
     try {
         if (def) {
             const rewardPercent = getCompanionBonus("offlineReward");
@@ -482,8 +505,7 @@ function applyCompanionOfflineBonus(before, activityType, durationMilliseconds, 
             }
         }
     } finally {
-        companionOfflineMoodMultiplier = null;
-        companionOfflineMoodShare = 0;
+        finishCompanionOfflineMood();
     }
 
     if (stats.length === 0) {

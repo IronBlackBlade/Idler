@@ -88,7 +88,7 @@ function simulateOfflineProgress(
 
     /* Towarzysze: zbieramy zabicia i cykle zgłoszone przez moduły offline. */
     if (typeof beginOfflineCompanionStats === "function") {
-        beginOfflineCompanionStats();
+        beginOfflineCompanionStats(Math.max(0, Number(offlineSeconds) || 0) * 1000);
     }
     // Zapamiętaj aktywność przed rozliczeniem kolejek. Moduły offline mogą
     // zakończyć alchemię/crafting, zanim Sowa otrzyma podsumowanie czasu.
@@ -104,6 +104,7 @@ function simulateOfflineProgress(
 
     let activitySummary = null;
     let dungeonSummary = null;
+    let dungeonStillActive = false;
 
     /*
      * Loch trwający w chwili zamknięcia gry liczymy osobno. Po jego końcu
@@ -133,7 +134,13 @@ function simulateOfflineProgress(
                 window.__offlineResumeActivity = { type: returnActivity };
                 activityType = returnActivity;
                 offlineStartedAt = dungeonResult.finishedAt;
+            } else {
+                dungeonStillActive = true;
             }
+        } else {
+            // Aktywna wyprawa lochowa nadal rezerwuje cały pozostały czas offline,
+            // nawet jeśli symulator nie miał obrażeń do rozliczenia.
+            dungeonStillActive = true;
         }
     }
 
@@ -173,6 +180,7 @@ function simulateOfflineProgress(
 
     if (
         activityType === "combat" &&
+        !dungeonStillActive &&
         typeof processOfflineCombatProgress ===
         "function"
     ) {
@@ -253,6 +261,7 @@ function simulateOfflineProgress(
     });
 
     if (summaries.length === 0 && companionProgressStats.length === 0) {
+        if (typeof finishCompanionOfflineMood === "function") finishCompanionOfflineMood();
         return null;
     }
 

@@ -163,11 +163,13 @@ test("resolvePlayerHit: krytyk mnoży obrażenia, bonus wręcz tylko dla broni w
     assert.deepEqual(hit({ critRoll: 10, isMeleeAttack: false, crossbowCritDamageBonus: 20 }), { damage: 170, isCritical: true });
 });
 
-test("resolvePlayerHit: granica szansy, limit 75% i wyłączone krytyki", () => {
-    assert.equal(hit({ critRoll: 20 }).isCritical, true);
+test("resolvePlayerHit: granica szansy jest wyłączna, limit 75% i wyłączone krytyki", () => {
+    assert.equal(hit({ critRoll: 19.99 }).isCritical, true);
+    assert.equal(hit({ critRoll: 20 }).isCritical, false);
     assert.equal(hit({ critRoll: 20.01 }).isCritical, false);
-    assert.equal(hit({ critChance: 500, critRoll: 75 }).isCritical, true);
-    assert.equal(hit({ critChance: 500, critRoll: 75.5 }).isCritical, false);
+    assert.equal(hit({ critChance: 500, critRoll: 74.99 }).isCritical, true);
+    assert.equal(hit({ critChance: 500, critRoll: 75 }).isCritical, false);
+    assert.equal(hit({ critChance: 0, critRoll: 0 }).isCritical, false);
     assert.equal(hit({ critRoll: 0, criticalHitsDisabled: true }).isCritical, false);
 });
 

@@ -147,7 +147,7 @@
      */
     function resolvePlayerHit(input) {
         const totalCritChance = Math.max(0, Math.min(75, input.critChance + input.weaponCritChanceBonus));
-        const isCritical = !input.criticalHitsDisabled && input.critRoll <= totalCritChance;
+        const isCritical = !input.criticalHitsDisabled && input.critRoll < totalCritChance;
 
         if (isCritical) {
             const totalCritDamage =

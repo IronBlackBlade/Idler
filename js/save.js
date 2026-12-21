@@ -1,5 +1,11 @@
 function saveGame() {
 
+    // Nie nadpisuj oryginalnego zapisu, jeśli ostatnie ładowanie było
+    // nieudane albo zapis pochodzi z nowszej wersji gry.
+    if (window.idlerSaveLoadBlocked === true) {
+        return false;
+    }
+
     /* Niezatwierdzone punkty umiejętności nie trafiają do zapisu. */
     if (
         typeof isSkillPlanActive === "function" &&
@@ -70,15 +76,45 @@ function saveGame() {
         isFighting: isFighting
     };
 
-    localStorage.setItem(
-        "idler_save",
-        JSON.stringify(saveData)
-    );
+    const serializedSave = JSON.stringify(saveData);
 
-    console.log("💾 Gra zapisana");
+    try {
+        const previousSave = localStorage.getItem("idler_save");
+        const lastBackupAt = Number(localStorage.getItem("idler_save_backup_at")) || 0;
+        if (previousSave && Date.now() - lastBackupAt >= 5 * 60 * 1000) {
+            try {
+                const parsedPrevious = JSON.parse(previousSave);
+                if (parsedPrevious && typeof parsedPrevious === "object" && !Array.isArray(parsedPrevious)) {
+                    try {
+                        localStorage.setItem("idler_save_backup", previousSave);
+                        localStorage.setItem("idler_save_backup_at", String(Date.now()));
+                    } catch (backupError) {
+                        // Brak miejsca na kopię nie może blokować próby właściwego zapisu.
+                        console.warn("Nie udało się odświeżyć kopii bezpieczeństwa zapisu:", backupError);
+                    }
+                }
+            } catch (backupError) {
+                // Nie kopiujemy uszkodzonego zapisu do kopii bezpieczeństwa.
+            }
+        }
+        // localStorage.setItem jest atomowe: przy błędzie stary zapis pozostaje.
+        localStorage.setItem("idler_save", serializedSave);
+        window.idlerLastSaveError = null;
+        console.log("💾 Gra zapisana");
+        return true;
+    } catch (error) {
+        window.idlerLastSaveError = error;
+        console.error("Nie udało się zapisać gry. Poprzedni zapis pozostaje nienaruszony:", error);
+        if (typeof showNotification === "function") {
+            showNotification("Nie udało się zapisać gry. Sprawdź wolne miejsce w przeglądarce.", "error");
+        }
+        return false;
+    }
 }
 
 function loadGame() {
+    window.idlerSaveLoadBlocked = false;
+    window.idlerSaveLoadBlockReason = null;
     const savedJson = localStorage.getItem("idler_save");
 
     if (!savedJson) {
@@ -88,22 +124,45 @@ function loadGame() {
             player.hp = d.maxHp;
             player.mana = d.maxMana;
         } catch (e) {}
-        return;
+        return true;
     }
 
+    let rawSaveData;
     let saveData;
 
     try {
-        saveData = migrateSaveData(
-            JSON.parse(savedJson)
-        );
+        rawSaveData = JSON.parse(savedJson);
+        if (!rawSaveData || typeof rawSaveData !== "object" || Array.isArray(rawSaveData)) {
+            throw new Error("Nieprawidłowa struktura zapisu.");
+        }
+        if (typeof isSaveFromNewerVersion === "function" && isSaveFromNewerVersion(rawSaveData)) {
+            window.idlerSaveLoadBlocked = true;
+            window.idlerSaveLoadBlockReason = "newer-version";
+            console.error("Zapis pochodzi z nowszej wersji gry. Zapis został zablokowany, aby nie utracić danych.");
+            if (typeof showNotification === "function") {
+                showNotification("Ten zapis pochodzi z nowszej wersji Velmory. Zaktualizuj grę; zapis nie został zmieniony.", "error");
+            }
+            return false;
+        }
+        if (!rawSaveData.player || typeof rawSaveData.player !== "object" || Array.isArray(rawSaveData.player)) {
+            throw new Error("Zapis nie zawiera prawidłowych danych postaci.");
+        }
+        saveData = migrateSaveData(rawSaveData);
     } catch (error) {
-        console.error("Nie udało się odczytać zapisu gry:", error);
-        return;
+        window.idlerSaveLoadBlocked = true;
+        window.idlerSaveLoadBlockReason = "invalid-save";
+        console.error("Nie udało się odczytać zapisu gry. Oryginalny zapis został zachowany:", error);
+        if (typeof showNotification === "function") {
+            showNotification("Zapis gry jest uszkodzony lub niekompletny. Oryginalne dane zostały zachowane; autozapis jest wyłączony.", "error");
+        }
+        return false;
     }
 
-    if (saveData.player) {
-        Object.assign(player, saveData.player);
+    Object.assign(player, saveData.player);
+
+    // Scal historyczne duplikaty stosów i odrzuć nieprawidłowe ilości.
+    if (typeof normalizeInventoryStacks === "function") {
+        normalizeInventoryStacks();
     }
 
     // Towarzysze: migracja starego systemu (karmienie/wzrost → Bond EXP) przy wczytaniu.
@@ -945,10 +1004,15 @@ function loadGame() {
         }
     }
 
+    return true;
 }
 
 function startAutoSave() {
-    setInterval(() => {
+    if (window.idlerSaveLoadBlocked === true) {
+        console.warn("Autozapis wyłączony: nie udało się bezpiecznie wczytać istniejącego zapisu.");
+        return null;
+    }
+    return setInterval(() => {
         saveGame();
     }, 5000);
 }
@@ -962,6 +1026,10 @@ function resetGame() {
     stopFight(false);
 
     localStorage.removeItem("idler_save");
+    localStorage.removeItem("idler_save_backup");
+    localStorage.removeItem("idler_save_backup_at");
+    window.idlerSaveLoadBlocked = false;
+    window.idlerSaveLoadBlockReason = null;
     localStorage.removeItem("idler_current_screen");
 
     localStorage.removeItem(

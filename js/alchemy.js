@@ -1147,6 +1147,7 @@ function getAlchemyRecipeDurationMs(
         return 0;
     }
 
+    // Wersja 0.5.129: podstawowy czas warzenia skrócony o 50%.
     const baseDurationMilliseconds =
         Math.max(
             1000,
@@ -1156,7 +1157,7 @@ function getAlchemyRecipeDurationMs(
                         .craftingDurationSeconds
                 ) || 60
             ) *
-            1000
+            500
         );
 
     const alchemySpeedBonus =

@@ -8,16 +8,56 @@ function ensureLockedInventoryItems() {
   }
 }
 
+function normalizeInventoryStacks() {
+  if (!Array.isArray(player.inventory)) {
+    player.inventory = [];
+    return;
+  }
+
+  const normalized = new Map();
+  player.inventory.forEach((entry) => {
+    if (!entry || typeof entry.itemId !== "string" || !entry.itemId) {
+      return;
+    }
+
+    const rawQuantity = Number(entry.quantity);
+    if (!Number.isFinite(rawQuantity) || rawQuantity <= 0) {
+      return;
+    }
+
+    const quantity = Math.min(Number.MAX_SAFE_INTEGER, Math.floor(rawQuantity));
+    if (quantity <= 0) {
+      return;
+    }
+
+    const existing = normalized.get(entry.itemId);
+    if (existing) {
+      existing.quantity = Math.min(Number.MAX_SAFE_INTEGER, existing.quantity + quantity);
+    } else {
+      normalized.set(entry.itemId, { ...entry, quantity });
+    }
+  });
+
+  player.inventory = Array.from(normalized.values());
+}
+
 function getInventoryItemQuantity(itemId) {
   if (!Array.isArray(player.inventory)) {
     return 0;
   }
 
-  const inventoryItem = player.inventory.find((entry) => {
-    return entry.itemId === itemId;
-  });
+  return player.inventory.reduce((total, entry) => {
+    if (!entry || entry.itemId !== itemId) {
+      return total;
+    }
 
-  return inventoryItem ? Math.max(0, Number(inventoryItem.quantity) || 0) : 0;
+    const quantity = Number(entry.quantity);
+    if (!Number.isFinite(quantity) || quantity <= 0) {
+      return total;
+    }
+
+    return Math.min(Number.MAX_SAFE_INTEGER, total + Math.floor(quantity));
+  }, 0);
 }
 
 function isInventoryItemLocked(itemId) {
@@ -299,6 +339,7 @@ function undoSale(saleId) {
 }
 
 function sellItem(itemId, amount) {
+  normalizeInventoryStacks();
   const invItem = player.inventory.find((item) => {
     return item.itemId === itemId;
   });
@@ -341,9 +382,13 @@ function sellItem(itemId, amount) {
     return;
   }
 
-  const sellAmount = Math.min(Math.floor(amount), invItem.quantity);
+  const requestedAmount = Number(amount);
+  if (!Number.isFinite(requestedAmount) || requestedAmount <= 0) {
+    return;
+  }
+  const sellAmount = Math.min(Math.floor(requestedAmount), invItem.quantity);
 
-  if (sellAmount <= 0) {
+  if (!Number.isSafeInteger(sellAmount) || sellAmount <= 0) {
     return;
   }
 
@@ -840,26 +885,37 @@ function getSlotForItem(item) {
 }
 
 function removeItemFromInventory(itemId, amount = 1) {
-  const invItem = player.inventory.find((item) => item.itemId === itemId);
-
-  if (!invItem) {
-    console.warn("Nie znaleziono przedmiotu do usunięcia:", itemId);
-    return;
+  const requestedAmount = Number(amount);
+  if (!Number.isSafeInteger(requestedAmount) || requestedAmount <= 0) {
+    console.warn("Nieprawidłowa ilość przedmiotu do usunięcia:", amount);
+    return false;
   }
 
-  invItem.quantity -= amount;
-
-  if (invItem.quantity <= 0) {
-    player.inventory = player.inventory.filter(
-      (item) => item.itemId !== itemId,
-    );
+  normalizeInventoryStacks();
+  const availableQuantity = getInventoryItemQuantity(itemId);
+  if (availableQuantity < requestedAmount) {
+    console.warn("Za mało przedmiotów do usunięcia:", itemId, requestedAmount, availableQuantity);
+    return false;
   }
 
-  console.log("Po usunięciu inventory:", player.inventory);
+  let remaining = requestedAmount;
+  for (const entry of player.inventory) {
+    if (entry.itemId !== itemId || remaining <= 0) {
+      continue;
+    }
+
+    const removed = Math.min(entry.quantity, remaining);
+    entry.quantity -= removed;
+    remaining -= removed;
+  }
+
+  player.inventory = player.inventory.filter((entry) => entry.quantity > 0);
 
   if (typeof refreshHeroInventoryView === "function") {
     refreshHeroInventoryView();
   }
+
+  return true;
 }
 
 function unequipItem(slot) {

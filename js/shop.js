@@ -683,9 +683,12 @@ function buyItem(itemId, price) {
     return;
   }
 
-  player.gold -= finalPrice;
+  if (!addItemToInventory(itemId)) {
+    showNotification("Nie udało się dodać przedmiotu do plecaka. Złoto nie zostało pobrane.", "error");
+    return;
+  }
 
-  addItemToInventory(itemId);
+  player.gold -= finalPrice;
 
   const refundedGold = applyMerchantPurchaseRefund(finalPrice);
 
@@ -735,9 +738,12 @@ function buyItemQuantity(itemId, unitPrice, quantity) {
     return;
   }
 
-  player.gold -= totalPrice;
+  if (!addItemToInventory(itemId, safeQuantity)) {
+    showNotification("Nie udało się dodać przedmiotów do plecaka. Złoto nie zostało pobrane.", "error");
+    return;
+  }
 
-  addItemToInventory(itemId, safeQuantity);
+  player.gold -= totalPrice;
 
   const refundedGold = applyMerchantPurchaseRefund(totalPrice);
 
