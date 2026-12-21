@@ -267,6 +267,10 @@ function recordMiningProgress(
         statistics.totalResources +=
             quantity;
 
+        if (typeof recordGatheringMastery === "function") {
+            recordGatheringMastery("mining", areaId, quantity);
+        }
+
         statistics.resourcesByItem[
             itemId
         ] =

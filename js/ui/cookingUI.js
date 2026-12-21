@@ -193,6 +193,27 @@ function renderTavern() {
     `;
 }
 
+/* Receptury gotowania są zwijane do nagłówka; rozwinięte zostają po przerysowaniu. */
+const expandedCookingRecipes = new Set();
+
+document.addEventListener("click", (event) => {
+    const header = event.target.closest && event.target.closest("#cooking-recipes-list .cooking-recipe-card > header");
+    if (!header) {
+        return;
+    }
+    const card = header.closest(".cooking-recipe-card");
+    const id = card && card.dataset.cookingRecipeId;
+    if (!id) {
+        return;
+    }
+    if (expandedCookingRecipes.has(id)) {
+        expandedCookingRecipes.delete(id);
+    } else {
+        expandedCookingRecipes.add(id);
+    }
+    card.classList.toggle("cooking-collapsed", !expandedCookingRecipes.has(id));
+});
+
 let cookingRecipeTab = "meals";
 try {
     cookingRecipeTab = localStorage.getItem("idler_cooking_recipe_tab") === "pet" ? "pet" : "meals";
@@ -297,7 +318,10 @@ function renderCooking() {
         const draftQuantity = getCookingQuantityDraft(recipe.id);
 
         return `
-            <article class="cooking-recipe-card ${unlocked ? "" : "is-locked"}">
+            <article
+                class="cooking-recipe-card ${unlocked ? "" : "is-locked"} ${expandedCookingRecipes.has(recipe.id) ? "" : "cooking-collapsed"}"
+                data-cooking-recipe-id="${recipe.id}"
+            >
                 <header>
                     <span class="cooking-recipe-icon">${recipe.icon}</span>
                     <div>

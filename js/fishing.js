@@ -1269,6 +1269,10 @@ function recordFishingProgress(
             statistics.treasures += quantity;
         } else {
             statistics.totalFish += quantity;
+
+            if (typeof recordGatheringMastery === "function") {
+                recordGatheringMastery("fishing", areaId, quantity);
+            }
             if (
                 catchItem.rarityGroup ===
                 "rare"

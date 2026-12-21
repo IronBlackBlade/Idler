@@ -196,10 +196,15 @@ function getProfessionSkillBonus(treeId, effectKey) {
     if (!tree || !player) {
         return 0;
     }
-    return tree.skills.reduce((sum, skill) => {
+    const treeBonus = tree.skills.reduce((sum, skill) => {
         const perLevel = Number(skill.effect && skill.effect[effectKey]) || 0;
         return perLevel ? sum + perLevel * getProfessionSkillLevel(skill.id) : sum;
     }, 0);
+    // Premie z opanowania obszaru (kopalnia, zielarstwo, łowienie).
+    const masteryBonus = typeof getGatheringMasteryBonus === "function"
+        ? getGatheringMasteryBonus(treeId, effectKey)
+        : 0;
+    return treeBonus + masteryBonus;
 }
 
 /*

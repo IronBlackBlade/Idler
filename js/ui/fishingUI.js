@@ -101,6 +101,8 @@ function renderFishingAreas(container) {
                 </div>
             </div>
 
+            ${isUnlocked && typeof getGatheringAreaMasteryHtml === "function" ? getGatheringAreaMasteryHtml("fishing", area) : ""}
+
             <p>${area.description}</p>
 
             <div class="fishing-area-info">

@@ -665,3 +665,15 @@
         white-space: nowrap;
     }
 }
+
+/* Lewe menu (układ z bocznym paskiem): przewija się samo, nie "odskakuje"
+   przy końcu listy i nie chowa Ustawień pod dolnym paskiem. */
+@media (min-width: 1001px) {
+  html body #menu {
+    height: calc(100vh - 44px) !important;
+    height: calc(100dvh - 44px) !important;
+    overscroll-behavior: contain !important;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}

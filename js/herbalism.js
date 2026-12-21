@@ -303,6 +303,10 @@ function recordHerbalismProgress(
                 .totalIngredients +=
                 quantity;
 
+            if (typeof recordGatheringMastery === "function") {
+                recordGatheringMastery("herbalism", areaId, quantity);
+            }
+
             statistics.ingredientsByItem[
                 itemId
             ] =

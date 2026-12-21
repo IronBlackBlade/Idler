@@ -57,7 +57,10 @@
 
 /* Aktywna praca i kolejka zawsze na całą szerokość + jedna linia akcji */
 html body #screen-crafting #crafting-list > .crafting-activity,
-html body #screen-crafting #crafting-list > .crafting-queue {
+html body #screen-crafting #crafting-list > .crafting-queue,
+html body #screen-crafting #crafting-list > .crafting-overview,
+html body #screen-crafting #crafting-list > .hero-tabs,
+html body #screen-crafting #crafting-list > .crafting-tool-context-slot {
     align-self: stretch;
     width: 100%;
     box-sizing: border-box;

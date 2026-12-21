@@ -200,6 +200,12 @@ function showLoginRewardPrompt() {
         .map((line) => "<p>" + line + "</p>")
         .join("");
 
+    const upcoming = [1, 2, 3].map((offset) => {
+        const nextDay = ((dayNumber - 1 + offset) % LOGIN_REWARD_CYCLE_LENGTH) + 1;
+        return "<li><strong>Dzień " + nextDay + ":</strong> " +
+            describeLoginReward(getLoginRewardForDay(nextDay)).join(" · ") + "</li>";
+    }).join("");
+
     const overlay = document.createElement("div");
     overlay.id = "login-reward-prompt";
     overlay.className = "game-dialog-overlay";
@@ -207,7 +213,8 @@ function showLoginRewardPrompt() {
         '<section class="game-dialog login-reward-dialog" role="dialog" aria-modal="true">' +
         '<h2 class="game-dialog-title">🎁 Nagroda za logowanie</h2>' +
         '<div class="game-dialog-message"><p>Dzień ' + dayNumber + " z " + LOGIN_REWARD_CYCLE_LENGTH +
-        " – seria: " + ensureLoginRewardState().streak + " dni</p>" + lines + "</div>" +
+        " – seria: " + ensureLoginRewardState().streak + " dni</p>" + lines +
+        '<div class="login-reward-upcoming"><span>W następne dni:</span><ul>' + upcoming + "</ul></div></div>" +
         '<div class="game-dialog-actions">' +
         '<button type="button" class="game-dialog-cancel" data-login-reward-later>Później</button>' +
         '<button type="button" class="game-dialog-confirm" data-login-reward-claim>Odbierz</button>' +

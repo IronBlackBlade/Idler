@@ -154,5 +154,5 @@ function getGatheringAreaExpHtml(kind, area) {
     return `<span class="gathering-exp-estimate" title="Średni EXP profesji na godzinę przy obecnych premiach do szybkości, szansach i umiejętnościach (przybliżenie)">
         Średni EXP:
         <strong>${text}</strong>
-    </span>`;
+    </span>${kind !== "fishing" && typeof getGatheringAreaMasteryHtml === "function" ? getGatheringAreaMasteryHtml(kind, area) : ""}`;
 }

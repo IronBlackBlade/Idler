@@ -43,7 +43,7 @@
 }
 #login-rewards .login-reward-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 8px;
 }
 #login-rewards .login-reward-day {
@@ -51,7 +51,7 @@
     flex-direction: column;
     gap: 3px;
     min-width: 0;
-    padding: 8px;
+    padding: 7px 8px;
     border: 1px solid var(--vm-line);
     border-radius: var(--vm-radius-card);
     background: var(--vm-surface-raised-bg);
@@ -63,8 +63,13 @@
     color: var(--vm-text);
     font-size: 12px;
 }
-#login-rewards .login-reward-day:last-child {
-    grid-column: span 2;
+@media (max-width: 1000px) {
+    #login-rewards .login-reward-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    #login-rewards .login-reward-day:last-child {
+        grid-column: span 2;
+    }
 }
 #login-rewards .login-reward-day.current {
     border-color: var(--vm-gold-bright);
@@ -79,4 +84,23 @@
 #login-rewards .login-reward-button {
     width: 100%;
     margin: 0;
+}
+
+.login-reward-dialog .login-reward-upcoming {
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px solid var(--vm-line);
+    color: var(--vm-muted);
+    font-size: 13px;
+}
+.login-reward-dialog .login-reward-upcoming ul {
+    margin: 5px 0 0;
+    padding: 0;
+    list-style: none;
+}
+.login-reward-dialog .login-reward-upcoming li {
+    margin: 2px 0;
+}
+.login-reward-dialog .login-reward-upcoming strong {
+    color: var(--vm-text);
 }

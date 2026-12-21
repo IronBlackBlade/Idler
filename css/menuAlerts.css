@@ -1,0 +1,23 @@
+/* Kropki ostrzegawcze w menu bocznym (niewydane punkty). */
+html body #menu .has-menu-alert {
+    position: relative;
+}
+
+html body #menu .has-menu-alert::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 34px;
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+    border: 2px solid var(--vm-panel-deep, #171712);
+    border-radius: 50%;
+    background: var(--vm-gold-bright, #ffd34d);
+    box-shadow: 0 0 9px var(--vm-gold-bright, #e6a821);
+    pointer-events: none;
+}
+
+html body #menu .menu-category-items .has-menu-alert::after {
+    right: 12px;
+}

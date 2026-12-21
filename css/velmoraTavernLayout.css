@@ -170,3 +170,9 @@ html body #screen-tavern .tavern-order-card button {
         grid-template-columns: 1fr !important;
     }
 }
+
+/* Kontrakty: sekcje na pełną szerokość, tak jak karta karczmy i zamówień */
+html body #screen-tavern #tavern-adventurers-panel .tavern-dashboard-card,
+html body #screen-tavern #tavern-adventurers-panel .tavern-dashboard-body {
+    padding: 0 !important;
+}

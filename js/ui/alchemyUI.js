@@ -1635,23 +1635,16 @@ function formatAlchemyDuration(
 }
 
 /*
- * Telefon: receptury alchemii są zwijane do nagłówka (nazwa, poziom, status),
+ * Receptury alchemii są zwijane do nagłówka (nazwa, poziom, status),
  * a po dotknięciu rozwijają się do pełnej karty. Stan przeżywa przerysowanie.
  */
 (function () {
-    const MOBILE_QUERY = "(max-width: 700px)";
     const expandedRecipes = new Set();
     const autoExpanded = new Set();
     let scheduled = false;
 
-    function isMobile() {
-        return window.matchMedia(MOBILE_QUERY).matches;
-    }
-
     function applyAlchemyCollapse() {
         scheduled = false;
-
-        const mobile = isMobile();
 
         document
             .querySelectorAll("#alchemy-recipes-list .alchemy-recipe-card")
@@ -1668,7 +1661,7 @@ function formatAlchemyDuration(
 
                 card.classList.toggle(
                     "alchemy-collapsed",
-                    mobile && !expandedRecipes.has(id)
+                    !expandedRecipes.has(id)
                 );
             });
     }
@@ -1690,8 +1683,6 @@ function formatAlchemyDuration(
         });
 
         list.addEventListener("click", function (event) {
-            if (!isMobile()) return;
-
             const header = event.target.closest(".alchemy-recipe-header");
 
             if (!header) return;
@@ -1707,7 +1698,6 @@ function formatAlchemyDuration(
             applyAlchemyCollapse();
         });
 
-        window.addEventListener("resize", scheduleApply);
         applyAlchemyCollapse();
     }
 

@@ -1,16 +1,28 @@
 /* VELMORA — okna sprzedaży (ilość, cofanie) i nagłówek plecaka na telefonie */
 
-html body .sale-dialog {
-    background: linear-gradient(160deg, #1d2a30, #172329) !important;
-    border: 1px solid rgba(177, 138, 80, .5) !important;
-    border-radius: 14px !important;
-    color: #e8d99d !important;
+html body .sale-dialog-overlay {
+    background: rgba(5, 10, 13, .78) !important;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
 }
-html body .sale-dialog-info { color: #b9c4bd !important; }
+html body .sale-dialog {
+    background: var(--vm-panel, #1d2b30) !important;
+    border: 1px solid var(--vm-control-border, rgba(130, 170, 160, .32)) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, .58) !important;
+    color: var(--vm-text, #e6e1d3) !important;
+}
+html body .sale-dialog-header {
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--vm-control-border, rgba(130, 170, 160, .32));
+    color: var(--vm-gold-bright, #dfc58e) !important;
+    font-size: 1.1rem;
+}
+html body .sale-dialog-info { color: var(--vm-muted, #a9b8b2) !important; }
 html body .sale-quantity-input {
-    background: #131d22 !important;
-    color: #f1e6c2 !important;
-    border: 1px solid rgba(177, 138, 80, .4) !important;
+    background: var(--vm-panel-deep, #131d22) !important;
+    color: var(--vm-text, #e6e1d3) !important;
+    border: 1px solid var(--vm-control-border, rgba(130, 170, 160, .32)) !important;
     border-radius: 9px !important;
 }
 html body .sale-dialog button,
@@ -18,30 +30,30 @@ html body .sale-quantity-presets button,
 html body .sale-dialog-actions button {
     min-height: 40px;
     padding: 8px 10px !important;
-    border: 1px solid rgba(177, 138, 80, .48) !important;
+    border: 1px solid var(--vm-control-border, rgba(130, 170, 160, .32)) !important;
     border-radius: 9px !important;
-    background: linear-gradient(145deg, #29423f, #1b302f) !important;
-    color: #f1d98a !important;
+    background: var(--vm-control-bg, #2a3d42) !important;
+    color: var(--vm-text, #e6e1d3) !important;
     box-shadow: none !important;
     font-family: inherit;
     font-size: 14px;
     font-weight: 700;
 }
 html body .sale-dialog button:hover:not(:disabled) {
-    background: linear-gradient(145deg, #34554d, #223b38) !important;
-    border-color: rgba(177, 138, 80, .78) !important;
+    border-color: var(--vm-teal-bright, #6fb7a3) !important;
 }
 html body .sale-dialog button:disabled { opacity: .5; }
 html body .sale-dialog .sale-confirm {
     background: linear-gradient(145deg, #3f7a6a, #2b5a4e) !important;
+    border-color: transparent !important;
     color: #fff !important;
 }
 html body .sale-dialog-close {
     min-height: 36px !important;
     padding: 4px 12px !important;
 }
-html body .sale-undo-row { border-top-color: rgba(177, 138, 80, .25) !important; }
-html body .sale-undo-row span { color: #b9c4bd !important; }
+html body .sale-undo-row { border-top-color: var(--vm-line, rgba(130,170,160,.25)) !important; }
+html body .sale-undo-row span { color: var(--vm-muted, #a9b8b2) !important; }
 
 @media (max-width: 760px) {
     html body .inventory-panel > .inventory-panel-header {

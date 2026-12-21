@@ -1,0 +1,33 @@
+/* VELMORA — opanowanie obszarów zawodów zbierackich */
+.gathering-mastery {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1 1 100%;
+    margin-top: 4px;
+}
+.gathering-mastery-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--vm-muted);
+    font-size: 12px;
+}
+.gathering-mastery-head strong {
+    color: var(--vm-gold-bright);
+}
+.gathering-mastery-bar {
+    height: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--vm-panel-deep);
+}
+.gathering-mastery-bar > div {
+    height: 100%;
+    background: var(--vm-teal-bright);
+}
+.gathering-mastery small {
+    color: var(--vm-muted);
+    font-size: 11px;
+    line-height: 1.35;
+}

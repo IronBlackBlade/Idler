@@ -49,3 +49,126 @@ html body #screen-journal .journal-bestiary-locked-summary {
     color: var(--vm-muted);
     font-size: 13px;
 }
+
+/* ŁOWIENIE (i panel narzędzia zawodu): napisy bez ostrych, ciemnych prostokątów */
+html body #screen-fishing-locations .fishing-area-status {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    color: var(--vm-teal-bright);
+}
+html body :is(#screen-crafting, #screen-mining-locations, #screen-herbalism-locations, #screen-fishing-locations, #screen-alchemy, #screen-cooking) .profession-tool-context-card :is(.profession-tool-context-rank-copy, .profession-tool-context-ranks) {
+    background: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+html body :is(#screen-crafting, #screen-mining-locations, #screen-herbalism-locations, #screen-fishing-locations, #screen-alchemy, #screen-cooking) .profession-tool-context-card .profession-tool-context-level {
+    background: var(--vm-surface-raised-bg) !important;
+    border: 1px solid var(--vm-line) !important;
+    color: var(--vm-text);
+}
+/* małe znaczniki (bonusy, materiały): jednolite tło zamiast ciemnych gradientów */
+html body :is(#screen-crafting, #screen-mining-locations, #screen-herbalism-locations, #screen-fishing-locations, #screen-alchemy, #screen-cooking) .profession-tool-context-card :is(.profession-tool-context-bonuses, .profession-tool-context-materials) > * {
+    background: var(--vm-surface-raised-bg) !important;
+    background-image: none !important;
+    border: 1px solid var(--vm-line) !important;
+    border-radius: var(--vm-radius-control) !important;
+}
+
+/* ALCHEMIA: zwijane receptury – po zwinięciu widać tylko nagłówek */
+html body #alchemy-recipes-list .alchemy-recipe-card .alchemy-recipe-header {
+    cursor: pointer;
+    position: relative;
+    padding-right: 26px;
+}
+html body #alchemy-recipes-list .alchemy-recipe-card .alchemy-recipe-header::after {
+    content: "▴";
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    color: var(--vm-muted);
+    font-size: 13px;
+}
+html body #alchemy-recipes-list .alchemy-recipe-card.alchemy-collapsed .alchemy-recipe-header::after {
+    content: "▾";
+}
+html body #alchemy-recipes-list .alchemy-recipe-card.alchemy-collapsed > :not(.alchemy-recipe-header) {
+    display: none !important;
+}
+html body #alchemy-recipes-list .alchemy-recipe-card.alchemy-collapsed {
+    gap: 0 !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+}
+
+/* GOTOWANIE: zwijane receptury – po zwinięciu widać tylko nagłówek */
+html body #cooking-recipes-list .cooking-recipe-card > header {
+    cursor: pointer;
+    position: relative;
+    padding-right: 26px;
+}
+html body #cooking-recipes-list .cooking-recipe-card > header::after {
+    content: "▴";
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    color: var(--vm-muted);
+    font-size: 13px;
+}
+html body #cooking-recipes-list .cooking-recipe-card.cooking-collapsed > header::after {
+    content: "▾";
+}
+html body #cooking-recipes-list .cooking-recipe-card.cooking-collapsed > :not(header) {
+    display: none !important;
+}
+html body #cooking-recipes-list .cooking-recipe-card.cooking-collapsed {
+    gap: 0 !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+}
+
+/* Kafelki ze statystykami w zawodach zbierackich: jedna powierzchnia (jak w łowieniu) */
+html body :is(#screen-mining-locations, #screen-herbalism-locations, #screen-fishing-locations) :is(.mining-current-level, .herbalism-current-level, .fishing-current-level, .mining-drop-group, .herbalism-drop-group, .fishing-drop-group, .gathering-exp-estimate, .mining-area-info > span, .herbalism-area-info > span, .fishing-area-info > span) {
+    background: var(--vm-surface-raised-bg) !important;
+    border: 1px solid var(--vm-line) !important;
+}
+html body :is(#screen-mining-locations, #screen-herbalism-locations, #screen-fishing-locations) .gathering-mastery-head > span,
+html body :is(#screen-mining-locations, #screen-herbalism-locations, #screen-fishing-locations) .gathering-mastery-head > strong {
+    background: none !important;
+    border: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+}
+
+/* OGRÓD: akcje zbiorcze – sadzenie na całą szerokość, pod spodem dwa równe przyciski */
+html body #screen-garden .garden-bulk-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+html body #screen-garden .garden-bulk-actions > .garden-bulk-plant {
+    grid-column: 1 / -1;
+}
+html body #screen-garden .garden-bulk-actions > .garden-action-button,
+html body #screen-garden .garden-bulk-actions > .profession-skills-open-button {
+    width: 100% !important;
+    margin: 0 !important;
+}
+html body #screen-garden .garden-bulk-actions > .garden-action-button,
+html body #screen-garden .garden-bulk-actions > .profession-skills-open-button {
+    min-height: 44px !important;
+    height: 44px !important;
+}
+
+/* Tablet: nagłówek alchemii jest jedną kolumną, więc kafel poziomu nie może wpadać do drugiej */
+@media (min-width: 701px) and (max-width: 1050px) {
+    html body #screen-alchemy .alchemy-progress-header.has-profession-tool-context > * {
+        grid-column: 1 / -1 !important;
+        grid-row: auto !important;
+    }
+    html body #screen-alchemy .alchemy-progress-header.has-profession-tool-context > .profession-tool-context-slot {
+        order: -1;
+    }
+}
