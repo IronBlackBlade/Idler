@@ -1606,12 +1606,33 @@ function refundAllAlchemyIngredients() {
             );
 
         if (activeRecipe) {
-            refundAlchemyIngredients(
-                activeRecipe,
-                1
-            );
+            const remainingQuantity =
+                Math.max(
+                    0,
+                    Math.floor(
+                        Number(
+                            player.alchemy.craftingQuantity
+                        ) || 1
+                    ) -
+                    Math.max(
+                        0,
+                        Math.floor(
+                            Number(
+                                player.alchemy.activeCompletedQuantity
+                            ) || 0
+                        )
+                    )
+                );
 
-            refundedPotionsCount++;
+            if (remainingQuantity > 0) {
+                refundAlchemyIngredients(
+                    activeRecipe,
+                    remainingQuantity
+                );
+
+                refundedPotionsCount +=
+                    remainingQuantity;
+            }
         }
     }
 

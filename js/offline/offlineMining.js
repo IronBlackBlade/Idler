@@ -266,7 +266,8 @@ function processOfflineMiningProgress(
     ];
 
     bearRewards.forEach(reward => {
-        reward.experienceQuantity = reward.quantity;
+        // Bonusowe łupy Niedźwiedzia nie przyznają EXP górnictwa.
+        reward.experienceQuantity = 0;
         rewards.push(reward);
     });
 

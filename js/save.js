@@ -86,7 +86,7 @@ function saveGame() {
                 const parsedPrevious = JSON.parse(previousSave);
                 if (parsedPrevious && typeof parsedPrevious === "object" && !Array.isArray(parsedPrevious)) {
                     try {
-                        localStorage.setItem("idler_save_backup", previousSave);
+                        localStorage.setItem("idler_save_auto_backup", previousSave);
                         localStorage.setItem("idler_save_backup_at", String(Date.now()));
                     } catch (backupError) {
                         // Brak miejsca na kopię nie może blokować próby właściwego zapisu.
@@ -115,7 +115,19 @@ function saveGame() {
 function loadGame() {
     window.idlerSaveLoadBlocked = false;
     window.idlerSaveLoadBlockReason = null;
-    const savedJson = localStorage.getItem("idler_save");
+    let savedJson;
+    try {
+        savedJson = localStorage.getItem("idler_save");
+    } catch (error) {
+        window.idlerSaveLoadBlocked = true;
+        window.idlerSaveLoadBlockReason = "storage-unavailable";
+        window.idlerLastSaveError = error;
+        console.error("Nie udało się odczytać zapisu z pamięci przeglądarki. Autozapis został zablokowany:", error);
+        if (typeof showNotification === "function") {
+            showNotification("Nie można odczytać zapisu z pamięci przeglądarki. Nie zamykaj gry ani nie czyść danych witryny.", "error");
+        }
+        return false;
+    }
 
     if (!savedJson) {
         // Nowa postać: domyślne HP/mana mogą przekraczać maksimum z atrybutów.
@@ -1028,6 +1040,7 @@ function resetGame() {
     localStorage.removeItem("idler_save");
     localStorage.removeItem("idler_save_backup");
     localStorage.removeItem("idler_save_backup_at");
+    localStorage.removeItem("idler_save_auto_backup");
     window.idlerSaveLoadBlocked = false;
     window.idlerSaveLoadBlockReason = null;
     localStorage.removeItem("idler_current_screen");

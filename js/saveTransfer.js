@@ -2,11 +2,13 @@
  * Eksport i import zapisu gry (Ustawienia → Zarządzanie zapisem).
  *
  * Eksport: plik .json z surową zawartością zapisu (idler_save).
- * Import: walidacja pliku, potwierdzenie, kopia zapasowa bieżącego zapisu
- * (idler_save_backup) i przeładowanie strony.
+ * Import: walidacja pliku, potwierdzenie, kopia operacyjna bieżącego zapisu
+ * (idler_save_backup) i przeładowanie strony. Automatyczna kopia cykliczna
+ * jest przechowywana osobno jako idler_save_auto_backup.
  */
 const SAVE_TRANSFER_FORMAT = "idler-save";
 const SAVE_BACKUP_KEY = "idler_save_backup";
+const SAVE_AUTO_BACKUP_KEY = "idler_save_auto_backup";
 
 function getSaveTransferStatusElement() {
     return document.getElementById("save-transfer-status");
@@ -128,14 +130,20 @@ async function applyImportedSave(text) {
     if (!confirmed) {
         return;
     }
-    // Blokuje automatyczne zapisy, które nadpisałyby import przed przeładowaniem.
-    window.idlerIsReloadingAfterBackground = true;
-    const current = localStorage.getItem("idler_save");
-    if (current) {
-        localStorage.setItem(SAVE_BACKUP_KEY, current);
+    // Najpierw wykonaj wszystkie operacje pamięci. Przy błędzie nie przeładowuj gry.
+    try {
+        const current = localStorage.getItem("idler_save");
+        if (current) {
+            localStorage.setItem(SAVE_BACKUP_KEY, current);
+        }
+        localStorage.setItem("idler_save", imported.raw);
+        window.idlerIsReloadingAfterBackground = true;
+        window.location.reload();
+    } catch (error) {
+        window.idlerIsReloadingAfterBackground = false;
+        console.error("Nie udało się zaimportować zapisu:", error);
+        setSaveTransferStatus("Nie udało się zapisać importu w pamięci przeglądarki. Bieżący zapis nie został celowo usunięty. Zwolnij miejsce i spróbuj ponownie.", true);
     }
-    localStorage.setItem("idler_save", imported.raw);
-    window.location.reload();
 }
 
 function importSaveFromFile(input) {
@@ -151,7 +159,13 @@ function importSaveFromFile(input) {
 }
 
 async function restoreSaveBackup() {
-    const backup = localStorage.getItem(SAVE_BACKUP_KEY);
+    let backup;
+    try {
+        backup = localStorage.getItem(SAVE_BACKUP_KEY);
+    } catch (error) {
+        setSaveTransferStatus("Nie można odczytać kopii z pamięci przeglądarki.", true);
+        return;
+    }
     if (!backup) {
         setSaveTransferStatus("Brak kopii zapasowej.", true);
         return;
@@ -163,16 +177,74 @@ async function restoreSaveBackup() {
     if (!confirmed) {
         return;
     }
-    window.idlerIsReloadingAfterBackground = true;
-    localStorage.setItem("idler_save", backup);
-    localStorage.removeItem(SAVE_BACKUP_KEY);
-    window.location.reload();
+    try {
+        localStorage.setItem("idler_save", backup);
+        // Usunięcie kopii jest dodatkowe: jej pozostawienie jest bezpieczniejsze
+        // niż utrata jedynego punktu powrotu przy błędzie pamięci.
+        try { localStorage.removeItem(SAVE_BACKUP_KEY); } catch (cleanupError) {}
+        window.idlerIsReloadingAfterBackground = true;
+        window.location.reload();
+    } catch (error) {
+        window.idlerIsReloadingAfterBackground = false;
+        setSaveTransferStatus("Nie udało się przywrócić kopii w pamięci przeglądarki. Obecny zapis pozostał bez celowej zmiany.", true);
+    }
+}
+
+
+async function restoreAutomaticSaveBackup() {
+    let backup;
+    try {
+        backup = localStorage.getItem(SAVE_AUTO_BACKUP_KEY);
+    } catch (error) {
+        setSaveTransferStatus("Nie można odczytać automatycznej kopii z pamięci przeglądarki.", true);
+        return;
+    }
+    if (!backup) {
+        setSaveTransferStatus("Brak automatycznej kopii zapasowej.", true);
+        return;
+    }
+
+    let parsed;
+    try {
+        parsed = JSON.parse(backup);
+        if (!parsed || typeof parsed !== "object" || !parsed.player || typeof parsed.player !== "object") {
+            throw new Error("Nieprawidłowa kopia.");
+        }
+    } catch (error) {
+        setSaveTransferStatus("Automatyczna kopia jest uszkodzona. Bieżący zapis pozostał bez zmian.", true);
+        return;
+    }
+
+    const confirmed = typeof showGameConfirm === "function"
+        ? await showGameConfirm("Przywrócić automatyczną kopię zapasową? Obecny zapis zostanie zachowany jako kopia do cofnięcia tej operacji.",
+            { title: "Przywracanie automatycznej kopii", confirmText: "Przywróć" })
+        : window.confirm("Przywrócić automatyczną kopię zapasową?");
+    if (!confirmed) return;
+
+    let current;
+    try {
+        current = localStorage.getItem("idler_save");
+        if (current) localStorage.setItem(SAVE_BACKUP_KEY, current);
+        window.idlerIsReloadingAfterBackground = true;
+        localStorage.setItem("idler_save", backup);
+        window.location.reload();
+    } catch (error) {
+        window.idlerIsReloadingAfterBackground = false;
+        setSaveTransferStatus("Nie udało się przywrócić kopii. Bieżący zapis nie został celowo usunięty.", true);
+    }
 }
 
 function refreshSaveTransferUi() {
     const button = document.getElementById("restore-save-backup-button");
-    if (button) {
-        button.hidden = !localStorage.getItem(SAVE_BACKUP_KEY);
+    const automaticButton = document.getElementById("restore-auto-save-backup-button");
+    try {
+        if (button) button.hidden = !localStorage.getItem(SAVE_BACKUP_KEY);
+        if (automaticButton) automaticButton.hidden = !localStorage.getItem(SAVE_AUTO_BACKUP_KEY);
+    } catch (error) {
+        // Awaria odczytu pamięci nie może zatrzymać uruchamiania interfejsu gry.
+        if (button) button.hidden = true;
+        if (automaticButton) automaticButton.hidden = true;
+        console.warn("Nie udało się odczytać statusu kopii zapasowych:", error);
     }
 }
 

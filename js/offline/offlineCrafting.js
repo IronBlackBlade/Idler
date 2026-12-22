@@ -173,6 +173,23 @@ function processOfflineCraftingProgress(
         processedJobs++;
 
         if (!cycleResult.jobFinished) {
+            /*
+             * Ustawienie priorytetu może przenieść inne zadanie
+             * na początek kolejki po rozliczeniu bieżących cykli.
+             * W takim przypadku nowa praca może mieć jeszcze
+             * ukończone cykle w pozostałej części czasu offline.
+             * Nie kończymy wtedy całego rozliczenia.
+             */
+            const nextActiveJob =
+                getActiveCraftingQueueJob();
+
+            if (
+                nextActiveJob &&
+                nextActiveJob !== activeJob
+            ) {
+                continue;
+            }
+
             break;
         }
     }

@@ -139,3 +139,51 @@ test("alchemia: licznik ukończonych sztuk rośnie dokładnie raz na miksturę",
     assert.equal(r.potions, r.expected);
     await g.close();
 });
+
+
+test("alchemia: anulowanie całej kolejki zwraca składniki za pozostałe porcje aktywnej serii i kolejki", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        Math.random = () => 0.99; // bez bonusowych mikstur i odzyskiwania składników
+        const recipe = alchemyRecipes[0];
+        const ingredient = recipe.ingredients[0];
+        const totalQueued = 5; // aktywne x3 oraz oczekujące x2
+
+        recipe.ingredients.forEach(entry => {
+            addItemToInventory(entry.itemId, entry.quantity * totalQueued);
+        });
+
+        startAlchemyCrafting(recipe.id, 3);
+        startAlchemyCrafting(recipe.id, 2);
+
+        const beforeCompletion = getInventoryItemQuantity(ingredient.itemId);
+        completeAlchemyCrafting(player.alchemy.craftingFinishesAt);
+        const afterOneCompleted = getInventoryItemQuantity(recipe.resultItemId);
+        const expAfterOneCompleted = player.alchemy.exp;
+        const completed = player.alchemy.activeCompletedQuantity;
+
+        const cancelled = cancelAlchemyActivity(false);
+        return {
+            beforeCompletion,
+            afterOneCompleted,
+            expAfterOneCompleted,
+            completed,
+            cancelled,
+            ingredientReturned: getInventoryItemQuantity(ingredient.itemId),
+            expectedIngredientReturn: ingredient.quantity * (totalQueued - 1),
+            queue: player.alchemy.queue.length,
+            crafting: player.alchemy.isCrafting
+        };
+    });
+
+    assert.equal(r.beforeCompletion, 0, "składniki obu zleceń są pobrane przy dodaniu do kolejki");
+    assert.ok(r.afterOneCompleted > 0, "ukończona mikstura pozostaje w plecaku");
+    assert.ok(r.expAfterOneCompleted > 0, "ukończona mikstura przyznaje EXP");
+    assert.equal(r.completed, 1);
+    assert.equal(r.cancelled, true);
+    assert.equal(r.ingredientReturned, r.expectedIngredientReturn, "zwracane są tylko składniki za 4 nieukończone mikstury");
+    assert.equal(r.queue, 0);
+    assert.equal(r.crafting, false);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});

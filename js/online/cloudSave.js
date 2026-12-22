@@ -4,7 +4,7 @@
  * Zasady bezpieczeństwa:
  *  - zapis lokalny (idler_save) zostaje źródłem prawdy w trakcie gry; chmura jest jego kopią,
  *  - zanim zapis lokalny zostanie podmieniony zapisem z chmury, jego kopia trafia do
- *    idler_save_backup (przycisk "Przywróć kopię" w Ustawieniach),
+ *    idler_save_backup (osobna kopia operacyjna; automatyczna kopia cykliczna ma własny klucz),
  *  - zapis w chmurze ma numer wersji (revision); wysyłka działa tylko, jeśli numer się zgadza,
  *    więc zapis zmieniony na innym urządzeniu nigdy nie zostanie nadpisany po cichu,
  *  - świeża postać (np. po resecie) nie nadpisze zaawansowanego zapisu w chmurze bez pytania,
@@ -257,7 +257,7 @@ const IdlerCloudSave = (function () {
     return data || null;
   }
 
-  // Zapis z chmury zastępuje lokalny (kopia lokalnego trafia do idler_save_backup).
+  // Zapis z chmury zastępuje lokalny (kopia lokalnego trafia do osobnego idler_save_backup).
   async function applyCloudSave() {
     const row = await fetchCloudData();
 

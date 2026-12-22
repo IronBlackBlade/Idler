@@ -329,7 +329,8 @@ function processOfflineFishingProgress(
     ];
 
     otterRewards.forEach(reward => {
-        reward.experienceQuantity = reward.quantity;
+        // Bonusowe łupy Wydry nie przyznają EXP wędkarstwa.
+        reward.experienceQuantity = 0;
         rewards.push(reward);
     });
 

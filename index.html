@@ -71,7 +71,7 @@
     <link rel="stylesheet" href="css/velmoraFlatTiles.css?v=32065eec">
     <link rel="stylesheet" href="css/loginRewards.css?v=77e1f941">
     <link rel="stylesheet" href="css/menuAlerts.css?v=be83b201">
-    <link rel="stylesheet" href="css/gatheringMastery.css?v=b9ad5287">
+    <link rel="stylesheet" href="css/gatheringMastery.css?v=c41d999f">
     <link rel="stylesheet" href="css/velmoraLocationsMobile.css?v=8779af6e">
     <link rel="stylesheet" href="css/velmoraProfessionMobile.css?v=49adc5e0">
     <link rel="stylesheet" href="css/velmoraSubclassPrompt.css?v=7ba58a1b">
@@ -1743,7 +1743,8 @@
                         <button onclick="exportSaveToFile()">💾 Eksportuj zapis do pliku</button>
                         <button onclick="document.getElementById('save-import-input').click()">📂 Importuj zapis z pliku</button>
                         <button onclick="copySaveToClipboard()">📋 Kopiuj zapis do schowka</button>
-                        <button id="restore-save-backup-button" onclick="restoreSaveBackup()" hidden>↩️ Przywróć kopię sprzed importu</button>
+                        <button id="restore-save-backup-button" onclick="restoreSaveBackup()" hidden>↩️ Przywróć kopię sprzed importu / synchronizacji</button>
+                        <button id="restore-auto-save-backup-button" onclick="restoreAutomaticSaveBackup()" hidden>🛟 Przywróć automatyczną kopię zapasową</button>
                         <input id="save-import-input" type="file" accept=".json,application/json" hidden onchange="importSaveFromFile(this)">
                     </div>
                     <p class="save-transfer-hint">Eksportuj zapis przed czyszczeniem danych przeglądarki albo przeniesieniem gry na inne urządzenie.</p>
@@ -1850,7 +1851,7 @@
         </section>
     </div>
     <!-- ASSETS:JS:BEGIN -->
-    <script src="js/version.js?v=98d50076"></script>
+    <script src="js/version.js?v=b771ee2c"></script>
     <script src="js/data/locations/forest.js?v=29520caf"></script>
     <script src="js/data/locations/cave.js?v=bd89f2a2"></script>
     <script src="js/data/locations/ruins.js?v=981a666e"></script>
@@ -1957,18 +1958,18 @@
     <script src="js/mining.js?v=d13cf6d1"></script>
     <script src="js/herbalism.js?v=9fc1719f"></script>
     <script src="js/fishing.js?v=9d489b05"></script>
-    <script src="js/alchemy.js?v=3af21abc"></script>
+    <script src="js/alchemy.js?v=1da0e916"></script>
     <script src="js/cooking.js?v=73728cab"></script>
     <script src="js/tavern.js?v=754ef4d2"></script>
     <script src="js/garden.js?v=2fb5a9c1"></script>
     <script src="js/core/offlineCore.js?v=3cd20d95"></script>
-    <script src="js/offline/offlineMining.js?v=81501e61"></script>
+    <script src="js/offline/offlineMining.js?v=47c0aea5"></script>
     <script src="js/offline/offlineHerbalism.js?v=1e84f88b"></script>
     <script src="js/offline/offlineGarden.js?v=fdbd0069"></script>
-    <script src="js/offline/offlineFishing.js?v=90fa9a22"></script>
+    <script src="js/offline/offlineFishing.js?v=88094718"></script>
     <script src="js/offline/offlineAlchemy.js?v=e8924cf3"></script>
     <script src="js/offline/offlineCooking.js?v=4231f4de"></script>
-    <script src="js/offline/offlineCrafting.js?v=e0750396"></script>
+    <script src="js/offline/offlineCrafting.js?v=275e1c69"></script>
     <script src="js/offline/offlineCombat.js?v=305019d3"></script>
     <script src="js/offline/offlineDungeons.js?v=4b2146c6"></script>
     <script src="js/offline/offlineManager.js?v=7ff3caea"></script>
@@ -2020,7 +2021,7 @@
     <script src="js/avatars.js?v=fb3c5f4a"></script>
     <script src="js/tutorial.js?v=52a3d4ee"></script>
     <script src="js/ui/attributeCompact.js?v=11afa989"></script>
-    <script src="js/saveTransfer.js?v=76d38680"></script>
+    <script src="js/saveTransfer.js?v=367f06eb"></script>
     <script src="js/core/backupReminderCore.js?v=3816b5e6"></script>
     <script src="js/backupReminder.js?v=ae450917"></script>
     <script src="js/vendor/supabase-js-2.45.4.js?v=34035ac7"></script>
@@ -2028,7 +2029,7 @@
     <script src="js/online/onlineEnvironmentApply.js?v=8cd47e5a"></script>
     <script src="js/online/accounts.js?v=e53c23df"></script>
     <script src="js/ui/accountUI.js?v=b6deef11"></script>
-    <script src="js/online/cloudSave.js?v=5c8e6dd7"></script>
+    <script src="js/online/cloudSave.js?v=d50152b9"></script>
     <script src="js/ui/cloudSaveUI.js?v=ffd52d3d"></script>
     <script src="js/ui/rankingUI.js?v=fbca8444"></script>
     <script src="js/ui/bugReportUI.js?v=16a166bf"></script>
@@ -2057,7 +2058,7 @@
     <script src="js/core/saveCore.js?v=7a848456"></script>
     <script src="js/core/goalCore.js?v=e4e601d8"></script>
     <script src="js/saveState.js?v=f9982b19"></script>
-    <script src="js/save.js?v=89ae02d4"></script>
+    <script src="js/save.js?v=37efcb75"></script>
     <script src="js/pageLifecycle.js?v=9f1ccfe5"></script>
     <script src="js/core/gameTimeCore.js?v=1d64a21e"></script>
     <script src="js/gameTime.js?v=919e7173"></script>

@@ -64,6 +64,53 @@ test("gotowanie: dodanie do kolejki zabiera składniki, a potrawy pojawiają si�
     await g.close();
 });
 
+test("gotowanie: EXP i potrawa są przyznawane po każdej porcji, a anulowanie nie odbiera ukończonej nagrody", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        Math.random = () => 0.99; // bez losowych bonusowych potraw i odzyskiwania składników
+        const recipe = cookingRecipes[0];
+        const bonuses = getCookingToolBonuses();
+        const basePortionExp = Math.floor(
+            recipe.cookingExp * (1 + bonuses.expPercent / 100)
+        );
+        const potionBonus = Math.max(0, Number(getActivePotionEffectValue("cooking_exp")) || 0);
+        const expectedPortionExp = Math.floor(
+            scaleProfessionExp(basePortionExp) * (1 + potionBonus / 100)
+        );
+        recipe.ingredients.forEach(i => addItemToInventory(i.itemId, i.quantity * 3));
+        player.cooking.exp = 0;
+        player.cooking.level = 1;
+        player.cooking.expToNextLevel = getCookingExpToNextLevel(1);
+        cookRecipe(recipe.id, 3);
+        const jobId = player.cooking.queue[0].id;
+        const startedAt = player.cooking.activeStartedAt;
+        advanceCookingQueueTo(startedAt + getCookingPortionDurationMs(recipe));
+        const afterFirst = {
+            meal: getInventoryItemQuantity(recipe.resultItemId),
+            exp: player.cooking.exp,
+            completed: player.cooking.queue[0]?.completed || 0
+        };
+        const cancelled = cancelCookingJob(jobId);
+        return {
+            expectedPortionExp,
+            afterFirst,
+            cancelled,
+            finalMeal: getInventoryItemQuantity(recipe.resultItemId),
+            finalExp: player.cooking.exp,
+            queue: player.cooking.queue.length
+        };
+    });
+    assert.equal(r.afterFirst.meal, 1, "pierwsza potrawa trafia do plecaka od razu");
+    assert.equal(r.afterFirst.exp, r.expectedPortionExp, "EXP odpowiada dokładnie jednej porcji");
+    assert.equal(r.afterFirst.completed, 1);
+    assert.equal(r.cancelled, true);
+    assert.equal(r.finalMeal, 1, "anulowanie nie odbiera gotowej potrawy");
+    assert.equal(r.finalExp, r.expectedPortionExp, "anulowanie nie odbiera zdobytego EXP");
+    assert.equal(r.queue, 0);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
 test("gotowanie: kolejne zlecenia idą jedno po drugim, a anulowanie zwraca składniki", async () => {
     const g = await openGame();
     const r = await g.evaluate(() => {
@@ -94,15 +141,28 @@ test("gotowanie offline: kolejka jest nadrabiana i trafia do raportu", async () 
         a.ingredients.forEach(i => addItemToInventory(i.itemId, i.quantity * 10));
         cookRecipe(a.id, 10);
         const now = Date.now();
+        Math.random = () => 0.99;
+        const portionExp = Math.floor(
+            scaleProfessionExp(Math.floor(a.cookingExp * (1 + getCookingToolBonuses().expPercent / 100))) *
+            (1 + Math.max(0, Number(getActivePotionEffectValue("cooking_exp")) || 0) / 100)
+        );
+        player.cooking.exp = 0;
+        player.cooking.level = 1;
+        player.cooking.expToNextLevel = getCookingExpToNextLevel(1);
         const summary = processOfflineCookingProgress(now - 3600000, now + 3600000);
         return {
             meal: getInventoryItemQuantity(a.resultItemId),
+            exp: player.cooking.exp,
+            expectedExp: portionExp * 10,
+            summaryExp: summary ? summary.sections[0].stats.find(x => x.label === "EXP gotowania").value : null,
             queue: player.cooking.queue.length,
             labels: summary ? summary.sections[0].stats.map(x => x.label) : null,
             title: summary ? summary.sections[0].title : null
         };
     });
     assert.equal(r.meal, 10);
+    assert.equal(r.exp, r.expectedExp, "offline przyznaje EXP za każdą ukończoną porcję");
+    assert.equal(r.summaryExp, r.expectedExp);
     assert.equal(r.queue, 0);
     assert.equal(r.title, "Gotowanie");
     assert.ok(r.labels.includes("Ugotowane porcje"));

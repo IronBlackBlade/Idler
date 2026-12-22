@@ -673,6 +673,7 @@ test("offline: czas nastroju mija aktywnemu, a bonus Sowy liczy się proporcjona
         const state = getCompanionState();
         state.owned.owl.moodMs = 3600 * 1000;          // 1 h nastroju
         state.owned.fox = { level: 1, exp: 0, talents: {}, moodMs: 5 * 3600000 };
+        beginOfflineCompanionStats(2 * 3600 * 1000);
         const stats = applyCompanionOfflineProgress(2 * 3600 * 1000); // nieobecność 2 h → 50% czasu z nastrojem
         const before = { gold: player.gold, totalExperience: getOfflineTotalExperience() };
         player.gold += 1000;

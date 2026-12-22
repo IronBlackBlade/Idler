@@ -76,7 +76,7 @@ test("loch: bez klucza nie da się wejść; polowanie i zmiana lokacji anulują 
         eval(code);
         const id = window.__id, d = dungeons[id];
         const out = {};
-        removeItemFromInventory(d.keyItemId, 5);
+        removeItemFromInventory(d.keyItemId, getInventoryItemQuantity(d.keyItemId));
         out.noKey = enterDungeonPreparation(id); out.noKeyPrep = getDungeonPreparationId();
         addItemToInventory(d.keyItemId, 1);
         enterDungeonPreparation(id); out.prepared = getDungeonPreparationId();
