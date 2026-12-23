@@ -10,7 +10,7 @@ function getFishingExpToNextLevel(level) {
         175 +
         levelIndex * 19 +
         Math.pow(levelIndex, 1.72) * 12.3
-    );
+    ) * getProfessionRequirementScale(normalizedLevel, 7.18);
 }
 
 function getDefaultFishingStatistics() {

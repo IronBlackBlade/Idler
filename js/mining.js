@@ -322,7 +322,7 @@ function getMiningExpToNextLevel(level) {
             levelIndex,
             1.7
         ) * 4.8
-    );
+    ) * getProfessionRequirementScale(normalizedLevel, 5.65);
 }
 
 function isMiningAreaUnlocked(area) {

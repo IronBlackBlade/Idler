@@ -62,6 +62,25 @@ function previewProfessionExp(value) {
     return Math.round(number * REWARD_SCALE.professionExp * 10) / 10;
 }
 
+/*
+ * Stopniowo zwiększa wymagany EXP profesji wraz z poziomem.
+ * Poziom 1 pozostaje bez zmian, a docelowy mnożnik jest osiągany na poziomie 100.
+ * Kwadratowy przebieg chroni wczesną progresję i mocniej wydłuża późną grę.
+ */
+function getProfessionRequirementScale(level, maxScale) {
+    const normalizedLevel = Math.min(100, Math.max(1, Math.floor(Number(level) || 1)));
+    const targetScale = Number(maxScale);
+
+    if (!Number.isFinite(targetScale) || targetScale < 1) {
+        return 1;
+    }
+
+    const progress = (normalizedLevel - 1) / 99;
+    return 1 + (targetScale - 1) * progress * progress;
+}
+
+window.getProfessionRequirementScale = getProfessionRequirementScale;
+
 window.previewProfessionExp = previewProfessionExp;
 window.REWARD_SCALE = REWARD_SCALE;
 window.scaleGoldReward = scaleGoldReward;

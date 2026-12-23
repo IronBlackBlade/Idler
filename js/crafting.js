@@ -149,7 +149,8 @@ function getCraftingExpToNextLevel(level) {
         levelIndex * craftingBalance.experience.linearPerLevel +
         Math.pow(levelIndex, craftingBalance.experience.power) *
           craftingBalance.experience.powerMultiplier) *
-        curveMultiplier,
+        curveMultiplier *
+        getProfessionRequirementScale(normalizedLevel, 65.79),
     ),
   );
 }

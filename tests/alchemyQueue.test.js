@@ -146,6 +146,8 @@ test("alchemia: anulowanie całej kolejki zwraca składniki za pozostałe porcje
     const r = await g.evaluate(() => {
         Math.random = () => 0.99; // bez bonusowych mikstur i odzyskiwania składników
         const recipe = alchemyRecipes[0];
+        // Pierwsza receptura wymaga poziomu 3; test musi spełniać jej warunek odblokowania.
+        player.alchemy.level = recipe.requiredAlchemyLevel;
         const ingredient = recipe.ingredients[0];
         const totalQueued = 5; // aktywne x3 oraz oczekujące x2
 

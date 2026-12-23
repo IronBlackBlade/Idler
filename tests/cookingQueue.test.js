@@ -150,9 +150,14 @@ test("gotowanie offline: kolejka jest nadrabiana i trafia do raportu", async () 
         player.cooking.level = 1;
         player.cooking.expToNextLevel = getCookingExpToNextLevel(1);
         const summary = processOfflineCookingProgress(now - 3600000, now + 3600000);
+        const totalEarnedExp = player.cooking.exp + Array.from(
+            { length: Math.max(0, player.cooking.level - 1) },
+            (_, index) => getCookingExpToNextLevel(index + 1)
+        ).reduce((sum, value) => sum + value, 0);
         return {
             meal: getInventoryItemQuantity(a.resultItemId),
-            exp: player.cooking.exp,
+            exp: totalEarnedExp,
+            remainingExp: player.cooking.exp,
             expectedExp: portionExp * 10,
             summaryExp: summary ? summary.sections[0].stats.find(x => x.label === "EXP gotowania").value : null,
             queue: player.cooking.queue.length,

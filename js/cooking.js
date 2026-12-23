@@ -3,9 +3,10 @@ function getCookingExpToNextLevel(level) {
     const levelIndex = normalizedLevel - 1;
 
     return Math.floor(
-        120 +
-        levelIndex * 70 +
-        Math.pow(levelIndex, 1.45) * 28
+        (120 +
+            levelIndex * 70 +
+            Math.pow(levelIndex, 1.45) * 28) *
+            getProfessionRequirementScale(normalizedLevel, 6.33)
     );
 }
 
@@ -497,6 +498,10 @@ function addCookingExp(amount) {
             "success"
         );
     }
+
+    // Zwracamy faktycznie przyznaną wartość po globalnym skalowaniu i premiach.
+    // Dzięki temu raport offline nie pokazuje surowego EXP receptury.
+    return Math.max(0, Number(amount) || 0);
 }
 
 /*
@@ -691,15 +696,13 @@ function advanceCookingQueueTo(targetTime) {
         // są przyznawane w tym samym kroku, w którym porcja kończy pracę.
         addItemToInventory(recipe.resultItemId, meals);
         const portionExp = Math.floor(baseExp * (1 + bonuses.expPercent / 100));
-        if (portionExp > 0) {
-            addCookingExp(portionExp);
-        }
+        const awardedExp = portionExp > 0 ? addCookingExp(portionExp) : 0;
 
         totals.set(recipe.resultItemId, (totals.get(recipe.resultItemId) || 0) + meals);
         result.portions += 1;
         result.meals += meals;
         result.extra += extra;
-        result.exp += portionExp;
+        result.exp += Math.max(0, Number(awardedExp) || 0);
         result.lastRecipe = recipe;
 
         statistics.totalMealsCooked += meals;

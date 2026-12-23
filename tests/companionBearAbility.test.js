@@ -172,6 +172,7 @@ test("Niedźwiedź: offline – dodatkowe surowce i rzadkie materiały rozliczon
             const before = {}; ids.forEach(id => { before[id] = window.__qty(id); });
             Math.random = () => 0.99;
             window.getOfflineOccurrenceCount = (c, ch) => Math.floor(c * ch / 100);
+            beginOfflineCompanionStats();
             const result = processOfflineMiningProgress(savedAt, now);
             window.__restore();
             const delta = {}; ids.forEach(id => { delta[id] = window.__qty(id) - before[id]; });

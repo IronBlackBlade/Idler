@@ -56,3 +56,33 @@
 - Import i przywracanie kopii obsługują błędy pamięci bez niekontrolowanego przeładowania gry.
 - Odczyt przycisków kopii zapasowych nie zatrzymuje inicjalizacji interfejsu przy błędzie pamięci.
 - Dodano testy odmowy dostępu, przekroczenia limitu pamięci i nieudanej kopii automatycznej.
+
+
+## [0.5.136] - ALCHEMY-COOKING-COMPANIONS
+- Raport offline gotowania pokazuje faktycznie przyznany EXP po skalowaniu i premiach, zamiast surowej wartości receptury.
+- Poprawiono test kolejki alchemii, aby uwzględniał wymagany poziom receptury.
+- Rozszerzono test offline gotowania o sumę EXP obejmującą awanse poziomów.
+- Poprawiono przygotowanie testów offline Niedźwiedzia i Wydry przez inicjalizację statystyk towarzyszy.
+
+
+## [0.5.137] - ACTIVITY-BALANCE
+- Rozpoczęto korektę tempa profesji zbierackich: górnictwa, zielarstwa i wędkarstwa.
+- Wymagany EXP rośnie stopniowo wraz z poziomem; poziom 1 i wczesny rozwój pozostają bez zmian, a największe wydłużenie dotyczy późnej progresji.
+- Dodano test regresyjny sprawdzający zachowanie startu, monotoniczny wzrost mnożnika i wymagania na poziomie 100.
+- Alchemia, gotowanie i crafting pozostają bez zmian do czasu osobnego dostrojenia ich ekonomii materiałowej.
+
+## [0.5.138] - 2026-12-23
+
+### [ACTIVITY-BALANCE]
+- Dodano stopniowo rosnące wymagania EXP dla alchemii, gotowania i craftingu.
+- Zachowano bazowe wymagania na poziomie 1; mnożniki rosną wraz z poziomem profesji.
+- Wartości docelowe krzywych: alchemia ×28,84, gotowanie ×6,33, crafting ×65,79 na poziomie 100.
+- Dodano testy regresyjne sprawdzające monotoniczność i wartości końcowe krzywych.
+- Jest to pierwsze dostrojenie tych profesji; docelowe 500 godzin wymaga jeszcze weryfikacji w symulacji uwzględniającej dostępność materiałów.
+
+
+## [0.5.139] - ACTIVITY-BALANCE
+- Skorygowano mnożniki wymagań EXP górnictwa, zielarstwa i wędkarstwa na podstawie symulacji uwzględniającej progi odblokowania kolejnych obszarów.
+- Nowe mnożniki na poziomie 100: górnictwo ×5,65, zielarstwo ×5,63, wędkarstwo ×7,18.
+- Dodano odtwarzalną symulację czasu rozwoju profesji zbierackich oraz test potwierdzający cel około 500 godzin przy bazowych stawkach EXP/h i bez bonusów.
+- Wartości są modelem teoretycznym: rzeczywisty czas zależy od premii, losowości dropów i zmian tempa gry.

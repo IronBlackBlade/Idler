@@ -362,7 +362,7 @@ function getHerbalismExpToNextLevel(
             levelIndex,
             1.7
         ) * 4.8
-    );
+    ) * getProfessionRequirementScale(normalizedLevel, 5.63);
 }
 
 function isHerbalismAreaUnlocked(

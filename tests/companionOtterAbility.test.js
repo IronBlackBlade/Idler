@@ -166,6 +166,7 @@ test("Wydra: offline – dodatkowe ryby i przedmioty rozliczone raz, tylko z ło
             const before = {}; ids.forEach(id => { before[id] = window.__qty(id); });
             Math.random = () => 0.99;
             window.getOfflineOccurrenceCount = (c, ch) => Math.floor(c * ch / 100);
+            beginOfflineCompanionStats();
             const result = processOfflineFishingProgress(savedAt, now);
             window.__restore();
             const delta = {}; ids.forEach(id => { delta[id] = window.__qty(id) - before[id]; });
