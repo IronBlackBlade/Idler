@@ -2,13 +2,13 @@
  * Opanowanie obszarów zawodów zbierackich (kopalnia, zielarstwo, łowienie).
  *
  * Każdy obszar ma licznik zdobytych surowców (player.<zawód>.statistics.resourcesByArea).
- * Po GATHERING_MASTERY_REQUIRED sztukach obszar jest opanowany w 100%, a kolejne progi
+ * Każda zdobyta sztuka dodaje 0,05% opanowania; po GATHERING_MASTERY_REQUIRED (2000) sztukach obszar jest opanowany w 100%, a kolejne progi
  * (25/50/75/100%) dają stałe premie, które działają podczas pracy w tym obszarze.
  * Premie są doliczane w getProfessionSkillBonus(), więc działają też offline.
  * Istniejące zapisy: licznik startuje od liczby ukończonych cykli (dolne oszacowanie).
  */
 
-const GATHERING_MASTERY_REQUIRED = 500;
+const GATHERING_MASTERY_REQUIRED = 2000; // każda sztuka = 0,05% opanowania
 
 const GATHERING_MASTERY_PROFESSIONS = Object.freeze({
     mining: { statKey: "resourcesByArea", label: "surowców" },
@@ -81,16 +81,15 @@ function getGatheringAreaMasteryHtml(professionId, area) {
     }
     const count = getGatheringMasteryCount(professionId, area.id);
     const percent = getGatheringMasteryPercent(professionId, area.id);
-    const shown = Math.min(count, GATHERING_MASTERY_REQUIRED);
+    const shownPercent = (Math.round(percent * 100) / 100).toLocaleString("pl-PL", { maximumFractionDigits: 2 });
     const next = GATHERING_MASTERY_REWARDS.find((reward) => percent < reward.threshold);
     const earned = GATHERING_MASTERY_REWARDS.filter((reward) => percent >= reward.threshold)
         .map((reward) => reward.label).join(", ");
-    const label = GATHERING_MASTERY_PROFESSIONS[professionId].label;
 
     return '<div class="gathering-mastery">' +
         '<div class="gathering-mastery-head"><span>Opanowanie obszaru</span><strong>' +
-        shown + " / " + GATHERING_MASTERY_REQUIRED + " " + label + "</strong></div>" +
-        '<div class="gathering-mastery-bar"><div style="width:' + percent.toFixed(1) + '%"></div></div>' +
+        shownPercent + "%</strong></div>" +
+        '<div class="gathering-mastery-bar"><div style="width:' + percent.toFixed(2) + '%"></div></div>' +
         '<small>' + (earned ? "Premie: " + earned + ". " : "") +
         (next ? "Następna (" + next.threshold + "%): " + next.label + "." : "Obszar opanowany!") +
         "</small></div>";

@@ -12,7 +12,15 @@ function getMenuAlerts() {
     if (typeof getProfessionSkillPointsAvailable === "function") {
         MENU_ALERT_PROFESSIONS.forEach((treeId) => {
             let points = 0;
-            try { points = getProfessionSkillPointsAvailable(treeId) || 0; } catch (e) { points = 0; }
+            try {
+                points = getProfessionSkillPointsAvailable(treeId) || 0;
+                // Kropka tylko, gdy da się naprawdę coś rozwinąć (nie, gdy całe drzewko jest wymaksowane).
+                if (points > 0 && typeof getProfessionSkillTree === "function" && typeof canLearnProfessionSkill === "function") {
+                    const tree = getProfessionSkillTree(treeId);
+                    const canSpend = !tree || tree.skills.some((skill) => canLearnProfessionSkill(skill.id).ok);
+                    if (!canSpend) points = 0;
+                }
+            } catch (e) { points = 0; }
             if (points > 0) {
                 alerts.push({ selector: `[data-menu-section="${treeId}"]`, text: `Niewydane punkty zawodu: ${points}` });
             }
@@ -78,4 +86,6 @@ function updateMenuAlerts() {
 }
 
 setInterval(updateMenuAlerts, 3000);
+// Odświeżenie zaraz po kliknięciu (odebranie łupu, wydanie punktu itp.), bez czekania na zegar.
+document.addEventListener("click", () => setTimeout(updateMenuAlerts, 250));
 document.addEventListener("DOMContentLoaded", () => setTimeout(updateMenuAlerts, 500));

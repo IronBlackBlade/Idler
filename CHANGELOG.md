@@ -1,5 +1,17 @@
 # Historia zmian Velmory
 
+## [0.5.142] - WYGLĄD
+- Panel narzędzia zawodu na komputerze (Wytwarzanie i inne zawody): płaskie sekcje z cienkimi liniami zamiast pudełek w pudełku; pasek mistrzostwa i kafelki poziomu/EXP rzemiosła spójne z resztą.
+
+## [0.5.141] - OPANOWANIE OBSZARÓW
+- Opanowanie obszaru (Kopalnia, Zielarstwo, Łowienie) jest pokazywane w procentach; każda zdobyta sztuka dodaje 0,05%, pełne opanowanie po 2000 sztukach (progi premii 25/50/75/100% bez zmian).
+
+## [0.5.140] - POPRAWKI
+- Wymagany EXP górnictwa, zielarstwa i wędkarstwa jest znów liczbą całkowitą (po skalowaniu wychodziły ułamki, np. 112,05).
+- Kropki w menu: zawód z wymaksowanym drzewkiem nie świeci się mimo wolnych punktów; menu odświeża kropki zaraz po kliknięciu.
+- Testy Niedźwiedzia i Wydry (offline) czyszczą opanowanie obszaru między przebiegami, więc nie zależą od kolejności.
+- Dodano test całkowitych wymagań EXP wszystkich profesji.
+
 ## 0.5.128 – Bezpieczeństwo ekwipunku i stosów przedmiotów
 
 - Dodano normalizację ekwipunku: historyczne duplikaty stosów są scalane, a nieprawidłowe ilości odrzucane.

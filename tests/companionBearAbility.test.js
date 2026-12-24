@@ -162,6 +162,7 @@ test("Niedźwiedź: offline – dodatkowe surowce i rzadkie materiały rozliczon
         const area = window.__area;
         const run = (level, active) => {
             ensureMiningState();
+            player.mining.statistics.resourcesByArea = {}; // opanowanie obszaru nie może zmieniać wyniku kolejnych przebiegów
             getCompanionState().owned.bear.level = level;
             getCompanionState().activeId = active ? "bear" : null;
             player.mining.isMining = true; player.mining.activeAreaId = area.id;

@@ -180,3 +180,99 @@ html body #screen-garden .garden-bulk-actions > .profession-skills-open-button {
         order: -1;
     }
 }
+
+/* Panel narzędzia zawodu (komputer): sekcje wewnątrz karty są płaskie, oddzielone cienką linią */
+html body :is(#screen-crafting, #screen-mining-locations, #screen-herbalism-locations, #screen-fishing-locations, #screen-alchemy, #screen-cooking) .profession-tool-context-card .profession-tool-context-body {
+    gap: 0 18px !important;
+    padding: 8px 0 0 !important;
+    align-items: stretch !important;
+}
+
+html body :is(#screen-crafting, #screen-mining-locations, #screen-herbalism-locations, #screen-fishing-locations, #screen-alchemy, #screen-cooking) .profession-tool-context-card :is(.profession-tool-context-current, .profession-tool-context-master, .profession-tool-context-upgrade) {
+    padding: 4px 0 6px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+html body :is(#screen-crafting, #screen-mining-locations, #screen-herbalism-locations, #screen-fishing-locations, #screen-alchemy, #screen-cooking) .profession-tool-context-card .profession-tool-context-master {
+    align-items: center !important;
+    gap: 14px !important;
+    padding-left: 18px !important;
+    border-left: 1px solid var(--vm-line) !important;
+}
+
+html body :is(#screen-crafting, #screen-mining-locations, #screen-herbalism-locations, #screen-fishing-locations, #screen-alchemy, #screen-cooking) .profession-tool-context-card .profession-tool-context-rank-copy {
+    padding: 0 0 4px !important;
+}
+
+html body :is(#screen-crafting, #screen-mining-locations, #screen-herbalism-locations, #screen-fishing-locations, #screen-alchemy, #screen-cooking) .profession-tool-context-card :is(.profession-tool-context-bonuses > *) {
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--vm-line) !important;
+    border-radius: 0 !important;
+    padding: 7px 2px !important;
+}
+
+html body :is(#screen-crafting, #screen-mining-locations, #screen-herbalism-locations, #screen-fishing-locations, #screen-alchemy, #screen-cooking) .profession-mastery-strip {
+    flex-wrap: wrap !important;
+    gap: 6px 22px !important;
+    margin-top: 8px !important;
+    padding: 10px 2px 2px !important;
+    border: 0 !important;
+    border-top: 1px solid var(--vm-line) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+html body :is(#screen-crafting, #screen-mining-locations, #screen-herbalism-locations, #screen-fishing-locations, #screen-alchemy, #screen-cooking) .profession-mastery-strip .profession-mastery-title {
+    color: var(--vm-gold-bright) !important;
+}
+
+html body :is(#screen-crafting, #screen-mining-locations, #screen-herbalism-locations, #screen-fishing-locations, #screen-alchemy, #screen-cooking) .profession-mastery-strip .profession-mastery-next {
+    margin-left: auto !important;
+    color: var(--vm-muted) !important;
+}
+
+/* Rzemiosło: pasek mistrzostwa oraz poziom/EXP są płaskie, bez pudełek w pudełku */
+html body #screen-crafting #crafting-list .profession-mastery-strip {
+    background: transparent !important;
+    border: 0 !important;
+    border-top: 1px solid var(--vm-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 10px 2px 2px !important;
+}
+
+html body #screen-crafting #crafting-list .crafting-overview {
+    grid-template-columns: minmax(150px, 200px) minmax(0, 1fr) !important;
+    gap: 6px 22px !important;
+    align-items: center !important;
+}
+
+html body #screen-crafting #crafting-list .crafting-overview-level,
+html body #screen-crafting #crafting-list .crafting-overview-exp {
+    padding: 8px 2px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+html body #screen-crafting #crafting-list .crafting-overview-level {
+    border-right: 1px solid var(--vm-line) !important;
+}
+
+html body #screen-crafting #crafting-list .profession-tool-context-card :is(.profession-tool-context-current, .profession-tool-context-master, .profession-tool-context-upgrade) {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+html body #screen-crafting #crafting-list .profession-tool-context-card .profession-tool-context-master {
+    border-left: 1px solid var(--vm-line) !important;
+    padding-left: 18px !important;
+}

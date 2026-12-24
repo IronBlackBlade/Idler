@@ -55,3 +55,29 @@ test("menu pokazuje kropki przy ogrodzie i karczmie", async () => {
         await g.close();
     }
 });
+
+test("kropka zawodu: jest przy wolnych punktach, znika gdy nic nie da się rozwinąć", async () => {
+    const g = await openGame({ seed: 1 });
+    try {
+        const r = await g.evaluate(() => {
+            const btn = document.querySelector('[data-menu-section="mining"]');
+            const realPoints = window.getProfessionSkillPointsAvailable;
+            const realCan = window.canLearnProfessionSkill;
+            getProfessionSkillPointsAvailable = () => 3;
+            canLearnProfessionSkill = () => ({ ok: true, reason: "" });
+            updateMenuAlerts();
+            const withSpendable = btn.classList.contains("has-menu-alert");
+            canLearnProfessionSkill = () => ({ ok: false, reason: "Maksymalny poziom." });
+            updateMenuAlerts();
+            const maxed = btn.classList.contains("has-menu-alert");
+            getProfessionSkillPointsAvailable = realPoints;
+            canLearnProfessionSkill = realCan;
+            return { withSpendable, maxed };
+        });
+        assert.equal(r.withSpendable, true);
+        assert.equal(r.maxed, false);
+        assert.deepEqual(g.pageErrors, []);
+    } finally {
+        await g.close();
+    }
+});

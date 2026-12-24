@@ -156,6 +156,7 @@ test("Wydra: offline – dodatkowe ryby i przedmioty rozliczone raz, tylko z ło
         const ids = [...area.basicDrops, ...area.rareDrops, ...area.treasureDrops].map(d => d.itemId);
         const run = (level, active) => {
             ensureFishingState();
+            player.fishing.statistics.resourcesByArea = {}; // opanowanie obszaru nie może zmieniać wyniku kolejnych przebiegów
             getCompanionState().owned.otter.level = level;
             getCompanionState().activeId = active ? "otter" : null;
             player.fishing.isFishing = true; player.fishing.activeAreaId = area.id; player.fishing.selectedAreaId = area.id;

@@ -316,13 +316,15 @@ function getMiningExpToNextLevel(level) {
         normalizedLevel - 1;
 
     return Math.floor(
+        Math.floor(
         100 +
         levelIndex * 8 +
         Math.pow(
             levelIndex,
             1.7
         ) * 4.8
-    ) * getProfessionRequirementScale(normalizedLevel, 5.65);
+    ) * getProfessionRequirementScale(normalizedLevel, 5.65)
+    );
 }
 
 function isMiningAreaUnlocked(area) {
