@@ -257,7 +257,7 @@ function getAlchemyExpToNextLevel(level) {
         (110 +
             levelIndex * 9 +
             Math.pow(levelIndex, 1.7) * 5.3) *
-            getProfessionRequirementScale(normalizedLevel, 28.84)
+            getProfessionRequirementScale(normalizedLevel, 61.52)
     );
 }
 

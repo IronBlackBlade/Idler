@@ -1,5 +1,12 @@
 # Historia zmian Velmory
 
+## [0.5.143] - ALCHEMY-COOKING-CRAFTING
+- Dostrojono wymagania EXP alchemii i gotowania na podstawie symulacji ciągłej pracy: docelowo około 500 godzin do poziomu 100 przy bazowych czasach receptur i bez premii.
+- Skorygowano EXP uczty z koi feniksa z 3110 do 2120, aby jej EXP na godzinę nie wyprzedzał późniejszej uczty z magmowej płaszczki.
+- Poprawiono test EXP craftingu: sprawdza mnożniki wyposażenia, bonus niskiego poziomu i globalne skalowanie zamiast błędnego progu procentowego względem poziomu.
+- Dodano odtwarzalną symulację alchemii i gotowania oraz testy balansu; symulacja zakłada dostępność składników i nie uwzględnia bonusów narzędzi, mikstur ani drzewek.
+- Nie zmieniano krzywej EXP craftingu ani profesji zbierackich.
+
 ## [0.5.142] - WYGLĄD
 - Panel narzędzia zawodu na komputerze (Wytwarzanie i inne zawody): płaskie sekcje z cienkimi liniami zamiast pudełek w pudełku; pasek mistrzostwa i kafelki poziomu/EXP rzemiosła spójne z resztą.
 

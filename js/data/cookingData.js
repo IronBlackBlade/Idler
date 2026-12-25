@@ -66,7 +66,7 @@ const cookingRecipes = [
         icon: "🔥",
         resultItemId: "phoenix_koi_feast",
         requiredCookingLevel: 80,
-        cookingExp: 3110,
+        cookingExp: 2120,
         ingredients: [
             { itemId: "phoenix_koi", quantity: 1 },
             { itemId: "ash_flower", quantity: 3 },

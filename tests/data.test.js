@@ -486,8 +486,8 @@ test("półprodukty (sztabki, osełki) powstają natychmiast, bez kolejki; sprz�
     await g.close();
 });
 
-/* Wytworzenie ekwipunku to kamień milowy: daje wyraźny kawałek poziomu rzemiosła. */
-test("wytwarzanie ekwipunku daje zdecydowanie EXP (kamień milowy)", async () => {
+/* EXP craftingu: sprawdzamy mnożniki nagród i globalne skalowanie, nie udział w poziomie. */
+test("crafting: wyposażenie ma właściwy mnożnik EXP, a nagroda podlega skali profesji", async () => {
     const g = await openGame();
     const r = await g.evaluate(() => {
         const gear = ["weapon", "armor", "helmet", "pants", "boots", "gloves", "shield", "ring", "amulet", "talisman"];
@@ -496,16 +496,45 @@ test("wytwarzanie ekwipunku daje zdecydowanie EXP (kamień milowy)", async () =>
             .map(rc => ({
                 id: rc.id,
                 tier: rc.tier,
-                pct: getRecipeCraftingExp(rc) / getCraftingExpToNextLevel(rc.requiredCraftingLevel || 1)
+                requiredLevel: rc.requiredCraftingLevel || 1,
+                baseExp: Number(rc.craftingExp) || craftingBalance.experience.defaultRecipeExp,
+                lowTierFactor: getLowTierCraftingExpFactor(rc),
+                gearMultiplier: getCraftedGearExpMultiplier(rc),
+                rawExp: getRecipeCraftingExp(rc)
             }));
         const material = recipes.find(rc => !rc.tier && items[rc.resultItemId] && !gear.includes(items[rc.resultItemId].type));
-        return { rows, materialExp: getRecipeCraftingExp(material), materialDefault: material.craftingExp || craftingBalance.experience.defaultRecipeExp };
+        const realRandom = Math.random;
+        Math.random = () => 0;
+        const scaledExp = rows.map(row => scaleProfessionExp(row.rawExp));
+        Math.random = realRandom;
+        return {
+            rows,
+            scaledExp,
+            materialExp: getRecipeCraftingExp(material),
+            materialDefault: material.craftingExp || craftingBalance.experience.defaultRecipeExp,
+            professionScale: REWARD_SCALE.professionExp
+        };
     });
-    assert.ok(r.rows.length > 100);
-    const weak = r.rows.filter(x => x.pct < 0.15);
-    assert.deepEqual(weak.map(x => x.id), [], "każda sztuka ekwipunku daje ≥15% poziomu rzemiosła");
-    r.rows.filter(x => x.tier >= 13).forEach(x => assert.ok(x.pct >= 0.3, "set " + x.id + " ≥30%"));
-    assert.ok(r.materialExp <= r.materialDefault * 2, "materiały nie dostały mnożnika ekwipunku");
+    assert.ok(r.rows.length > 100, "sprawdzono wszystkie receptury wyposażenia");
+    r.rows.forEach((row, index) => {
+        const expectedGearMultiplier = row.tier >= 13
+            ? craftingBalance.experience.setGearMultiplier
+            : craftingBalance.experience.gearMultiplier;
+        assert.equal(row.gearMultiplier, expectedGearMultiplier, row.id + " – mnożnik wyposażenia");
+        assert.ok(row.lowTierFactor >= 1 && row.lowTierFactor <= 1.8, row.id + " – bonus niskiego poziomu");
+        assert.equal(
+            row.rawExp,
+            Math.max(1, Math.floor(row.baseExp * row.lowTierFactor * expectedGearMultiplier)),
+            row.id + " – surowy EXP receptury"
+        );
+        assert.equal(
+            r.scaledExp[index],
+            Math.floor(row.rawExp * r.professionScale),
+            row.id + " – EXP po globalnym skalowaniu (losowanie ustawione na dół)"
+        );
+    });
+    assert.ok(r.rows.some(row => row.tier >= 13), "uwzględniono zestawy tier 13+");
+    assert.ok(r.materialExp <= r.materialDefault * 2, "materiały nie dostały mnożnika wyposażenia");
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });

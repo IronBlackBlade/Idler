@@ -6,7 +6,7 @@ function getCookingExpToNextLevel(level) {
         (120 +
             levelIndex * 70 +
             Math.pow(levelIndex, 1.45) * 28) *
-            getProfessionRequirementScale(normalizedLevel, 6.33)
+            getProfessionRequirementScale(normalizedLevel, 10.72)
     );
 }
 

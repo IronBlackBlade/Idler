@@ -43,8 +43,8 @@ test("alchemia, gotowanie i crafting zachowują bazowy próg na poziomie 1", () 
 test("wymagania trzech profesji rosną monotonicznie i osiągają zatwierdzone mnożniki na poziomie 100", () => {
     const context = loadProfessionCurves();
     const checks = [
-        [context.getAlchemyExpToNextLevel, level => Math.floor(110 + (level - 1) * 9 + Math.pow(level - 1, 1.7) * 5.3), 28.84],
-        [context.getCookingExpToNextLevel, level => Math.floor(120 + (level - 1) * 70 + Math.pow(level - 1, 1.45) * 28), 6.33],
+        [context.getAlchemyExpToNextLevel, level => Math.floor(110 + (level - 1) * 9 + Math.pow(level - 1, 1.7) * 5.3), 61.52],
+        [context.getCookingExpToNextLevel, level => Math.floor(120 + (level - 1) * 70 + Math.pow(level - 1, 1.45) * 28), 10.72],
         [context.getCraftingExpToNextLevel, level => Math.floor((300 + (level - 1) * 110 + Math.pow(level - 1, 1.65) * 28) * 0.6), 65.79]
     ];
     for (const [getRequirement, getBaseRequirement, maxScale] of checks) {
