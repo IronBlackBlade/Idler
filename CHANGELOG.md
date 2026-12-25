@@ -1,5 +1,19 @@
 # Historia zmian Velmory
 
+## [0.5.145] - CRAFTING
+- Rozszerzono symulator craftingu o odzysk materiałów, pełny odzysk, zwroty z młota rzemieślniczego i dodatkowe rezultaty z Kontroli jakości.
+- Dodano osobny wariant finału Warsztat bez strat, który zwraca pełny koszt materiałów z niezależną szansą 20%.
+- Uwzględniono mastery profesji: bonus do EXP i zwrotu materiałów co 25 poziomów.
+- Symulator rozdziela wariant bazowy, maksymalne bonusy EXP, odzysk materiałów oraz Warsztat bez strat; dodatkowe rezultaty nie przyznają dodatkowego EXP.
+- Dodano testy mechanik odzysku i porównania czterech scenariuszy. Nie zmieniano balansu gry ani danych receptur.
+
+## [0.5.144] - CRAFTING
+- Dodano symulator balansu craftingu oparty na rzeczywistych danych gry i dynamicznie modyfikowanych recepturach.
+- Symulacja uwzględnia łańcuchy półproduktów, ich natychmiastowy czas wytwarzania, surowce, drop rate przeciwników i bossów oraz cykle górnictwa, zielarstwa i łowienia.
+- Dodano model progresji poziomów 1–100, wariant bazowy i optymistyczny wariant bonusów EXP z młota oraz drzewka rzemiosła.
+- Dodano testy deterministyczności, pokrycia składników, czasów tierów 13–14 i premii EXP.
+- Nie zmieniano wartości EXP, receptur, kosztów ani dropów – aktualizacja zawiera wyłącznie narzędzia audytowe.
+
 ## [0.5.143] - ALCHEMY-COOKING-CRAFTING
 - Dostrojono wymagania EXP alchemii i gotowania na podstawie symulacji ciągłej pracy: docelowo około 500 godzin do poziomu 100 przy bazowych czasach receptur i bez premii.
 - Skorygowano EXP uczty z koi feniksa z 3110 do 2120, aby jej EXP na godzinę nie wyprzedzał późniejszej uczty z magmowej płaszczki.
