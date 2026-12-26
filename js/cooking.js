@@ -528,7 +528,8 @@ function getCookingPortionSeconds(recipe) {
 }
 
 function getCookingPortionDurationMs(recipe) {
-    const speedBonus = typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("cooking", "speedPercent") : 0;
+    const speedBonus = (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("cooking", "speedPercent") : 0) +
+        (typeof getSettlementBonus === "function" ? getSettlementBonus("productionSpeedPercent") : 0);
 
     return Math.max(
         1000,

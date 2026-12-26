@@ -136,6 +136,7 @@ function processOfflineMiningProgress(
                 ? getCompanionGatherRareChance(area.rareChance)
                 : area.rareChance)
             + (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("mining", "rareChanceBonus") : 0)
+            + (typeof getSettlementBonus === "function" ? getSettlementBonus("gatheringRareChanceBonus") : 0)
         );
 
     /* Niedźwiedź (talent): dodatkowe zwykłe materiały, bez EXP-a (jak dodatkowy surowiec z narzędzia). */

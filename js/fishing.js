@@ -1002,7 +1002,8 @@ function completeFishingCycle(area) {
                 toolRareFishChance
             ) || 0
         ) +
-        (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("fishing", "rareChanceBonus") : 0);
+        (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("fishing", "rareChanceBonus") : 0) +
+        (typeof getSettlementBonus === "function" ? getSettlementBonus("gatheringRareChanceBonus") : 0);
     const baseTreasureChance =
         (area.treasureChance || 0) +
         (usedBait?.treasureChanceBonus ||

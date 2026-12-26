@@ -751,7 +751,8 @@ function completeMiningCycle(area) {
         (typeof getCompanionGatherRareChance === "function"
             ? getCompanionGatherRareChance(area.rareChance || 0)
             : (area.rareChance || 0)) +
-        (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("mining", "rareChanceBonus") : 0)
+        (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("mining", "rareChanceBonus") : 0) +
+        (typeof getSettlementBonus === "function" ? getSettlementBonus("gatheringRareChanceBonus") : 0)
     ) {
         const rareDrop =
             chooseWeightedMiningDrop(area.rareDrops);

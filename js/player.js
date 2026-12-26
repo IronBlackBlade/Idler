@@ -172,6 +172,12 @@ const player = {
 
     inventory: [],
 
+    settlement: {
+        buildings: {
+            town_hall: 1
+        }
+    },
+
     lockedInventoryItems: {},
 
     unlockedRecipes: [],

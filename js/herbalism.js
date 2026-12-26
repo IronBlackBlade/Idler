@@ -1035,7 +1035,8 @@ function completeHerbalismCycle(
         (typeof getCompanionGatherRareChance === "function"
             ? getCompanionGatherRareChance(area.rareChance || 0)
             : (area.rareChance || 0)) +
-        (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("herbalism", "rareChanceBonus") : 0)
+        (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("herbalism", "rareChanceBonus") : 0) +
+        (typeof getSettlementBonus === "function" ? getSettlementBonus("gatheringRareChanceBonus") : 0)
     ) {
         const rareDrop =
             chooseWeightedHerbalismDrop(

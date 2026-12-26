@@ -1,5 +1,11 @@
 # Historia zmian Velmory
 
+## [0.5.161] - ROZBUDOWA OSADY
+- Dodano zapisany stan osady i cztery budynki: ratusz, warsztat, bibliotekę oraz strażnicę.
+- Ratusz odblokowuje wyższe poziomy pozostałych budynków; ulepszenia zużywają złoto, kamień i sztabki.
+- Warsztat przyspiesza wytwarzanie, biblioteka zwiększa EXP profesji, a strażnica podnosi szansę na rzadkie materiały z kopania, zielarstwa i łowienia.
+- Dodano funkcje rdzenia do odczytu kosztów, sprawdzania wymagań, ulepszania budynków i pobierania premii. Interfejs osady powstanie później.
+
 ## [0.5.160] - CZYTELNIEJSZE ZAPISY
 - Ustawienia pokazują aktywny zapis, jego poziom, lokację, datę oraz adres strony, do którego jest przypisany.
 - Przyciski kopii zapasowych pokazują dane postaci, żeby łatwiej wybrać właściwą kopię.

@@ -138,6 +138,7 @@
     "js/data/economy/processedMaterialPrices.js",
     "js/core/progressionCore.js",
     "js/player.js",
+    "js/settlement.js",
     "js/characterClasses.js",
     "js/core/combatCore.js",
     "js/core/signatureCore.js",

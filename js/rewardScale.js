@@ -42,7 +42,11 @@ function scaleProfessionExp(value) {
         return 0;
     }
 
-    const scaled = number * REWARD_SCALE.professionExp;
+    const settlementBonus =
+        typeof getSettlementBonus === "function"
+            ? Math.max(0, Number(getSettlementBonus("professionExpPercent")) || 0)
+            : 0;
+    const scaled = number * REWARD_SCALE.professionExp * (1 + settlementBonus / 100);
     const whole = Math.floor(scaled);
 
     return whole + (Math.random() < scaled - whole ? 1 : 0);

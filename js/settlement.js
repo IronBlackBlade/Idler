@@ -1,0 +1,210 @@
+/*
+ * Rdzeń osady: stan, koszty budowy i premie. Warstwa prezentacji może później
+ * korzystać z tych funkcji bez przenoszenia logiki ekonomii do interfejsu.
+ */
+const SETTLEMENT_BUILDINGS = Object.freeze({
+    town_hall: Object.freeze({
+        id: "town_hall",
+        name: "Ratusz",
+        description: "Wyznacza maksymalny poziom pozostałych budynków.",
+        maxLevel: 20,
+        bonusesPerLevel: Object.freeze({}),
+        baseCost: Object.freeze({
+            gold: 250,
+            materials: Object.freeze([
+                Object.freeze({ itemId: "stone", quantity: 20 }),
+                Object.freeze({ itemId: "copper_ingot", quantity: 4 })
+            ])
+        })
+    }),
+    workshop: Object.freeze({
+        id: "workshop",
+        name: "Warsztat",
+        description: "Skraca czas wytwarzania przedmiotów.",
+        maxLevel: 20,
+        bonusesPerLevel: Object.freeze({ productionSpeedPercent: 1.5 }),
+        baseCost: Object.freeze({
+            gold: 120,
+            materials: Object.freeze([
+                Object.freeze({ itemId: "stone", quantity: 10 }),
+                Object.freeze({ itemId: "iron_ingot", quantity: 2 })
+            ])
+        })
+    }),
+    library: Object.freeze({
+        id: "library",
+        name: "Biblioteka",
+        description: "Zwiększa doświadczenie zdobywane w profesjach.",
+        maxLevel: 20,
+        bonusesPerLevel: Object.freeze({ professionExpPercent: 1 }),
+        baseCost: Object.freeze({
+            gold: 150,
+            materials: Object.freeze([
+                Object.freeze({ itemId: "stone", quantity: 8 }),
+                Object.freeze({ itemId: "copper_ingot", quantity: 3 })
+            ])
+        })
+    }),
+    watchtower: Object.freeze({
+        id: "watchtower",
+        name: "Strażnica",
+        description: "Zwiększa szansę na rzadkie znaleziska z aktywności zbierackich.",
+        maxLevel: 20,
+        bonusesPerLevel: Object.freeze({ gatheringRareChanceBonus: 0.25 }),
+        baseCost: Object.freeze({
+            gold: 180,
+            materials: Object.freeze([
+                Object.freeze({ itemId: "stone", quantity: 12 }),
+                Object.freeze({ itemId: "iron_ingot", quantity: 3 })
+            ])
+        })
+    })
+});
+
+const SETTLEMENT_COST_GROWTH_EXPONENT = 1.2;
+
+function ensureSettlementState() {
+    if (!player.settlement || typeof player.settlement !== "object" || Array.isArray(player.settlement)) {
+        player.settlement = {};
+    }
+
+    if (!player.settlement.buildings || typeof player.settlement.buildings !== "object" || Array.isArray(player.settlement.buildings)) {
+        player.settlement.buildings = {};
+    }
+
+    for (const [buildingId, building] of Object.entries(SETTLEMENT_BUILDINGS)) {
+        const rawLevel = Number(player.settlement.buildings[buildingId]);
+        const defaultLevel = buildingId === "town_hall" ? 1 : 0;
+        player.settlement.buildings[buildingId] = Math.max(
+            0,
+            Math.min(building.maxLevel, Math.floor(Number.isFinite(rawLevel) ? rawLevel : defaultLevel))
+        );
+    }
+
+    return player.settlement;
+}
+
+function getSettlementBuildingLevel(buildingId) {
+    const building = SETTLEMENT_BUILDINGS[buildingId];
+    if (!building) {
+        return 0;
+    }
+
+    ensureSettlementState();
+    return player.settlement.buildings[buildingId];
+}
+
+function getSettlementBuildingUpgradeLimit(buildingId) {
+    const building = SETTLEMENT_BUILDINGS[buildingId];
+    if (!building) {
+        return 0;
+    }
+
+    if (buildingId === "town_hall") {
+        return building.maxLevel;
+    }
+
+    return Math.min(
+        building.maxLevel,
+        Math.max(1, getSettlementBuildingLevel("town_hall") * 2)
+    );
+}
+
+function getSettlementBuildingUpgradeCost(buildingId) {
+    const building = SETTLEMENT_BUILDINGS[buildingId];
+    if (!building) {
+        return null;
+    }
+
+    const currentLevel = getSettlementBuildingLevel(buildingId);
+    const growth = Math.pow(currentLevel + 1, SETTLEMENT_COST_GROWTH_EXPONENT);
+
+    return {
+        gold: Math.ceil(building.baseCost.gold * growth),
+        materials: building.baseCost.materials.map((material) => ({
+            itemId: material.itemId,
+            quantity: Math.ceil(material.quantity * growth)
+        }))
+    };
+}
+
+function canUpgradeSettlementBuilding(buildingId) {
+    const building = SETTLEMENT_BUILDINGS[buildingId];
+    if (!building) {
+        return false;
+    }
+
+    const currentLevel = getSettlementBuildingLevel(buildingId);
+    if (currentLevel >= getSettlementBuildingUpgradeLimit(buildingId)) {
+        return false;
+    }
+
+    const cost = getSettlementBuildingUpgradeCost(buildingId);
+    if ((Number(player.gold) || 0) < cost.gold) {
+        return false;
+    }
+
+    return cost.materials.every((material) => {
+        return typeof getInventoryItemQuantity === "function" &&
+            getInventoryItemQuantity(material.itemId) >= material.quantity;
+    });
+}
+
+function upgradeSettlementBuilding(buildingId) {
+    if (!canUpgradeSettlementBuilding(buildingId)) {
+        return {
+            ok: false,
+            reason: SETTLEMENT_BUILDINGS[buildingId] ? "requirements" : "unknown_building"
+        };
+    }
+
+    const cost = getSettlementBuildingUpgradeCost(buildingId);
+    for (const material of cost.materials) {
+        if (!removeItemFromInventory(material.itemId, material.quantity)) {
+            return { ok: false, reason: "materials_changed" };
+        }
+    }
+
+    player.gold = Math.max(0, Number(player.gold) - cost.gold);
+    player.settlement.buildings[buildingId] += 1;
+
+    if (typeof addSystemLog === "function") {
+        addSystemLog(
+            "🏘️ Ulepszono budynek: " + SETTLEMENT_BUILDINGS[buildingId].name + " (poz. " + player.settlement.buildings[buildingId] + ").",
+            "settlement"
+        );
+    }
+    if (typeof saveGame === "function") {
+        saveGame();
+    }
+
+    return {
+        ok: true,
+        buildingId,
+        level: player.settlement.buildings[buildingId]
+    };
+}
+
+function getSettlementBonus(bonusKey) {
+    ensureSettlementState();
+
+    return Object.entries(SETTLEMENT_BUILDINGS).reduce((total, [buildingId, building]) => {
+        const perLevel = Number(building.bonusesPerLevel[bonusKey]) || 0;
+        return total + perLevel * player.settlement.buildings[buildingId];
+    }, 0);
+}
+
+function getSettlementBuildingInfo() {
+    ensureSettlementState();
+
+    return Object.values(SETTLEMENT_BUILDINGS).map((building) => ({
+        id: building.id,
+        name: building.name,
+        description: building.description,
+        level: getSettlementBuildingLevel(building.id),
+        maxLevel: getSettlementBuildingUpgradeLimit(building.id),
+        cost: getSettlementBuildingUpgradeCost(building.id),
+        canUpgrade: canUpgradeSettlementBuilding(building.id),
+        bonusesPerLevel: { ...building.bonusesPerLevel }
+    }));
+}

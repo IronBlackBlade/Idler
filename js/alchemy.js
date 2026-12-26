@@ -1193,7 +1193,8 @@ function getAlchemyRecipeDurationMs(
         (
             safeAlchemySpeedBonus +
             potionAlchemySpeedBonus +
-            (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("alchemy", "speedPercent") : 0)
+            (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("alchemy", "speedPercent") : 0) +
+            (typeof getSettlementBonus === "function" ? getSettlementBonus("productionSpeedPercent") : 0)
         ) /
         100;
 

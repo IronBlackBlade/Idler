@@ -133,7 +133,8 @@ function processOfflineFishingProgress(
                 cycleCount,
                 area.rareChance +
                 (bait?.rareChanceBonus || 0) +
-                (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("fishing", "rareChanceBonus") : 0)
+                (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("fishing", "rareChanceBonus") : 0) +
+                (typeof getSettlementBonus === "function" ? getSettlementBonus("gatheringRareChanceBonus") : 0)
             );
         const treasureDropCount =
             getOfflineOccurrenceCount(
