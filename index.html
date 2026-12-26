@@ -15,6 +15,7 @@
     <title>Velmora</title>
     <!-- ASSETS:CSS:BEGIN -->
     <link rel="stylesheet" href="css/style.css?v=7343b8b4">
+    <link rel="stylesheet" href="css/settlement.css?v=1368e070">
     <link rel="stylesheet" href="css/tablet.css?v=21bb8c73">
     <link rel="stylesheet" href="css/theme.css?v=3c9a6c7a">
     <link rel="stylesheet" href="css/quickPotions.css?v=bbaeffe9">
@@ -241,20 +242,6 @@
                     </div>
                 </section>
 
-                <section class="menu-category" data-menu-category="crafting">
-                    <button class="menu-category-toggle" type="button" aria-expanded="false"
-                        aria-controls="menu-category-crafting" onclick="toggleMenuCategory('crafting')">
-                        <span><span class="menu-category-icon">🛠️</span> Rzemiosło</span>
-                        <span class="menu-category-chevron" aria-hidden="true"></span>
-                    </button>
-
-                    <div id="menu-category-crafting" class="menu-category-items" hidden>
-                        <button data-menu-section="crafting" onclick="showScreen('screen-crafting')">🛠️ Wytwarzanie</button>
-                        <button data-menu-section="alchemy" onclick="openAlchemyScreen()">🧪 Alchemia</button>
-                        <button data-menu-section="cooking" onclick="openCookingScreen()">🍳 Gotowanie</button>
-                    </div>
-                </section>
-
                 <section class="menu-category" data-menu-category="town">
                     <button class="menu-category-toggle" type="button" aria-expanded="false"
                         aria-controls="menu-category-town" onclick="toggleMenuCategory('town')">
@@ -278,6 +265,25 @@
                         <button data-menu-section="forge" onclick="showScreen('screen-forge')">
                             🔨 Kuźnia
                         </button>
+                    </div>
+                </section>
+
+                <button class="menu-category-toggle menu-standalone-tile" type="button"
+                    data-menu-section="settlement" onclick="openSettlementScreen()">
+                    <span><span class="menu-category-icon">🏘️</span> Osada</span>
+                </button>
+
+                <section class="menu-category" data-menu-category="crafting">
+                    <button class="menu-category-toggle" type="button" aria-expanded="false"
+                        aria-controls="menu-category-crafting" onclick="toggleMenuCategory('crafting')">
+                        <span><span class="menu-category-icon">🛠️</span> Rzemiosło</span>
+                        <span class="menu-category-chevron" aria-hidden="true"></span>
+                    </button>
+
+                    <div id="menu-category-crafting" class="menu-category-items" hidden>
+                        <button data-menu-section="crafting" onclick="showScreen('screen-crafting')">🛠️ Wytwarzanie</button>
+                        <button data-menu-section="alchemy" onclick="openAlchemyScreen()">🧪 Alchemia</button>
+                        <button data-menu-section="cooking" onclick="openCookingScreen()">🍳 Gotowanie</button>
                     </div>
                 </section>
 
@@ -916,6 +922,12 @@
                     <div class="card-header">🏆 Ranking graczy</div>
                     <div id="ranking-content"></div>
                 </div>
+            </section>
+
+            <section id="screen-settlement" class="screen">
+                <h2>🏘️ Osada</h2>
+                <p class="settlement-intro">Rozbuduj osadę, aby zdobywać trwałe premie do profesji i aktywności.</p>
+                <div id="settlement-content"></div>
             </section>
 
             <section id="screen-crafting" class="screen">
@@ -1855,7 +1867,7 @@
         </section>
     </div>
     <!-- ASSETS:JS:BEGIN -->
-    <script src="js/version.js?v=09eb249f"></script>
+    <script src="js/version.js?v=561c26ce"></script>
     <script src="js/data/locations/forest.js?v=29520caf"></script>
     <script src="js/data/locations/cave.js?v=bd89f2a2"></script>
     <script src="js/data/locations/ruins.js?v=981a666e"></script>
@@ -1923,6 +1935,7 @@
     <script src="js/core/progressionCore.js?v=398b87a3"></script>
     <script src="js/player.js?v=7f81b56b"></script>
     <script src="js/settlement.js?v=0432320f"></script>
+    <script src="js/ui/settlementUI.js?v=4b8ec6d9"></script>
     <script src="js/characterClasses.js?v=e66f19bb"></script>
     <script src="js/core/combatCore.js?v=9bb6f12a"></script>
     <script src="js/core/signatureCore.js?v=6fa553de"></script>
@@ -2058,7 +2071,7 @@
     <script src="js/ui/dungeonsUI.js?v=300afee3"></script>
     <script src="js/codex.js?v=c331d585"></script>
     <script src="js/ui/codexUI.js?v=bd72a2cf"></script>
-    <script src="js/ui/ui.js?v=3cb14b89"></script>
+    <script src="js/ui/ui.js?v=fc8fb465"></script>
     <script src="js/core/saveCore.js?v=7a848456"></script>
     <script src="js/core/goalCore.js?v=e4e601d8"></script>
     <script src="js/saveState.js?v=d788f834"></script>

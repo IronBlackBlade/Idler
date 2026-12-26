@@ -297,6 +297,8 @@ function updateActiveMenuButton(
             "traveling-merchant",
         "screen-tavern": "tavern",
 
+        "screen-settlement": "settlement",
+
         "screen-crafting":
             "crafting",
 
@@ -457,6 +459,13 @@ function showScreen(screenId) {
         "function"
     ) {
         renderCrafting();
+    }
+
+    if (
+        screenId === "screen-settlement" &&
+        typeof renderSettlementScreen === "function"
+    ) {
+        renderSettlementScreen();
     }
 
     if (

@@ -1,0 +1,99 @@
+const SETTLEMENT_BUILDING_ICONS = Object.freeze({
+    town_hall: "🏛️",
+    workshop: "🛠️",
+    library: "📚",
+    watchtower: "🗼"
+});
+
+const SETTLEMENT_BONUS_LABELS = Object.freeze({
+    productionSpeedPercent: "Szybkość produkcji",
+    professionExpPercent: "EXP profesji",
+    gatheringRareChanceBonus: "Szansa na rzadki materiał"
+});
+
+function formatSettlementNumber(value) {
+    return Math.max(0, Number(value) || 0).toLocaleString("pl-PL", {
+        maximumFractionDigits: 2
+    });
+}
+
+function getSettlementBuildingBonusText(building) {
+    const [bonusKey, bonusPerLevel] = Object.entries(building.bonusesPerLevel || {})[0] || [];
+    if (!bonusKey) {
+        return "Ratusz pozwala rozwijać pozostałe budynki do poziomu " + building.level * 2 + ".";
+    }
+
+    const currentBonus = getSettlementBonus(bonusKey);
+    const unit = bonusKey === "gatheringRareChanceBonus" ? " pkt proc." : "%";
+    return SETTLEMENT_BONUS_LABELS[bonusKey] + ": <strong>+" + formatSettlementNumber(currentBonus) + unit +
+        "</strong> <span class=\"settlement-next-bonus\">(„+" + formatSettlementNumber(bonusPerLevel) + unit + " za poziom”)</span>";
+}
+
+function getSettlementBuildingCardHtml(building) {
+    const atBuildingLimit = building.level >= SETTLEMENT_BUILDINGS[building.id].maxLevel;
+    const atTownHallLimit = building.level >= building.maxLevel && !atBuildingLimit;
+    const costLines = [
+        {
+            label: "Złoto",
+            owned: Math.max(0, Number(player.gold) || 0),
+            required: building.cost.gold,
+            enough: (Number(player.gold) || 0) >= building.cost.gold
+        },
+        ...building.cost.materials.map((material) => {
+            const owned = getInventoryItemQuantity(material.itemId);
+            return {
+                label: items[material.itemId]?.name || material.itemId,
+                owned,
+                required: material.quantity,
+                enough: owned >= material.quantity
+            };
+        })
+    ];
+    const costHtml = costLines.map((cost) => {
+        return '<li class="' + (cost.enough ? "has-enough" : "needs-more") + '">' +
+            "<span>" + cost.label + "</span><strong>" + formatSettlementNumber(cost.owned) + "/" + formatSettlementNumber(cost.required) + "</strong></li>";
+    }).join("");
+    const buttonDisabled = atBuildingLimit || atTownHallLimit || !building.canUpgrade;
+    const buttonLabel = atBuildingLimit
+        ? "Maksymalny poziom"
+        : atTownHallLimit
+            ? "Ulepsz najpierw Ratusz"
+            : building.canUpgrade
+                ? "Ulepsz budynek"
+                : "Brakuje zasobów";
+
+    return '<article class="settlement-building-card">' +
+        '<header class="settlement-building-header"><span class="settlement-building-icon">' + SETTLEMENT_BUILDING_ICONS[building.id] + '</span>' +
+        '<div><h3>' + building.name + '</h3><p>' + building.description + '</p></div>' +
+        '<span class="settlement-level">Poz. ' + building.level + ' / ' + building.maxLevel + '</span></header>' +
+        '<p class="settlement-building-bonus">' + getSettlementBuildingBonusText(building) + '</p>' +
+        '<div class="settlement-building-cost"><h4>Koszt następnego poziomu</h4><ul>' + costHtml + '</ul></div>' +
+        '<button type="button" class="settlement-upgrade-button" onclick="upgradeSettlementBuildingFromUI(\'' + building.id + '\')" ' +
+        (buttonDisabled ? "disabled" : "") + ">" + buttonLabel + "</button></article>";
+}
+
+function renderSettlementScreen() {
+    const container = document.getElementById("settlement-content");
+    if (!container) {
+        return;
+    }
+
+    const buildings = getSettlementBuildingInfo();
+    const townHall = buildings.find((building) => building.id === "town_hall");
+    container.innerHTML =
+        '<div class="settlement-overview"><div><span class="settlement-eyebrow">Poziom osady</span>' +
+        '<strong>' + townHall.level + '</strong></div><p>Ratusz odblokowuje kolejne poziomy warsztatu, biblioteki i strażnicy. Premie działają stale, także poza ekranem osady.</p></div>' +
+        '<div class="settlement-building-grid">' + buildings.map(getSettlementBuildingCardHtml).join("") + '</div>';
+}
+
+function openSettlementScreen() {
+    showScreen("screen-settlement");
+}
+
+function upgradeSettlementBuildingFromUI(buildingId) {
+    const result = upgradeSettlementBuilding(buildingId);
+    if (!result.ok && typeof showNotification === "function") {
+        showNotification("Nie udało się ulepszyć budynku. Sprawdź wymagany poziom Ratusza i zasoby.", "error");
+    }
+    renderSettlementScreen();
+}

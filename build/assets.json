@@ -2,6 +2,7 @@
   "_info": "Kolejność ładowania plików gry. Dodając plik, wpisz go tu i uruchom: node tools/buildIndex.js. Nie edytuj ręcznie bloków <!-- ASSETS:... --> w index.html.",
   "css": [
     "css/style.css",
+    "css/settlement.css",
     "css/tablet.css",
     "css/theme.css",
     "css/quickPotions.css",
@@ -139,6 +140,7 @@
     "js/core/progressionCore.js",
     "js/player.js",
     "js/settlement.js",
+    "js/ui/settlementUI.js",
     "js/characterClasses.js",
     "js/core/combatCore.js",
     "js/core/signatureCore.js",

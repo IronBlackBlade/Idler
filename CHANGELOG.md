@@ -1,5 +1,10 @@
 # Historia zmian Velmory
 
+## [0.5.162] - OSADA
+- Dodano osobny kafelek Osady między Miastem a Rzemiosłem w lewym menu.
+- Dodano ekran budynków z poziomami, aktywnymi premiami, kosztami i przyciskami ulepszeń.
+- Karty jasno pokazują brakujące zasoby i wymagany poziom Ratusza.
+
 ## [0.5.161] - ROZBUDOWA OSADY
 - Dodano zapisany stan osady i cztery budynki: ratusz, warsztat, bibliotekę oraz strażnicę.
 - Ratusz odblokowuje wyższe poziomy pozostałych budynków; ulepszenia zużywają złoto, kamień i sztabki.
