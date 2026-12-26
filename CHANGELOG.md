@@ -1,5 +1,10 @@
 # Historia zmian Velmory
 
+## [0.5.166] - ROZWOJOWE KOSZTY OSADY
+- Ilości podstawowych materiałów i złota rosną wraz z poziomem ulepszenia budynku.
+- Od poziomu 3, a następnie 5, 7 i 9, do kosztu dochodzą coraz rzadsze materiały z odpowiadającej aktywności.
+- Rzadkie materiały pojawiają się w koszcie kolejnego poziomu i ich ilość stopniowo rośnie.
+
 ## [0.5.165] - KOSZTY BUDYNKÓW OSADY
 - Każdy budynek wymaga teraz materiałów powiązanych z odpowiednią aktywnością, m.in. z kopania, zielarstwa, łowienia, ogrodu, walki, alchemii, gotowania i wytwarzania.
 - Karty budynków pokazują, z której aktywności pochodzą wymagane materiały.

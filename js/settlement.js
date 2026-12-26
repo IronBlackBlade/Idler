@@ -216,6 +216,92 @@ const SETTLEMENT_BUILDINGS = Object.freeze({
 });
 
 const SETTLEMENT_COST_GROWTH_EXPONENT = 1.2;
+const SETTLEMENT_TIERED_MATERIALS = Object.freeze({
+    town_hall: [
+        { itemId: "tin_ingot", quantity: 1, unlockLevel: 3 },
+        { itemId: "silver_ingot", quantity: 1, unlockLevel: 5 },
+        { itemId: "gold_ingot", quantity: 1, unlockLevel: 7 },
+        { itemId: "mithril_ingot", quantity: 1, unlockLevel: 9 }
+    ],
+    workshop: [
+        { itemId: "steel_ingot", quantity: 1, unlockLevel: 3 },
+        { itemId: "platinum_ingot", quantity: 1, unlockLevel: 5 },
+        { itemId: "mithril_ingot", quantity: 1, unlockLevel: 7 },
+        { itemId: "dragonsteel_ingot", quantity: 1, unlockLevel: 9 }
+    ],
+    library: [
+        { itemId: "blood_flower", quantity: 1, unlockLevel: 3 },
+        { itemId: "marsh_flower", quantity: 1, unlockLevel: 5 },
+        { itemId: "crystal_orchid", quantity: 1, unlockLevel: 7 },
+        { itemId: "moon_leaf", quantity: 1, unlockLevel: 9 }
+    ],
+    watchtower: [
+        { itemId: "wolf_claw", quantity: 1, unlockLevel: 3 },
+        { itemId: "goblin_blade_fragment", quantity: 1, unlockLevel: 5 },
+        { itemId: "guardian_core", quantity: 1, unlockLevel: 7 },
+        { itemId: "spectral_essence", quantity: 1, unlockLevel: 9 }
+    ],
+    barracks: [
+        { itemId: "tanned_wolf_leather", quantity: 1, unlockLevel: 3 },
+        { itemId: "tanned_ice_wolf_leather", quantity: 1, unlockLevel: 5 },
+        { itemId: "tanned_lava_hound_leather", quantity: 1, unlockLevel: 7 },
+        { itemId: "ancient_chitin_plate", quantity: 1, unlockLevel: 9 }
+    ],
+    market: [
+        { itemId: "golden_trout", quantity: 1, unlockLevel: 3 },
+        { itemId: "freshwater_pearl", quantity: 1, unlockLevel: 5 },
+        { itemId: "azure_tuna", quantity: 1, unlockLevel: 7 },
+        { itemId: "coral_relic", quantity: 1, unlockLevel: 9 }
+    ],
+    training_ground: [
+        { itemId: "amethyst", quantity: 1, unlockLevel: 3 },
+        { itemId: "ruby", quantity: 1, unlockLevel: 5 },
+        { itemId: "diamond", quantity: 1, unlockLevel: 7 },
+        { itemId: "earth_core_shard", quantity: 1, unlockLevel: 9 }
+    ],
+    mining_guild: [
+        { itemId: "tin_ore", quantity: 1, unlockLevel: 3 },
+        { itemId: "silver_ore", quantity: 1, unlockLevel: 5 },
+        { itemId: "platinum_ore", quantity: 1, unlockLevel: 7 },
+        { itemId: "mithril_ore", quantity: 1, unlockLevel: 9 }
+    ],
+    herbalist_hut: [
+        { itemId: "blood_flower", quantity: 1, unlockLevel: 3 },
+        { itemId: "poison_cap", quantity: 1, unlockLevel: 5 },
+        { itemId: "crystal_orchid", quantity: 1, unlockLevel: 7 },
+        { itemId: "moon_leaf", quantity: 1, unlockLevel: 9 }
+    ],
+    fishing_dock: [
+        { itemId: "golden_trout", quantity: 1, unlockLevel: 3 },
+        { itemId: "crystal_fish", quantity: 1, unlockLevel: 5 },
+        { itemId: "frost_cod", quantity: 1, unlockLevel: 7 },
+        { itemId: "volcanic_cache", quantity: 1, unlockLevel: 9 }
+    ],
+    greenhouse: [
+        { itemId: "warrior_thorn", quantity: 1, unlockLevel: 3 },
+        { itemId: "guard_herb", quantity: 1, unlockLevel: 5 },
+        { itemId: "garden_fury_elixir", quantity: 1, unlockLevel: 7 },
+        { itemId: "garden_guard_elixir", quantity: 1, unlockLevel: 9 }
+    ],
+    alchemy_lab: [
+        { itemId: "health_potion", quantity: 1, unlockLevel: 3 },
+        { itemId: "large_health_potion", quantity: 1, unlockLevel: 5 },
+        { itemId: "prismatic_mining_elixir", quantity: 1, unlockLevel: 7 },
+        { itemId: "titan_mining_essence", quantity: 1, unlockLevel: 9 }
+    ],
+    cookhouse: [
+        { itemId: "sage_tuna_steak", quantity: 1, unlockLevel: 3 },
+        { itemId: "frost_salmon_plate", quantity: 1, unlockLevel: 5 },
+        { itemId: "twilight_cod_plate", quantity: 1, unlockLevel: 7 },
+        { itemId: "aether_magma_feast", quantity: 1, unlockLevel: 9 }
+    ],
+    artisans_guild: [
+        { itemId: "silver_ingot", quantity: 1, unlockLevel: 3 },
+        { itemId: "gold_ingot", quantity: 1, unlockLevel: 5 },
+        { itemId: "platinum_ingot", quantity: 1, unlockLevel: 7 },
+        { itemId: "dragonsteel_ingot", quantity: 1, unlockLevel: 9 }
+    ]
+});
 
 function ensureSettlementState() {
     if (!player.settlement || typeof player.settlement !== "object" || Array.isArray(player.settlement)) {
@@ -272,13 +358,27 @@ function getSettlementBuildingUpgradeCost(buildingId) {
 
     const currentLevel = getSettlementBuildingLevel(buildingId);
     const growth = Math.pow(currentLevel + 1, SETTLEMENT_COST_GROWTH_EXPONENT);
+    const targetLevel = currentLevel + 1;
+    const materials = building.baseCost.materials.map((material) => ({
+        itemId: material.itemId,
+        quantity: Math.ceil(material.quantity * growth)
+    }));
+
+    for (const material of SETTLEMENT_TIERED_MATERIALS[buildingId] || []) {
+        if (targetLevel < material.unlockLevel) {
+            continue;
+        }
+
+        const materialGrowth = Math.pow(targetLevel - material.unlockLevel + 1, 0.6);
+        materials.push({
+            itemId: material.itemId,
+            quantity: Math.ceil(material.quantity * materialGrowth)
+        });
+    }
 
     return {
         gold: Math.ceil(building.baseCost.gold * growth),
-        materials: building.baseCost.materials.map((material) => ({
-            itemId: material.itemId,
-            quantity: Math.ceil(material.quantity * growth)
-        }))
+        materials
     };
 }
 
