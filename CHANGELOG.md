@@ -1,5 +1,9 @@
 # Historia zmian Velmory
 
+## [0.5.169] - DOPRACOWANIE KAFELKÓW OSADY
+- Kafelek budynku ma teraz własną wysokość; rozwinięcie jednej karty nie rozciąga pozostałych pustą przestrzenią.
+- Ratusz pokazuje przeznaczenie „Rozwijanie budynków” zamiast niezwiązanych aktywności zbierackich.
+
 ## [0.5.168] - KOMPAKTOWE KAFELKI OSADY
 - Skrócono nagłówki zwijanych budynków: opis przeniesiono do rozwiniętej części, a poziom i status ulepszenia są czytelniej ułożone.
 - Kafelki osady mają mniejsze odstępy i bardziej zwarte nagłówki.

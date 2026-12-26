@@ -7,7 +7,7 @@ const SETTLEMENT_BUILDINGS = Object.freeze({
         id: "town_hall",
         name: "Ratusz",
         description: "Wyznacza maksymalny poziom pozostałych budynków.",
-        resourceSource: "kopanie i wytwarzanie",
+        resourceSource: "Rozwijanie budynków",
         maxLevel: 10,
         bonusesPerLevel: Object.freeze({}),
         baseCost: Object.freeze({

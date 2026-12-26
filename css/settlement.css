@@ -39,6 +39,8 @@
 
 #screen-settlement .settlement-building-grid {
   display: grid;
+  align-items: start;
+  grid-auto-rows: max-content;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 12px;
 }
