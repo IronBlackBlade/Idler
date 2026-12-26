@@ -1,5 +1,10 @@
 # Historia zmian Velmory
 
+## [0.5.160] - CZYTELNIEJSZE ZAPISY
+- Ustawienia pokazują aktywny zapis, jego poziom, lokację, datę oraz adres strony, do którego jest przypisany.
+- Przyciski kopii zapasowych pokazują dane postaci, żeby łatwiej wybrać właściwą kopię.
+- Przy braku aktywnego zapisu wyjaśniają, że kopie są osobne i wymagają ręcznego przywrócenia.
+
 ## [0.5.159] - POPRAWKI
 - Reset postaci czyści teraz także towarzyszy, ukryte/przypięte receptury, kodeks i historię podsumowań offline (wcześniej zostawały).
 

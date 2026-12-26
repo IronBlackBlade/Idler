@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="css/mobileMenu.css?v=01f9b299">
     <link rel="stylesheet" href="css/dailyQuests.css?v=c8f0f783">
     <link rel="stylesheet" href="css/forge.css?v=6e2ba0a3">
-    <link rel="stylesheet" href="css/account.css?v=1dfd7e0d">
+    <link rel="stylesheet" href="css/account.css?v=e855759c">
     <link rel="stylesheet" href="css/ranking.css?v=7acaf218">
     <link rel="stylesheet" href="css/bugReport.css?v=e19b52a9">
     <link rel="stylesheet" href="css/chat.css?v=f2ddfbd0">
@@ -1748,6 +1748,10 @@
                         <input id="save-import-input" type="file" accept=".json,application/json" hidden onchange="importSaveFromFile(this)">
                     </div>
                     <p class="save-transfer-hint">Eksportuj zapis przed czyszczeniem danych przeglądarki albo przeniesieniem gry na inne urządzenie.</p>
+                    <div class="save-source-overview">
+                        <p id="save-current-summary" role="status">Sprawdzam zapis w tej przeglądarce…</p>
+                        <p id="save-location-info" class="save-transfer-hint"></p>
+                    </div>
                     <p id="backup-status" class="save-transfer-hint" role="status"></p>
                     <label class="backup-reminder-toggle">
                         <input type="checkbox" id="backup-reminder-toggle" checked onchange="setBackupReminderEnabled(this.checked)">
@@ -1851,7 +1855,7 @@
         </section>
     </div>
     <!-- ASSETS:JS:BEGIN -->
-    <script src="js/version.js?v=49a5f38f"></script>
+    <script src="js/version.js?v=4081a671"></script>
     <script src="js/data/locations/forest.js?v=29520caf"></script>
     <script src="js/data/locations/cave.js?v=bd89f2a2"></script>
     <script src="js/data/locations/ruins.js?v=981a666e"></script>
@@ -2020,7 +2024,7 @@
     <script src="js/avatars.js?v=fb3c5f4a"></script>
     <script src="js/tutorial.js?v=52a3d4ee"></script>
     <script src="js/ui/attributeCompact.js?v=11afa989"></script>
-    <script src="js/saveTransfer.js?v=78d9ad6a"></script>
+    <script src="js/saveTransfer.js?v=281a6893"></script>
     <script src="js/core/backupReminderCore.js?v=3816b5e6"></script>
     <script src="js/backupReminder.js?v=ae450917"></script>
     <script src="js/vendor/supabase-js-2.45.4.js?v=34035ac7"></script>
@@ -2053,16 +2057,16 @@
     <script src="js/ui/dungeonsUI.js?v=300afee3"></script>
     <script src="js/codex.js?v=c331d585"></script>
     <script src="js/ui/codexUI.js?v=bd72a2cf"></script>
-    <script src="js/ui/ui.js?v=554ed072"></script>
+    <script src="js/ui/ui.js?v=3cb14b89"></script>
     <script src="js/core/saveCore.js?v=7a848456"></script>
     <script src="js/core/goalCore.js?v=e4e601d8"></script>
-    <script src="js/saveState.js?v=f9982b19"></script>
-    <script src="js/save.js?v=37efcb75"></script>
+    <script src="js/saveState.js?v=d788f834"></script>
+    <script src="js/save.js?v=3a116f08"></script>
     <script src="js/pageLifecycle.js?v=9f1ccfe5"></script>
     <script src="js/core/gameTimeCore.js?v=1d64a21e"></script>
     <script src="js/gameTime.js?v=919e7173"></script>
     <script src="js/dailyQuests.js?v=475ff6a4"></script>
-    <script src="js/script.js?v=987706f7"></script>
+    <script src="js/script.js?v=a101d088"></script>
     <script src="js/pwa.js?v=c4ed2a94"></script>
     <script src="js/notifications.js?v=0c83a032"></script>
     <!-- ASSETS:JS:END -->

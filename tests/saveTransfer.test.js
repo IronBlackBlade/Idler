@@ -205,6 +205,43 @@ test("gra wczytuje zaimportowany zapis i pokazuje przycisk przywracania kopii", 
     await g2.close();
 });
 
+test("zarządzanie zapisem rozróżnia aktywny zapis, kopię i adres strony", async () => {
+    const backup = await makeRawSave(8);
+    const g = await openGame({ storage: { idler_save_backup: backup } });
+    const r = await g.evaluate(() => ({
+        level: player.level,
+        current: document.getElementById("save-current-summary").textContent,
+        address: document.getElementById("save-location-info").textContent,
+        backup: document.getElementById("restore-save-backup-button").textContent,
+        backupHidden: document.getElementById("restore-save-backup-button").hidden
+    }));
+
+    assert.equal(r.level, 1, "kopia nie zastępuje samodzielnie aktywnego zapisu");
+    assert.match(r.current, /Pod tym adresem nie ma aktywnego zapisu/);
+    assert.match(r.current, /gra ich nie wczytuje automatycznie/);
+    assert.match(r.address, /plik lokalny/);
+    assert.match(r.backup, /poziom 8/);
+    assert.equal(r.backupHidden, false);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
+test("zarządzanie zapisem pokazuje poziom i lokację aktywnej postaci", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        player.name = "Ada";
+        player.level = 17;
+        player.location = "forest";
+        saveGame();
+        return document.getElementById("save-current-summary").textContent;
+    });
+
+    assert.match(r, /Ada · poziom 17/);
+    assert.match(r, /Szmaragdowy Las/);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
 test("eksport i import: postać z jednej gry wraca w drugiej z tym samym poziomem i złotem", async () => {
     const a = await openGame();
     const exported = await a.evaluate(() => {

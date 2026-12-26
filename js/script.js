@@ -48,9 +48,6 @@ function startIdlerGame() {
     renderQuests();
     render();
 
-    const savedScreen =
-        localStorage.getItem("idler_current_screen");
-
     if (typeof restoreLastOpenedScreen === "function") {
         restoreLastOpenedScreen();
     } else {

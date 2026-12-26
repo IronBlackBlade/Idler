@@ -649,10 +649,12 @@ function render() {
 }
 
 function restoreLastOpenedScreen() {
-    const savedScreenId =
-        localStorage.getItem(
-            "idler_last_screen"
-        );
+    let savedScreenId = null;
+    try {
+        savedScreenId = localStorage.getItem("idler_last_screen");
+    } catch (error) {
+        // Brak dostępu do pamięci nie powinien blokować uruchomienia gry.
+    }
 
     const fallbackScreenId =
         "screen-hunting";
