@@ -1,5 +1,8 @@
 # Historia zmian Velmory
 
+## [0.5.159] - POPRAWKI
+- Reset postaci czyści teraz także towarzyszy, ukryte/przypięte receptury, kodeks i historię podsumowań offline (wcześniej zostawały).
+
 ## [0.5.158] - WYGLĄD
 - Kafle „Aktualna lokacja” i „Poziom” w Kopalni, Zielarstwie, Łowieniu i Alchemii na komputerze dopasowują szerokość do napisów zamiast rozciągać się na cały wiersz.
 

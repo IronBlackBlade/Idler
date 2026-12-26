@@ -346,6 +346,10 @@ function resetPlayer() {
     delete player.professionSkillResets;
     delete player.dungeonReturnActivity;
     delete player.dungeonPreparationId;
+    delete player.companions;
+    delete player.craftingPrefs;
+    delete player.codex;
+    delete player.offlineSummaryHistory;
 
     player.gold = 0;
     player.exp = 0;
