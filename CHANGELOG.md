@@ -1,5 +1,9 @@
 # Historia zmian Velmory
 
+## [0.5.154] - POWRÓT DO UKŁADU DESKTOPOWEGO
+- Przywrócono desktopowe style aktywności sprzed zmian układu.
+- Przywrócono wcześniejsze krótkie opisy ekranów kopalni, zielarstwa, łowienia, ogrodu, polowania i lochów.
+
 ## [0.5.153] - UKŁAD PANELU NARZĘDZIA
 - Panel aktywnego narzędzia znów wypełnia szerokość aktywności.
 - Aktualny obszar i poziom profesji są zwarte pod panelem zamiast zwężać cały wiersz.
