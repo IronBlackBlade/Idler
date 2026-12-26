@@ -1,5 +1,9 @@
 # Historia zmian Velmory
 
+## [0.5.168] - KOMPAKTOWE KAFELKI OSADY
+- Skrócono nagłówki zwijanych budynków: opis przeniesiono do rozwiniętej części, a poziom i status ulepszenia są czytelniej ułożone.
+- Kafelki osady mają mniejsze odstępy i bardziej zwarte nagłówki.
+
 ## [0.5.167] - ZWIJANE BUDYNKI OSADY
 - Karty budynków osady są zwijane; nagłówek stale pokazuje poziom, aktywność materiałów i stan ulepszenia.
 - Budynek, który można ulepszyć, jest podświetlony na zielono.

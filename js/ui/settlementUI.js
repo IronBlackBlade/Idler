@@ -91,11 +91,12 @@ function getSettlementBuildingCardHtml(building) {
 
     return '<details class="settlement-building-card' + (building.canUpgrade ? " is-affordable" : "") + '">' +
         '<summary class="settlement-building-header"><span class="settlement-building-icon">' + SETTLEMENT_BUILDING_ICONS[building.id] + '</span>' +
-        '<div><h3>' + building.name + '</h3><p>' + building.description + '</p>' +
-        '<small class="settlement-resource-source">Materiały z: ' + building.resourceSource + '</small>' +
+        '<div class="settlement-building-summary-text"><h3>' + building.name + '</h3>' +
+        '<small class="settlement-resource-source">' + building.resourceSource + '</small>' +
         '<small class="settlement-building-status' + (building.canUpgrade ? " is-ready" : "") + '">' + statusLabel + '</small></div>' +
-        '<span class="settlement-level">Poz. ' + building.level + ' / ' + building.maxLevel + '</span></summary>' +
-        '<div class="settlement-building-details"><p class="settlement-building-bonus">' + getSettlementBuildingBonusText(building) + '</p>' +
+        '<span class="settlement-level" aria-label="Poziom ' + building.level + ' z ' + building.maxLevel + '">' + building.level + ' / ' + building.maxLevel + '</span></summary>' +
+        '<div class="settlement-building-details"><p class="settlement-building-description">' + building.description + '</p>' +
+        '<p class="settlement-building-bonus">' + getSettlementBuildingBonusText(building) + '</p>' +
         '<div class="settlement-building-cost"><h4>Koszt następnego poziomu</h4><ul>' + costHtml + '</ul></div>' +
         '<button type="button" class="settlement-upgrade-button" onclick="upgradeSettlementBuildingFromUI(\'' + building.id + '\')" ' +
         (buttonDisabled ? "disabled" : "") + ">" + buttonLabel + "</button></div></details>";
