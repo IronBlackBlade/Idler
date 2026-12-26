@@ -1,5 +1,9 @@
 # Historia zmian Velmory
 
+## [0.5.156] - UKŁAD PANELU NARZĘDZIA
+- Statusy narzędzia przeniesiono z nagłówka do osobnej prawej kolumny pod nim.
+- Przyciski profesji są przy prawej krawędzi nagłówka, a postęp i ulepszenie zaczynają się bezpośrednio pod nim.
+
 ## [0.5.155] - PANELE NARZĘDZI PROFESJI
 - Przeniesiono wymagania ulepszenia na prawą stronę nagłówka panelu narzędzia.
 - Przyciski profesji są teraz między nazwą narzędzia a wymaganiami; postęp i ulepszenie zajmują zwartą dolną część panelu.
