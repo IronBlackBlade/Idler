@@ -1,5 +1,9 @@
 # Historia zmian Velmory
 
+## [0.5.152] - KOMPAKTOWE PANELE PROFESJI
+- Na szerokich ekranach panele aktywności są wyrównane do lewej i mają krótszą maksymalną szerokość.
+- Poziom profesji i obszar pracy są bliżej siebie; informacje o ulepszeniach narzędzi mają ciaśniejszy układ.
+
 ## [0.5.151] - SZEROKIE EKRANY
 - Ograniczono szerokość głównych paneli aktywności, profesji, ogrodu i lochów na bardzo szerokich monitorach.
 - Wycentrowano treść, aby karty, paski postępu i informacje o poziomie nie rozciągały się na całą szerokość.
