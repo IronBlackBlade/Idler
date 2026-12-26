@@ -7,6 +7,7 @@ const SETTLEMENT_BUILDINGS = Object.freeze({
         id: "town_hall",
         name: "Ratusz",
         description: "Wyznacza maksymalny poziom pozostałych budynków.",
+        resourceSource: "kopanie i wytwarzanie",
         maxLevel: 10,
         bonusesPerLevel: Object.freeze({}),
         baseCost: Object.freeze({
@@ -21,12 +22,13 @@ const SETTLEMENT_BUILDINGS = Object.freeze({
         id: "workshop",
         name: "Warsztat",
         description: "Skraca czas wytwarzania przedmiotów.",
+        resourceSource: "kopanie i wytwarzanie",
         maxLevel: 10,
         bonusesPerLevel: Object.freeze({ productionSpeedPercent: 0.5 }),
         baseCost: Object.freeze({
             gold: 120,
             materials: Object.freeze([
-                Object.freeze({ itemId: "stone", quantity: 10 }),
+                Object.freeze({ itemId: "whetstone", quantity: 2 }),
                 Object.freeze({ itemId: "iron_ingot", quantity: 2 })
             ])
         })
@@ -35,13 +37,14 @@ const SETTLEMENT_BUILDINGS = Object.freeze({
         id: "library",
         name: "Biblioteka",
         description: "Zwiększa doświadczenie zdobywane w profesjach.",
+        resourceSource: "zielarstwo i wytwarzanie",
         maxLevel: 10,
         bonusesPerLevel: Object.freeze({ professionExpPercent: 0.5 }),
         baseCost: Object.freeze({
             gold: 150,
             materials: Object.freeze([
-                Object.freeze({ itemId: "stone", quantity: 8 }),
-                Object.freeze({ itemId: "copper_ingot", quantity: 3 })
+                Object.freeze({ itemId: "silver_leaf", quantity: 2 }),
+                Object.freeze({ itemId: "bronze_ingot", quantity: 2 })
             ])
         })
     }),
@@ -49,13 +52,14 @@ const SETTLEMENT_BUILDINGS = Object.freeze({
         id: "watchtower",
         name: "Strażnica",
         description: "Zwiększa szansę na rzadkie znaleziska z aktywności zbierackich.",
+        resourceSource: "kopanie i walka",
         maxLevel: 10,
         bonusesPerLevel: Object.freeze({ gatheringRareChanceBonus: 0.15 }),
         baseCost: Object.freeze({
             gold: 180,
             materials: Object.freeze([
                 Object.freeze({ itemId: "stone", quantity: 12 }),
-                Object.freeze({ itemId: "iron_ingot", quantity: 3 })
+                Object.freeze({ itemId: "wolf_fur", quantity: 2 })
             ])
         })
     }),
@@ -63,12 +67,13 @@ const SETTLEMENT_BUILDINGS = Object.freeze({
         id: "barracks",
         name: "Koszary",
         description: "Nieznacznie zwiększają maksymalne zdrowie postaci.",
+        resourceSource: "walka i wytwarzanie",
         maxLevel: 10,
         bonusesPerLevel: Object.freeze({ combatMaxHpPercent: 0.5 }),
         baseCost: Object.freeze({
             gold: 160,
             materials: Object.freeze([
-                Object.freeze({ itemId: "stone", quantity: 10 }),
+                Object.freeze({ itemId: "wolf_fang", quantity: 2 }),
                 Object.freeze({ itemId: "iron_ingot", quantity: 2 })
             ])
         })
@@ -77,13 +82,14 @@ const SETTLEMENT_BUILDINGS = Object.freeze({
         id: "market",
         name: "Rynek",
         description: "Nieznacznie zwiększa złoto zdobywane z nagród.",
+        resourceSource: "walka i łowienie",
         maxLevel: 10,
         bonusesPerLevel: Object.freeze({ goldRewardPercent: 0.5 }),
         baseCost: Object.freeze({
             gold: 140,
             materials: Object.freeze([
-                Object.freeze({ itemId: "stone", quantity: 8 }),
-                Object.freeze({ itemId: "copper_ingot", quantity: 3 })
+                Object.freeze({ itemId: "old_coin", quantity: 3 }),
+                Object.freeze({ itemId: "small_carp", quantity: 2 })
             ])
         })
     }),
@@ -91,13 +97,14 @@ const SETTLEMENT_BUILDINGS = Object.freeze({
         id: "training_ground",
         name: "Plac treningowy",
         description: "Zwiększa obrażenia zadawane przez postać.",
+        resourceSource: "kopanie i walka",
         maxLevel: 10,
         bonusesPerLevel: Object.freeze({ attackPercent: 0.25 }),
         baseCost: Object.freeze({
             gold: 170,
             materials: Object.freeze([
                 Object.freeze({ itemId: "stone", quantity: 10 }),
-                Object.freeze({ itemId: "iron_ingot", quantity: 3 })
+                Object.freeze({ itemId: "wolf_fang", quantity: 2 })
             ])
         })
     }),
@@ -105,13 +112,14 @@ const SETTLEMENT_BUILDINGS = Object.freeze({
         id: "mining_guild",
         name: "Gildia górnicza",
         description: "Zwiększa doświadczenie zdobywane podczas kopania.",
+        resourceSource: "kopanie",
         maxLevel: 10,
         bonusesPerLevel: Object.freeze({ miningExpPercent: 0.25 }),
         baseCost: Object.freeze({
             gold: 120,
             materials: Object.freeze([
-                Object.freeze({ itemId: "stone", quantity: 8 }),
-                Object.freeze({ itemId: "copper_ingot", quantity: 2 })
+                Object.freeze({ itemId: "copper_ore", quantity: 8 }),
+                Object.freeze({ itemId: "coal", quantity: 3 })
             ])
         })
     }),
@@ -119,13 +127,14 @@ const SETTLEMENT_BUILDINGS = Object.freeze({
         id: "herbalist_hut",
         name: "Chata zielarza",
         description: "Zwiększa doświadczenie zdobywane podczas zielarstwa.",
+        resourceSource: "zielarstwo",
         maxLevel: 10,
         bonusesPerLevel: Object.freeze({ herbalismExpPercent: 0.25 }),
         baseCost: Object.freeze({
             gold: 110,
             materials: Object.freeze([
-                Object.freeze({ itemId: "stone", quantity: 6 }),
-                Object.freeze({ itemId: "copper_ingot", quantity: 2 })
+                Object.freeze({ itemId: "mint_leaf", quantity: 8 }),
+                Object.freeze({ itemId: "chamomile", quantity: 6 })
             ])
         })
     }),
@@ -133,13 +142,14 @@ const SETTLEMENT_BUILDINGS = Object.freeze({
         id: "fishing_dock",
         name: "Przystań rybacka",
         description: "Zwiększa doświadczenie zdobywane podczas łowienia.",
+        resourceSource: "łowienie",
         maxLevel: 10,
         bonusesPerLevel: Object.freeze({ fishingExpPercent: 0.25 }),
         baseCost: Object.freeze({
             gold: 130,
             materials: Object.freeze([
-                Object.freeze({ itemId: "stone", quantity: 8 }),
-                Object.freeze({ itemId: "iron_ingot", quantity: 1 })
+                Object.freeze({ itemId: "small_carp", quantity: 8 }),
+                Object.freeze({ itemId: "river_perch", quantity: 5 })
             ])
         })
     }),
@@ -147,13 +157,14 @@ const SETTLEMENT_BUILDINGS = Object.freeze({
         id: "greenhouse",
         name: "Szklarnia",
         description: "Zwiększa doświadczenie zdobywane w ogrodzie.",
+        resourceSource: "ogród",
         maxLevel: 10,
         bonusesPerLevel: Object.freeze({ gardenExpPercent: 0.25 }),
         baseCost: Object.freeze({
             gold: 120,
             materials: Object.freeze([
-                Object.freeze({ itemId: "stone", quantity: 6 }),
-                Object.freeze({ itemId: "iron_ingot", quantity: 1 })
+                Object.freeze({ itemId: "healing_blossom", quantity: 4 }),
+                Object.freeze({ itemId: "garden_spice", quantity: 4 })
             ])
         })
     }),
@@ -161,13 +172,14 @@ const SETTLEMENT_BUILDINGS = Object.freeze({
         id: "alchemy_lab",
         name: "Laboratorium",
         description: "Zwiększa doświadczenie zdobywane podczas alchemii.",
+        resourceSource: "alchemia",
         maxLevel: 10,
         bonusesPerLevel: Object.freeze({ alchemyExpPercent: 0.25 }),
         baseCost: Object.freeze({
             gold: 150,
             materials: Object.freeze([
-                Object.freeze({ itemId: "stone", quantity: 8 }),
-                Object.freeze({ itemId: "iron_ingot", quantity: 2 })
+                Object.freeze({ itemId: "small_health_potion", quantity: 2 }),
+                Object.freeze({ itemId: "silver_leaf", quantity: 2 })
             ])
         })
     }),
@@ -175,13 +187,14 @@ const SETTLEMENT_BUILDINGS = Object.freeze({
         id: "cookhouse",
         name: "Kuchnia osady",
         description: "Zwiększa doświadczenie zdobywane podczas gotowania.",
+        resourceSource: "gotowanie",
         maxLevel: 10,
         bonusesPerLevel: Object.freeze({ cookingExpPercent: 0.25 }),
         baseCost: Object.freeze({
             gold: 120,
             materials: Object.freeze([
-                Object.freeze({ itemId: "stone", quantity: 6 }),
-                Object.freeze({ itemId: "copper_ingot", quantity: 2 })
+                Object.freeze({ itemId: "mint_carp_broth", quantity: 2 }),
+                Object.freeze({ itemId: "cave_eel_stew", quantity: 1 })
             ])
         })
     }),
@@ -189,13 +202,14 @@ const SETTLEMENT_BUILDINGS = Object.freeze({
         id: "artisans_guild",
         name: "Gildia rzemieślników",
         description: "Zwiększa doświadczenie zdobywane podczas wytwarzania.",
+        resourceSource: "wytwarzanie",
         maxLevel: 10,
         bonusesPerLevel: Object.freeze({ craftingExpPercent: 0.25 }),
         baseCost: Object.freeze({
             gold: 140,
             materials: Object.freeze([
-                Object.freeze({ itemId: "stone", quantity: 8 }),
-                Object.freeze({ itemId: "iron_ingot", quantity: 2 })
+                Object.freeze({ itemId: "iron_ingot", quantity: 4 }),
+                Object.freeze({ itemId: "tanned_sheep_leather", quantity: 2 })
             ])
         })
     })
@@ -341,6 +355,7 @@ function getSettlementBuildingInfo() {
         id: building.id,
         name: building.name,
         description: building.description,
+        resourceSource: building.resourceSource,
         level: getSettlementBuildingLevel(building.id),
         maxLevel: getSettlementBuildingUpgradeLimit(building.id),
         cost: getSettlementBuildingUpgradeCost(building.id),

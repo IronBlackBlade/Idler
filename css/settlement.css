@@ -84,6 +84,13 @@
   font-size: .9rem;
 }
 
+#screen-settlement .settlement-resource-source {
+  display: inline-block;
+  margin-top: 5px;
+  color: var(--vm-muted, #aab8b2);
+  font-size: .78rem;
+}
+
 #screen-settlement .settlement-level {
   padding: 5px 8px;
   border: 1px solid var(--vm-line, rgba(130, 170, 160, .28));

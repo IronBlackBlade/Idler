@@ -1,5 +1,9 @@
 # Historia zmian Velmory
 
+## [0.5.165] - KOSZTY BUDYNKÓW OSADY
+- Każdy budynek wymaga teraz materiałów powiązanych z odpowiednią aktywnością, m.in. z kopania, zielarstwa, łowienia, ogrodu, walki, alchemii, gotowania i wytwarzania.
+- Karty budynków pokazują, z której aktywności pochodzą wymagane materiały.
+
 ## [0.5.164] - BUDYNKI SPECJALISTYCZNE
 - Dodano Plac treningowy, który zwiększa atak o 0,25% za poziom.
 - Dodano osobny budynek dla kopania, zielarstwa, łowienia, ogrodu, alchemii, gotowania i wytwarzania; każdy zwiększa EXP danej profesji o 0,25% za poziom.

@@ -84,7 +84,8 @@ function getSettlementBuildingCardHtml(building) {
 
     return '<article class="settlement-building-card">' +
         '<header class="settlement-building-header"><span class="settlement-building-icon">' + SETTLEMENT_BUILDING_ICONS[building.id] + '</span>' +
-        '<div><h3>' + building.name + '</h3><p>' + building.description + '</p></div>' +
+        '<div><h3>' + building.name + '</h3><p>' + building.description + '</p>' +
+        '<small class="settlement-resource-source">Materiały z: ' + building.resourceSource + '</small></div>' +
         '<span class="settlement-level">Poz. ' + building.level + ' / ' + building.maxLevel + '</span></header>' +
         '<p class="settlement-building-bonus">' + getSettlementBuildingBonusText(building) + '</p>' +
         '<div class="settlement-building-cost"><h4>Koszt następnego poziomu</h4><ul>' + costHtml + '</ul></div>' +
