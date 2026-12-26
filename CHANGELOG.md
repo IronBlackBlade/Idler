@@ -1,5 +1,10 @@
 # Historia zmian Velmory
 
+## [0.5.163] - BALANS OSADY
+- Zmniejszono maksymalny poziom wszystkich budynków z 20 do 10; poziom budynków zależy teraz bezpośrednio od poziomu Ratusza.
+- Osłabiono premie Warsztatu, Biblioteki i Strażnicy do 0,5%, 0,5% i 0,15 punktu procentowego za poziom.
+- Dodano Koszary (+0,5% maksymalnego zdrowia za poziom) oraz Rynek (+0,5% złota z nagród za poziom).
+
 ## [0.5.162] - OSADA
 - Dodano osobny kafelek Osady między Miastem a Rzemiosłem w lewym menu.
 - Dodano ekran budynków z poziomami, aktywnymi premiami, kosztami i przyciskami ulepszeń.

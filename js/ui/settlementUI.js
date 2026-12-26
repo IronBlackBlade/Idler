@@ -2,13 +2,17 @@ const SETTLEMENT_BUILDING_ICONS = Object.freeze({
     town_hall: "🏛️",
     workshop: "🛠️",
     library: "📚",
-    watchtower: "🗼"
+    watchtower: "🗼",
+    barracks: "🛡️",
+    market: "🪙"
 });
 
 const SETTLEMENT_BONUS_LABELS = Object.freeze({
     productionSpeedPercent: "Szybkość produkcji",
     professionExpPercent: "EXP profesji",
-    gatheringRareChanceBonus: "Szansa na rzadki materiał"
+    gatheringRareChanceBonus: "Szansa na rzadki materiał",
+    combatMaxHpPercent: "Maksymalne zdrowie",
+    goldRewardPercent: "Złoto z nagród"
 });
 
 function formatSettlementNumber(value) {
@@ -20,13 +24,13 @@ function formatSettlementNumber(value) {
 function getSettlementBuildingBonusText(building) {
     const [bonusKey, bonusPerLevel] = Object.entries(building.bonusesPerLevel || {})[0] || [];
     if (!bonusKey) {
-        return "Ratusz pozwala rozwijać pozostałe budynki do poziomu " + building.level * 2 + ".";
+        return "Ratusz pozwala rozwijać pozostałe budynki do poziomu " + building.level + ".";
     }
 
     const currentBonus = getSettlementBonus(bonusKey);
     const unit = bonusKey === "gatheringRareChanceBonus" ? " pkt proc." : "%";
     return SETTLEMENT_BONUS_LABELS[bonusKey] + ": <strong>+" + formatSettlementNumber(currentBonus) + unit +
-        "</strong> <span class=\"settlement-next-bonus\">(„+" + formatSettlementNumber(bonusPerLevel) + unit + " za poziom”)</span>";
+        "</strong> <span class=\"settlement-next-bonus\">(+" + formatSettlementNumber(bonusPerLevel) + unit + " za poziom)</span>";
 }
 
 function getSettlementBuildingCardHtml(building) {
@@ -82,7 +86,7 @@ function renderSettlementScreen() {
     const townHall = buildings.find((building) => building.id === "town_hall");
     container.innerHTML =
         '<div class="settlement-overview"><div><span class="settlement-eyebrow">Poziom osady</span>' +
-        '<strong>' + townHall.level + '</strong></div><p>Ratusz odblokowuje kolejne poziomy warsztatu, biblioteki i strażnicy. Premie działają stale, także poza ekranem osady.</p></div>' +
+        '<strong>' + townHall.level + '</strong></div><p>Ratusz odblokowuje kolejne poziomy budynków. Premie działają stale, także poza ekranem osady.</p></div>' +
         '<div class="settlement-building-grid">' + buildings.map(getSettlementBuildingCardHtml).join("") + '</div>';
 }
 

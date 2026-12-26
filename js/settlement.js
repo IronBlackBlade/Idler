@@ -7,7 +7,7 @@ const SETTLEMENT_BUILDINGS = Object.freeze({
         id: "town_hall",
         name: "Ratusz",
         description: "Wyznacza maksymalny poziom pozostałych budynków.",
-        maxLevel: 20,
+        maxLevel: 10,
         bonusesPerLevel: Object.freeze({}),
         baseCost: Object.freeze({
             gold: 250,
@@ -21,8 +21,8 @@ const SETTLEMENT_BUILDINGS = Object.freeze({
         id: "workshop",
         name: "Warsztat",
         description: "Skraca czas wytwarzania przedmiotów.",
-        maxLevel: 20,
-        bonusesPerLevel: Object.freeze({ productionSpeedPercent: 1.5 }),
+        maxLevel: 10,
+        bonusesPerLevel: Object.freeze({ productionSpeedPercent: 0.5 }),
         baseCost: Object.freeze({
             gold: 120,
             materials: Object.freeze([
@@ -35,8 +35,8 @@ const SETTLEMENT_BUILDINGS = Object.freeze({
         id: "library",
         name: "Biblioteka",
         description: "Zwiększa doświadczenie zdobywane w profesjach.",
-        maxLevel: 20,
-        bonusesPerLevel: Object.freeze({ professionExpPercent: 1 }),
+        maxLevel: 10,
+        bonusesPerLevel: Object.freeze({ professionExpPercent: 0.5 }),
         baseCost: Object.freeze({
             gold: 150,
             materials: Object.freeze([
@@ -49,13 +49,41 @@ const SETTLEMENT_BUILDINGS = Object.freeze({
         id: "watchtower",
         name: "Strażnica",
         description: "Zwiększa szansę na rzadkie znaleziska z aktywności zbierackich.",
-        maxLevel: 20,
-        bonusesPerLevel: Object.freeze({ gatheringRareChanceBonus: 0.25 }),
+        maxLevel: 10,
+        bonusesPerLevel: Object.freeze({ gatheringRareChanceBonus: 0.15 }),
         baseCost: Object.freeze({
             gold: 180,
             materials: Object.freeze([
                 Object.freeze({ itemId: "stone", quantity: 12 }),
                 Object.freeze({ itemId: "iron_ingot", quantity: 3 })
+            ])
+        })
+    }),
+    barracks: Object.freeze({
+        id: "barracks",
+        name: "Koszary",
+        description: "Nieznacznie zwiększają maksymalne zdrowie postaci.",
+        maxLevel: 10,
+        bonusesPerLevel: Object.freeze({ combatMaxHpPercent: 0.5 }),
+        baseCost: Object.freeze({
+            gold: 160,
+            materials: Object.freeze([
+                Object.freeze({ itemId: "stone", quantity: 10 }),
+                Object.freeze({ itemId: "iron_ingot", quantity: 2 })
+            ])
+        })
+    }),
+    market: Object.freeze({
+        id: "market",
+        name: "Rynek",
+        description: "Nieznacznie zwiększa złoto zdobywane z nagród.",
+        maxLevel: 10,
+        bonusesPerLevel: Object.freeze({ goldRewardPercent: 0.5 }),
+        baseCost: Object.freeze({
+            gold: 140,
+            materials: Object.freeze([
+                Object.freeze({ itemId: "stone", quantity: 8 }),
+                Object.freeze({ itemId: "copper_ingot", quantity: 3 })
             ])
         })
     })
@@ -106,7 +134,7 @@ function getSettlementBuildingUpgradeLimit(buildingId) {
 
     return Math.min(
         building.maxLevel,
-        Math.max(1, getSettlementBuildingLevel("town_hall") * 2)
+        Math.max(1, getSettlementBuildingLevel("town_hall"))
     );
 }
 

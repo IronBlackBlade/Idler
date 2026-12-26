@@ -24,7 +24,11 @@ function scaleRewardValue(value, factor) {
 }
 
 function scaleGoldReward(value) {
-    return scaleRewardValue(value, REWARD_SCALE.gold);
+    const settlementBonus =
+        typeof getSettlementBonus === "function"
+            ? Math.max(0, Number(getSettlementBonus("goldRewardPercent")) || 0)
+            : 0;
+    return scaleRewardValue(value, REWARD_SCALE.gold * (1 + settlementBonus / 100));
 }
 
 function scaleExpReward(value) {

@@ -183,7 +183,10 @@ function getDerivedStats() {
         hpPercentParts: [
             maximumHpSkillBonus,
             foodMaxHpBonus,
-            equipmentSetBonuses.maxHpPercent
+            equipmentSetBonuses.maxHpPercent,
+            typeof getSettlementBonus === "function"
+                ? getSettlementBonus("combatMaxHpPercent")
+                : 0
         ],
         manaPercentParts: [
             skill("maxManaPercentPerLevel"),

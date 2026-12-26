@@ -856,7 +856,8 @@ function autoAttack() {
 
     const goldGain = calculateKillReward(
       enemy.gold,
-      setRewardBonuses.goldPercent,
+      setRewardBonuses.goldPercent +
+        (typeof getSettlementBonus === "function" ? getSettlementBonus("goldRewardPercent") : 0),
       locationRewardMultiplier,
       bestiaryMultipliers.gold,
     );

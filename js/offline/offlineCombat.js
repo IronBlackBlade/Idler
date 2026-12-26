@@ -6142,7 +6142,8 @@ function processOfflineCombatProgress(
         const goldPerKill =
             calculateKillReward(
                 Math.max(0, Number(enemyKill.enemy.gold) || 0),
-                setRewardBonuses.goldPercent,
+                setRewardBonuses.goldPercent +
+                    (typeof getSettlementBonus === "function" ? getSettlementBonus("goldRewardPercent") : 0),
                 rewardMultiplier,
                 bestiaryMultipliers.gold
             );
