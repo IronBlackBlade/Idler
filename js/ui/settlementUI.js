@@ -49,7 +49,7 @@ function getSettlementBuildingBonusText(building) {
         "</strong> <span class=\"settlement-next-bonus\">(+" + formatSettlementNumber(bonusPerLevel) + unit + " za poziom)</span>";
 }
 
-function getSettlementBuildingCardHtml(building) {
+function getSettlementBuildingCardHtml(building, isOpen) {
     const atBuildingLimit = building.level >= SETTLEMENT_BUILDINGS[building.id].maxLevel;
     const atTownHallLimit = building.level >= building.maxLevel && !atBuildingLimit;
     const costLines = [
@@ -104,7 +104,8 @@ function getSettlementBuildingCardHtml(building) {
                     ? "Gotowe do ulepszenia"
                     : "Brakuje zasobów";
 
-    return '<details class="settlement-building-card' + (building.canUpgrade ? " is-affordable" : "") + '">' +
+    return '<details class="settlement-building-card' + (building.canUpgrade ? " is-affordable" : "") + '"' +
+        ' data-building-id="' + building.id + '"' + (isOpen ? " open" : "") + '>' +
         '<summary class="settlement-building-header"><span class="settlement-building-icon">' + SETTLEMENT_BUILDING_ICONS[building.id] + '</span>' +
         '<div class="settlement-building-summary-text"><h3>' + building.name + '</h3>' +
         '<small class="settlement-resource-source">' + building.resourceSource + '</small>' +
@@ -126,10 +127,13 @@ function renderSettlementScreen() {
 
     const buildings = getSettlementBuildingInfo();
     const townHall = buildings.find((building) => building.id === "town_hall");
+    // Przerysowanie ekranu nie może zwijać kafelków, które gracz rozwinął.
+    const openIds = new Set(Array.from(container.querySelectorAll("details[open][data-building-id]"),
+        (card) => card.dataset.buildingId));
     container.innerHTML =
         '<div class="settlement-overview"><div><span class="settlement-eyebrow">Poziom osady</span>' +
         '<strong>' + townHall.level + '</strong></div><p>Ratusz odblokowuje kolejne poziomy, a część budynków wymaga rozwoju innych. Premie działają stale, także poza ekranem osady.</p></div>' +
-        '<div class="settlement-building-grid">' + buildings.map(getSettlementBuildingCardHtml).join("") + '</div>';
+        '<div class="settlement-building-grid">' + buildings.map((building) => getSettlementBuildingCardHtml(building, openIds.has(building.id))).join("") + '</div>';
 }
 
 function openSettlementScreen() {

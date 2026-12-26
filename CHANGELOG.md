@@ -1,5 +1,9 @@
 # Historia zmian Velmory
 
+## [0.5.173] - OSADA: KAFELEK ZOSTAJE ROZWINIĘTY
+
+- Po kliknięciu „Ulepsz budynek” rozwinięty kafelek nie zwija się.
+
 ## [0.5.172] - JEDEN STYL: KOPALNIA, ZIELARSTWO, ŁOWIENIE
 
 - Trzy ekrany zbieractwa mają to samo tło, nagłówek z pionowym paskiem, karty, kafle, paski postępu i ramki obszarów.
