@@ -144,12 +144,24 @@ html body #screen-quests .daily-quest-grid {
     html body .herbalism-activity-header.has-profession-tool-context,
     html body .fishing-activity-header.has-profession-tool-context,
     html body .alchemy-progress-header.has-profession-tool-context {
-        grid-template-columns: minmax(260px, max-content) max-content !important;
-        justify-content: start;
-        column-gap: 14px !important;
+        display: flex !important;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 8px 14px !important;
+    }
+
+    html body .has-profession-tool-context > .profession-tool-context-slot {
+        order: 0;
+        flex: 1 1 100%;
+        width: 100%;
+        min-width: 0;
+        height: auto;
     }
 
     html body .has-profession-tool-context > :first-child {
+        order: 1;
+        flex: 0 1 420px;
         width: auto !important;
         min-width: 260px;
         max-width: 420px;
@@ -159,7 +171,9 @@ html body #screen-quests .daily-quest-grid {
     html body .has-profession-tool-context > .herbalism-current-level,
     html body .has-profession-tool-context > .fishing-current-level,
     html body .has-profession-tool-context > .alchemy-current-level {
-        width: max-content !important;
+        order: 2;
+        flex: 0 0 auto;
+        width: auto !important;
         min-width: 132px;
     }
 

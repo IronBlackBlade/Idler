@@ -1,5 +1,9 @@
 # Historia zmian Velmory
 
+## [0.5.153] - UKŁAD PANELU NARZĘDZIA
+- Panel aktywnego narzędzia znów wypełnia szerokość aktywności.
+- Aktualny obszar i poziom profesji są zwarte pod panelem zamiast zwężać cały wiersz.
+
 ## [0.5.152] - KOMPAKTOWE PANELE PROFESJI
 - Na szerokich ekranach panele aktywności są wyrównane do lewej i mają krótszą maksymalną szerokość.
 - Poziom profesji i obszar pracy są bliżej siebie; informacje o ulepszeniach narzędzi mają ciaśniejszy układ.
