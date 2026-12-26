@@ -9,5 +9,6 @@ Zmiany:
 - Import odrzuca zapis bez poziomu postaci.
 - Import sprawdza poziom, EXP, złoto, HP i manę pod kątem nieprawidłowych wartości.
 - Import odrzuca ujemne EXP lub złoto, ekwipunek w innym formacie niż tablica oraz nieprawidłowy czas.
+- Odświeżono indeks zasobów w `index.html`.
 
 Paczka zawiera wszystkie pliki zmienione w wersji 0.5.146.

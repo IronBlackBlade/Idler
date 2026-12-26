@@ -3,6 +3,7 @@
 ## [0.5.146] - SAVE
 - Import zapisu sprawdza wymagany poziom postaci oraz podstawowe wartości liczbowe.
 - Import odrzuca ujemne EXP i złoto, nieprawidłowy ekwipunek oraz błędny czas zapisu.
+- Odświeżono wygenerowany indeks zasobów po zmianie skryptu importu.
 - Nie zmieniano balansu gry ani danych postaci.
 
 ## [0.5.145] - CRAFTING
