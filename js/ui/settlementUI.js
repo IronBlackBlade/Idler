@@ -4,7 +4,15 @@ const SETTLEMENT_BUILDING_ICONS = Object.freeze({
     library: "📚",
     watchtower: "🗼",
     barracks: "🛡️",
-    market: "🪙"
+    market: "🪙",
+    training_ground: "⚔️",
+    mining_guild: "⛏️",
+    herbalist_hut: "🌿",
+    fishing_dock: "🎣",
+    greenhouse: "🌱",
+    alchemy_lab: "⚗️",
+    cookhouse: "🍲",
+    artisans_guild: "🔨"
 });
 
 const SETTLEMENT_BONUS_LABELS = Object.freeze({
@@ -12,7 +20,15 @@ const SETTLEMENT_BONUS_LABELS = Object.freeze({
     professionExpPercent: "EXP profesji",
     gatheringRareChanceBonus: "Szansa na rzadki materiał",
     combatMaxHpPercent: "Maksymalne zdrowie",
-    goldRewardPercent: "Złoto z nagród"
+    goldRewardPercent: "Złoto z nagród",
+    attackPercent: "Atak",
+    miningExpPercent: "EXP kopania",
+    herbalismExpPercent: "EXP zielarstwa",
+    fishingExpPercent: "EXP łowienia",
+    gardenExpPercent: "EXP ogrodu",
+    alchemyExpPercent: "EXP alchemii",
+    cookingExpPercent: "EXP gotowania",
+    craftingExpPercent: "EXP wytwarzania"
 });
 
 function formatSettlementNumber(value) {

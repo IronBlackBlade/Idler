@@ -1331,7 +1331,7 @@ function recordFishingProgress(
 }
 
 function addFishingExp(amount) {
-    amount = scaleProfessionExp(amount);
+    amount = scaleProfessionExpForProfession(amount, "fishing");
     /* Drzewko łowienia: premia do EXP łowienia. */
     amount *= 1 + (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("fishing", "expPercent") : 0) / 100;
     ensureFishingState();

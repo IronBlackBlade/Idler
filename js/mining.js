@@ -887,7 +887,7 @@ function chooseWeightedMiningDrop(dropList) {
 }
 
 function addMiningExp(amount) {
-    amount = scaleProfessionExp(amount);
+    amount = scaleProfessionExpForProfession(amount, "mining");
     /* Drzewko górnictwa: premia do EXP kopania. */
     amount *= 1 + (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("mining", "expPercent") : 0) / 100;
     ensureMiningState();

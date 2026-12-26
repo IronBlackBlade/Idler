@@ -56,6 +56,16 @@ function scaleProfessionExp(value) {
     return whole + (Math.random() < scaled - whole ? 1 : 0);
 }
 
+function scaleProfessionExpForProfession(value, professionId) {
+    const scaled = scaleProfessionExp(value);
+    const settlementBonus =
+        typeof getSettlementBonus === "function"
+            ? Math.max(0, Number(getSettlementBonus(professionId + "ExpPercent")) || 0)
+            : 0;
+
+    return scaled * (1 + settlementBonus / 100);
+}
+
 /*
  * Podgląd EXP zawodu pokazywany w interfejsie (wartość oczekiwana po skalowaniu,
  * bez losowania). Nie zmienia faktycznie przyznawanego EXP.

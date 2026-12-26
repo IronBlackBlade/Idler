@@ -959,7 +959,7 @@ function getFinalCraftingGoldCost(recipe) {
 }
 
 function addCraftingExp(amount) {
-  amount = scaleProfessionExp(amount);
+  amount = scaleProfessionExpForProfession(amount, "crafting");
   ensureCraftingState();
 
   const expGain =

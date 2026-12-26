@@ -729,8 +729,16 @@ function getAttack() {
             weapon
         );
 
+    const settlementAttackBonus =
+        typeof getSettlementBonus === "function"
+            ? Math.max(0, Number(getSettlementBonus("attackPercent")) || 0)
+            : 0;
+    const damageAfterSettlement = Math.floor(
+        damageAfterPotion * (1 + settlementAttackBonus / 100)
+    );
+
     return applyClassProgressionDamageBonus(
-        damageAfterPotion,
+        damageAfterSettlement,
         weapon
     );
 }

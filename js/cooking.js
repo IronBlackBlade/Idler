@@ -463,7 +463,7 @@ function getCookingRequestedQuantity(recipeId) {
 }
 
 function addCookingExp(amount) {
-    amount = scaleProfessionExp(amount);
+    amount = scaleProfessionExpForProfession(amount, "cooking");
 
     const cookingExpPotionBonus =
         typeof getActivePotionEffectValue === "function"

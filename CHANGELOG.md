@@ -1,5 +1,10 @@
 # Historia zmian Velmory
 
+## [0.5.164] - BUDYNKI SPECJALISTYCZNE
+- Dodano Plac treningowy, który zwiększa atak o 0,25% za poziom.
+- Dodano osobny budynek dla kopania, zielarstwa, łowienia, ogrodu, alchemii, gotowania i wytwarzania; każdy zwiększa EXP danej profesji o 0,25% za poziom.
+- Premie specjalistyczne działają także przy rozliczaniu postępu offline.
+
 ## [0.5.163] - BALANS OSADY
 - Zmniejszono maksymalny poziom wszystkich budynków z 20 do 10; poziom budynków zależy teraz bezpośrednio od poziomu Ratusza.
 - Osłabiono premie Warsztatu, Biblioteki i Strażnicy do 0,5%, 0,5% i 0,15 punktu procentowego za poziom.

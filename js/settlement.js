@@ -86,6 +86,118 @@ const SETTLEMENT_BUILDINGS = Object.freeze({
                 Object.freeze({ itemId: "copper_ingot", quantity: 3 })
             ])
         })
+    }),
+    training_ground: Object.freeze({
+        id: "training_ground",
+        name: "Plac treningowy",
+        description: "Zwiększa obrażenia zadawane przez postać.",
+        maxLevel: 10,
+        bonusesPerLevel: Object.freeze({ attackPercent: 0.25 }),
+        baseCost: Object.freeze({
+            gold: 170,
+            materials: Object.freeze([
+                Object.freeze({ itemId: "stone", quantity: 10 }),
+                Object.freeze({ itemId: "iron_ingot", quantity: 3 })
+            ])
+        })
+    }),
+    mining_guild: Object.freeze({
+        id: "mining_guild",
+        name: "Gildia górnicza",
+        description: "Zwiększa doświadczenie zdobywane podczas kopania.",
+        maxLevel: 10,
+        bonusesPerLevel: Object.freeze({ miningExpPercent: 0.25 }),
+        baseCost: Object.freeze({
+            gold: 120,
+            materials: Object.freeze([
+                Object.freeze({ itemId: "stone", quantity: 8 }),
+                Object.freeze({ itemId: "copper_ingot", quantity: 2 })
+            ])
+        })
+    }),
+    herbalist_hut: Object.freeze({
+        id: "herbalist_hut",
+        name: "Chata zielarza",
+        description: "Zwiększa doświadczenie zdobywane podczas zielarstwa.",
+        maxLevel: 10,
+        bonusesPerLevel: Object.freeze({ herbalismExpPercent: 0.25 }),
+        baseCost: Object.freeze({
+            gold: 110,
+            materials: Object.freeze([
+                Object.freeze({ itemId: "stone", quantity: 6 }),
+                Object.freeze({ itemId: "copper_ingot", quantity: 2 })
+            ])
+        })
+    }),
+    fishing_dock: Object.freeze({
+        id: "fishing_dock",
+        name: "Przystań rybacka",
+        description: "Zwiększa doświadczenie zdobywane podczas łowienia.",
+        maxLevel: 10,
+        bonusesPerLevel: Object.freeze({ fishingExpPercent: 0.25 }),
+        baseCost: Object.freeze({
+            gold: 130,
+            materials: Object.freeze([
+                Object.freeze({ itemId: "stone", quantity: 8 }),
+                Object.freeze({ itemId: "iron_ingot", quantity: 1 })
+            ])
+        })
+    }),
+    greenhouse: Object.freeze({
+        id: "greenhouse",
+        name: "Szklarnia",
+        description: "Zwiększa doświadczenie zdobywane w ogrodzie.",
+        maxLevel: 10,
+        bonusesPerLevel: Object.freeze({ gardenExpPercent: 0.25 }),
+        baseCost: Object.freeze({
+            gold: 120,
+            materials: Object.freeze([
+                Object.freeze({ itemId: "stone", quantity: 6 }),
+                Object.freeze({ itemId: "iron_ingot", quantity: 1 })
+            ])
+        })
+    }),
+    alchemy_lab: Object.freeze({
+        id: "alchemy_lab",
+        name: "Laboratorium",
+        description: "Zwiększa doświadczenie zdobywane podczas alchemii.",
+        maxLevel: 10,
+        bonusesPerLevel: Object.freeze({ alchemyExpPercent: 0.25 }),
+        baseCost: Object.freeze({
+            gold: 150,
+            materials: Object.freeze([
+                Object.freeze({ itemId: "stone", quantity: 8 }),
+                Object.freeze({ itemId: "iron_ingot", quantity: 2 })
+            ])
+        })
+    }),
+    cookhouse: Object.freeze({
+        id: "cookhouse",
+        name: "Kuchnia osady",
+        description: "Zwiększa doświadczenie zdobywane podczas gotowania.",
+        maxLevel: 10,
+        bonusesPerLevel: Object.freeze({ cookingExpPercent: 0.25 }),
+        baseCost: Object.freeze({
+            gold: 120,
+            materials: Object.freeze([
+                Object.freeze({ itemId: "stone", quantity: 6 }),
+                Object.freeze({ itemId: "copper_ingot", quantity: 2 })
+            ])
+        })
+    }),
+    artisans_guild: Object.freeze({
+        id: "artisans_guild",
+        name: "Gildia rzemieślników",
+        description: "Zwiększa doświadczenie zdobywane podczas wytwarzania.",
+        maxLevel: 10,
+        bonusesPerLevel: Object.freeze({ craftingExpPercent: 0.25 }),
+        baseCost: Object.freeze({
+            gold: 140,
+            materials: Object.freeze([
+                Object.freeze({ itemId: "stone", quantity: 8 }),
+                Object.freeze({ itemId: "iron_ingot", quantity: 2 })
+            ])
+        })
     })
 });
 

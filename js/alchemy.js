@@ -1053,7 +1053,7 @@ function getAlchemyRecipeExp(recipe) {
 }
 
 function addAlchemyExp(amount) {
-    amount = scaleProfessionExp(amount);
+    amount = scaleProfessionExpForProfession(amount, "alchemy");
     /* Drzewko alchemii: premia do EXP alchemii. */
     amount *= 1 + (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("alchemy", "expPercent") : 0) / 100;
     ensureAlchemyState();
