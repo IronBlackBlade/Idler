@@ -1,5 +1,8 @@
 # Historia zmian Velmory
 
+## [0.5.171] - ZAPIS W CHMURZE
+- Okno konfliktu zapisów pokazuje teraz szczegóły obu zapisów (poziom, złoto, osiągnięcia, towarzysze, poziomy profesji) i podpowiada, który ma większy postęp albo że zapisy się krzyżują.
+
 ## [0.5.170] - ZALEŻNOŚCI BUDYNKÓW OSADY
 - Ulepszanie wybranych budynków wymaga teraz odpowiedniego poziomu budynków powiązanych tematycznie.
 - Karty pokazują wymagane i posiadane poziomy, a ulepszenie jest zablokowane do spełnienia wymagań.

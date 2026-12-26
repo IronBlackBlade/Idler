@@ -172,6 +172,30 @@ const IdlerCloudSave = (function () {
     return new Response(stream).text();
   }
 
+  // ---------- Podsumowanie zapisu (do porównania w oknie konfliktu) ----------
+
+  const SUMMARY_PROFESSIONS = ["mining", "herbalism", "fishing", "alchemy", "cooking", "crafting", "garden"];
+
+  function summarizeSave(player) {
+    if (!player || typeof player !== "object") {
+      return null;
+    }
+
+    const professions = {};
+
+    SUMMARY_PROFESSIONS.forEach((id) => {
+      professions[id] = Number(player[id]?.level) || 1;
+    });
+
+    return {
+      level: Number(player.level) || 1,
+      gold: Number(player.gold) || 0,
+      achievements: Number(player.journal?.totalAchievementPoints) || 0,
+      companions: Object.keys(player.companions?.owned || {}).length,
+      professions,
+    };
+  }
+
   // ---------- Zapis lokalny ----------
 
   function readLocal() {
@@ -201,6 +225,7 @@ const IdlerCloudSave = (function () {
       return {
         raw,
         level,
+        summary: summarizeSave(player),
         time: Number(parsed.time) || 0,
         pristine: level <= PRISTINE_MAX_LEVEL && gold < PRISTINE_MAX_GOLD,
       };
@@ -368,6 +393,7 @@ const IdlerCloudSave = (function () {
     return {
       level: local.level,
       time: local.time,
+      summary: local.summary || null,
     };
   }
 
@@ -379,9 +405,30 @@ const IdlerCloudSave = (function () {
         level: cloud.level,
         time: Number(cloud.saved_time) || 0,
         revision: cloud.revision,
+        summary: null,
       },
     };
     setState("conflict", "");
+    loadCloudSummary(conflict);
+  }
+
+  // Pobiera zapis z chmury tylko po to, by pokazać w oknie konfliktu jego szczegóły
+  // (poziomy, złoto, towarzysze). Błąd nie przeszkadza w wyborze.
+  async function loadCloudSummary(target) {
+    try {
+      const row = await fetchCloudData();
+
+      if (!row || conflict !== target) {
+        return;
+      }
+
+      const parsed = JSON.parse(await decodeSave(row.save_data));
+
+      target.cloud.summary = summarizeSave(parsed?.player);
+      setState("conflict", "");
+    } catch (error) {
+      console.warn("Nie udało się pobrać szczegółów zapisu z chmury:", error);
+    }
   }
 
   // Wybór gracza w konflikcie: "cloud" (wczytaj z chmury) lub "local" (nadpisz chmurę).
@@ -730,6 +777,7 @@ const IdlerCloudSave = (function () {
     // Do testów:
     _encodeSave: encodeSave,
     _decodeSave: decodeSave,
+    _summarizeSave: summarizeSave,
   };
 })();
 

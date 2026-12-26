@@ -639,3 +639,19 @@
 #screen-settings .save-transfer-status.error {
   color: #e5a39a;
 }
+
+/* Okno konfliktu zapisów: szczegóły w kilku liniach i podpowiedź, który zapis jest dalej */
+.cloud-option .cloud-option-details {
+  white-space: pre-line;
+}
+
+.cloud-dialog .cloud-progress-hint {
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--vm-line, rgba(130, 170, 160, .32));
+  border-radius: 10px;
+  background: rgba(10, 20, 25, .42);
+  color: var(--vm-text, #e8e3d5);
+  font-size: 14px;
+  line-height: 1.45;
+}
