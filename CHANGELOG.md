@@ -1,5 +1,10 @@
 # Historia zmian Velmory
 
+## [0.5.155] - PANELE NARZĘDZI PROFESJI
+- Przeniesiono wymagania ulepszenia na prawą stronę nagłówka panelu narzędzia.
+- Przyciski profesji są teraz między nazwą narzędzia a wymaganiami; postęp i ulepszenie zajmują zwartą dolną część panelu.
+- Naprawiono test EXP craftingu, stabilność testu czasu Sowy oraz kolejność ładowania zleceń dziennych względem modułu czasu.
+
 ## [0.5.154] - POWRÓT DO UKŁADU DESKTOPOWEGO
 - Przywrócono desktopowe style aktywności sprzed zmian układu.
 - Przywrócono wcześniejsze krótkie opisy ekranów kopalni, zielarstwa, łowienia, ogrodu, polowania i lochów.

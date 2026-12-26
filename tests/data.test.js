@@ -504,7 +504,7 @@ test("crafting: wyposażenie ma właściwy mnożnik EXP, a nagroda podlega skali
             }));
         const material = recipes.find(rc => !rc.tier && items[rc.resultItemId] && !gear.includes(items[rc.resultItemId].type));
         const realRandom = Math.random;
-        Math.random = () => 0;
+        Math.random = () => 1;
         const scaledExp = rows.map(row => scaleProfessionExp(row.rawExp));
         Math.random = realRandom;
         return {
@@ -512,14 +512,16 @@ test("crafting: wyposażenie ma właściwy mnożnik EXP, a nagroda podlega skali
             scaledExp,
             materialExp: getRecipeCraftingExp(material),
             materialDefault: material.craftingExp || craftingBalance.experience.defaultRecipeExp,
-            professionScale: REWARD_SCALE.professionExp
+            professionScale: REWARD_SCALE.professionExp,
+            gearMultiplier: craftingBalance.experience.gearMultiplier,
+            setGearMultiplier: craftingBalance.experience.setGearMultiplier
         };
     });
     assert.ok(r.rows.length > 100, "sprawdzono wszystkie receptury wyposażenia");
     r.rows.forEach((row, index) => {
         const expectedGearMultiplier = row.tier >= 13
-            ? craftingBalance.experience.setGearMultiplier
-            : craftingBalance.experience.gearMultiplier;
+            ? r.setGearMultiplier
+            : r.gearMultiplier;
         assert.equal(row.gearMultiplier, expectedGearMultiplier, row.id + " – mnożnik wyposażenia");
         assert.ok(row.lowTierFactor >= 1 && row.lowTierFactor <= 1.8, row.id + " – bonus niskiego poziomu");
         assert.equal(

@@ -528,6 +528,11 @@ function renderLegacyProfessionToolContextPanel(
                     </div>
                 </div>
 
+                ${!isMaster && statusBadges
+                    ? `<div class="profession-tool-context-status-group">${statusBadges}</div>`
+                    : ""
+                }
+
                 <div class="profession-tool-context-header-actions">
                     <span class="profession-tool-context-level">
                         Profesja Lv. ${model.professionLevel}
@@ -576,9 +581,6 @@ function renderLegacyProfessionToolContextPanel(
                                     <span>→</span>
                                     ${model.nextTool.name}
                                 </strong>
-                            </div>
-                            <div class="profession-tool-context-status-group">
-                                ${statusBadges}
                             </div>
                         </div>
 

@@ -154,7 +154,6 @@
     "js/quests.js",
     "js/locationPenalty.js",
     "js/bestiaryRewards.js",
-    "js/dailyQuests.js",
     "js/loginRewards.js",
     "js/menuAlerts.js",
     "js/equipmentUpgrades.js",
@@ -282,6 +281,7 @@
     "js/pageLifecycle.js",
     "js/core/gameTimeCore.js",
     "js/gameTime.js",
+    "js/dailyQuests.js",
     "js/script.js",
     "js/pwa.js",
     "js/notifications.js"
