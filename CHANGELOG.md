@@ -1,6 +1,7 @@
 # Historia zmian Velmory
 
 ## [0.5.146] - SAVE
+- Podniesiono numer wersji gry i projektu do 0.5.146.
 - Import zapisu sprawdza wymagany poziom postaci oraz podstawowe wartości liczbowe.
 - Import odrzuca ujemne EXP i złoto, nieprawidłowy ekwipunek oraz błędny czas zapisu.
 - Odświeżono wygenerowany indeks zasobów po zmianie skryptu importu.

@@ -6,6 +6,7 @@ Instalacja:
 3. W katalogu projektu uruchom: npm run validate
 
 Zmiany:
+- Wersja gry i projektu: 0.5.146.
 - Import odrzuca zapis bez poziomu postaci.
 - Import sprawdza poziom, EXP, złoto, HP i manę pod kątem nieprawidłowych wartości.
 - Import odrzuca ujemne EXP lub złoto, ekwipunek w innym formacie niż tablica oraz nieprawidłowy czas.
