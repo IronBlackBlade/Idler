@@ -1,5 +1,8 @@
 # Historia zmian Velmory
 
+## [0.5.149] - POPRAWKA PRZEŁĄCZANIA EKRANÓW
+- Układ desktopowy kopalni i zielarstwa jest aktywowany tylko na aktualnie otwartym ekranie, dzięki czemu pozostałe widoki pozostają ukryte.
+
 ## [0.5.148] - DESKTOPOWE AKTYWNOŚCI
 - Na szerokim ekranie kopalnia i zielarstwo pokazują panel aktywności obok wyboru miejsca.
 - Łowienie używa podobnego układu: stan i sterowanie obok listy łowisk, wyniki i zlecenia poniżej.
