@@ -1,5 +1,10 @@
 # Historia zmian Velmory
 
+## [0.5.146] - SAVE
+- Import zapisu sprawdza wymagany poziom postaci oraz podstawowe wartości liczbowe.
+- Import odrzuca ujemne EXP i złoto, nieprawidłowy ekwipunek oraz błędny czas zapisu.
+- Nie zmieniano balansu gry ani danych postaci.
+
 ## [0.5.145] - CRAFTING
 - Rozszerzono symulator craftingu o odzysk materiałów, pełny odzysk, zwroty z młota rzemieślniczego i dodatkowe rezultaty z Kontroli jakości.
 - Dodano osobny wariant finału Warsztat bez strat, który zwraca pełny koszt materiałów z niezależną szansą 20%.
