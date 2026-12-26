@@ -1,5 +1,9 @@
 # Historia zmian Velmory
 
+## [0.5.151] - SZEROKIE EKRANY
+- Ograniczono szerokość głównych paneli aktywności, profesji, ogrodu i lochów na bardzo szerokich monitorach.
+- Wycentrowano treść, aby karty, paski postępu i informacje o poziomie nie rozciągały się na całą szerokość.
+
 ## [0.5.150] - UKŁAD OBSZARÓW NA KOMPUTERZE
 - Przywrócono obszary kopalni i zielarstwa pod panelem aktywności.
 - Przywrócono łowiska pod panelem połowu.

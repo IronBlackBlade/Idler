@@ -121,3 +121,21 @@ html body #screen-quests .daily-quest-grid {
         margin-bottom: 14px;
     }
 }
+
+/* Bardzo szeroki monitor: nie rozciągaj paneli profesji na całą szerokość. */
+@media (min-width: 1600px) {
+    html body #screen-mining-locations > *,
+    html body #screen-herbalism-locations > *,
+    html body #screen-fishing-locations > *,
+    html body #screen-hunting > *,
+    html body #screen-dungeons > *,
+    html body #screen-garden > *,
+    html body #screen-crafting > *,
+    html body #screen-alchemy > *,
+    html body #screen-cooking > * {
+        width: 100%;
+        max-width: 1600px;
+        align-self: center;
+        box-sizing: border-box;
+    }
+}
