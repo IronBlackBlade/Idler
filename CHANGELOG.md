@@ -1,5 +1,10 @@
 # Historia zmian Velmory
 
+## [0.5.148] - DESKTOPOWE AKTYWNOŚCI
+- Na szerokim ekranie kopalnia i zielarstwo pokazują panel aktywności obok wyboru miejsca.
+- Łowienie używa podobnego układu: stan i sterowanie obok listy łowisk, wyniki i zlecenia poniżej.
+- Polowanie i lochy mają szersze karty w dwóch kolumnach; opis warunku odblokowania lochu pozostaje widoczny.
+
 ## [0.5.147] - MOBILNE AKTYWNOŚCI
 - Uporządkowano mobilny przepływ kopalni, zielarstwa, łowienia, polowania i lochów krótkimi instrukcjami i czytelniejszymi kartami.
 - Wyróżniono główne przyciski aktywności, poprawiono kolejność postępu oraz zwiększono wygodę dotyku.
