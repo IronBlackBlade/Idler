@@ -106,9 +106,48 @@ function parseImportedSave(text) {
     } catch (error) {
         throw new Error("Zapis w pliku jest uszkodzony.");
     }
-    if (!save || typeof save !== "object" || !save.player || typeof save.player !== "object") {
+    if (
+        !save ||
+        typeof save !== "object" ||
+        Array.isArray(save) ||
+        !save.player ||
+        typeof save.player !== "object" ||
+        Array.isArray(save.player)
+    ) {
         throw new Error("W pliku brak danych postaci.");
     }
+
+    // Importowane dane mogą pochodzić ze starego pliku albo być ręcznie zmienione.
+    // Sprawdź podstawowe pola, które po wczytaniu wpływają na stan gracza.
+    if (save.player.level === undefined) {
+        throw new Error("Zapis nie zawiera poziomu postaci.");
+    }
+
+    const numericPlayerFields = ["level", "exp", "gold", "hp", "mana"];
+    for (const field of numericPlayerFields) {
+        if (save.player[field] === undefined) {
+            continue;
+        }
+
+        const value = save.player[field];
+        if (typeof value !== "number" || !Number.isFinite(value)) {
+            throw new Error("Zapis zawiera nieprawidłowe pole gracza: " + field + ".");
+        }
+        if ((field === "level" && value < 1) || ((field === "exp" || field === "gold") && value < 0)) {
+            throw new Error("Zapis zawiera nieprawidłowe pole gracza: " + field + ".");
+        }
+    }
+
+    if (save.player.inventory !== undefined && !Array.isArray(save.player.inventory)) {
+        throw new Error("Ekwipunek w zapisie ma nieprawidłowy format.");
+    }
+
+    if (save.time !== undefined) {
+        if (typeof save.time !== "number" || !Number.isFinite(save.time) || save.time < 0) {
+            throw new Error("Zapis zawiera nieprawidłowy czas.");
+        }
+    }
+
     return { raw, save };
 }
 

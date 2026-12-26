@@ -1,5 +1,63 @@
 # Historia zmian Velmory
 
+## [0.5.158] - WYGLĄD
+- Kafle „Aktualna lokacja” i „Poziom” w Kopalni, Zielarstwie, Łowieniu i Alchemii na komputerze dopasowują szerokość do napisów zamiast rozciągać się na cały wiersz.
+
+## [0.5.157] - WYGLĄD
+- Panel narzędzia w Kopalni, Zielarstwie, Łowieniu, Alchemii, Gotowaniu i Wytwarzaniu na komputerze: ranga, ulepszenie i wymagania w trzech zwartych kolumnach bez pustych pól; sekcje jako czytelne, jednakowe panele (zastępuje płaski układ).
+
+## [0.5.156] - UKŁAD PANELU NARZĘDZIA
+- Statusy narzędzia przeniesiono z nagłówka do osobnej prawej kolumny pod nim.
+- Przyciski profesji są przy prawej krawędzi nagłówka, a postęp i ulepszenie zaczynają się bezpośrednio pod nim.
+
+## [0.5.155] - PANELE NARZĘDZI PROFESJI
+- Przeniesiono wymagania ulepszenia na prawą stronę nagłówka panelu narzędzia.
+- Przyciski profesji są teraz między nazwą narzędzia a wymaganiami; postęp i ulepszenie zajmują zwartą dolną część panelu.
+- Naprawiono test EXP craftingu, stabilność testu czasu Sowy oraz kolejność ładowania zleceń dziennych względem modułu czasu.
+
+## [0.5.154] - POWRÓT DO UKŁADU DESKTOPOWEGO
+- Przywrócono desktopowe style aktywności sprzed zmian układu.
+- Przywrócono wcześniejsze krótkie opisy ekranów kopalni, zielarstwa, łowienia, ogrodu, polowania i lochów.
+
+## [0.5.153] - UKŁAD PANELU NARZĘDZIA
+- Panel aktywnego narzędzia znów wypełnia szerokość aktywności.
+- Aktualny obszar i poziom profesji są zwarte pod panelem zamiast zwężać cały wiersz.
+
+## [0.5.152] - KOMPAKTOWE PANELE PROFESJI
+- Na szerokich ekranach panele aktywności są wyrównane do lewej i mają krótszą maksymalną szerokość.
+- Poziom profesji i obszar pracy są bliżej siebie; informacje o ulepszeniach narzędzi mają ciaśniejszy układ.
+
+## [0.5.151] - SZEROKIE EKRANY
+- Ograniczono szerokość głównych paneli aktywności, profesji, ogrodu i lochów na bardzo szerokich monitorach.
+- Wycentrowano treść, aby karty, paski postępu i informacje o poziomie nie rozciągały się na całą szerokość.
+
+## [0.5.150] - UKŁAD OBSZARÓW NA KOMPUTERZE
+- Przywrócono obszary kopalni i zielarstwa pod panelem aktywności.
+- Przywrócono łowiska pod panelem połowu.
+- Zachowano dwukolumnowy układ kart polowania i lochów.
+
+## [0.5.149] - POPRAWKA PRZEŁĄCZANIA EKRANÓW
+- Układ desktopowy kopalni i zielarstwa jest aktywowany tylko na aktualnie otwartym ekranie, dzięki czemu pozostałe widoki pozostają ukryte.
+
+## [0.5.148] - DESKTOPOWE AKTYWNOŚCI
+- Na szerokim ekranie kopalnia i zielarstwo pokazują panel aktywności obok wyboru miejsca.
+- Łowienie używa podobnego układu: stan i sterowanie obok listy łowisk, wyniki i zlecenia poniżej.
+- Polowanie i lochy mają szersze karty w dwóch kolumnach; opis warunku odblokowania lochu pozostaje widoczny.
+
+## [0.5.147] - MOBILNE AKTYWNOŚCI
+- Uporządkowano mobilny przepływ kopalni, zielarstwa, łowienia, polowania i lochów krótkimi instrukcjami i czytelniejszymi kartami.
+- Wyróżniono główne przyciski aktywności, poprawiono kolejność postępu oraz zwiększono wygodę dotyku.
+- Na telefonie wymagania zablokowanego lochu pozostają widoczne, a statystyki lokacji polowania są łatwiejsze do odczytania.
+- Widok ogrodu pokazuje grządki w jednej kolumnie, z mocniej zaznaczonymi gotowymi zbiorami.
+- Usunięto powtórzoną regułę CSS dla liczby szybkiej mikstury.
+
+## [0.5.146] - SAVE
+- Podniesiono numer wersji gry i projektu do 0.5.146.
+- Import zapisu sprawdza wymagany poziom postaci oraz podstawowe wartości liczbowe.
+- Import odrzuca ujemne EXP i złoto, nieprawidłowy ekwipunek oraz błędny czas zapisu.
+- Odświeżono wygenerowany indeks zasobów po zmianie skryptu importu.
+- Nie zmieniano balansu gry ani danych postaci.
+
 ## [0.5.145] - CRAFTING
 - Rozszerzono symulator craftingu o odzysk materiałów, pełny odzysk, zwroty z młota rzemieślniczego i dodatkowe rezultaty z Kontroli jakości.
 - Dodano osobny wariant finału Warsztat bez strat, który zwraca pełny koszt materiałów z niezależną szansą 20%.

@@ -77,11 +77,6 @@
   border-color: rgba(117, 190, 154, .78) !important;
 }
 
-.quick-potion-qty {
-  background: rgba(10, 17, 21, .62) !important;
-  color: #dfc58e !important;
-}
-
 /* Panele i przyciski starego motywu, które bywają używane poza ekranem lokacji. */
 #activity-hud .activity-hud-time,
 #activity-hud .activity-hud-work-time {

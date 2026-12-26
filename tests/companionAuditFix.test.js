@@ -160,14 +160,21 @@ test("Sowa: aktywne procesy czasowe przyspieszają przepowiednię", async () => 
 test("Sowa: po uśpieniu karty rozlicza cały czas, bez limitu 60 sekund", async () => {
     const game = await openGame();
     const result = await game.evaluate(() => {
-        const state = getCompanionState();
-        state.owned.owl = createOwnedEntry();
-        state.activeId = "owl";
-        player.alchemy = { isCrafting: true, activeRecipeId: "healing_potion" };
-        const owl = getOwlProphecyState();
-        owl.progressMs = 0;
-        owl.lastUpdatedAt = Date.now() - 120000;
-        tickOwlProphecy();
+        const realNow = Date.now;
+        const fixedNow = realNow();
+        try {
+            Date.now = () => fixedNow;
+            const state = getCompanionState();
+            state.owned.owl = createOwnedEntry();
+            state.activeId = "owl";
+            player.alchemy = { isCrafting: true, activeRecipeId: "healing_potion" };
+            const owl = getOwlProphecyState();
+            owl.progressMs = 0;
+            owl.lastUpdatedAt = fixedNow - 120000;
+            tickOwlProphecy();
+        } finally {
+            Date.now = realNow;
+        }
         return getOwlProphecyState().progressMs;
     });
     assert.equal(result, 180000);

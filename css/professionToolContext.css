@@ -168,6 +168,14 @@
     gap: 7px;
 }
 
+.profession-tool-context-status-group {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+}
+
 .profession-tool-context-level {
     padding: 5px 8px;
 
@@ -206,10 +214,12 @@
 
 .profession-tool-context-body {
     display: grid;
-    grid-template-columns:
-        minmax(210px, 0.9fr)
-        minmax(320px, 1.55fr);
+    grid-template-columns: minmax(250px, 0.95fr) minmax(390px, 0.95fr) minmax(220px, 0.65fr);
     gap: 10px;
+}
+
+.profession-tool-context-card.is-master .profession-tool-context-body {
+    grid-template-columns: minmax(210px, 0.9fr) minmax(320px, 1.55fr);
 }
 
 .profession-tool-context-current,
@@ -331,7 +341,7 @@
 }
 
 .profession-tool-context-upgrade-title {
-    justify-content: space-between;
+    justify-content: flex-start;
     gap: 10px;
 }
 
@@ -654,9 +664,13 @@
 
 @media (max-width: 1250px) {
     .profession-tool-context-body {
-        grid-template-columns:
-            minmax(210px, 0.85fr)
-            minmax(300px, 1.15fr);
+        grid-template-columns: minmax(210px, 0.85fr) minmax(300px, 1.15fr);
+    }
+
+    .profession-tool-context-status-group {
+        grid-column: 2;
+        flex-direction: row;
+        flex-wrap: wrap;
     }
 }
 
@@ -664,12 +678,19 @@
     .profession-tool-context-header,
     .profession-tool-context-upgrade-title,
     .profession-tool-context-empty-body {
+        display: flex;
         align-items: flex-start;
         flex-direction: column;
     }
 
     .profession-tool-context-header-actions {
         width: 100%;
+    }
+
+    .profession-tool-context-status-group {
+        width: 100%;
+        grid-column: 1;
+        flex-direction: column;
     }
 
     .profession-tool-context-manage {

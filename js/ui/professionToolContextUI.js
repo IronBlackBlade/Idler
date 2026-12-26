@@ -577,9 +577,6 @@ function renderLegacyProfessionToolContextPanel(
                                     ${model.nextTool.name}
                                 </strong>
                             </div>
-                            <div class="profession-tool-context-status-group">
-                                ${statusBadges}
-                            </div>
                         </div>
 
                         <div class="profession-tool-context-materials">
@@ -600,6 +597,10 @@ function renderLegacyProfessionToolContextPanel(
                             <span>↑</span>
                         </button>
                     </div>
+                    ${statusBadges
+                        ? `<div class="profession-tool-context-status-group">${statusBadges}</div>`
+                        : ""
+                    }
                 `}
             </div>
             ${getProfessionMasteryContextHtml(model.definition.toolType)}

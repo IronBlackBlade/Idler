@@ -82,6 +82,187 @@
     }
 }
 
+/* Telefon: wspólny, czytelny przepływ dla aktywności zbierackich i wypraw */
+@media (max-width: 700px) {
+    html body #screen-mining-locations,
+    html body #screen-herbalism-locations,
+    html body #screen-fishing-locations,
+    html body #screen-hunting,
+    html body #screen-dungeons,
+    html body #screen-garden {
+        gap: 12px !important;
+    }
+
+    html body #screen-mining-locations > .screen-header p,
+    html body #screen-herbalism-locations > .screen-header p,
+    html body #screen-fishing-locations > .screen-header p,
+    html body #screen-hunting > .screen-header p,
+    html body #screen-dungeons > .screen-header p,
+    html body #screen-garden > .screen-header p {
+        max-width: 42rem;
+        margin-top: 5px !important;
+        line-height: 1.45 !important;
+    }
+
+    /* Jedna kolumna daje miejsce na nazwy, wymagania i przyciski */
+    html body #screen-mining-locations .mining-areas-list,
+    html body #screen-herbalism-locations .herbalism-areas-list,
+    html body #screen-fishing-locations .fishing-inline-areas-list {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 9px !important;
+    }
+
+    html body #screen-mining-locations .mining-area-card,
+    html body #screen-herbalism-locations .herbalism-area-card,
+    html body #screen-fishing-locations .fishing-area-card,
+    html body #screen-hunting .location-card,
+    html body #screen-dungeons .dng-card {
+        min-width: 0;
+        padding: 13px !important;
+        border-radius: 14px !important;
+    }
+
+    html body #screen-mining-locations .mining-area-card h3,
+    html body #screen-herbalism-locations .herbalism-area-card h3,
+    html body #screen-fishing-locations .fishing-area-card h3,
+    html body #screen-hunting .location-card h3,
+    html body #screen-dungeons .dng-title strong {
+        font-size: 16px !important;
+        line-height: 1.3 !important;
+    }
+
+    html body #screen-mining-locations .mining-area-info,
+    html body #screen-herbalism-locations .herbalism-area-info,
+    html body #screen-fishing-locations .fishing-area-info {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        align-items: stretch;
+        gap: 6px !important;
+    }
+
+    html body #screen-mining-locations .mining-area-info > span,
+    html body #screen-herbalism-locations .herbalism-area-info > span,
+    html body #screen-fishing-locations .fishing-area-info > span {
+        min-width: 0;
+        flex-wrap: wrap;
+        align-content: center;
+        padding: 8px !important;
+        line-height: 1.35;
+    }
+
+    html body #screen-mining-locations .mining-select-button,
+    html body #screen-mining-locations .mining-toggle-button,
+    html body #screen-herbalism-locations .herbalism-select-button,
+    html body #screen-herbalism-locations .herbalism-toggle-button,
+    html body #screen-fishing-locations .fishing-select-button,
+    html body #screen-fishing-locations .fishing-toggle-button,
+    html body #screen-hunting .location-enter-btn,
+    html body #screen-dungeons .dng-button,
+    html body #screen-garden .garden-action-button,
+    html body #screen-garden .garden-harvest-all-button {
+        min-height: 46px !important;
+        font-size: 14px !important;
+        font-weight: 700;
+        touch-action: manipulation;
+    }
+
+    html body #screen-mining-locations .mining-area-selected,
+    html body #screen-herbalism-locations .herbalism-area-selected,
+    html body #screen-fishing-locations .fishing-area-selected {
+        border-width: 2px !important;
+        box-shadow: 0 0 0 2px rgba(190, 160, 85, .12) !important;
+    }
+
+    html body #screen-mining-locations .mining-area-locked,
+    html body #screen-herbalism-locations .herbalism-area-locked,
+    html body #screen-fishing-locations .fishing-area-locked {
+        opacity: .78;
+    }
+
+    /* CTA przed wskaźnikami profesji; doświadczenie i szczegóły pozostają niżej */
+    html body #screen-mining-locations .mining-activity-card,
+    html body #screen-herbalism-locations .herbalism-activity-card {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        padding: 14px !important;
+    }
+    html body #screen-mining-locations .mining-activity-header,
+    html body #screen-herbalism-locations .herbalism-activity-header { order: 1; }
+    html body #screen-mining-locations .mining-cycle-label,
+    html body #screen-herbalism-locations .herbalism-cycle-label { order: 2; }
+    html body #screen-mining-locations .mining-cycle-bar,
+    html body #screen-herbalism-locations .herbalism-cycle-bar { order: 3; }
+    html body #screen-mining-locations .mining-toggle-button,
+    html body #screen-herbalism-locations .herbalism-toggle-button {
+        order: 4;
+        margin: 10px 0 3px !important;
+    }
+    html body #screen-mining-locations .mining-exp-label,
+    html body #screen-herbalism-locations .herbalism-exp-label { order: 5; }
+    html body #screen-mining-locations .mining-exp-bar,
+    html body #screen-herbalism-locations .herbalism-exp-bar { order: 6; }
+    html body #screen-mining-locations .profession-skills-open-button,
+    html body #screen-herbalism-locations .profession-skills-open-button { order: 7; }
+    html body #screen-mining-locations .mining-last-result,
+    html body #screen-herbalism-locations .herbalism-last-result { order: 8; }
+
+    html body #screen-fishing-locations .fishing-session-panel {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+        padding: 12px !important;
+    }
+    html body #screen-fishing-locations .fishing-session-panel > .fishing-section-heading { order: 1; }
+    html body #screen-fishing-locations .fishing-session-panel > .fishing-statistics { order: 2; }
+    html body #screen-fishing-locations .fishing-session-panel > .fishing-progress-stack {
+        display: contents !important;
+    }
+    html body #screen-fishing-locations .fishing-session-panel .fishing-progress-block.is-cycle { order: 3; }
+    html body #screen-fishing-locations .fishing-session-panel > .fishing-toggle-button {
+        order: 4;
+        margin: 0 !important;
+    }
+    html body #screen-fishing-locations .fishing-session-panel .fishing-progress-block:not(.is-cycle) { order: 5; }
+    html body #screen-fishing-locations .fishing-session-panel > .profession-skills-open-button { order: 6; }
+    html body #screen-fishing-locations .fishing-session-panel > .fishing-baits { order: 7; }
+
+    /* Zablokowany loch wyjaśnia warunek odblokowania zamiast ukrywać opis */
+    html body #screen-dungeons .dng-card.locked > .dng-desc {
+        display: block !important;
+        margin: 0 !important;
+        color: #c6b995 !important;
+        line-height: 1.45 !important;
+    }
+    html body #screen-dungeons .dng-card.locked .dng-button {
+        width: 100%;
+        min-height: 44px !important;
+    }
+
+    /* Rozwinięta lokacja polowania pokazuje statystyki jako czytelne pary */
+    html body #screen-hunting .location-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 7px !important;
+    }
+    html body #screen-hunting .location-info-box {
+        min-width: 0;
+        padding: 8px !important;
+    }
+
+    /* Ogród: pojedyncza kolumna utrzymuje czytelność nazw i akcji grządek */
+    html body #screen-garden .garden-plots {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 9px !important;
+    }
+    html body #screen-garden .garden-plot {
+        min-height: 0 !important;
+        padding: 13px !important;
+    }
+    html body #screen-garden .garden-plot-ready {
+        border-width: 2px !important;
+    }
+}
+
 /* Telefon: pusty panel narzędzia (brak narzędzia) zajmuje mało miejsca */
 @media (max-width: 700px) {
     html body .profession-tool-context-card.is-empty {
