@@ -1,5 +1,10 @@
 # Historia zmian Velmory
 
+## [0.5.170] - ZALEŻNOŚCI BUDYNKÓW OSADY
+- Ulepszanie wybranych budynków wymaga teraz odpowiedniego poziomu budynków powiązanych tematycznie.
+- Karty pokazują wymagane i posiadane poziomy, a ulepszenie jest zablokowane do spełnienia wymagań.
+- Szklarnia na poziomie 2 wymaga Chaty zielarza na poziomie 3.
+
 ## [0.5.169] - DOPRACOWANIE KAFELKÓW OSADY
 - Kafelek budynku ma teraz własną wysokość; rozwinięcie jednej karty nie rozciąga pozostałych pustą przestrzenią.
 - Ratusz pokazuje przeznaczenie „Rozwijanie budynków” zamiast niezwiązanych aktywności zbierackich.

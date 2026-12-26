@@ -174,14 +174,16 @@
   font-size: .88em;
 }
 
-#screen-settlement .settlement-building-cost h4 {
+#screen-settlement .settlement-building-cost h4,
+#screen-settlement .settlement-building-prerequisites h4 {
   margin-bottom: 6px;
   color: var(--vm-muted, #aab8b2);
   font-size: .82rem;
   text-transform: uppercase;
 }
 
-#screen-settlement .settlement-building-cost ul {
+#screen-settlement .settlement-building-cost ul,
+#screen-settlement .settlement-building-prerequisites ul {
   display: grid;
   gap: 5px;
   margin: 0;
@@ -189,7 +191,8 @@
   list-style: none;
 }
 
-#screen-settlement .settlement-building-cost li {
+#screen-settlement .settlement-building-cost li,
+#screen-settlement .settlement-building-prerequisites li {
   display: flex;
   justify-content: space-between;
   gap: 12px;

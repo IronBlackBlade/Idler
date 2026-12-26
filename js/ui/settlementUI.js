@@ -73,21 +73,36 @@ function getSettlementBuildingCardHtml(building) {
         return '<li class="' + (cost.enough ? "has-enough" : "needs-more") + '">' +
             "<span>" + cost.label + "</span><strong>" + formatSettlementNumber(cost.owned) + "/" + formatSettlementNumber(cost.required) + "</strong></li>";
     }).join("");
+    const unmetPrerequisites = building.prerequisites.filter((prerequisite) => {
+        return prerequisite.currentLevel < prerequisite.requiredLevel;
+    });
+    const prerequisitesHtml = building.prerequisites.length
+        ? '<div class="settlement-building-prerequisites"><h4>Wymagany poziom budynków</h4><ul>' +
+            building.prerequisites.map((prerequisite) => {
+                const enough = prerequisite.currentLevel >= prerequisite.requiredLevel;
+                return '<li class="' + (enough ? "has-enough" : "needs-more") + '"><span>' + prerequisite.name +
+                    '</span><strong>' + prerequisite.currentLevel + "/" + prerequisite.requiredLevel + "</strong></li>";
+            }).join("") + '</ul></div>'
+        : "";
     const buttonDisabled = atBuildingLimit || atTownHallLimit || !building.canUpgrade;
     const buttonLabel = atBuildingLimit
         ? "Maksymalny poziom"
         : atTownHallLimit
             ? "Ulepsz najpierw Ratusz"
-            : building.canUpgrade
-                ? "Ulepsz budynek"
-                : "Brakuje zasobów";
+            : unmetPrerequisites.length
+                ? "Rozwiń wymagane budynki"
+                : building.canUpgrade
+                    ? "Ulepsz budynek"
+                    : "Brakuje zasobów";
     const statusLabel = atBuildingLimit
         ? "Maksymalny poziom"
         : atTownHallLimit
             ? "Wymagany wyższy Ratusz"
-            : building.canUpgrade
-                ? "Gotowe do ulepszenia"
-                : "Brakuje zasobów";
+            : unmetPrerequisites.length
+                ? "Wymagany rozwój innych budynków"
+                : building.canUpgrade
+                    ? "Gotowe do ulepszenia"
+                    : "Brakuje zasobów";
 
     return '<details class="settlement-building-card' + (building.canUpgrade ? " is-affordable" : "") + '">' +
         '<summary class="settlement-building-header"><span class="settlement-building-icon">' + SETTLEMENT_BUILDING_ICONS[building.id] + '</span>' +
@@ -97,6 +112,7 @@ function getSettlementBuildingCardHtml(building) {
         '<span class="settlement-level" aria-label="Poziom ' + building.level + ' z ' + building.maxLevel + '">' + building.level + ' / ' + building.maxLevel + '</span></summary>' +
         '<div class="settlement-building-details"><p class="settlement-building-description">' + building.description + '</p>' +
         '<p class="settlement-building-bonus">' + getSettlementBuildingBonusText(building) + '</p>' +
+        prerequisitesHtml +
         '<div class="settlement-building-cost"><h4>Koszt następnego poziomu</h4><ul>' + costHtml + '</ul></div>' +
         '<button type="button" class="settlement-upgrade-button" onclick="upgradeSettlementBuildingFromUI(\'' + building.id + '\')" ' +
         (buttonDisabled ? "disabled" : "") + ">" + buttonLabel + "</button></div></details>";
@@ -112,7 +128,7 @@ function renderSettlementScreen() {
     const townHall = buildings.find((building) => building.id === "town_hall");
     container.innerHTML =
         '<div class="settlement-overview"><div><span class="settlement-eyebrow">Poziom osady</span>' +
-        '<strong>' + townHall.level + '</strong></div><p>Ratusz odblokowuje kolejne poziomy budynków. Premie działają stale, także poza ekranem osady.</p></div>' +
+        '<strong>' + townHall.level + '</strong></div><p>Ratusz odblokowuje kolejne poziomy, a część budynków wymaga rozwoju innych. Premie działają stale, także poza ekranem osady.</p></div>' +
         '<div class="settlement-building-grid">' + buildings.map(getSettlementBuildingCardHtml).join("") + '</div>';
 }
 
