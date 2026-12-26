@@ -1,5 +1,11 @@
 # Historia zmian Velmory
 
+## [0.5.158] - WYGLĄD
+- Kafle „Aktualna lokacja” i „Poziom” w Kopalni, Zielarstwie, Łowieniu i Alchemii na komputerze dopasowują szerokość do napisów zamiast rozciągać się na cały wiersz.
+
+## [0.5.157] - WYGLĄD
+- Panel narzędzia w Kopalni, Zielarstwie, Łowieniu, Alchemii, Gotowaniu i Wytwarzaniu na komputerze: ranga, ulepszenie i wymagania w trzech zwartych kolumnach bez pustych pól; sekcje jako czytelne, jednakowe panele (zastępuje płaski układ).
+
 ## [0.5.156] - UKŁAD PANELU NARZĘDZIA
 - Statusy narzędzia przeniesiono z nagłówka do osobnej prawej kolumny pod nim.
 - Przyciski profesji są przy prawej krawędzi nagłówka, a postęp i ulepszenie zaczynają się bezpośrednio pod nim.
