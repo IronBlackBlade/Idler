@@ -1,5 +1,9 @@
 # Historia zmian Velmory
 
+## [0.5.167] - ZWIJANE BUDYNKI OSADY
+- Karty budynków osady są zwijane; nagłówek stale pokazuje poziom, aktywność materiałów i stan ulepszenia.
+- Budynek, który można ulepszyć, jest podświetlony na zielono.
+
 ## [0.5.166] - ROZWOJOWE KOSZTY OSADY
 - Ilości podstawowych materiałów i złota rosną wraz z poziomem ulepszenia budynku.
 - Od poziomu 3, a następnie 5, 7 i 9, do kosztu dochodzą coraz rzadsze materiały z odpowiadającej aktywności.

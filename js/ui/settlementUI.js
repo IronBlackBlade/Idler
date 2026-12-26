@@ -81,16 +81,24 @@ function getSettlementBuildingCardHtml(building) {
             : building.canUpgrade
                 ? "Ulepsz budynek"
                 : "Brakuje zasobów";
+    const statusLabel = atBuildingLimit
+        ? "Maksymalny poziom"
+        : atTownHallLimit
+            ? "Wymagany wyższy Ratusz"
+            : building.canUpgrade
+                ? "Gotowe do ulepszenia"
+                : "Brakuje zasobów";
 
-    return '<article class="settlement-building-card">' +
-        '<header class="settlement-building-header"><span class="settlement-building-icon">' + SETTLEMENT_BUILDING_ICONS[building.id] + '</span>' +
+    return '<details class="settlement-building-card' + (building.canUpgrade ? " is-affordable" : "") + '">' +
+        '<summary class="settlement-building-header"><span class="settlement-building-icon">' + SETTLEMENT_BUILDING_ICONS[building.id] + '</span>' +
         '<div><h3>' + building.name + '</h3><p>' + building.description + '</p>' +
-        '<small class="settlement-resource-source">Materiały z: ' + building.resourceSource + '</small></div>' +
-        '<span class="settlement-level">Poz. ' + building.level + ' / ' + building.maxLevel + '</span></header>' +
-        '<p class="settlement-building-bonus">' + getSettlementBuildingBonusText(building) + '</p>' +
+        '<small class="settlement-resource-source">Materiały z: ' + building.resourceSource + '</small>' +
+        '<small class="settlement-building-status' + (building.canUpgrade ? " is-ready" : "") + '">' + statusLabel + '</small></div>' +
+        '<span class="settlement-level">Poz. ' + building.level + ' / ' + building.maxLevel + '</span></summary>' +
+        '<div class="settlement-building-details"><p class="settlement-building-bonus">' + getSettlementBuildingBonusText(building) + '</p>' +
         '<div class="settlement-building-cost"><h4>Koszt następnego poziomu</h4><ul>' + costHtml + '</ul></div>' +
         '<button type="button" class="settlement-upgrade-button" onclick="upgradeSettlementBuildingFromUI(\'' + building.id + '\')" ' +
-        (buttonDisabled ? "disabled" : "") + ">" + buttonLabel + "</button></article>";
+        (buttonDisabled ? "disabled" : "") + ">" + buttonLabel + "</button></div></details>";
 }
 
 function renderSettlementScreen() {
