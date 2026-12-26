@@ -1,5 +1,12 @@
 # Historia zmian Velmory
 
+## [0.5.147] - MOBILNE AKTYWNOŚCI
+- Uporządkowano mobilny przepływ kopalni, zielarstwa, łowienia, polowania i lochów krótkimi instrukcjami i czytelniejszymi kartami.
+- Wyróżniono główne przyciski aktywności, poprawiono kolejność postępu oraz zwiększono wygodę dotyku.
+- Na telefonie wymagania zablokowanego lochu pozostają widoczne, a statystyki lokacji polowania są łatwiejsze do odczytania.
+- Widok ogrodu pokazuje grządki w jednej kolumnie, z mocniej zaznaczonymi gotowymi zbiorami.
+- Usunięto powtórzoną regułę CSS dla liczby szybkiej mikstury.
+
 ## [0.5.146] - SAVE
 - Podniesiono numer wersji gry i projektu do 0.5.146.
 - Import zapisu sprawdza wymagany poziom postaci oraz podstawowe wartości liczbowe.
