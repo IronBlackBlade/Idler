@@ -1,0 +1,146 @@
+/* Kopalnia, Zielarstwo i Łowienie: jeden wspólny styl ekranu.
+   Ładowane na końcu, żeby wygrać ze starszymi, osobnymi stylami ekranów. */
+
+/* Tło i ramka całego ekranu */
+html body :is(#screen-mining-locations, #screen-herbalism-locations, #screen-fishing-locations).screen {
+    padding: 21px !important;
+    background: linear-gradient(145deg, #202b31, #172329) !important;
+    border: 1px solid rgba(117, 153, 147, .3) !important;
+}
+
+/* Nagłówek z pionowym paskiem */
+html body :is(#screen-mining-locations, #screen-herbalism-locations, #screen-fishing-locations) > .screen-header {
+    margin: 0 0 14px !important;
+    padding: 0 0 12px !important;
+}
+
+html body :is(#screen-mining-locations, #screen-herbalism-locations, #screen-fishing-locations) > .screen-header h2 {
+    margin: 0 0 6px !important;
+    padding: 0 0 0 13px !important;
+    border: 0 !important;
+    border-left: 3px solid #527d70 !important;
+}
+
+/* Główna karta aktywności */
+html body #screen-mining-locations #mining-activity,
+html body #screen-herbalism-locations #herbalism-activity,
+html body #screen-fishing-locations #fishing-activity .fishing-primary-panel {
+    margin: 0 !important;
+    padding: 14px !important;
+    background: linear-gradient(145deg, #263238, #1a2328) !important;
+    border: 1px solid rgba(117, 153, 147, .38) !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+}
+
+html body #screen-fishing-locations #fishing-activity {
+    padding: 0 !important;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Kafle „Aktualna lokacja” i „Poziom” */
+html body :is(#screen-mining-locations .mining-activity-header, #screen-herbalism-locations .herbalism-activity-header, #screen-fishing-locations .fishing-activity-header) > div:first-child,
+html body :is(#screen-mining-locations, #screen-herbalism-locations, #screen-fishing-locations) :is(.mining-current-level, .herbalism-current-level, .fishing-current-level) {
+    align-self: stretch !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    padding: 9px 12px !important;
+    background: rgba(13, 25, 30, .52) !important;
+    border: 1px solid rgba(117, 153, 147, .28) !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+
+/* Ostatni wynik w ramce */
+html body :is(#screen-mining-locations .mining-last-result, #screen-herbalism-locations .herbalism-last-result, #screen-fishing-locations .fishing-last-result) {
+    padding: 12px !important;
+    background: rgba(13, 25, 30, .42) !important;
+    border: 1px solid rgba(117, 153, 147, .28) !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+}
+
+/* Łowienie: paski postępu bez dodatkowych ramek, jak w kopalni */
+html body #screen-fishing-locations #fishing-activity .fishing-progress-block {
+    padding: 0 !important;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+html body #screen-fishing-locations #fishing-activity :is(.fishing-exp-bar, .fishing-cycle-bar) {
+    background: #11191d !important;
+    border: 1px solid rgba(117, 153, 147, .34) !important;
+}
+
+/* Lista obszarów: odstęp od karty aktywności */
+html body :is(#screen-mining-locations #mining-areas-list, #screen-herbalism-locations #herbalism-areas-list) {
+    margin-top: 14px !important;
+}
+
+/* Łowiska bez dodatkowego panelu dookoła, karty jak w kopalni */
+html body #screen-fishing-locations #fishing-activity .fishing-inline-areas {
+    padding: 0 !important;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+html body :is(#screen-mining-locations .mining-area-card, #screen-herbalism-locations .herbalism-area-card, #screen-fishing-locations .fishing-area-card) {
+    padding: 11px !important;
+    background: linear-gradient(155deg, #27343a, #1a2429) !important;
+    border: 1px solid rgba(117, 153, 147, .38) !important;
+    border-radius: 12px !important;
+}
+
+html body :is(#screen-mining-locations .mining-area-selected, #screen-herbalism-locations .herbalism-area-selected, #screen-fishing-locations .fishing-area-selected) {
+    background: linear-gradient(155deg, #2b3d3a, #1b2b2b) !important;
+    border-color: rgba(177, 138, 80, .82) !important;
+}
+
+html body #screen-fishing-locations .fishing-area-card .fishing-area-card-header {
+    align-items: flex-start !important;
+    padding: 9px 10px !important;
+    background: rgba(13, 25, 30, .46) !important;
+    border: 1px solid rgba(117, 153, 147, .22) !important;
+    border-radius: 9px !important;
+}
+
+/* Pozostałe panele łowienia (rekordy, ostatni połów, zlecenia) */
+html body #screen-fishing-locations #fishing-activity :is(.fishing-record-book, .fishing-orders) {
+    background: linear-gradient(145deg, #263238, #1a2328) !important;
+    border: 1px solid rgba(117, 153, 147, .38) !important;
+    box-shadow: none !important;
+}
+
+/* Panel narzędzia: ten sam wygląd na trzech ekranach */
+html body :is(#screen-mining-locations, #screen-herbalism-locations, #screen-fishing-locations).screen .profession-tool-context-card {
+    background: linear-gradient(145deg, #252f35, #1d272d) !important;
+    border: 1px solid rgba(117, 153, 147, .4) !important;
+    border-radius: 10px !important;
+}
+
+/* Łowienie: przynęty w takiej samej ramce jak „ostatni wynik” */
+html body #screen-fishing-locations.screen #fishing-activity .fishing-baits {
+    padding: 12px !important;
+    background: rgba(13, 25, 30, .42) !important;
+    border: 1px solid rgba(117, 153, 147, .28) !important;
+    border-radius: 10px !important;
+}
+
+/* Telefon: mniejsze marginesy i pełne nazwy przynęt */
+@media (max-width: 700px) {
+    html body :is(#screen-mining-locations, #screen-herbalism-locations, #screen-fishing-locations).screen {
+        padding: 12px !important;
+    }
+
+    html body #screen-fishing-locations .fishing-bait-grid :is(.fishing-bait-details, .fishing-bait-details *) {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        overflow-wrap: anywhere;
+    }
+}

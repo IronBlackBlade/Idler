@@ -69,7 +69,8 @@
     "css/velmoraAreaAccordion.css",
     "css/velmoraCookingTabs.css",
     "css/velmoraCraftingCollapse.css",
-    "css/professionSkills.css"
+    "css/professionSkills.css",
+    "css/velmoraGatheringUnify.css"
   ],
   "js": [
     "js/version.js",

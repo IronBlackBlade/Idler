@@ -1,5 +1,11 @@
 # Historia zmian Velmory
 
+## [0.5.172] - JEDEN STYL: KOPALNIA, ZIELARSTWO, ŁOWIENIE
+
+- Trzy ekrany zbieractwa mają to samo tło, nagłówek z pionowym paskiem, karty, kafle, paski postępu i ramki obszarów.
+- Mikstury do szybkiego picia w kopalni i zielarstwie są pod nagłówkiem ekranu.
+- Telefon: mniejsze marginesy i pełne nazwy przynęt.
+
 ## [0.5.171] - ZAPIS W CHMURZE
 - Okno konfliktu zapisów pokazuje teraz szczegóły obu zapisów (poziom, złoto, osiągnięcia, towarzysze, poziomy profesji) i podpowiada, który ma większy postęp albo że zapisy się krzyżują.
 
