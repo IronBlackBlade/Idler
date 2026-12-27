@@ -302,6 +302,24 @@ const SETTLEMENT_TIERED_MATERIALS = Object.freeze({
         { itemId: "dragonsteel_ingot", quantity: 1, unlockLevel: 9 }
     ]
 });
+const SETTLEMENT_BUILDING_DEPENDENCIES = Object.freeze({
+    workshop: [{ buildingId: "mining_guild", divisor: 2, minimumLevel: 1 }],
+    library: [{ buildingId: "herbalist_hut", divisor: 1, minimumLevel: 1 }],
+    watchtower: [{ buildingId: "mining_guild", divisor: 1, minimumLevel: 1 }],
+    barracks: [{ buildingId: "watchtower", divisor: 1, minimumLevel: 1 }],
+    market: [
+        { buildingId: "fishing_dock", divisor: 1, minimumLevel: 1 },
+        { buildingId: "watchtower", divisor: 2, minimumLevel: 1 }
+    ],
+    training_ground: [{ buildingId: "barracks", divisor: 1, minimumLevel: 1 }],
+    greenhouse: [{ buildingId: "herbalist_hut", divisor: 1, minimumLevel: 1, levelOffset: 1, firstLevelRequirement: 1 }],
+    alchemy_lab: [{ buildingId: "herbalist_hut", divisor: 1, minimumLevel: 1 }],
+    cookhouse: [
+        { buildingId: "fishing_dock", divisor: 1, minimumLevel: 1 },
+        { buildingId: "herbalist_hut", divisor: 2, minimumLevel: 1 }
+    ],
+    artisans_guild: [{ buildingId: "workshop", divisor: 1, minimumLevel: 1 }]
+});
 
 function ensureSettlementState() {
     if (!player.settlement || typeof player.settlement !== "object" || Array.isArray(player.settlement)) {
@@ -382,6 +400,26 @@ function getSettlementBuildingUpgradeCost(buildingId) {
     };
 }
 
+function getSettlementBuildingPrerequisites(buildingId) {
+    if (!SETTLEMENT_BUILDINGS[buildingId]) {
+        return [];
+    }
+
+    const targetLevel = getSettlementBuildingLevel(buildingId) + 1;
+    return (SETTLEMENT_BUILDING_DEPENDENCIES[buildingId] || []).map((dependency) => {
+        const calculatedLevel = targetLevel === 1 && dependency.firstLevelRequirement
+            ? dependency.firstLevelRequirement
+            : Math.ceil(targetLevel / dependency.divisor) + (dependency.levelOffset || 0);
+        const requiredLevel = Math.min(SETTLEMENT_BUILDINGS[dependency.buildingId].maxLevel, Math.max(dependency.minimumLevel, calculatedLevel));
+        return {
+            buildingId: dependency.buildingId,
+            name: SETTLEMENT_BUILDINGS[dependency.buildingId].name,
+            currentLevel: getSettlementBuildingLevel(dependency.buildingId),
+            requiredLevel
+        };
+    });
+}
+
 function canUpgradeSettlementBuilding(buildingId) {
     const building = SETTLEMENT_BUILDINGS[buildingId];
     if (!building) {
@@ -390,6 +428,12 @@ function canUpgradeSettlementBuilding(buildingId) {
 
     const currentLevel = getSettlementBuildingLevel(buildingId);
     if (currentLevel >= getSettlementBuildingUpgradeLimit(buildingId)) {
+        return false;
+    }
+
+    if (getSettlementBuildingPrerequisites(buildingId).some((prerequisite) => {
+        return prerequisite.currentLevel < prerequisite.requiredLevel;
+    })) {
         return false;
     }
 
@@ -459,6 +503,7 @@ function getSettlementBuildingInfo() {
         level: getSettlementBuildingLevel(building.id),
         maxLevel: getSettlementBuildingUpgradeLimit(building.id),
         cost: getSettlementBuildingUpgradeCost(building.id),
+        prerequisites: getSettlementBuildingPrerequisites(building.id),
         canUpgrade: canUpgradeSettlementBuilding(building.id),
         bonusesPerLevel: { ...building.bonusesPerLevel }
     }));
