@@ -1,12 +1,9 @@
 const crystalPeaks = {
     id: "crystalPeaks",
 
-    name: "💎 Szczyty Śpiewających Kryształów",
+    name: "💎 Korona Kryształowych Gór",
 
-    description:
-        "Wysokogórska kraina pełna lewitujących kryształów, " +
-        "pryzmatycznych bestii i pradawnych konstruktów.",
-
+    description: "Rozległy masyw górski pełen rzadkich minerałów i kryształów. Niektóre kryształy lewitują lub wydają dźwięki na wietrze, a w skałach kryją się komory i nieznane konstrukcje.",
     recommendedLevel: 100,
     chestGoldMultiplier: 2170,
     requiredLevel: 100,

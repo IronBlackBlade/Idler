@@ -1,13 +1,13 @@
 const forest = {
     id: "forest",
-    name: "🌳 Szmaragdowy Las",
-    description: "Spokojny las pełen słabych stworzeń.",
+    name: "🌿 Zielone Pogranicze",
+    description: "Rozległy obszar leśny na obrzeżach cywilizacji, niedaleko Arven. Stare trakty handlowe, polany i opuszczone gospodarstwa stopniowo ustępują tu głębszym partiom dziczy.",
     recommendedLevel: 1,
     requiredLevel: 1,
 
     boss: {
         id: "goblin_chief",
-        name: "👑 Goblini Herszt",
+        name: "👑 Strażnik Starego Traktu",
         hp: 450,
         attack: 20,
         gold: 75,
@@ -35,7 +35,7 @@ const forest = {
     enemies: [
         {
             id: "beetle",
-            name: "Chrząszcz",
+            name: "Leśny pancerzowiec",
             hp: 20,
             attack: 3,
             gold: 2,
@@ -49,7 +49,7 @@ const forest = {
 
         {
             id: "sheep",
-            name: "Owca",
+            name: "Zaroślowy skrytożerca",
             hp: 28,
             attack: 4,
             gold: 3,
@@ -62,7 +62,7 @@ const forest = {
         },
         {
             id: "rat",
-            name: "Olbrzymi szczur",
+            name: "Drobny leśny padlinożerca",
             hp: 40,
             attack: 5,
             gold: 5,
@@ -75,7 +75,7 @@ const forest = {
         },
         {
             id: "wolf",
-            name: "Młody wilk",
+            name: "Leśny drapieżnik",
             hp: 60,
             attack: 7,
             gold: 8,
@@ -88,7 +88,7 @@ const forest = {
         },
         {
             id: "goblin",
-            name: "Goblin",
+            name: "Zbieracz z pogranicza",
             hp: 85,
             attack: 9,
             gold: 12,

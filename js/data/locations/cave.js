@@ -1,14 +1,14 @@
 const cave = {
     id: "cave",
-    name: "⛰️ Jaskinie Cichego Kamienia",
-    description: "Ciemna jaskinia pełna niebezpiecznych stworzeń.",
+    name: "⛰️ Kamienne Pogranicze",
+    description: "Rozległy system naturalnych jaskiń i dawnych wyrobisk górniczych na obrzeżach terytoriów podziemnej cywilizacji. Znajdują się tu opuszczone szyby, podziemne jeziora i zamknięte przejścia prowadzące głębiej.",
     recommendedLevel: 10,
     chestGoldMultiplier: 4.7,
     requiredLevel: 10,
 
     boss: {
         id: "kobold_king",
-        name: "👑 Król Koboldów",
+        name: "👑 Strażnik Głębokiego Szybu",
         hp: 600,
         attack: 28,
         gold: 360,
@@ -37,7 +37,7 @@ const cave = {
     enemies: [
         {
             id: "bat",
-            name: "Nietoperz",
+            name: "Nietoperz jaskiniowy",
             hp: 70,
             attack: 8,
             gold: 22,
@@ -50,7 +50,7 @@ const cave = {
         },
         {
             id: "cave_spider",
-            name: "Pająk jaskiniowy",
+            name: "Pająk skalny",
             hp: 85,
             attack: 10,
             gold: 28,
@@ -63,7 +63,7 @@ const cave = {
         },
         {
             id: "skeleton",
-            name: "Szkielet",
+            name: "Szkielet górnika",
             hp: 105,
             attack: 12,
             gold: 36,
@@ -76,7 +76,7 @@ const cave = {
         },
         {
             id: "kobold",
-            name: "Kobold",
+            name: "Skalny padlinożerca",
             hp: 135,
             attack: 14,
             gold: 48,
@@ -89,7 +89,7 @@ const cave = {
         },
         {
             id: "stone_golem",
-            name: "Kamienny golem",
+            name: "Kamienny strażnik",
             hp: 170,
             attack: 17,
             gold: 70,

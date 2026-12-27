@@ -1,10 +1,10 @@
 const volcano = {
     id: "volcano",
 
-    name: "🌋 Pustkowie Wiecznego Żaru",
+    name: "🌋 Pogranicze Popiołów",
 
     description:
-        "Spalona kraina pełna lawy, ognistych bestii i rozgrzanych żywiołaków.",
+        "Rozległy obszar wulkaniczny pól zastygłej lawy, jezior magmy i pustkowi pokrytych popiołem. Dawne osady, kopalnie i warsztaty zniknęły pod warstwami żużlu, a rzadkie minerały wciąż przyciągają poszukiwaczy.",
 
     recommendedLevel: 45,
     chestGoldMultiplier: 117,
@@ -84,7 +84,7 @@ const volcano = {
 
         {
             id: "lava_hound",
-            name: "Ogar lawy",
+            name: "Ogar żużlowy",
 
             hp: 650,
             attack: 68,
@@ -110,7 +110,7 @@ const volcano = {
 
         {
             id: "charred_skeleton",
-            name: "Zwęglony szkielet",
+            name: "Zwęglony wojownik",
 
             hp: 760,
             attack: 76,
@@ -142,7 +142,7 @@ const volcano = {
 
         {
             id: "magma_golem",
-            name: "Magmowy golem",
+            name: "Obsydianowy kolos",
 
             hp: 900,
             attack: 84,
@@ -174,7 +174,7 @@ const volcano = {
 
         {
             id: "fire_elemental",
-            name: "Żywiołak ognia",
+            name: "Istota żaru",
 
             hp: 1050,
             attack: 92,

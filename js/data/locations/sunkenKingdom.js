@@ -1,8 +1,8 @@
 const sunkenKingdom = {
     id: "sunkenKingdom",
-    name: "🌊 Królestwo pod Falami",
+    name: "🌊 Zatopione Dziedzictwo",
     description:
-        "Ruiny dawnego królestwa spoczywające pod wzburzonym morzem, zamieszkane przez topielców i istoty głębin.",
+        "Pozostałości dawnego podwodnego królestwa: zatopione pałace, zniszczone dzielnice i monumentalne konstrukcje pokryte koralowcami. Ruiny nie są martwe — nadal zamieszkują je stworzenia głębin, a część budowli służy obecnym mieszkańcom podwodnego świata.",
     recommendedLevel: 80,
     chestGoldMultiplier: 783,
     requiredLevel: 80,
@@ -45,7 +45,7 @@ const sunkenKingdom = {
     enemies: [
         {
             id: "drowned_royal_guard",
-            name: "Topielec Królewskiej Gwardii",
+            name: "Strażnik Zatopionego Dworu",
             hp: 1100,
             attack: 125,
             gold: 14500,
@@ -67,7 +67,7 @@ const sunkenKingdom = {
         },
         {
             id: "deep_hunter",
-            name: "Głębinowy Łowca",
+            name: "Głębinowy łowca",
             hp: 1280,
             attack: 138,
             gold: 17600,
@@ -89,7 +89,7 @@ const sunkenKingdom = {
         },
         {
             id: "abyss_siren",
-            name: "Syrena Otchłani",
+            name: "Syrena głębin",
             hp: 1500,
             attack: 152,
             gold: 21300,

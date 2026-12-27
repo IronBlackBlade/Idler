@@ -107,8 +107,8 @@ test("ekran Kodeksu: Kroniki i Atlas, zablokowane wpisy jako ❓, brak pustych d
     assert.match(r.chronicles, /Era Odbudowy/);
     assert.doesNotMatch(r.chronicles, /Kilkaset lat temu świat doznał/);
     assert.equal(r.lockedChronicles, 3);
-    assert.match(r.atlas, /Szmaragdowy Las/);
-    assert.doesNotMatch(r.atlas, /Pustkowie Wiecznego Żaru/);
+    assert.match(r.atlas, /Zielone Pogranicze/);
+    assert.doesNotMatch(r.atlas, /Pogranicze Popiołów/);
     assert.equal(r.atlasLocked, 9);
     await g.close();
 });

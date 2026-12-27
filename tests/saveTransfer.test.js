@@ -237,7 +237,7 @@ test("zarządzanie zapisem pokazuje poziom i lokację aktywnej postaci", async (
     });
 
     assert.match(r, /Ada · poziom 17/);
-    assert.match(r, /Szmaragdowy Las/);
+    assert.match(r, /Zielone Pogranicze/);
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });

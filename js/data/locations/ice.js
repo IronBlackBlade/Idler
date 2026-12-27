@@ -1,10 +1,10 @@
 const ice = {
     id: "ice",
 
-    name: "❄️ Kraina Szronu Pamięci",
+    name: "❄️ Białe Rubieże",
 
     description:
-        "Skuta lodem kraina zamieszkana przez mroźne duchy, olbrzymy i żywiołaki.",
+        "Rozległa, niegościnna północna kraina skutej lodem dolin, zamarzniętych jezior i skalistych przełęczy. Dawne szlaki handlowe i opuszczone osady przypominają o mieszkańcach, którzy nie zdołali przetrwać surowego klimatu.",
 
     recommendedLevel: 30,
     chestGoldMultiplier: 58,
@@ -12,7 +12,7 @@ const ice = {
 
     boss: {
         id: "frost_queen",
-        name: "👑 Królowa Mrozu",
+        name: "👑 Władczyni Lodowego Szczytu",
 
         hp: 6500,
         attack: 120,
@@ -85,7 +85,7 @@ const ice = {
 
         {
             id: "ice_wolf",
-            name: "Lodowy wilk",
+            name: "Biały wilk",
 
             hp: 360,
             attack: 42,
@@ -111,7 +111,7 @@ const ice = {
 
         {
             id: "frozen_warrior",
-            name: "Zamarznięty wojownik",
+            name: "Zamarznięty wartownik",
 
             hp: 430,
             attack: 49,

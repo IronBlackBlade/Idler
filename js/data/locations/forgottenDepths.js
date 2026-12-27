@@ -1,12 +1,9 @@
 const forgottenDepths = {
     id: "forgottenDepths",
 
-    name: "🕳️ Głębie Zapomnianych Kuźni",
+    name: "🕳️ Imperium Pod Kamieniem",
 
-    description:
-        "Podziemne miasto pradawnych krasnoludów, zalane żarem magmowych kuźni, " +
-        "pełne zardzewiałych golemów, widm górników i pradawnych automatów.",
-
+    description: "Rozległy podziemny kompleks z dzielnicami wydobywczymi, kuźniami, warsztatami i szybami transportowymi. Część miasta należy do Kordunów, którzy podczas rozbudowy kopalń natrafili na starsze, opuszczone sektory.",
     recommendedLevel: 110,
     chestGoldMultiplier: 3150,
     requiredLevel: 110,

@@ -2,10 +2,10 @@ const ruins = {
     id: "ruins",
 
     name:
-        "🏛️ Twierdza Wygasłych Wart",
+        "🏛️ Cytadela Ostatniego Przymierza",
 
     description:
-        "Pozostałości pradawnej twierdzy, strzeżone przez ożywione zbroje i niespokojne duchy.",
+        "Ruiny potężnej twierdzy, niegdyś punktu obronnego i miejsca spotkań kilku państw. Jej mury, dawne koszary i zapieczętowane komnaty kryją ślady przymierza, którego historia niemal zaginęła.",
 
     recommendedLevel: 20,
     chestGoldMultiplier: 20,
@@ -15,7 +15,7 @@ const ruins = {
         id: "ancient_guardian",
 
         name:
-            "👑 Pradawny Strażnik",
+            "👑 Ostatni Dowódca",
 
         hp: 2500,
         attack: 72,
@@ -91,7 +91,7 @@ const ruins = {
 
         {
             id: "ruin_scavenger",
-            name: "Zbieracz z ruin",
+            name: "Łupieżca cytadeli",
 
             hp: 190,
             attack: 24,
@@ -155,7 +155,7 @@ const ruins = {
 
         {
             id: "ruin_sentinel",
-            name: "Strażnik ruin",
+            name: "Strażnik cytadeli",
 
             hp: 270,
             attack: 32,
@@ -187,7 +187,7 @@ const ruins = {
 
         {
             id: "spectral_knight",
-            name: "Widmowy rycerz",
+            name: "Widmowy obrońca",
 
             hp: 320,
             attack: 36,

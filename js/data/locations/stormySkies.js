@@ -1,13 +1,9 @@
 const stormySkies = {
     id: "stormySkies",
 
-    name: "⛈️ Niebiosa Nieustającej Burzy",
+    name: "⛈️ Archipelag Rozszalałych Niebios",
 
-    description:
-        "Archipelag latających wysp ponad wiecznym nawałnicznym frontem, " +
-        "gdzie grzmiące rocze, burzowe elementale i niebiańscy templariusze " +
-        "strzegą pradawnej Błyskawicznej Cytadeli.",
-
+    description: "Archipelag latających wysp nad rozległym frontem burzowym. Skaliste wyspy łączą mosty i naturalne przejścia, a na ich szczytach stoją ruiny wież obserwacyjnych i Cytadela Burz.",
     recommendedLevel: 120,
     chestGoldMultiplier: 4300,
     requiredLevel: 120,

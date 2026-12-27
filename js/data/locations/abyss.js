@@ -1,14 +1,14 @@
 const abyss = {
     id: "abyss",
-    name: "🌌 Rubieże Otchłani",
+    name: "🌌 Ziemie Pękniętej Rzeczywistości",
     description:
-        "Niestabilna kraina rozdarć wymiarowych, utraconych wspomnień i istot zrodzonych poza znanym światem.",
+        "Fragment prawdziwego świata szczególnie mocno dotknięty skutkami Wielkiego Rozdarcia. Unoszące się fragmenty terenu, ruiny o zmiennym układzie i miejsca, w których przeszłość nakłada się na teraźniejszość, czynią ten obszar nieprzewidywalnym.",
     recommendedLevel: 65,
     chestGoldMultiplier: 283,
     requiredLevel: 65,
     boss: {
         id: "abyss_lord",
-        name: "👑 Władca Otchłani",
+        name: "👑 Władca Szczeliny",
         hp: 17000,
         attack: 195,
         gold: 15500,
@@ -67,7 +67,7 @@ const abyss = {
         },
         {
             id: "dimension_weaver",
-            name: "Tkacz wymiarów",
+            name: "Szczelinowiec",
             hp: 930,
             attack: 96,
             gold: 6500,
@@ -111,7 +111,7 @@ const abyss = {
         },
         {
             id: "void_herald",
-            name: "Herold Pustki",
+            name: "Herold szczeliny",
             hp: 1280,
             attack: 116,
             gold: 9600,
@@ -133,7 +133,7 @@ const abyss = {
         },
         {
             id: "rift_architect",
-            name: "Architekt Rozdarcia",
+            name: "Konstrukcja z pogranicza",
             hp: 1500,
             attack: 126,
             gold: 11800,

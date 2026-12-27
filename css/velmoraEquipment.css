@@ -594,3 +594,61 @@ html body .equipment-loadout-card .equipment-loadout-chevron {
 html body .equipment-loadout-card.is-collapsed > header {
     margin: 0 !important;
 }
+
+/* Zapisane komplety: zwinięta karta to jeden wiersz (ikona, nazwa, stan, przyciski) */
+html body .equipment-loadouts-panel { padding: 10px !important; }
+html body .equipment-loadouts-header { margin-bottom: 8px !important; }
+html body .equipment-loadouts-header span { display: none !important; }
+html body .equipment-loadout-list { gap: 6px !important; align-items: start; }
+html body .equipment-loadout-card.is-collapsed {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px !important;
+    min-height: 0 !important;
+    padding: 6px 30px 6px 8px !important;
+}
+html body .equipment-loadout-card.is-collapsed > header {
+    display: flex !important;
+    flex: 1 1 150px;
+    align-items: center;
+    gap: 7px !important;
+    min-width: 0;
+    padding: 0 !important;
+}
+html body .equipment-loadout-card.is-collapsed > header .equipment-loadout-icon {
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px;
+    font-size: 15px !important;
+}
+html body .equipment-loadout-card.is-collapsed > header small {
+    margin: 0 !important;
+    padding: 1px 7px !important;
+    font-size: 11px !important;
+    white-space: nowrap;
+}
+html body .equipment-loadout-card.is-collapsed > .equipment-loadout-actions {
+    display: flex !important;
+    flex: 0 0 auto;
+    gap: 5px !important;
+    margin: 0 !important;
+}
+html body .equipment-loadout-card.is-collapsed .equipment-loadout-actions button {
+    width: auto !important;
+    min-height: 30px !important;
+    padding: 3px 10px !important;
+    font-size: 13px !important;
+}
+html body .equipment-loadout-card.is-collapsed .equipment-loadout-chevron {
+    top: 50%;
+    transform: translateY(-50%);
+}
+@media (max-width: 700px) {
+    html body .equipment-loadout-list { grid-template-columns: minmax(0, 1fr) !important; }
+    html body .equipment-loadouts-header small { display: none !important; }
+    html body .equipment-loadout-card.is-collapsed { padding-right: 24px !important; flex-wrap: nowrap; }
+    html body .equipment-loadout-card.is-collapsed > header { flex: 1 1 0; flex-wrap: wrap; row-gap: 2px !important; }
+    html body .equipment-loadout-card.is-collapsed .equipment-loadout-actions button { padding: 3px 8px !important; }
+}

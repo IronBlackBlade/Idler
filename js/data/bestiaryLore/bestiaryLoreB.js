@@ -1,4 +1,4 @@
-/* Bestiariusz: Rubieże Otchłani, Zatopione Królestwo, Kryształowe Szczyty,
+/* Bestiariusz: Ziemie Pękniętej Rzeczywistości, Zatopione Królestwo, Kryształowe Szczyty,
    Zapomniane Głębie, Burzowe Niebiosa. */
 
 /* ---------- RUBIEŻE OTCHŁANI (abyss) ---------- */

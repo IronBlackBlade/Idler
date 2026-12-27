@@ -196,153 +196,74 @@ const WORLD_LORE = {
  */
 const REGION_LORE = {
     forest: {
-        loreName: "Szmaragdowy Las",
-        worldText:
-            "Rozległy las o miękkim świetle i wąskich ścieżkach, na które chętnie wychodzą " +
-            "początkujący wędrowcy. Pachnie żywicą, mchem i dymem z odległych obozów.",
-        history:
-            "Dawniej ciągnęły się tu pola uprawne i gościńce, którymi wędrowali kupcy. Gdy ludzie " +
-            "odeszli, las przejął drogi i zatarł granice, ale pozostawił ślady kamiennych mostków.",
+        loreName: "Zielone Pogranicze",
+        worldText: "Naturalny las na obrzeżach cywilizacji, niedaleko Arven. Polany, niewielkie osady i opuszczone gospodarstwa przechodzą w coraz głębszą dzicz, przez którą biegną stare trakty handlowe.",
+        history: "Przez ten obszar od pokoleń prowadziły szlaki kupieckie. Pozostałości budowli i dawnych gospodarstw świadczą o dawnych osadnikach, choć las stopniowo odzyskuje porzucone tereny.",
         riftConnection: null,
-        atmosphere:
-            "Liście szumią tak, jakby coś szeptały. Gdy zatrzymasz się na chwilę, szept cichnie, " +
-            "jakby las czekał, aż pójdziesz dalej."
+        atmosphere: "Wśród drzew słychać zwykłe odgłosy dzikiej przyrody. Im dalej od traktu, tym rzadziej dociera tu gwar cywilizacji."
     },
     cave: {
-        loreName: "Jaskinie Cichego Kamienia",
-        worldText:
-            "Sieć chłodnych jaskiń pod pagórkami, pełna wilgotnych korytarzy i krętych sal. " +
-            "Dźwięk w nich niesie się dziwnie daleko.",
-        history:
-            "Górnicy dawnych królestw wydrążyli tu pierwsze sztolnie. Kiedy żyły się wyczerpały, " +
-            "opuszczone korytarze zajęły stworzenia, które lubią ciemność.",
-        riftConnection:
-            "Mówi się, że po Rozdarciu niektóre korytarze zmieniły długość: tej samej drogi " +
-            "nie da się przejść dwa razy tak samo.",
-        atmosphere:
-            "Kropla spada na kamień, a potem jeszcze raz, chociaż nad Tobą nie ma niczego, co " +
-            "mogłoby kapać."
+        loreName: "Kamienne Pogranicze",
+        worldText: "System naturalnych komór i tuneli połączonych z dawnymi wyrobiskami. Pod ziemią znajdują się opuszczone szyby, obozy górnicze, podziemne jeziora i przejścia zamknięte przez osuwiska.",
+        history: "Wyrobiska powstawały przez wiele pokoleń na obrzeżach terytoriów podziemnej cywilizacji. Niewielkie placówki Kordunów nadal utrzymują się w pobliżu części dawnych szybów.",
+        riftConnection: null,
+        atmosphere: "Woda kapie ze sklepienia, a echo niesie odgłosy z komór, których nie widać z głównego szlaku."
     },
     ruins: {
-        loreName: "Twierdza Wygasłych Wart",
-        worldText:
-            "Zniszczona warownia otoczona pękniętymi murami. Ocalałe bramy nadal stoją, " +
-            "jakby czekały na kogoś, kto wróci.",
-        history:
-            "Twierdza strzegła kiedyś przełęczy i pamiętała więcej oblężeń, niż zapisano w kronikach. " +
-            "Upadła w ciągu jednej nocy, a jej załoga nie zostawiła żadnej wiadomości.",
-        riftConnection:
-            "To jedno z miejsc, gdzie ślady Wielkiego Rozdarcia są najwyraźniejsze: " +
-            "zbroje wciąż chodzą swoimi trasami, jakby noc upadku się nie skończyła.",
-        atmosphere:
-            "W oddali rozlega się dźwięk rogu. Zanim zdążysz się odwrócić, cichnie, a w murze " +
-            "nie ma nikogo, kto mógłby w niego zadąć."
+        loreName: "Cytadela Ostatniego Przymierza",
+        worldText: "Pozostałości rozległej twierdzy: mury obronne, koszary, sale dowodzenia i zapieczętowane pomieszczenia. W jej podziemiach zachowały się magazyny i komnaty, do których nie prowadzą już znane wejścia.",
+        history: "Cytadela była punktem obronnym i miejscem spotkań przedstawicieli kilku państw. Upadła przed Wielkim Rozdarciem lub w jego trakcie; zachowane symbole nie pozwalają odtworzyć pełnej historii przymierza.",
+        riftConnection: "Niektóre ślady w ruinach mogą mieć związek z Wielkim Rozdarciem, ale nie wszystkie anomalie dają się z nim powiązać.",
+        atmosphere: "Na murach wciąż widać ślady dawnych wart, a w pustych salach zalega cisza przerwana czasem metalicznym odgłosem."
     },
     ice: {
-        loreName: "Kraina Szronu Pamięci",
-        worldText:
-            "Błyszcząca, zimna kraina śniegów i lodowych jezior. Powietrze jest tu tak czyste, " +
-            "że każdy krok słychać z daleka.",
-        history:
-            "Dawne ludy budowały na lodzie świątynie i obserwatoria, wierząc, że mróz najlepiej " +
-            "przechowuje wspomnienia. Przetrwały po nich wieże, w które wmarzły całe okresy.",
-        riftConnection:
-            "Podania mówią, że lód zatrzymał część Echa z chwili Rozdarcia. Jeśli wpatrywać się " +
-            "w niego wystarczająco długo, zdaje się odbijać sceny, których nie było.",
-        atmosphere:
-            "Pod lodem majaczy kształt, który jest za duży na rybę i za regularny na skałę. " +
-            "Gdy podejdziesz bliżej, śnieg zasypuje ślad."
+        loreName: "Białe Rubieże",
+        worldText: "Rozległa północna kraina skutej lodem dolin, zamarzniętych jezior i skalistych przełęczy. Między opuszczonymi osadami biegną dawne szlaki handlowe.",
+        history: "Surowy klimat stopniowo wyludnił część osad. Niewielkie społeczności Narevów wciąż żyją w tej krainie, dostosowując się do długich zim i trudnych warunków.",
+        riftConnection: null,
+        atmosphere: "Wiatr przesuwa śnieg przez zamarznięte doliny. Na horyzoncie widać przełęcze, których przejście wymaga przygotowania."
     },
     volcano: {
-        loreName: "Pustkowie Wiecznego Żaru",
-        worldText:
-            "Spalona kraina czarnych skał i rzek lawy, nad którą unosi się gorące powietrze. " +
-            "Nocą żar rozświetla niebo na czerwono.",
-        history:
-            "Dawni kowale uważali to miejsce za najlepsze palenisko świata i wznosili tu wielkie " +
-            "kuźnie, zasilane z gorących źródeł ziemi. Z ich dzieł zostały tylko osmalone fundamenty.",
-        riftConnection:
-            "Według legend Rozdarcie przerwało powłokę ziemi właśnie tu i od tego czasu " +
-            "ziemia nie przestała płonąć.",
-        atmosphere:
-            "Ziemia pod stopami drży rytmicznie, jakby po drugiej stronie ktoś uderzał młotem " +
-            "w kowadło."
+        loreName: "Pogranicze Popiołów",
+        worldText: "Rozległy obszar wulkaniczny z polami zastygłej lawy, jeziorami magmy i pustkowiami pokrytymi popiołem. Pod warstwami żużlu kryją się dawne osady, kopalnie i warsztaty.",
+        history: "Zniszczone osady i opuszczone wyrobiska przypominają o tych, którzy próbowali wykorzystać bogactwa regionu. Kordunowie utrzymują tu niewielkie placówki, poszukując rzadkich minerałów.",
+        riftConnection: null,
+        atmosphere: "Ciepło bije od czarnych skał, a pył wulkaniczny osiada na każdym wystawionym na wiatr przedmiocie."
     },
     abyss: {
-        loreName: "Rubieże Otchłani",
-        worldText:
-            "Niespokojna kraina na skraju znanego świata, gdzie niebo, ziemia i odległość " +
-            "zachowują się wedle własnych zasad. Podróżnicy wracają stąd z opowieściami, " +
-            "których nie potrafią powtórzyć dwa razy tak samo.",
-        history:
-            "Kiedyś leżały tu zwykłe doliny i osady. Dziś nikt nie jest pewien, które z nich " +
-            "istniały naprawdę, a które są tylko wspomnieniem miejsca.",
-        riftConnection:
-            "Rubieże uważa się za najgłębszą bliznę po Wielkim Rozdarciu: miejsce, w którym " +
-            "rzeczywistość nie zdążyła się zagoić.",
-        atmosphere:
-            "Słyszysz własne imię wypowiedziane cudzym głosem. Gdy się odwracasz, droga za Tobą " +
-            "prowadzi w inne miejsce niż wcześniej."
+        loreName: "Ziemie Pękniętej Rzeczywistości",
+        worldText: "Fragment prawdziwego świata szczególnie mocno dotknięty Wielkim Rozdarciem. Unoszące się fragmenty terenu, ruiny o niezgodnych układach i miejsca, gdzie przeszłość nakłada się na teraźniejszość, tworzą nieprzewidywalny krajobraz.",
+        history: "Przed Rozdarciem znajdowały się tu doliny i osady. Ich pozostałości nadal są widoczne, choć część obszaru uległa deformacjom, których przyczyny pozostają nieznane.",
+        riftConnection: "To jeden z obszarów najbardziej bezpośrednio związanych z Wielkim Rozdarciem. Nie każda anomalia jest jednak Echem ani nie każda ma to samo źródło.",
+        atmosphere: "Znane punkty orientacyjne potrafią znaleźć się w innym miejscu, a ruiny czasem ukazują układ, którego przed chwilą nie było."
     },
     sunkenKingdom: {
-        loreName: "Królestwo pod Falami",
-        worldText:
-            "Pałace, mosty i wieże spoczywające pod wzburzonym morzem. Zielonkawe światło " +
-            "przebija się przez wodę i rzuca drżące cienie na kamienne posągi.",
-        history:
-            "Było to jedno z największych królestw nadmorskich, słynne z żeglarzy i map gwiazd. " +
-            "Zatonęło w ciągu jednej nocy, razem z flotą, archiwum i całą stolicą.",
-        riftConnection:
-            "Kroniki zgodnie podają, że morze pochłonęło królestwo w chwili Rozdarcia. Nie " +
-            "wiadomo jednak, czy fala nadeszła z zewnątrz, czy podniosła się z samego dna.",
-        atmosphere:
-            "Z głębi dobiega dzwon. Wyraźny, spokojny i bardzo stary. Dzwoni godzinę, której " +
-            "już nikt nie liczy."
+        loreName: "Zatopione Dziedzictwo",
+        worldText: "Pozostałości dawnego podwodnego królestwa: zatopione miasta, pałace, świątynie i dzielnice pokryte koralowcami. Podwodne tunele i jaskinie łączą dawne części dworu królewskiego.",
+        history: "Nie wiadomo, kim byli twórcy królestwa ani co doprowadziło do jego upadku. Część budowli jest nadal wykorzystywana przez mieszkańców głębin, wśród których są także Morvani.",
+        riftConnection: null,
+        atmosphere: "Wśród kolumn i koralowców poruszają się stworzenia głębin. Niektóre dawne przejścia wciąż prowadzą do zamieszkanych części zatopionych ruin."
     },
     crystalPeaks: {
-        loreName: "Szczyty Śpiewających Kryształów",
-        worldText:
-            "Wysokogórska kraina, w której kryształy unoszą się nad skałami i rozświetlają " +
-            "stoki. Wiatr wydobywa z nich dźwięki przypominające chór.",
-        history:
-            "Uczeni z Ery Wielkiej Pamięci przeniesli tu swoje archiwa, wierząc, że kryształy " +
-            "utrwalą wiedzę lepiej niż papier. Konstrukty, które je strzegły, działają do dziś.",
-        riftConnection:
-            "Część kryształów pękła w czasie Rozdarcia i zaczęła odtwarzać fragmenty zapisanych w " +
-            "nich rozmów. Podróżnicy twierdzą, że to najpiękniejszy i najbardziej niepokojący śpiew.",
-        atmosphere:
-            "Kryształ obok Ciebie drży i mówi cudzymi słowami. Rozmowa, której nie powinieneś " +
-            "słyszeć, urywa się w pół zdania."
+        loreName: "Korona Kryształowych Gór",
+        worldText: "Masyw górski bogaty w rzadkie minerały i kryształy. Niektóre kryształowe formacje lewitują lub wydają dźwięki na wietrze; w górach znajdują się też ukryte komory i konstrukcje wykute w skale.",
+        history: "Pochodzenie części konstrukcji pozostaje nieznane. Niewielkie społeczności Urdanów osiedlają się w pobliżu gór i potrafią wyczuwać drgania skał.",
+        riftConnection: null,
+        atmosphere: "Podmuchy wiatru wprawiają kryształowe formacje w drgania. Ich dźwięk zmienia się wraz z pogodą i położeniem obserwatora."
     },
     forgottenDepths: {
-        loreName: "Głębie Zapomnianych Kuźni",
-        worldText:
-            "Podziemne miasto dawnych mieszkańców Głębin, rozświetlone łuną dawno zapomnianych " +
-            "palenisk. Ulice wciąż prowadzą do warsztatów, które pracują bez rzemieślników.",
-        history:
-            "Dawni mieszkańcy Głębin ukryli tu swoje największe dzieła, chroniąc je przed światem " +
-            "powyżej. Z czasem miasto zeszło tak głęboko, że zapomniano o drodze powrotnej.",
-        riftConnection:
-            "Nikt nie wie, czy dawni mieszkańcy Głębin ukryli się przed Rozdarciem, czy może coś, co " +
-            "się wydarzyło, zaczęło się właśnie w ich kuźniach.",
-        atmosphere:
-            "Młot uderza w kowadło, równo i cierpliwie, choć nigdzie nie widać ani rąk, ani " +
-            "kowala."
+        loreName: "Imperium Pod Kamieniem",
+        worldText: "Rozległy podziemny kompleks obejmujący dzielnice wydobywcze, kuźnie, warsztaty, magazyny i miasto wykute w skale. Piece hutnicze, szyby transportowe i koleje łączą starsze oraz nowsze sektory.",
+        history: "Część kompleksu należy do Kordunów, którzy rozbudowując kopalnie, natrafili na starsze, opuszczone poziomy. Nieznane pozostaje pierwotne przeznaczenie wielu urządzeń i konstrukcji.",
+        riftConnection: null,
+        atmosphere: "W głębi kompleksu słychać pracę mechanizmów i odległe uderzenia młotów. Nie wszystkie urządzenia mają widocznych operatorów."
     },
     stormySkies: {
-        loreName: "Niebiosa Nieustającej Burzy",
-        worldText:
-            "Archipelag latających wysp ponad nawałnicznym frontem. Stare mosty łączą wyspy, " +
-            "a między nimi przetaczają się grzmoty, które słychać nawet na ziemi.",
-        history:
-            "Wyspy podniesiono w górę w czasach, gdy ludzie wierzyli, że wysokość oznacza " +
-            "bezpieczeństwo. Ich strażnicy pilnowali nieba, aż samo niebo stało się niespokojne.",
-        riftConnection:
-            "Burza ma trwać od chwili Rozdarcia i nigdy nie zmienia kierunku. Niektórzy " +
-            "twierdzą, że to nie burza, tylko ślad czegoś, co przeszło tędy zbyt szybko.",
-        atmosphere:
-            "Piorun uderza w odległą wieżę i na ułamek sekundy w jej świetle widać całe " +
-            "miasto, którego wcześniej tam nie było."
+        loreName: "Archipelag Rozszalałych Niebios",
+        worldText: "Archipelag latających wysp nad rozległym frontem burzowym. Skaliste półki, mosty i naturalne przejścia łączą wyspy, na których zachowały się ruiny wież obserwacyjnych i Cytadela Burz.",
+        history: "Terynowie zamieszkują niższe wyspy, półki skalne i szczyty, tworząc rozproszone społeczności bez jednej wspólnej władzy. Nie wiadomo, czy Cytadela Burz rzeczywiście odpowiada za utrzymywanie wysp w powietrzu.",
+        riftConnection: null,
+        atmosphere: "Burze przesuwają się nad archipelagiem, a grzmoty odbijają się od skalnych ścian i ruin dawnych wież."
     }
 };
 

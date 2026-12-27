@@ -1,5 +1,18 @@
 # Historia zmian Velmory
 
+
+## [0.5.179] - NOWE NAZWY I OPISY LOKACJI
+
+- Odświeżono nazwy i opisy wszystkich 10 lokacji, ich przeciwników oraz bossów.
+- Zaktualizowano wpisy Atlasu w Kodeksie zgodnie z nowym kanonem świata.
+- Zachowano techniczne identyfikatory, poziomy odblokowania, statystyki, łupy, szanse i nagrody.
+- Nie dodano nowych przeciwników ani mechanik.
+
+## [0.5.178] - KOMPAKTOWE ZAPISANE KOMPLETY
+
+- Zwinięty komplet to jeden wiersz: ikona, nazwa, stan i przyciski.
+- Telefon: komplety jeden pod drugim, z pełnymi nazwami.
+
 ## [0.5.177] - MAGIA: MOCNIEJSZE ZAKLĘCIA Z WYŻSZYCH POZIOMÓW
 
 - Regeneracja: trwa 10 s i leczy łącznie więcej niż Uzdrowienie (24–44% HP zamiast 15–27%), wolniej na sekundę.
