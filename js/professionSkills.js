@@ -204,7 +204,11 @@ function getProfessionSkillBonus(treeId, effectKey) {
     const masteryBonus = typeof getGatheringMasteryBonus === "function"
         ? getGatheringMasteryBonus(treeId, effectKey)
         : 0;
-    return treeBonus + masteryBonus;
+    // Premie ze stroju zawodowego.
+    const outfitBonus = typeof getOutfitBonus === "function"
+        ? getOutfitBonus(treeId, effectKey)
+        : 0;
+    return treeBonus + masteryBonus + outfitBonus;
 }
 
 /*

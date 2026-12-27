@@ -782,6 +782,13 @@ function completeMiningCycle(area) {
         }
     }
 
+    const outfitDrop = typeof rollOutfitMiningBonusDrop === "function"
+        ? rollOutfitMiningBonusDrop(area)
+        : null;
+    if (outfitDrop) {
+        foundResources.push(outfitDrop);
+    }
+
     let totalMiningExp = 0;
 
     foundResources.forEach(resource => {

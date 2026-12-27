@@ -356,6 +356,8 @@ function resetPlayer() {
     delete player.craftingPrefs;
     delete player.codex;
     delete player.offlineSummaryHistory;
+    delete player.outfits;
+    delete player.outfitRelics;
 
     player.gold = 0;
     player.exp = 0;

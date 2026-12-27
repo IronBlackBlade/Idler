@@ -1834,6 +1834,13 @@ function renderEquipmentSlots() {
                 slot;
 
             slotBox.classList.toggle(
+                "outfit-covered",
+                Boolean(player.mining?.isMining) &&
+                getOutfitTier("mining") > 0 &&
+                OUTFIT_COVERED_SLOTS.includes(slot)
+            );
+
+            slotBox.classList.toggle(
                 "selected-slot",
                 selectedEquipmentSlot ===
                 slot
