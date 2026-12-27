@@ -48,3 +48,15 @@ test('Księga czarów ma dwie kolumny na desktopie i układ mobilny', () => {
     assert.match(css, /@media\s*\(max-width:\s*759px\)/);
     assert.match(read('js/ui/skillsUI.js'), /spellbook-group/);
 });
+
+test('index.html nie ma arkuszy CSS ani skryptów JS poza blokami ASSETS', () => {
+    const html = read('index.html');
+    const withoutManagedCss = html.replace(/<!-- ASSETS:CSS:BEGIN -->[\s\S]*?<!-- ASSETS:CSS:END -->/, '');
+    const withoutManagedJs = withoutManagedCss.replace(/<!-- ASSETS:JS:BEGIN -->[\s\S]*?<!-- ASSETS:JS:END -->/, '');
+
+    const strayCss = withoutManagedJs.match(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi) || [];
+    const strayJs = withoutManagedJs.match(/<script\b[^>]*\bsrc=[^>]*>/gi) || [];
+
+    assert.deepEqual(strayCss, [], `Arkusze CSS poza blokiem ASSETS:CSS: ${strayCss.join(', ')}`);
+    assert.deepEqual(strayJs, [], `Skrypty JS poza blokiem ASSETS:JS: ${strayJs.join(', ')}`);
+});

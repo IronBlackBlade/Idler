@@ -71,7 +71,9 @@
     "css/velmoraCraftingCollapse.css",
     "css/professionSkills.css",
     "css/velmoraGatheringUnify.css",
-    "css/outfits.css"
+    "css/outfits.css",
+    "css/velmoraCookingFishingHotfix.css",
+    "css/velmoraSkillsDialogs.css"
   ],
   "js": [
     "js/version.js",

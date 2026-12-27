@@ -1,3 +1,7 @@
+## [0.5.196] - 2026-12-27
+- Przeniesiono `css/velmoraCookingFishingHotfix.css` i `css/velmoraSkillsDialogs.css` do manifestu `build/assets.json` (z zachowaniem kolejności ładowania i automatycznymi skrótami `?v=`), usuwając ręczne linki spoza bloku `ASSETS:CSS` w `index.html`.
+- Dodano test regresyjny w `tests/assets.test.js`, który pilnuje, aby żadne arkusze CSS ani skrypty JS nie znajdowały się poza blokami `ASSETS`.
+
 ## [0.5.195] - 2026-12-27
 
 ### [LOCATION-ART]
