@@ -24,7 +24,11 @@ function scaleRewardValue(value, factor) {
 }
 
 function scaleGoldReward(value) {
-    return scaleRewardValue(value, REWARD_SCALE.gold);
+    const settlementBonus =
+        typeof getSettlementBonus === "function"
+            ? Math.max(0, Number(getSettlementBonus("goldRewardPercent")) || 0)
+            : 0;
+    return scaleRewardValue(value, REWARD_SCALE.gold * (1 + settlementBonus / 100));
 }
 
 function scaleExpReward(value) {
@@ -42,10 +46,24 @@ function scaleProfessionExp(value) {
         return 0;
     }
 
-    const scaled = number * REWARD_SCALE.professionExp;
+    const settlementBonus =
+        typeof getSettlementBonus === "function"
+            ? Math.max(0, Number(getSettlementBonus("professionExpPercent")) || 0)
+            : 0;
+    const scaled = number * REWARD_SCALE.professionExp * (1 + settlementBonus / 100);
     const whole = Math.floor(scaled);
 
     return whole + (Math.random() < scaled - whole ? 1 : 0);
+}
+
+function scaleProfessionExpForProfession(value, professionId) {
+    const scaled = scaleProfessionExp(value);
+    const settlementBonus =
+        typeof getSettlementBonus === "function"
+            ? Math.max(0, Number(getSettlementBonus(professionId + "ExpPercent")) || 0)
+            : 0;
+
+    return scaled * (1 + settlementBonus / 100);
 }
 
 /*

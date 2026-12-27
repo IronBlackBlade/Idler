@@ -444,9 +444,44 @@
   min-height: 40px;
 }
 
+#screen-settings .save-transfer-actions button[id*="restore-"] {
+  max-width: 100%;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 #screen-settings .save-transfer-hint {
   color: var(--vm-muted, #aab8b2);
   line-height: 1.5;
+}
+
+#screen-settings .save-source-overview {
+  margin: 10px 0;
+  padding: 11px 13px;
+  background: var(--vm-surface-deep-bg, #121a1f);
+  border: 1px solid var(--vm-line, rgba(130,170,160,.28));
+  border-radius: var(--vm-radius-control, 7px);
+}
+
+#screen-settings .save-source-overview p {
+  margin: 0;
+}
+
+#screen-settings .save-source-overview #save-current-summary {
+  color: var(--vm-text, #e8e3d5);
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+#screen-settings .save-source-overview #save-current-summary.error {
+  color: #e5a39a;
+}
+
+#screen-settings .save-source-overview #save-location-info {
+  margin-top: 5px;
+  font-size: .9em;
 }
 
 #screen-settings .save-transfer-status {
@@ -603,4 +638,20 @@
 
 #screen-settings .save-transfer-status.error {
   color: #e5a39a;
+}
+
+/* Okno konfliktu zapisów: szczegóły w kilku liniach i podpowiedź, który zapis jest dalej */
+.cloud-option .cloud-option-details {
+  white-space: pre-line;
+}
+
+.cloud-dialog .cloud-progress-hint {
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--vm-line, rgba(130, 170, 160, .32));
+  border-radius: 10px;
+  background: rgba(10, 20, 25, .42);
+  color: var(--vm-text, #e8e3d5);
+  font-size: 14px;
+  line-height: 1.45;
 }

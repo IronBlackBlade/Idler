@@ -220,8 +220,65 @@ const IdlerCloudSaveUI = (function () {
     }
   }
 
+  const PROFESSION_NAMES = {
+    mining: "Kopalnia",
+    herbalism: "Zielarstwo",
+    fishing: "Łowienie",
+    alchemy: "Alchemia",
+    cooking: "Gotowanie",
+    crafting: "Rzemiosło",
+    garden: "Ogród",
+  };
+
+  function formatNumber(value) {
+    return Number(value || 0).toLocaleString("pl-PL");
+  }
+
   function describeSave(save) {
-    return "Poziom " + save.level + " · zapisano: " + formatTime(save.time);
+    const lines = ["Poziom " + save.level + " · zapisano: " + formatTime(save.time)];
+    const summary = save.summary;
+
+    if (summary) {
+      lines.push("Złoto: " + formatNumber(summary.gold) + " · osiągnięcia: " + formatNumber(summary.achievements) + " pkt · towarzysze: " + summary.companions);
+      lines.push(
+        Object.keys(PROFESSION_NAMES)
+          .map((id) => PROFESSION_NAMES[id] + " " + (summary.professions[id] || 1))
+          .join(" · "),
+      );
+    } else {
+      lines.push("Szczegóły się wczytują…");
+    }
+
+    return lines.join("\n");
+  }
+
+  // Który zapis jest "dalej": wyższy poziom i żadna profesja niższa. Gdy zapisy się
+  // krzyżują (każdy wyprzedza w czymś innym), mówimy to wprost zamiast zgadywać.
+  function compareProgress(local, cloud) {
+    const a = local && local.summary;
+    const b = cloud && cloud.summary;
+
+    if (!a || !b) {
+      return null;
+    }
+
+    const ids = Object.keys(a.professions);
+    const aAhead = a.level > b.level || ids.some((id) => a.professions[id] > b.professions[id]);
+    const bAhead = b.level > a.level || ids.some((id) => b.professions[id] > a.professions[id]);
+
+    if (aAhead && bAhead) {
+      return "mixed";
+    }
+
+    if (aAhead) {
+      return "local";
+    }
+
+    if (bAhead) {
+      return "cloud";
+    }
+
+    return "same";
   }
 
   function buildDialog(conflict) {
@@ -239,6 +296,7 @@ const IdlerCloudSaveUI = (function () {
     const local = conflict.local;
     const remote = conflict.cloud;
     const cloudNewer = remote && remote.time > local.time;
+    const progress = compareProgress(local, remote);
 
     if (conflict.kind === "foreign-new") {
       title = "Zapis innego konta";
@@ -302,6 +360,17 @@ const IdlerCloudSaveUI = (function () {
         );
       }
 
+      if (progress) {
+        const hints = {
+          local: "Zapis z tego urządzenia ma większy postęp (wyższe poziomy). Zwykle to on jest właściwy.",
+          cloud: "Zapis z chmury ma większy postęp (wyższe poziomy). Zwykle to on jest właściwy.",
+          mixed: "Uwaga: każdy zapis wyprzedza drugi w czymś innym. Wybór jednego z nich utraci postęp z drugiego – porównaj poziomy poniżej.",
+          same: "Poziomy w obu zapisach są takie same – różnią się tylko szczegółami (np. złotem). Wybierz nowszy.",
+        };
+        const hintEl = el("p", "cloud-progress-hint", hints[progress]);
+        body.appendChild(hintEl);
+      }
+
       options.appendChild(
         buildOption({
           title: "☁️ Zapis z chmury",
@@ -359,7 +428,9 @@ const IdlerCloudSaveUI = (function () {
       ":" +
       conflict.local.time +
       ":" +
-      (conflict.cloud ? conflict.cloud.revision : "none");
+      (conflict.cloud ? conflict.cloud.revision : "none") +
+      ":" +
+      (conflict.cloud && conflict.cloud.summary ? "d" : "n");
 
     if (!force && key === shownConflictKey) {
       return;
@@ -411,7 +482,7 @@ const IdlerCloudSaveUI = (function () {
     start();
   }
 
-  return { buildBlock };
+  return { buildBlock, _openConflictDialog: openConflictDialog };
 })();
 
 window.IdlerCloudSaveUI = IdlerCloudSaveUI;

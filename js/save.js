@@ -100,6 +100,9 @@ function saveGame() {
         // localStorage.setItem jest atomowe: przy błędzie stary zapis pozostaje.
         localStorage.setItem("idler_save", serializedSave);
         window.idlerLastSaveError = null;
+        if (typeof refreshSaveTransferUi === "function") {
+            refreshSaveTransferUi();
+        }
         console.log("💾 Gra zapisana");
         return true;
     } catch (error) {

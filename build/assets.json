@@ -2,6 +2,7 @@
   "_info": "Kolejność ładowania plików gry. Dodając plik, wpisz go tu i uruchom: node tools/buildIndex.js. Nie edytuj ręcznie bloków <!-- ASSETS:... --> w index.html.",
   "css": [
     "css/style.css",
+    "css/settlement.css",
     "css/tablet.css",
     "css/theme.css",
     "css/quickPotions.css",
@@ -68,7 +69,8 @@
     "css/velmoraAreaAccordion.css",
     "css/velmoraCookingTabs.css",
     "css/velmoraCraftingCollapse.css",
-    "css/professionSkills.css"
+    "css/professionSkills.css",
+    "css/velmoraGatheringUnify.css"
   ],
   "js": [
     "js/version.js",
@@ -138,6 +140,8 @@
     "js/data/economy/processedMaterialPrices.js",
     "js/core/progressionCore.js",
     "js/player.js",
+    "js/settlement.js",
+    "js/ui/settlementUI.js",
     "js/characterClasses.js",
     "js/core/combatCore.js",
     "js/core/signatureCore.js",

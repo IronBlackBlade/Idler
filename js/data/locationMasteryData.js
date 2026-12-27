@@ -1,5 +1,5 @@
 const LOCATION_MASTERY_REQUIRED_KILLS =
-    500;
+    2000; // każde zwycięstwo = 0,05% opanowania
 
 const LOCATION_MASTERY_THRESHOLDS = [
     25,

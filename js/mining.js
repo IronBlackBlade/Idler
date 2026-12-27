@@ -751,7 +751,8 @@ function completeMiningCycle(area) {
         (typeof getCompanionGatherRareChance === "function"
             ? getCompanionGatherRareChance(area.rareChance || 0)
             : (area.rareChance || 0)) +
-        (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("mining", "rareChanceBonus") : 0)
+        (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("mining", "rareChanceBonus") : 0) +
+        (typeof getSettlementBonus === "function" ? getSettlementBonus("gatheringRareChanceBonus") : 0)
     ) {
         const rareDrop =
             chooseWeightedMiningDrop(area.rareDrops);
@@ -886,7 +887,7 @@ function chooseWeightedMiningDrop(dropList) {
 }
 
 function addMiningExp(amount) {
-    amount = scaleProfessionExp(amount);
+    amount = scaleProfessionExpForProfession(amount, "mining");
     /* Drzewko górnictwa: premia do EXP kopania. */
     amount *= 1 + (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("mining", "expPercent") : 0) / 100;
     ensureMiningState();

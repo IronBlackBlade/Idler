@@ -187,7 +187,7 @@ function getGardenUnlockedPlotCount() {
 }
 
 function addGardenExp(amount) {
-    amount = scaleProfessionExp(amount);
+    amount = scaleProfessionExpForProfession(amount, "garden");
     /* Drzewko ogrodu: premia do EXP ogrodu. */
     amount *= 1 + (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("garden", "expPercent") : 0) / 100;
     ensureGardenState();

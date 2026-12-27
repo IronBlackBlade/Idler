@@ -938,6 +938,7 @@ function renderCombat() {
     // Dzięki temu panel nie zależy od osobnego timera odpytywanego co 100 ms.
     if (enemyCard) {
         const isSearchingForNextEnemy =
+            !(typeof getDungeonPreparationId === "function" && getDungeonPreparationId()) &&
             typeof isFighting !== "undefined" &&
             isFighting === true &&
             typeof isRespawning !== "undefined" &&
@@ -1226,7 +1227,13 @@ function renderCombat() {
                 ? getCombatCooldownSecondsLeft()
                 : 0;
 
-        if (isFighting) {
+        if (preparedDungeon) {
+            fightButton.textContent =
+                "🚪 ROZPOCZNIJ WYPRAWĘ ▶️";
+
+            fightButton.disabled =
+                false;
+        } else if (isFighting) {
             fightButton.textContent =
                 "STOP WALKI ⏸️";
 
@@ -1242,12 +1249,6 @@ function renderCombat() {
 
             fightButton.disabled =
                 true;
-        } else if (preparedDungeon) {
-            fightButton.textContent =
-                "🚪 ROZPOCZNIJ WYPRAWĘ ▶️";
-
-            fightButton.disabled =
-                false;
         } else {
             fightButton.textContent =
                 "START WALKI ▶️";
@@ -1258,11 +1259,12 @@ function renderCombat() {
 
         fightButton.classList.toggle(
             "fight-active",
-            isFighting === true
+            !preparedDungeon && isFighting === true
         );
 
         fightButton.classList.toggle(
             "fight-cooldown",
+            !preparedDungeon &&
             !isFighting &&
             cooldownSeconds > 0
         );

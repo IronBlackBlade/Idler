@@ -2518,9 +2518,9 @@ function getOfflineOffensiveSpellData(
         getOfflineBalancedEnemies(location).length;
 
     const masteryPercent =
-        typeof getLocationMasteryPercent ===
+        typeof getLocationMasteryEarnedPercent ===
             "function"
-            ? getLocationMasteryPercent(
+            ? getLocationMasteryEarnedPercent(
                 player.location
             )
             : 0;
@@ -5798,7 +5798,7 @@ function processOfflineCombatProgress(
         currentEnemyHp;
 
     const masteryPercentBefore =
-        getLocationMasteryPercent(
+        getLocationMasteryEarnedPercent(
             player.location
         );
 
@@ -6142,7 +6142,8 @@ function processOfflineCombatProgress(
         const goldPerKill =
             calculateKillReward(
                 Math.max(0, Number(enemyKill.enemy.gold) || 0),
-                setRewardBonuses.goldPercent,
+                setRewardBonuses.goldPercent +
+                    (typeof getSettlementBonus === "function" ? getSettlementBonus("goldRewardPercent") : 0),
                 rewardMultiplier,
                 bestiaryMultipliers.gold
             );

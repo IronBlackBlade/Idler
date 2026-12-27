@@ -113,24 +113,57 @@ test("loch: przygotowanie przeżywa zapis/wczytanie, a aktywna wyprawa je czyśc
     await g.close();
 });
 
-test("loch: aktywność sprzed wejścia (polowanie) jest zatrzymana przy przygotowaniu i wznowiona po wyprawie", async () => {
+test("loch: wejście nie przerywa aktywności; przerywa ją dopiero potwierdzony start wyprawy", async () => {
     const g = await openGame({ seed: 1 });
     const r = await g.evaluate(async (code) => {
         eval(code);
         const id = window.__id;
+        const wait = () => new Promise(res => setTimeout(res, 50));
+        let asked = [];
+        let answer = false;
+        window.showGameConfirm = (message) => { asked.push(message); return Promise.resolve(answer); };
         enterLocation("forest"); startFight();
-        window.showGameConfirm = () => Promise.resolve(true);
         enterDungeonPreparation(id);
-        await new Promise(res => setTimeout(res, 50));
-        const out = { fightingInPrep: isFighting, prep: getDungeonPreparationId(), ret: player.dungeonReturnActivity };
-        toggleFight();
-        out.retAfterStart = player.dungeonReturnActivity;
+        refreshCombatInterface();
+        const out = {
+            askedOnEnter: asked.length, fightingInPrep: isFighting, prep: getDungeonPreparationId(),
+            button: document.getElementById("fight-btn").textContent.trim()
+        };
+        toggleFight(); await wait();
+        out.afterCancel = [isFighting, isDungeonRunActive(), getDungeonPreparationId() === id];
+        out.message = asked[0];
+        answer = true;
+        toggleFight(); await wait();
+        out.afterStart = [isDungeonRunActive(), getDungeonPreparationId(), player.dungeonReturnActivity];
         return out;
     }, SETUP);
-    assert.equal(r.fightingInPrep, false);
+    assert.equal(r.askedOnEnter, 0);
+    assert.equal(r.fightingInPrep, true);
     assert.ok(r.prep);
-    assert.equal(r.ret, "combat");
-    assert.equal(r.retAfterStart, "combat");
+    assert.match(r.button, /ROZPOCZNIJ WYPRAWĘ/);
+    assert.deepEqual(r.afterCancel, [true, false, true]);
+    assert.match(r.message, /przerwie aktualną aktywność \(polowanie\)/);
+    assert.deepEqual(r.afterStart, [true, null, "combat"]);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
+test("loch: kopanie trwa w przygotowaniu i kończy się dopiero przy starcie", async () => {
+    const g = await openGame({ seed: 1 });
+    const r = await g.evaluate(async (code) => {
+        eval(code);
+        const id = window.__id;
+        window.showGameConfirm = () => Promise.resolve(true);
+        startMining();
+        enterDungeonPreparation(id);
+        const out = { miningInPrep: player.mining.isMining };
+        toggleFight();
+        await new Promise(res => setTimeout(res, 50));
+        out.after = [player.mining.isMining, isDungeonRunActive(), player.dungeonReturnActivity];
+        return out;
+    }, SETUP);
+    assert.equal(r.miningInPrep, true);
+    assert.deepEqual(r.after, [false, true, "mining"]);
     await g.close();
 });
 

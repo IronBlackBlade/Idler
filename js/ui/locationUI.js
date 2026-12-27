@@ -313,8 +313,8 @@ function estimateLocationHourlyRewards(locationId) {
         }
 
         const mastery =
-            typeof getLocationMasteryPercent === "function"
-                ? getLocationMasteryPercent(locationId)
+            typeof getLocationMasteryEarnedPercent === "function"
+                ? getLocationMasteryEarnedPercent(locationId)
                 : 0;
 
         const hpMultiplier =
@@ -437,29 +437,11 @@ function renderLocations() {
                 : 0;
 
         const masteryPercentText =
-            Math.floor(
-                masteryPercent
-            ) +
-            "%";
-
-        const masteryKills =
-            Math.min(
-                totalKills,
-                typeof LOCATION_MASTERY_REQUIRED_KILLS !==
-                    "undefined"
-                    ? LOCATION_MASTERY_REQUIRED_KILLS
-                    : 200
-            );
-
-        const requiredMasteryKills =
-            typeof LOCATION_MASTERY_REQUIRED_KILLS !==
-                "undefined"
-                ? LOCATION_MASTERY_REQUIRED_KILLS
-                : 200;
+            formatLocationMasteryPercent(masteryPercent);
 
         const masteryRank =
             getLocationMasteryRank(
-                masteryPercent
+                getLocationMasteryEarnedPercent(location.id)
             );
 
         const bossChance = progress.bossChance || 0;
@@ -630,10 +612,7 @@ function renderLocations() {
 <span
     class="location-mastery-kills"
 >
-    ${masteryKills}
-    /
-    ${requiredMasteryKills}
-    zwycięstw
+    +0,05% za zwycięstwo
 </span>
 
         <span>
@@ -647,7 +626,7 @@ function renderLocations() {
         "
     >
         ${getLocationMasteryMilestonesHtml(
-                masteryPercent
+                getLocationMasteryEarnedPercent(location.id)
             )}
     </div>
 
@@ -758,18 +737,6 @@ function refreshLocationProgressInterface(
             )
             : 0;
 
-    const requiredKills =
-        typeof LOCATION_MASTERY_REQUIRED_KILLS !==
-            "undefined"
-            ? LOCATION_MASTERY_REQUIRED_KILLS
-            : 200;
-
-    const masteryKills =
-        Math.min(
-            totalKills,
-            requiredKills
-        );
-
     const totalKillsElement =
         locationCard.querySelector(
             ".location-total-kills"
@@ -809,11 +776,6 @@ function refreshLocationProgressInterface(
     const masteryFillElement =
         locationCard.querySelector(
             ".location-mastery-fill"
-        );
-
-    const masteryKillsElement =
-        locationCard.querySelector(
-            ".location-mastery-kills"
         );
 
     const milestonesElement =
@@ -857,16 +819,13 @@ function refreshLocationProgressInterface(
     if (masteryRankElement) {
         masteryRankElement.textContent =
             getLocationMasteryRank(
-                masteryPercent
+                getLocationMasteryEarnedPercent(location.id)
             );
     }
 
     if (masteryPercentElement) {
         masteryPercentElement.textContent =
-            Math.floor(
-                masteryPercent
-            ) +
-            "%";
+            formatLocationMasteryPercent(masteryPercent);
     }
 
     if (masteryFillElement) {
@@ -875,18 +834,10 @@ function refreshLocationProgressInterface(
             "%";
     }
 
-    if (masteryKillsElement) {
-        masteryKillsElement.textContent =
-            masteryKills +
-            " / " +
-            requiredKills +
-            " zwycięstw";
-    }
-
     if (milestonesElement) {
         milestonesElement.innerHTML =
             getLocationMasteryMilestonesHtml(
-                masteryPercent
+                getLocationMasteryEarnedPercent(locationId)
             );
     }
     if (
@@ -1171,6 +1122,16 @@ if (
 }
 
 function openHuntingScreen() {
+    // Wybranie polowania zamyka przygotowanie do lochu, żeby było widać trwającą walkę.
+    if (typeof clearDungeonPreparation === "function") {
+        clearDungeonPreparation();
+        if (typeof isFighting !== "undefined" && isFighting) {
+            showScreen("screen-combat");
+            refreshCombatInterface();
+            return;
+        }
+    }
+
     if (
         player.isFighting === true
     ) {

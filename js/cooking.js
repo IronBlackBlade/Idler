@@ -463,7 +463,7 @@ function getCookingRequestedQuantity(recipeId) {
 }
 
 function addCookingExp(amount) {
-    amount = scaleProfessionExp(amount);
+    amount = scaleProfessionExpForProfession(amount, "cooking");
 
     const cookingExpPotionBonus =
         typeof getActivePotionEffectValue === "function"
@@ -528,7 +528,8 @@ function getCookingPortionSeconds(recipe) {
 }
 
 function getCookingPortionDurationMs(recipe) {
-    const speedBonus = typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("cooking", "speedPercent") : 0;
+    const speedBonus = (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("cooking", "speedPercent") : 0) +
+        (typeof getSettlementBonus === "function" ? getSettlementBonus("productionSpeedPercent") : 0);
 
     return Math.max(
         1000,

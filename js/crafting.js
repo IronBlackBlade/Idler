@@ -289,7 +289,10 @@ function getRecipeCraftingDurationMs(recipe) {
     75,
     (typeof getCraftingSpeedReduction === "function"
       ? getCraftingSpeedReduction()
-      : 0) + potionSpeedReduction,
+      : 0) + potionSpeedReduction +
+      (typeof getSettlementBonus === "function"
+        ? Math.max(0, Number(getSettlementBonus("productionSpeedPercent")) || 0)
+        : 0),
   );
 
   /*
@@ -956,7 +959,7 @@ function getFinalCraftingGoldCost(recipe) {
 }
 
 function addCraftingExp(amount) {
-  amount = scaleProfessionExp(amount);
+  amount = scaleProfessionExpForProfession(amount, "crafting");
   ensureCraftingState();
 
   const expGain =

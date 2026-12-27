@@ -856,7 +856,8 @@ function autoAttack() {
 
     const goldGain = calculateKillReward(
       enemy.gold,
-      setRewardBonuses.goldPercent,
+      setRewardBonuses.goldPercent +
+        (typeof getSettlementBonus === "function" ? getSettlementBonus("goldRewardPercent") : 0),
       locationRewardMultiplier,
       bestiaryMultipliers.gold,
     );
@@ -1879,11 +1880,12 @@ function toggleFight() {
       ? getDungeonPreparationId()
       : null;
 
-  if (isFighting) {
-    stopFight();
-  } else if (preparedDungeonId) {
-    // Przygotowanie do lochu: dopiero teraz pobieramy klucz i opłatę i zaczynamy wyprawę.
+  if (preparedDungeonId) {
+    // Przygotowanie do lochu (także przy trwającym polowaniu): dopiero teraz
+    // pobieramy klucz i opłatę i zaczynamy wyprawę.
     startDungeonRun(preparedDungeonId);
+  } else if (isFighting) {
+    stopFight();
   } else {
     startFight();
   }

@@ -273,17 +273,99 @@ async function restoreAutomaticSaveBackup() {
     }
 }
 
+function describeStoredSave(raw) {
+    if (!raw) {
+        return "Brak zapisu";
+    }
+
+    try {
+        const save = JSON.parse(raw);
+        const savedPlayer = save?.player;
+        if (!savedPlayer || typeof savedPlayer !== "object" || Array.isArray(savedPlayer)) {
+            return "Zapis niekompletny lub uszkodzony";
+        }
+
+        const level = Math.max(1, Math.floor(Number(savedPlayer.level) || 1));
+        const locationId = String(savedPlayer.location || "");
+        const locationName = typeof locations !== "undefined" && locations[locationId]
+            ? locations[locationId].name
+            : locationId || "nieznana lokacja";
+        const name = typeof savedPlayer.name === "string" && savedPlayer.name.trim()
+            ? savedPlayer.name.trim()
+            : "Postać";
+        const gold = Math.max(0, Math.floor(Number(savedPlayer.gold) || 0)).toLocaleString("pl-PL");
+        const savedAt = Number(save.time);
+        const timeLabel = Number.isFinite(savedAt) && savedAt > 0
+            ? new Date(savedAt).toLocaleString("pl-PL")
+            : "czas nieznany";
+
+        return `${name} · poziom ${level} · ${locationName} · ${gold} zł · ${timeLabel}`;
+    } catch (error) {
+        return "Zapis niekompletny lub uszkodzony";
+    }
+}
+
+function getSaveStorageAddress() {
+    if (location.protocol === "file:") {
+        return "plik lokalny: " + location.pathname;
+    }
+    return location.origin + location.pathname;
+}
+
 function refreshSaveTransferUi() {
     const button = document.getElementById("restore-save-backup-button");
     const automaticButton = document.getElementById("restore-auto-save-backup-button");
+    const summary = document.getElementById("save-current-summary");
+    const address = document.getElementById("save-location-info");
+    let current = null;
+    let backup = null;
+    let automatic = null;
+    let storageError = false;
+
     try {
-        if (button) button.hidden = !localStorage.getItem(SAVE_BACKUP_KEY);
-        if (automaticButton) automaticButton.hidden = !localStorage.getItem(SAVE_AUTO_BACKUP_KEY);
+        current = localStorage.getItem("idler_save");
+        backup = localStorage.getItem(SAVE_BACKUP_KEY);
+        automatic = localStorage.getItem(SAVE_AUTO_BACKUP_KEY);
     } catch (error) {
-        // Awaria odczytu pamięci nie może zatrzymać uruchamiania interfejsu gry.
-        if (button) button.hidden = true;
-        if (automaticButton) automaticButton.hidden = true;
-        console.warn("Nie udało się odczytać statusu kopii zapasowych:", error);
+        storageError = true;
+    }
+
+    if (button) {
+        button.hidden = !backup;
+        if (backup) {
+            button.textContent = "↩️ Przywróć kopię sprzed importu / synchronizacji · " + describeStoredSave(backup);
+        }
+    }
+    if (automaticButton) {
+        automaticButton.hidden = !automatic;
+        if (automatic) {
+            automaticButton.textContent = "🛟 Przywróć automatyczną kopię · " + describeStoredSave(automatic);
+        }
+    }
+
+    if (summary) {
+        summary.className = "save-transfer-current";
+        if (storageError || window.idlerSaveLoadBlockReason === "storage-unavailable") {
+            summary.textContent = "Nie mogę odczytać zapisu z pamięci przeglądarki. Autozapis jest wyłączony.";
+            summary.classList.add("error");
+        } else if (window.idlerSaveLoadBlockReason === "newer-version") {
+            summary.textContent = "Zapis pochodzi z nowszej wersji gry. Zaktualizuj Velmorę; oryginalny zapis jest zachowany.";
+            summary.classList.add("error");
+        } else if (window.idlerSaveLoadBlockReason === "invalid-save") {
+            summary.textContent = "Nie udało się wczytać aktywnego zapisu. Oryginał jest zachowany, a autozapis wyłączony. Sprawdź kopie poniżej.";
+            summary.classList.add("error");
+        } else if (current) {
+            summary.textContent = "Aktywny zapis: " + describeStoredSave(current);
+        } else if (backup || automatic) {
+            summary.textContent = "Pod tym adresem nie ma aktywnego zapisu. Są dostępne kopie poniżej; gra ich nie wczytuje automatycznie.";
+        } else {
+            summary.textContent = "Pod tym adresem nie ma jeszcze zapisu. Gra rozpocznie nową postać.";
+        }
+    }
+
+    if (address) {
+        address.textContent = "Miejsce zapisu: " + getSaveStorageAddress() +
+            ". Zapis jest przypisany do witryny (protokół, domena i port) oraz profilu przeglądarki. Localhost, GitHub Pages i plik lokalny mogą mieć osobne zapisy.";
     }
 }
 

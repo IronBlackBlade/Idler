@@ -1,5 +1,88 @@
 # Historia zmian Velmory
 
+## [0.5.176] - ZDOBYTE PROGI OPANOWANIA ZOSTAJĄ
+
+- Po podniesieniu wymagań do 2000 zwycięstw zdobyte wcześniej progi, premie i tytuły lokacji nie znikają.
+
+## [0.5.175] - OPANOWANIE LOKACJI: 2000 ZWYCIĘSTW I PROCENTY
+
+- Pełne opanowanie lokacji wymaga 2000 pokonanych potworów (wcześniej 500), jak w zbieractwie.
+- Licznik pokazuje procent z dokładnością do 0,05%.
+
+## [0.5.174] - LOCH PRZERYWA DOPIERO PRZY STARCIE
+
+- Wejście do lochu (przygotowanie) nie przerywa polowania, kopania, zielarstwa ani łowienia.
+- Aktywność przerywa dopiero „Rozpocznij wyprawę”, po potwierdzeniu w okienku.
+- Alchemia działa w tle i nie wywołuje ostrzeżenia.
+
+## [0.5.173] - OSADA: KAFELEK ZOSTAJE ROZWINIĘTY
+
+- Po kliknięciu „Ulepsz budynek” rozwinięty kafelek nie zwija się.
+
+## [0.5.172] - JEDEN STYL: KOPALNIA, ZIELARSTWO, ŁOWIENIE
+
+- Trzy ekrany zbieractwa mają to samo tło, nagłówek z pionowym paskiem, karty, kafle, paski postępu i ramki obszarów.
+- Mikstury do szybkiego picia w kopalni i zielarstwie są pod nagłówkiem ekranu.
+- Telefon: mniejsze marginesy i pełne nazwy przynęt.
+
+## [0.5.171] - ZAPIS W CHMURZE
+- Okno konfliktu zapisów pokazuje teraz szczegóły obu zapisów (poziom, złoto, osiągnięcia, towarzysze, poziomy profesji) i podpowiada, który ma większy postęp albo że zapisy się krzyżują.
+
+## [0.5.170] - ZALEŻNOŚCI BUDYNKÓW OSADY
+- Ulepszanie wybranych budynków wymaga teraz odpowiedniego poziomu budynków powiązanych tematycznie.
+- Karty pokazują wymagane i posiadane poziomy, a ulepszenie jest zablokowane do spełnienia wymagań.
+- Szklarnia na poziomie 2 wymaga Chaty zielarza na poziomie 3.
+
+## [0.5.169] - DOPRACOWANIE KAFELKÓW OSADY
+- Kafelek budynku ma teraz własną wysokość; rozwinięcie jednej karty nie rozciąga pozostałych pustą przestrzenią.
+- Ratusz pokazuje przeznaczenie „Rozwijanie budynków” zamiast niezwiązanych aktywności zbierackich.
+
+## [0.5.168] - KOMPAKTOWE KAFELKI OSADY
+- Skrócono nagłówki zwijanych budynków: opis przeniesiono do rozwiniętej części, a poziom i status ulepszenia są czytelniej ułożone.
+- Kafelki osady mają mniejsze odstępy i bardziej zwarte nagłówki.
+
+## [0.5.167] - ZWIJANE BUDYNKI OSADY
+- Karty budynków osady są zwijane; nagłówek stale pokazuje poziom, aktywność materiałów i stan ulepszenia.
+- Budynek, który można ulepszyć, jest podświetlony na zielono.
+
+## [0.5.166] - ROZWOJOWE KOSZTY OSADY
+- Ilości podstawowych materiałów i złota rosną wraz z poziomem ulepszenia budynku.
+- Od poziomu 3, a następnie 5, 7 i 9, do kosztu dochodzą coraz rzadsze materiały z odpowiadającej aktywności.
+- Rzadkie materiały pojawiają się w koszcie kolejnego poziomu i ich ilość stopniowo rośnie.
+
+## [0.5.165] - KOSZTY BUDYNKÓW OSADY
+- Każdy budynek wymaga teraz materiałów powiązanych z odpowiednią aktywnością, m.in. z kopania, zielarstwa, łowienia, ogrodu, walki, alchemii, gotowania i wytwarzania.
+- Karty budynków pokazują, z której aktywności pochodzą wymagane materiały.
+
+## [0.5.164] - BUDYNKI SPECJALISTYCZNE
+- Dodano Plac treningowy, który zwiększa atak o 0,25% za poziom.
+- Dodano osobny budynek dla kopania, zielarstwa, łowienia, ogrodu, alchemii, gotowania i wytwarzania; każdy zwiększa EXP danej profesji o 0,25% za poziom.
+- Premie specjalistyczne działają także przy rozliczaniu postępu offline.
+
+## [0.5.163] - BALANS OSADY
+- Zmniejszono maksymalny poziom wszystkich budynków z 20 do 10; poziom budynków zależy teraz bezpośrednio od poziomu Ratusza.
+- Osłabiono premie Warsztatu, Biblioteki i Strażnicy do 0,5%, 0,5% i 0,15 punktu procentowego za poziom.
+- Dodano Koszary (+0,5% maksymalnego zdrowia za poziom) oraz Rynek (+0,5% złota z nagród za poziom).
+
+## [0.5.162] - OSADA
+- Dodano osobny kafelek Osady między Miastem a Rzemiosłem w lewym menu.
+- Dodano ekran budynków z poziomami, aktywnymi premiami, kosztami i przyciskami ulepszeń.
+- Karty jasno pokazują brakujące zasoby i wymagany poziom Ratusza.
+
+## [0.5.161] - ROZBUDOWA OSADY
+- Dodano zapisany stan osady i cztery budynki: ratusz, warsztat, bibliotekę oraz strażnicę.
+- Ratusz odblokowuje wyższe poziomy pozostałych budynków; ulepszenia zużywają złoto, kamień i sztabki.
+- Warsztat przyspiesza wytwarzanie, biblioteka zwiększa EXP profesji, a strażnica podnosi szansę na rzadkie materiały z kopania, zielarstwa i łowienia.
+- Dodano funkcje rdzenia do odczytu kosztów, sprawdzania wymagań, ulepszania budynków i pobierania premii. Interfejs osady powstanie później.
+
+## [0.5.160] - CZYTELNIEJSZE ZAPISY
+- Ustawienia pokazują aktywny zapis, jego poziom, lokację, datę oraz adres strony, do którego jest przypisany.
+- Przyciski kopii zapasowych pokazują dane postaci, żeby łatwiej wybrać właściwą kopię.
+- Przy braku aktywnego zapisu wyjaśniają, że kopie są osobne i wymagają ręcznego przywrócenia.
+
+## [0.5.159] - POPRAWKI
+- Reset postaci czyści teraz także towarzyszy, ukryte/przypięte receptury, kodeks i historię podsumowań offline (wcześniej zostawały).
+
 ## [0.5.158] - WYGLĄD
 - Kafle „Aktualna lokacja” i „Poziom” w Kopalni, Zielarstwie, Łowieniu i Alchemii na komputerze dopasowują szerokość do napisów zamiast rozciągać się na cały wiersz.
 

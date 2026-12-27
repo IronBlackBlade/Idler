@@ -85,6 +85,13 @@ function resumeLoadedActivity(
  * pokazywałoby tylko na moment domyślną,
  * świeżą postać.
  */
-if (!localStorage.getItem("idler_save")) {
+let hasStoredPlayerSave = false;
+try {
+    hasStoredPlayerSave = Boolean(localStorage.getItem("idler_save"));
+} catch (error) {
+    // loadGame() pokaże właściwy komunikat o braku dostępu do pamięci.
+}
+
+if (!hasStoredPlayerSave) {
     render();
 }

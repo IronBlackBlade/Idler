@@ -157,20 +157,20 @@ function hasActiveActivityBeforeDungeon() {
     const fishingActive =
         player.fishing?.isFishing === true;
 
-    const alchemyActive =
-        player.alchemy?.isCrafting === true ||
-        (
-            Array.isArray(player.alchemy?.queue) &&
-            player.alchemy.queue.length > 0
-        );
-
     return (
         combatActive ||
         miningActive ||
         herbalismActive ||
-        fishingActive ||
-        alchemyActive
+        fishingActive
     );
+}
+
+function getDungeonInterruptedActivityLabel() {
+    if (typeof isFighting !== "undefined" && isFighting) return " (polowanie)";
+    if (player.mining?.isMining) return " (kopanie)";
+    if (player.herbalism?.isGathering) return " (zielarstwo)";
+    if (player.fishing?.isFishing) return " (łowienie)";
+    return "";
 }
 
 function stopActivitiesBeforeDungeon() {
@@ -301,11 +301,12 @@ function startDungeonRun(dungeonId) {
 
     if (hasActiveActivityBeforeDungeon()) {
         showGameConfirm(
-            "Wejście do lochu przerwie aktualne aktywności.\n\n" +
+            "Rozpoczęcie wyprawy przerwie aktualną aktywność" +
+            getDungeonInterruptedActivityLabel() + ".\n\n" +
             "Czy na pewno chcesz rozpocząć wyprawę do lochu: " +
             dungeon.name +
             "?",
-            { title: "Wejście do lochu", confirmText: "Wchodzę" }
+            { title: "Rozpoczęcie wyprawy", confirmText: "Rozpoczynam" }
         ).then(shouldEnter => {
             if (shouldEnter) {
                 beginDungeonRun(dungeonId, dungeon, progress);
@@ -378,69 +379,38 @@ function enterDungeonPreparation(dungeonId) {
         return false;
     }
 
-    const prepare = () => {
-        const previousActivity =
-            typeof getCurrentActivityTypeForSave === "function"
-                ? getCurrentActivityTypeForSave()
-                : null;
+    // Samo wejście niczego nie przerywa: aktywność zatrzymuje dopiero rozpoczęcie wyprawy.
+    player.dungeonPreparationId = dungeonId;
+    saveGame();
+    showScreen("screen-combat");
+    refreshCombatInterface();
+    renderDungeons();
 
-        if (previousActivity && DUNGEON_RETURN_ACTIVITIES.includes(previousActivity)) {
-            player.dungeonReturnActivity = previousActivity;
-        }
-
-        stopActivitiesBeforeDungeon();
-
-        // Samo polowanie też musi się zatrzymać, żeby można było spokojnie przygotować ekwipunek.
-        if (typeof isFighting !== "undefined" && isFighting && typeof stopFight === "function") {
-            stopFight(false);
-        }
-
-        player.dungeonPreparationId = dungeonId;
-        saveGame();
-        showScreen("screen-combat");
-        refreshCombatInterface();
-        renderDungeons();
-
-        return true;
-    };
-
-    if (hasActiveActivityBeforeDungeon()) {
-        showGameConfirm(
-            "Wejście do lochu przerwie aktualne aktywności.\n\n" +
-            "Czy na pewno chcesz wejść do lochu: " + dungeon.name + "?",
-            { title: "Wejście do lochu", confirmText: "Wchodzę" }
-        ).then(shouldEnter => {
-            if (shouldEnter) {
-                prepare();
-            }
-        });
-
-        return false;
-    }
-
-    return prepare();
+    return true;
 }
 
 const DUNGEON_RETURN_ACTIVITIES = ["combat", "mining", "herbalism", "fishing"];
 
 function beginDungeonRun(dungeonId, dungeon, progress) {
-    // Zapamiętujemy aktywność sprzed lochu, żeby po jego zakończeniu do niej wrócić
-    // (przy przygotowaniu aktywność była już zapamiętana i zatrzymana).
-    if (player.dungeonPreparationId !== dungeonId) {
-        const previousActivity =
-            typeof getCurrentActivityTypeForSave === "function"
-                ? getCurrentActivityTypeForSave()
-                : null;
+    // Zapamiętujemy aktywność sprzed lochu, żeby po jego zakończeniu do niej wrócić.
+    const previousActivity =
+        typeof getCurrentActivityTypeForSave === "function"
+            ? getCurrentActivityTypeForSave()
+            : null;
 
-        player.dungeonReturnActivity =
-            DUNGEON_RETURN_ACTIVITIES.includes(previousActivity)
-                ? previousActivity
-                : null;
-    }
+    player.dungeonReturnActivity =
+        DUNGEON_RETURN_ACTIVITIES.includes(previousActivity)
+            ? previousActivity
+            : null;
 
     clearDungeonPreparation();
 
     stopActivitiesBeforeDungeon();
+
+    // Trwające polowanie też musi się zatrzymać przed pierwszym pomieszczeniem.
+    if (typeof isFighting !== "undefined" && isFighting && typeof stopFight === "function") {
+        stopFight(false);
+    }
 
     removeItemFromInventory(dungeon.keyItemId, 1);
 

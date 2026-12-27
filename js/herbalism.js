@@ -1035,7 +1035,8 @@ function completeHerbalismCycle(
         (typeof getCompanionGatherRareChance === "function"
             ? getCompanionGatherRareChance(area.rareChance || 0)
             : (area.rareChance || 0)) +
-        (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("herbalism", "rareChanceBonus") : 0)
+        (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("herbalism", "rareChanceBonus") : 0) +
+        (typeof getSettlementBonus === "function" ? getSettlementBonus("gatheringRareChanceBonus") : 0)
     ) {
         const rareDrop =
             chooseWeightedHerbalismDrop(
@@ -1251,7 +1252,7 @@ function chooseWeightedHerbalismDrop(
 function addHerbalismExp(
     amount
 ) {
-    amount = scaleProfessionExp(amount);
+    amount = scaleProfessionExpForProfession(amount, "herbalism");
     /* Drzewko zielarstwa: premia do EXP zielarstwa. */
     amount *= 1 + (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("herbalism", "expPercent") : 0) / 100;
     ensureHerbalismState();

@@ -118,8 +118,10 @@ function renderQuickPotions(screenId) {
         } else if (!box.parentElement) {
             section.insertBefore(box, section.firstChild);
         }
-    } else if (screenId === "screen-hunting") {
-        // Nagłówek „Lokacje” ma pozostać nad miksturami, wyrównany do lewej.
+    } else if (screenId === "screen-hunting" ||
+        screenId === "screen-mining-locations" ||
+        screenId === "screen-herbalism-locations") {
+        // Nagłówek ekranu ma pozostać nad miksturami, wyrównany do lewej.
         const screenHeader = section.querySelector(":scope > .screen-header");
 
         if (screenHeader) {

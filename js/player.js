@@ -172,6 +172,12 @@ const player = {
 
     inventory: [],
 
+    settlement: {
+        buildings: {
+            town_hall: 1
+        }
+    },
+
     lockedInventoryItems: {},
 
     unlockedRecipes: [],
@@ -346,6 +352,10 @@ function resetPlayer() {
     delete player.professionSkillResets;
     delete player.dungeonReturnActivity;
     delete player.dungeonPreparationId;
+    delete player.companions;
+    delete player.craftingPrefs;
+    delete player.codex;
+    delete player.offlineSummaryHistory;
 
     player.gold = 0;
     player.exp = 0;

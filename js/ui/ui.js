@@ -297,6 +297,8 @@ function updateActiveMenuButton(
             "traveling-merchant",
         "screen-tavern": "tavern",
 
+        "screen-settlement": "settlement",
+
         "screen-crafting":
             "crafting",
 
@@ -457,6 +459,13 @@ function showScreen(screenId) {
         "function"
     ) {
         renderCrafting();
+    }
+
+    if (
+        screenId === "screen-settlement" &&
+        typeof renderSettlementScreen === "function"
+    ) {
+        renderSettlementScreen();
     }
 
     if (
@@ -649,10 +658,12 @@ function render() {
 }
 
 function restoreLastOpenedScreen() {
-    const savedScreenId =
-        localStorage.getItem(
-            "idler_last_screen"
-        );
+    let savedScreenId = null;
+    try {
+        savedScreenId = localStorage.getItem("idler_last_screen");
+    } catch (error) {
+        // Brak dostępu do pamięci nie powinien blokować uruchomienia gry.
+    }
 
     const fallbackScreenId =
         "screen-hunting";
