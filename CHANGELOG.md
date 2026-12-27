@@ -1,3 +1,7 @@
+## [0.5.199] - 2026-12-27
+- Scalono `css/velmoraFishing.css` oraz `css/velmoraFishingReadable.css` do `css/fishing.css` (po sprawdzeniu braku konfliktów kaskady z arkuszami pośrednimi i zachowaniu kolejności reguł).
+- Usunięto oba scalone pliki z dysku i z `build/assets.json` (68 → 66 arkuszy CSS w `index.html`).
+
 ## [0.5.198] - 2026-12-27
 - Scalono `css/velmoraMiningHeaderFix.css` do `css/mining.css` oraz `css/velmoraHerbalismFinal.css` do `css/herbalism.css` (po sprawdzeniu braku konfliktów kaskady z arkuszami pośrednimi).
 - Usunięto oba scalone pliki z dysku i z `build/assets.json` oraz zaktualizowano test w `tests/assets.test.js` (70 → 68 arkuszy CSS w `index.html`).
