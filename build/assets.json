@@ -70,7 +70,8 @@
     "css/velmoraCookingTabs.css",
     "css/velmoraCraftingCollapse.css",
     "css/professionSkills.css",
-    "css/velmoraGatheringUnify.css"
+    "css/velmoraGatheringUnify.css",
+    "css/outfits.css"
   ],
   "js": [
     "js/version.js",
@@ -85,6 +86,7 @@
     "js/data/locations/forgottenDepths.js",
     "js/data/locations/stormySkies.js",
     "js/data/professionTools.js",
+    "js/data/outfits.js",
     "js/data/items.js",
     "js/data/shop/merchantItems.js",
     "js/data/combatBalance.js",
@@ -222,10 +224,12 @@
     "js/ui/shopUI.js",
     "js/ui/craftingFiltersUI.js",
     "js/ui/craftingUI.js",
+    "js/ui/outfitsUI.js",
     "js/ui/craftingBatchUI.js",
     "js/ui/craftingQueueUI.js",
     "js/ui/skillsUI.js",
     "js/gatheringMastery.js",
+    "js/outfits.js",
     "js/activityExpEstimate.js",
     "js/ui/miningUI.js",
     "js/ui/professionSkillsUI.js",

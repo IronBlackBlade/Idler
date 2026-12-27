@@ -17,7 +17,7 @@ test("HUD pokazuje następny cel dla świeżej postaci (klucz do pierwszego loch
     assert.equal(r.hidden, false);
     assert.equal(r.type, "dungeonKey");
     assert.match(r.text, /Następny cel/);
-    assert.match(r.text, /Kryjówka Goblinów/);
+    assert.match(r.text, /Kryjówka Rabusiów z Arven/);
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });

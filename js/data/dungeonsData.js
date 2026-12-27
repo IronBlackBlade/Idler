@@ -1,14 +1,17 @@
 const dungeons = {
     goblinHideout: {
         id: "goblinHideout",
-        name: "Kryjówka Goblinów",
+        name: "Kryjówka Rabusiów z Arven",
+        description: "Ufortyfikowany posterunek przy starym trakcie w Zielonym Pograniczu. Banda herszta napada na kupców i podróżnych z Arven.",
         icon: "🗝️",
         keyItemId: "goblin_hideout_key",
         recommendedLevel: 10,
         rooms: [
             {
                 id: "goblin_watcher",
-                name: "Gobliński zwiadowca",
+                roomName: "Zewnętrzna Strażnica",
+                image: "assets/locations/dungeon_bandit_watchtower.webp",
+                name: "Strażnik Rabusiów",
                 hp: 309,
                 attack: 25,
                 gold: 62,
@@ -20,7 +23,9 @@ const dungeons = {
             },
             {
                 id: "goblin_guard",
-                name: "Gobliński strażnik",
+                roomName: "Magazyn Łupów",
+                image: "assets/locations/dungeon_bandit_treasure_warehouse.webp",
+                name: "Rabusiowy Łupieżca",
                 hp: 453,
                 attack: 32,
                 gold: 91,
@@ -32,7 +37,9 @@ const dungeons = {
             },
             {
                 id: "goblin_shaman",
-                name: "Gobliński szaman",
+                roomName: "Koszary",
+                image: "assets/locations/dungeon_bandit_barracks.webp",
+                name: "Najemnik z Kryjówki",
                 hp: 618,
                 attack: 39,
                 gold: 137,
@@ -44,7 +51,9 @@ const dungeons = {
             },
             {
                 id: "goblin_brute",
-                name: "Gobliński brutal",
+                roomName: "Wewnętrzne Przejście",
+                image: "assets/locations/dungeon_bandit_inner_passage.webp",
+                name: "Egzekutor Herszta",
                 hp: 879,
                 attack: 50,
                 gold: 199,
@@ -56,7 +65,9 @@ const dungeons = {
             },
             {
                 id: "goblin_king",
-                name: "Król Goblinów",
+                roomName: "Kryjówka Herszta",
+                image: "assets/locations/dungeon_bandit_chieftain_hall.webp",
+                name: "Herszt Rabusiów",
                 hp: 2637,
                 attack: 80,
                 gold: 463,

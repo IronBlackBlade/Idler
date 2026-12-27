@@ -162,8 +162,22 @@ function processOfflineMiningProgress(
             "miningExp"
         );
 
+    /* Strój górnika: dodatkowe surowce z poprzedniego szybu, bez EXP. */
+    const outfitSourceArea = miningAreas[Math.max(0, miningAreas.findIndex(entry => entry.id === area.id) - 1)];
+    const outfitExtraCount = getOfflineOccurrenceCount(
+        cycleProgress.completedCycles,
+        typeof getOutfitBonus === "function" ? getOutfitBonus("mining", "oreBonusChance") : 0
+    );
+
     const rewards = [
         ...basicRewards,
+
+        ...distributeOfflineDrops(
+            outfitSourceArea.basicDrops,
+            outfitExtraCount,
+            "basic",
+            "noExperience"
+        ),
 
         ...distributeOfflineDrops(
             area.basicDrops,

@@ -1,3 +1,19 @@
+## 0.5.188 — Kryjówka Rabusiów z Arven i szersze portrety
+
+- Pierwszy loch przedstawia teraz ludzką bandę rabusiów z Arven zamiast goblinów; zachowano techniczne identyfikatory, aby nie naruszyć istniejących zapisów gry.
+- Dodano nazwy pięciu pomieszczeń i przypisano im zaakceptowane ilustracje 16:9.
+- Zaktualizowano nazwy klucza i trofeum oraz wpisy bestiariusza.
+- Dodano portrety pięciu przeciwników lochu.
+- Powiększono grafikę przeciwnika w polowaniu do szerokiego formatu 16:9, również na telefonach.
+
+## [0.5.187] - STRÓJ GÓRNIKA
+
+- Nowa zakładka „Zawód” w Wytwarzaniu: strój górnika z 10 stopniami (Nauka, Fach, Mistrzostwo).
+- Strój działa sam podczas kopania i przykrywa 7 slotów; pierścień, amulet, talizman i walka bez zmian.
+- Premie: EXP kopania i podwójny surowiec, od 5. stopnia dodatkowy surowiec z poprzedniego szybu.
+- 10. stopień odblokowuje „Serce Góry”, pierwszą z 6 części legendarnego talizmanu.
+
+
 ## [0.5.186] - WIĘKSZE PORTRETY PRZECIWNIKÓW
 
 - Powiększono kafelki portretów przeciwników w widoku walki na komputerach do 148 px.

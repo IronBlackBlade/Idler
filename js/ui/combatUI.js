@@ -993,6 +993,11 @@ function renderCombat() {
     if (enemyIcon) {
         const forestEnemyImages = {
             goblin_chief: "assets/enemies/forest_guardian.webp",
+            goblin_watcher: "assets/enemies/bandit_guard.webp",
+            goblin_guard: "assets/enemies/bandit_looter.webp",
+            goblin_shaman: "assets/enemies/bandit_mercenary.webp",
+            goblin_brute: "assets/enemies/bandit_enforcer.webp",
+            goblin_king: "assets/enemies/bandit_chieftain.webp",
             beetle: "assets/enemies/beetle.webp",
             sheep: "assets/enemies/grazer.webp",
             rat: "assets/enemies/scavenger.webp",

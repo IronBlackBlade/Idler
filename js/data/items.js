@@ -132,12 +132,12 @@ const items = {
 
     goblin_hideout_key: {
         id: "goblin_hideout_key",
-        name: "Klucz do Kryjówki Goblinów",
+        name: "Klucz do Kryjówki Rabusiów z Arven",
         rarity: "rare",
         type: "dungeon_key",
 
         description:
-            "Pozwala rozpocząć wyprawę do Kryjówki Goblinów.",
+            "Pozwala rozpocząć wyprawę do Kryjówki Rabusiów z Arven.",
 
         value: 0,
         canSell: false
@@ -145,11 +145,11 @@ const items = {
 
     goblin_king_trophy: {
         id: "goblin_king_trophy",
-        name: "Trofeum Króla Goblinów",
+        name: "Trofeum Herszta Rabusiów",
         rarity: "epic",
         type: "dungeon_reward",
         description:
-            "Dowód ukończenia Kryjówki Goblinów.",
+            "Dowód ukończenia Kryjówki Rabusiów z Arven.",
         value: 0,
         canSell: false
     },

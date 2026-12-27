@@ -864,7 +864,8 @@ function renderCrafting() {
    * które rzeczywiście zawierają receptury.
    */
   const visibleCraftingCategories = craftingCategories.filter((category) => {
-    return recipes.some((recipe) => {
+    // Stroje zawodowe nie są zwykłymi recepturami, mają własny panel.
+    return category.id === "profession_outfit" || recipes.some((recipe) => {
       return getCraftingCategory(recipe) === category.id;
     });
   });
@@ -898,7 +899,9 @@ function renderCrafting() {
 
     tabButton.className = "hero-tab-button crafting-tab-button";
 
-    tabButton.textContent = category.name + " (" + recipesCount + ")";
+    tabButton.textContent = category.id === "profession_outfit"
+      ? category.name
+      : category.name + " (" + recipesCount + ")";
 
     if (category.id === currentCraftingCategory) {
       tabButton.classList.add("active");
@@ -916,6 +919,16 @@ function renderCrafting() {
   renderCraftingSubcategoryTabs(container, currentCraftingCategory);
 
   visibleCraftingCategories.forEach((category) => {
+    if (category.id === "profession_outfit") {
+      if (category.id === currentCraftingCategory) {
+        const panel = document.createElement("div");
+        panel.className = "crafting-category-tab-panel";
+        panel.innerHTML = getOutfitPanelHtml();
+        container.appendChild(panel);
+      }
+      return;
+    }
+
     let categoryRecipes = recipes.filter((recipe) => {
       return getCraftingCategory(recipe) === category.id;
     });

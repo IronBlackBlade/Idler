@@ -1,56 +1,57 @@
 /* Bestiariusz: przeciwnicy i bossowie lochów.
    Ostatni argument to ID lochu (np. "goblinHideout"), region bierzemy z BESTIARY_DUNGEON_REGIONS. */
 
-/* ---------- Kryjówka Goblinów (goblinHideout) ---------- */
+/* ---------- Kryjówka Rabusiów z Arven (goblinHideout) ----------
+   Zachowujemy techniczne ID goblińskiego lochu dla zgodności z zapisami gry. */
 defineBestiaryCreature("goblin_watcher", "nature", ["forest"], "territorial", {
-    look: "Chudy goblin z lunetą z rogu i lekkim łukiem.",
-    trait: "Obserwator pilnujący podejść do kryjówki.",
-    origin: "Goblin z plemienia Herszta, wybrany do wart ze względu na dobry wzrok.",
-    habitat: "Wartownie i wąskie wejścia do kryjówki.",
-    behavior: "Podnosi alarm, zanim zaatakuje.",
-    food: "Zapasy plemienia.",
-    trivia: "Zna każde pęknięcie w skale wokół kryjówki."
+    look: "Człowiek w skórzanym kaftanie, z kuszą i znakiem rabusiów na ramieniu.",
+    trait: "Wartownik obserwujący trakty prowadzące do kryjówki.",
+    origin: "Zwerbowany przez herszta do pilnowania wejścia i ostrzegania reszty bandy.",
+    habitat: "Zewnętrzna strażnica nad leśnym traktem.",
+    behavior: "Najpierw obserwuje podróżnych, a potem podnosi alarm.",
+    food: "Zrabowane zapasy i prowiant przynoszony z Arven.",
+    trivia: "Zna pory, w których kupcy najczęściej wracają traktem."
 }, "goblinHideout");
 defineBestiaryCreature("goblin_guard", "nature", ["forest"], "territorial", {
-    look: "Zwalisty goblin w łatanej zbroi i z tarczą z desek.",
-    trait: "Strażnik wewnętrznych korytarzy.",
-    origin: "Goblin przeszkolony do ochrony kryjówki. Ich zbroje są składane z odzysku.",
-    habitat: "Korytarze i bramy kryjówki.",
-    behavior: "Trzyma się swojego posterunku i nie ściga uciekających.",
-    food: "Chleb, suszone mięso i łup z karawan.",
-    trivia: "Na tarczach malują znaki, które dla nich oznaczają szczęście."
+    look: "Rabuś w skórzanym pancerzu, z workiem na łupy i krótką bronią.",
+    trait: "Pilnuje składu zrabowanych kosztowności.",
+    origin: "Dawniej kieszonkowiec, który awansował dzięki skutecznym napadom.",
+    habitat: "Magazyn łupów w głębi kryjówki.",
+    behavior: "Walczy zawzięcie, by nie stracić zgromadzonych zdobyczy.",
+    food: "Wspólne zapasy bandy.",
+    trivia: "Każdy worek oznacza nazwą szlaku, z którego pochodzi łup."
 }, "goblinHideout");
 defineBestiaryCreature("goblin_shaman", "nature", ["forest"], "territorial", {
-    look: "Goblin w pióropuszu, z laską obwieszoną kośćmi.",
-    trait: "Szaman plemienia, który zna dawne opowieści.",
-    origin: "Przekazuje wiedzę plemienia, obrzędy i pieśni. Czy potrafi używać Przepływu, jest niepewne.",
-    habitat: "Komnaty obrzędowe.",
-    behavior: "Odprawia obrzędy i broni ich.",
-    flow: "Plemię mówi, że jego rytuały przyciągają szczęście. Nie potwierdzono żadnego związku z Przepływem.",
-    trivia: "Jego laska zawiera kości z kilku różnych gatunków."
+    look: "Doświadczony najemnik w kolczudze, z mieczem i okutą tarczą.",
+    trait: "Szkoleniowiec i zawodowy wojownik wynajęty przez herszta.",
+    origin: "Przybył do bandy po tym, jak stracił żołd w służbie lokalnego możnowładcy.",
+    habitat: "Koszary i sala ćwiczeń kryjówki.",
+    behavior: "Wykorzystuje wojskowe doświadczenie i walczy metodycznie.",
+    food: "Najlepsze racje w całej kryjówce.",
+    trivia: "Wciąż wydaje rozkazy, jakby dowodził regularnym oddziałem."
 }, "goblinHideout");
 defineBestiaryCreature("goblin_brute", "nature", ["forest"], "aggressive", {
-    look: "Wielki, zwalisty goblin z maczugą z pnia.",
-    trait: "Najsilniejszy wojownik kryjówki.",
-    origin: "Goblin, który urósł większy od innych. Takie osobniki trafiają do straży przybocznej.",
-    habitat: "Sale dowodzenia kryjówki.",
-    behavior: "Atakuje bez namysłu i walczy do końca.",
-    food: "Podwójne racje od plemienia.",
-    trivia: "Wielu goblinów uważa go za szczęście kryjówki."
+    look: "Ciężko uzbrojony egzekutor z toporem i bliznami na twarzy.",
+    trait: "Prawa ręka herszta, odpowiedzialna za wymuszanie posłuszeństwa.",
+    origin: "Zyskał pozycję dzięki sile i bezwzględności.",
+    habitat: "Wewnętrzne przejście prowadzące do komnaty herszta.",
+    behavior: "Nie ostrzega i nie negocjuje — usuwa każdego intruza.",
+    food: "Podwójne racje i najlepsze zdobycze.",
+    trivia: "Banda milknie, gdy słyszy jego kroki."
 }, "goblinHideout");
 defineBestiaryBoss("goblin_king", "nature", ["forest"], {
-    story: "Władca kryjówki, który podaje się za króla wszystkich goblinów.",
-    place: "Kryjówka to sieć jaskiń i palisad ukryta głęboko w lesie.",
-    meaning: "Rządzi najgłębszą częścią plemienia i zbiera jego łupy.",
-    origin: "Wyrósł jako następca Herszta, a według plotek jest jego krewnym. Tytuł króla przyjął sam.",
-    role: "Główny zarządca skarbca plemienia.",
-    reason: "Trzyma największy skarbiec goblinów i nie odda go bez walki.",
-    ancient: "Skarbiec zbudowano w dawnej piwnicy po osadzie sprzed lasu.",
-    flowEcho: "Nie potwierdzono związku z Przepływem ani Echem.",
-    placeHistory: "Kryjówka rozrosła się wokół dawnej piwnicy, która była magazynem osady.",
-    trueNature: "Zwykły goblin z nadmiarem ambicji i łupów.",
-    secret: "W skarbcu leży kilka przedmiotów, których goblini nie umieją użyć, ale boją się wyrzucić.",
-    outcome: "Po jego upadku skarbiec jest otwarty, a plemię traci wspólny cel."
+    story: "Herszt Rabusiów z Arven, który zbudował swoją pozycję na napadach na trakty.",
+    place: "Ufortyfikowana kryjówka ukryta wśród leśnych ostępów Zielonego Pogranicza.",
+    meaning: "Kontroluje bandę i rozdziela łupy zdobywane na podróżnych.",
+    origin: "Były żołnierz, który zebrał wokół siebie dezerterów, najemników i rzezimieszków.",
+    role: "Przywódca bandy i właściciel skarbca.",
+    reason: "Nie zamierza oddać kryjówki ani zgromadzonego majątku.",
+    ancient: "Kryjówkę urządzono w dawnym posterunku przy starym trakcie.",
+    flowEcho: "Nie wykazano związku herszta z Przepływem ani Echem.",
+    placeHistory: "Dawny posterunek przebudowano na magazyn, koszary i salę dowodzenia.",
+    trueNature: "Człowiek, który zorganizował zwykłą bandę rabusiów w sprawną grupę napadową.",
+    secret: "Wśród łupów przechowuje dokumenty mogące ujawnić jego dawnych wspólników.",
+    outcome: "Po jego upadku banda traci przywódcę, a szlaki wokół Arven stają się bezpieczniejsze."
 }, "goblinHideout");
 
 /* ---------- Tunele Koboldów (koboldTunnels) ---------- */

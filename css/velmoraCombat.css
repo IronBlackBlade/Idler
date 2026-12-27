@@ -33,15 +33,20 @@
 }
 
 #screen-combat .enemy-card-top {
-  gap: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
   padding: 5px 2px 13px;
   border-bottom: 1px solid rgba(190,160,105,.2);
 }
 
 #screen-combat .enemy-icon {
-  width: clamp(124px, 10vw, 148px);
-  height: clamp(124px, 10vw, 148px);
-  min-width: clamp(124px, 10vw, 148px);
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  min-width: 0;
+  flex: 0 0 auto;
   border: 1px solid rgba(196,163,106,.62);
   border-radius: 18px;
   background: radial-gradient(circle at 48% 32%, rgba(75,155,145,.32), rgba(10,17,21,.96) 72%);
@@ -312,7 +317,7 @@
   #screen-combat .enemy-card,
   #screen-combat .combat-log-card { padding: 10px; border-radius: 9px; }
   #screen-combat .enemy-card-top { gap: 10px; margin-bottom: 10px; padding-bottom: 10px; }
-  #screen-combat .enemy-icon { width: 76px; height: 76px; min-width: 76px; border-radius: 14px; font-size: 34px; }
+  #screen-combat .enemy-icon { width: 100%; height: auto; aspect-ratio: 16 / 9; min-width: 0; border-radius: 14px; font-size: 34px; }
   #screen-combat .enemy-stats-row { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 5px; }
   #screen-combat .enemy-stat-box { padding: 7px 4px; }
   #screen-combat .enemy-stat-box span { font-size: 12px; }
@@ -763,6 +768,7 @@
   display: block;
   width: 100%;
   height: 100%;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: inherit;
 }

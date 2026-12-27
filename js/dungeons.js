@@ -587,7 +587,9 @@ function handleDungeonEnemyDefeat(defeatedEnemy) {
     addCombatLog(
         "🚪 Pomieszczenie " +
         (state.progress.roomIndex + 1) + "/" +
-        state.roomCount + ": " + enemy.name + "."
+        state.roomCount + ": " +
+        (state.room.roomName || enemy.name) +
+        " — przeciwnik: " + enemy.name + "."
     );
 
     saveGame();

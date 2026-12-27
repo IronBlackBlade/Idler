@@ -511,6 +511,11 @@ function getActiveEquipmentSetActivityBonus(
         return 0;
     }
 
+    // Strój górnika przykrywa część ekwipunku podczas kopania.
+    if (bonusKey === "miningSpeedPercent" && typeof getEquipmentWithoutOutfitSlots === "function") {
+        equipment = getEquipmentWithoutOutfitSlots("mining", equipment);
+    }
+
     return Math.max(
         0,
         Number(

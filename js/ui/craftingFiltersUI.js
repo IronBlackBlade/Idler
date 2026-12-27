@@ -163,6 +163,10 @@ const craftingCategories = [
     id: "shaman",
     name: "🪬 Szaman",
   },
+  {
+    id: "profession_outfit",
+    name: "🦺 Zawód",
+  },
 ];
 
 const armorerSubcategories = [

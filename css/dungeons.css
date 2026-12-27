@@ -207,3 +207,16 @@
         font-size: 18px;
     }
 }
+
+
+/* Szeroka ilustracja pierwszego lochu */
+.dng-cover {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid rgba(196, 163, 106, .42);
+    margin: 12px 0;
+    background: #111a1f;
+}

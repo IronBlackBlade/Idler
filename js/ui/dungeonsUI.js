@@ -123,9 +123,12 @@ function renderDungeonCard(dungeonId, index) {
                 </div>
             </div>
 
+            ${unlocked && dungeon.rooms?.[0]?.image
+                ? `<img class="dng-cover" src="${dungeon.rooms[0].image}" alt="${dungeon.name}" loading="lazy">`
+                : ""}
             <p class="dng-desc">
                 ${unlocked
-                    ? "Przebij się przez kolejne komnaty i pokonaj finałowego bossa. Wejdź do lochu, wybierz zaklęcia i mikstury, a potem rozpocznij walkę. Porażka lub opuszczenie lochu kończy wyprawę."
+                    ? (dungeon.description || "Przebij się przez kolejne pomieszczenia i pokonaj finałowego bossa. Wejdź do lochu, wybierz zaklęcia i mikstury, a potem rozpocznij walkę. Porażka lub opuszczenie lochu kończy wyprawę.")
                     : "Pokonaj bossa odpowiadającej lokacji, aby zdobyć pierwszy klucz."}
             </p>
 
