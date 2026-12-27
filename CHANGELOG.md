@@ -1,5 +1,11 @@
 # Historia zmian Velmory
 
+## [0.5.174] - LOCH PRZERYWA DOPIERO PRZY STARCIE
+
+- Wejście do lochu (przygotowanie) nie przerywa polowania, kopania, zielarstwa ani łowienia.
+- Aktywność przerywa dopiero „Rozpocznij wyprawę”, po potwierdzeniu w okienku.
+- Alchemia działa w tle i nie wywołuje ostrzeżenia.
+
 ## [0.5.173] - OSADA: KAFELEK ZOSTAJE ROZWINIĘTY
 
 - Po kliknięciu „Ulepsz budynek” rozwinięty kafelek nie zwija się.

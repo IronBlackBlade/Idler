@@ -1171,6 +1171,16 @@ if (
 }
 
 function openHuntingScreen() {
+    // Wybranie polowania zamyka przygotowanie do lochu, żeby było widać trwającą walkę.
+    if (typeof clearDungeonPreparation === "function") {
+        clearDungeonPreparation();
+        if (typeof isFighting !== "undefined" && isFighting) {
+            showScreen("screen-combat");
+            refreshCombatInterface();
+            return;
+        }
+    }
+
     if (
         player.isFighting === true
     ) {
