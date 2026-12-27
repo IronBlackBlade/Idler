@@ -700,3 +700,24 @@ html body #screen-codex #codex-content .codex-tabs button.active {
     background: linear-gradient(155deg, #20343b 0%, #1b2d33 58%, #17272d 100%) !important;
   }
 }
+
+
+/* Duże ilustracje stworzeń Zielonego Pogranicza w Bestiariuszu. */
+#screen-codex #codex-content .codex-bestiary-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  margin: 0 0 12px;
+  border: 1px solid rgba(117,153,147,.3);
+  border-radius: 9px;
+  background: #142126;
+  object-fit: contain;
+  object-position: center;
+}
+@media (min-width: 1000px) {
+  #screen-codex #codex-content .codex-bestiary-portrait { max-height: 620px; }
+}
+@media (max-width: 650px) {
+  #screen-codex #codex-content .codex-bestiary-portrait { max-height: 420px; }
+}

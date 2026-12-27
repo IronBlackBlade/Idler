@@ -275,6 +275,25 @@ function codexBestiaryCard(id, lore, status, name) {
     const title = (lore.isBoss ? "👑 " : "") + name;
 
     const card = codexCard(category ? category.icon : "❓", title, body => {
+        const forestPortraits = {
+            beetle: "assets/enemies/beetle.webp",
+            sheep: "assets/enemies/grazer.webp",
+            rat: "assets/enemies/scavenger.webp",
+            wolf: "assets/enemies/wolf.webp",
+            goblin: "assets/enemies/goblin.webp",
+            goblin_chief: "assets/enemies/forest_guardian.webp"
+        };
+        const portraitSrc = forestPortraits[id];
+        if (portraitSrc) {
+            const portrait = document.createElement("img");
+            portrait.className = "codex-bestiary-portrait";
+            portrait.src = portraitSrc;
+            portrait.alt = name;
+            portrait.loading = "lazy";
+            portrait.decoding = "async";
+            body.appendChild(portrait);
+        }
+
         const badges = codexEl("p", "codex-badges");
         badges.appendChild(codexEl("span", "codex-badge" + (defeated ? " codex-badge-done" : ""), defeated ? "Zbadany" : "Spotkany"));
         if (lore.isBoss) badges.appendChild(codexEl("span", "codex-badge codex-badge-boss", "Boss"));

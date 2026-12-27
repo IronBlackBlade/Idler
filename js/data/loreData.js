@@ -197,10 +197,10 @@ const WORLD_LORE = {
 const REGION_LORE = {
     forest: {
         loreName: "Zielone Pogranicze",
-        worldText: "Naturalny las na obrzeżach cywilizacji, niedaleko Arven. Polany, niewielkie osady i opuszczone gospodarstwa przechodzą w coraz głębszą dzicz, przez którą biegną stare trakty handlowe.",
-        history: "Przez ten obszar od pokoleń prowadziły szlaki kupieckie. Pozostałości budowli i dawnych gospodarstw świadczą o dawnych osadnikach, choć las stopniowo odzyskuje porzucone tereny.",
+        worldText: "Rozległy, naturalny obszar leśny na obrzeżach cywilizacji, niedaleko Arven. Obejmuje zwykłe lasy i polany, niewielkie osady, opuszczone gospodarstwa, stare trakty handlowe oraz pozostałości dawnych budowli. Dalej od uczęszczanych dróg rozciągają się głębsze partie lasu, do których rzadko zapuszczają się mieszkańcy.",
+        history: "Przez pogranicze od pokoleń prowadziły trakty łączące Arven z mniejszymi osadami. Część gospodarstw i budowli została opuszczona, a ich pozostałości stopniowo zarastają. W pobliżu lasu żyją także niewielkie społeczności Tkaczy żywych konstrukcji, znanych z umiejętności splatania żywych materiałów w użyteczne formy.",
         riftConnection: null,
-        atmosphere: "Wśród drzew słychać zwykłe odgłosy dzikiej przyrody. Im dalej od traktu, tym rzadziej dociera tu gwar cywilizacji."
+        atmosphere: "To stary, lecz zwyczajny ekosystem. Słychać tu ptaki, szelest liści i odgłosy zwierząt; im dalej od traktu i osad, tym rzadziej dociera gwar cywilizacji."
     },
     cave: {
         loreName: "Kamienne Pogranicze",

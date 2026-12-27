@@ -2,63 +2,63 @@
 
 /* ---------- LAS (forest) ---------- */
 defineBestiaryCreature("beetle", "nature", ["forest"], "passive", {
-    look: "Pękaty chrząszcz o lśniącym, brązowym pancerzu, wielkości dłoni.",
-    trait: "Pospolity mieszkaniec leśnej ściółki.",
-    origin: "Zwyczajny owad leśny. Nic w nim nie wskazuje na magię, jest po prostu większy, bo w Szmaragdowym Lesie jedzenia nie brakuje.",
+    look: "Duży, agresywny chrząszcz o masywnym, naturalnym pancerzu i mocnych żuwaczkach.",
+    trait: "Twardy i nieustępliwy owad, którego pancerz jest cenionym surowcem.",
+    origin: "Naturalny gatunek starego lasu. Jego rozmiar i pancerz są wynikiem budowy ciała, a nie działania magii.",
     habitat: "Zbutwiałe pnie, stosy liści i wilgotna ściółka.",
     behavior: "Unika spotkań. Atakuje, dopiero gdy ktoś nadepnie mu na kryjówkę.",
     food: "Rozkładające się drewno i opadłe owoce.",
     trivia: "Leśnicy twierdzą, że ich pancerzyki dzwonią cicho przed deszczem."
 });
 defineBestiaryCreature("sheep", "nature", ["forest"], "passive", {
-    look: "Kudłata owca o brudnej wełnie, zbłąkana z dawnego stada.",
-    trait: "Oswojone zwierzę, które zdziczało.",
-    origin: "Potomkini owiec pasanych na polach, które las pochłonął po odejściu ludzi. Dziś żyje samopas.",
+    look: "Niewielkie, płochliwe stworzenie o gęstym futrze i mocnych tylnych kończynach.",
+    trait: "Niepozorny roślinożerca, który potrafi gwałtownie bronić się, gdy zostanie osaczony.",
+    origin: "Gatunek spotykany na skrajach polan i w zaroślach. Nie wiadomo, czy wywodzi się od zwierząt hodowlanych z dawnych gospodarstw.",
     habitat: "Polany i skraje dawnych pól.",
     behavior: "Płochliwa. Bodzie tylko wtedy, gdy nie ma gdzie uciec.",
     food: "Trawa i młode pędy.",
     trivia: "Niektóre noszą jeszcze resztki dawnych kolczyków hodowlanych, wrośniętych w ucho."
 });
 defineBestiaryCreature("rat", "nature", ["forest"], "territorial", {
-    look: "Szczur wielkości kota, z długim, łysym ogonem i bystrymi oczami.",
-    trait: "Sprytny padlinożerca, który nie boi się ludzi.",
-    origin: "Naturalny gatunek, który rozrósł się w zaroślach opuszczonych osad. Brak drapieżników pozwolił mu osiągnąć taki rozmiar.",
+    look: "Niewielki, zwinny gryzoń o szorstkim futrze, długim ogonie i wyjątkowo czujnym węchu.",
+    trait: "Padlinożerca przeszukujący okolice opuszczonych gospodarstw i starych traktów.",
+    origin: "Naturalny mieszkaniec pogranicza. Żywi się resztkami i drobną zwierzyną, często kręci się w pobliżu dawnych osad.",
     habitat: "Nory pod korzeniami, ruiny stodół i stare piwnice.",
     behavior: "Broni nory i zapasów. W grupie bywa zuchwały.",
     food: "Wszystko, co jadalne, od ziaren po resztki z obozów.",
     trivia: "Znają stare ścieżki lepiej niż wielu przewodników."
 });
 defineBestiaryCreature("wolf", "nature", ["forest"], "aggressive", {
-    look: "Szczupły, młody wilk o szarym futrze i jasnych oczach.",
-    trait: "Młody drapieżnik, jeszcze uczący się polować.",
-    origin: "Zwyczajny wilk. Młode osobniki zostają często same, gdy stado wędruje dalej za zwierzyną.",
+    look: "Silny, szybki wilk o szarym futrze, czujnych oczach i dobrze rozwiniętych mięśniach.",
+    trait: "Leśny drapieżnik, który stanowi realne zagrożenie dla niedoświadczonych podróżników.",
+    origin: "Naturalny drapieżnik starego lasu. Nie wykazuje oznak nadnaturalnych zmian; jego przewaga wynika z szybkości i instynktu łowieckiego.",
     habitat: "Skraje lasu i wąwozy.",
     behavior: "Ciekawski i zuchwały, atakuje wszystko, co wygląda na łatwy łup.",
     food: "Zające, owce i padlina.",
     trivia: "Myśliwi mówią, że wycie młodych wilków zawsze brzmi jak pytanie."
 });
 defineBestiaryCreature("goblin", "nature", ["forest"], "territorial", {
-    look: "Niski, zielonoskóry humanoid z krzywymi zębami i łatanym odzieniem.",
-    trait: "Członek plemienia, które obozuje w głębi lasu.",
-    origin: "Goblini są ludem żyjącym w Velmorze od dawna. Czy to osobna rasa, czy lud spokrewniony z innymi, tego kroniki nie rozstrzygają.",
-    habitat: "Prymitywne obozy z namiotów i palisad w gęstych zaroślach.",
+    look: "Niewielki, zielonoskóry humanoid w łatanym odzieniu, zwykle obwieszony znalezionymi drobiazgami.",
+    trait: "Zbieracz z pogranicza, przedstawiciel niewielkiej społeczności goblinopodobnych istot.",
+    origin: "Istoty te żyją w niewielkich obozach na obrzeżach cywilizacji. Ich pochodzenie i związki z innymi ludami nie są dobrze poznane.",
+    habitat: "Zarośla, opuszczone gospodarstwa i prowizoryczne obozowiska przy starych traktach.",
     behavior: "Podejrzliwy wobec obcych, ale bardziej chciwy niż okrutny. Broni obozu i zdobyczy.",
     food: "Zbieractwo, drobna zwierzyna i to, co uda się zabrać podróżnym.",
     trivia: "Zbierają błyskotki, których wartości nie rozumieją, bo liczy się dla nich blask."
 });
 defineBestiaryBoss("goblin_chief", "nature", ["forest"], {
-    story: "Największy i najsprytniejszy z goblinów, który zgromadził wokół siebie wiele obozów.",
-    place: "Jego obóz stoi w sercu lasu, otoczony palisadą z kości i drewna.",
-    meaning: "Dopóki rządzi, plemię jest zjednoczone i zuchwałe wobec podróżnych.",
-    origin: "Herszt wyrósł z zwykłego plemienia. Opowieści mówią, że zawdzięcza władzę temu, że jako jedyny pamiętał, gdzie dawni mieszkańcy lasu chowali skarby.",
-    role: "Przewodzi sąsiednim obozom i decyduje, kiedy plemię wychodzi na szlaki.",
-    reason: "Zagradza drogę przez środek lasu. Jego łupieżcze wyprawy nie pozwalają nikomu spokojnie wędrować.",
-    ancient: "Goblini zajęli ruiny po dawnych osadnikach lasu i budują własne domy z ich kamieni.",
-    flowEcho: "Brak potwierdzonych związków z Przepływem lub Echem.",
-    placeHistory: "Obóz stoi na dawnym placu targowym, o czym świadczy kilka kamiennych słupków z wytartymi znakami.",
-    trueNature: "Zwykły goblin, tyle że bardzo bystry. Jego siła to opowieści, nie magia.",
-    secret: "W jego namiocie leży mapa z zaznaczonymi miejscami, których nikt z goblinów nie umie przeczytać.",
-    outcome: "Po jego upadku plemię rozpada się na małe obozy, a las staje się spokojniejszy."
+    story: "Potężna, terytorialna istota zamieszkująca okolice starego traktu. Jej sylwetka przypomina splątane konary, korzenie i pień porośnięty mchem.",
+    place: "Legowisko znajduje się przy zarośniętym odcinku starego traktu, pośród przewróconych pni i gęstych korzeni.",
+    meaning: "Bestia zaciekle broni swojego terytorium i atakuje każdego, kto zbliży się do legowiska.",
+    origin: "Jej pochodzenie pozostaje nieznane. Możliwe, że jest rzadkim, naturalnym stworzeniem, które przez wiele lat przystosowało się do życia w pobliżu starego traktu.",
+    role: "Nie przewodzi żadnej społeczności. Jej zachowanie wynika z instynktu i przywiązania do terytorium.",
+    reason: "Zagradza niebezpieczny odcinek starego traktu. Każdy, kto zbliży się do legowiska, zostaje potraktowany jak intruz.",
+    ancient: "W pobliżu lasu znajdują się niewielkie społeczności Tkaczy żywych konstrukcji. Nie ma jednak dowodów, by bestia była z nimi związana.",
+    flowEcho: "Nie stwierdzono żadnego związku z Przepływem, Echem ani Wielkim Rozdarciem.",
+    placeHistory: "Legowisko powstało wśród pozostałości dawnej infrastruktury przy trakcie. Nie wiadomo, czy bestia wybrała to miejsce ze względu na schronienie, czy przypadek.",
+    trueNature: "Nie ma podstaw, by uznać ją za istotę magiczną. Wygląd przypominający splątane drzewo może wynikać z porośnięcia mchem, korzeniami i fragmentami roślinności.",
+    secret: "Nie wiadomo, skąd przybyła ani jak długo zajmuje to terytorium. Ślady wokół legowiska wskazują, że przebywa tu od wielu lat.",
+    outcome: "Po pokonaniu Strażnika Starego Traktu podróż przez ten odcinek staje się bezpieczniejsza, choć sama bestia pozostaje zagadką."
 });
 
 /* ---------- JASKINIA (cave) ---------- */

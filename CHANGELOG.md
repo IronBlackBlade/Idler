@@ -1,4 +1,47 @@
+## [0.5.186] - WIĘKSZE PORTRETY PRZECIWNIKÓW
+
+- Powiększono kafelki portretów przeciwników w widoku walki na komputerach do 148 px.
+- Zwiększono rozmiar portretów na telefonach do 76 px, zachowując układ karty walki.
+- Nie zmieniono grafik, statystyk ani mechaniki walki.
+
+
 # Historia zmian Velmory
+
+## [0.5.185] - SZEROKIE ILUSTRACJE ZIELONEGO POGRANICZA
+
+- Zastąpiono sześć ilustracji stworzeń Zielonego Pogranicza nowymi, szerokimi kadrami z większą ilością otoczenia.
+- Każda postać ma osobny plik graficzny, przygotowany z planszy koncepcyjnej.
+- Bestiariusz wyświetla szerokie ilustracje w pełnych proporcjach, a karta walki dopasowuje je do portretu przeciwnika.
+- Zachowano identyfikatory, statystyki, nagrody i mechanikę przeciwników.
+
+
+## [0.5.184] - KWADRATOWE ILUSTRACJE ZIELONEGO POGRANICZA
+
+- Przygotowano spójne, kwadratowe ilustracje sześciu stworzeń Zielonego Pogranicza.
+- Rozszerzono kadry tłem, aby sylwetki mieściły się w całości bez zielonych pasów i przypadkowego przycinania.
+- Zaktualizowano grafiki w walce i Bestiariuszu, zachowując dotychczasowe identyfikatory przeciwników.
+
+
+## [0.5.183] - PEŁNE ILUSTRACJE BESTIARIUSZA
+
+- Poprawiono wyświetlanie dużych grafik przeciwników w Kodeksie.
+- Ilustracje zachowują teraz proporcje i nie są przycinane do niskiego, szerokiego kadru.
+- Zwiększono maksymalną wysokość ilustracji na komputerach i telefonach.
+
+
+## [0.5.182] - STRAŻNIK STAREGO TRAKTU I KODEKS ZIELONEGO POGRANICZA
+
+- Dodano ilustrację Strażnika Starego Traktu do walki i Bestiariusza.
+- Bestiariusz pokazuje większe portrety pięciu stworzeń Zielonego Pogranicza oraz bossa.
+- Uzupełniono opis regionu w Atlasie o osady, opuszczone gospodarstwa, stare trakty i społeczności Tkaczy żywych konstrukcji.
+- Dostosowano opisy pięciu stworzeń i Strażnika do ustalonego charakteru naturalnego pogranicza.
+
+
+## [0.5.181] - WIĘKSZE PORTRETY PRZECIWNIKÓW
+
+- Powiększono portrety przeciwników w karcie walki na komputerze (do maksymalnie 112 px).
+- Zachowano dotychczasowy, kompaktowy rozmiar na urządzeniach mobilnych.
+
 
 ## [0.5.180] - PORTRETY PRZECIWNIKÓW ZIELONEGO POGRANICZA
 
