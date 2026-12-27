@@ -1,3 +1,7 @@
+## [0.5.198] - 2026-12-27
+- Scalono `css/velmoraMiningHeaderFix.css` do `css/mining.css` oraz `css/velmoraHerbalismFinal.css` do `css/herbalism.css` (po sprawdzeniu braku konfliktów kaskady z arkuszami pośrednimi).
+- Usunięto oba scalone pliki z dysku i z `build/assets.json` oraz zaktualizowano test w `tests/assets.test.js` (70 → 68 arkuszy CSS w `index.html`).
+
 ## [0.5.197] - 2026-12-27
 - Scalono arkusze palety i tła (`css/velmoraPalettePolish.css`, `css/velmoraPaletteFinal.css`, `css/velmoraPageBackground.css`) do jednego pliku `css/velmoraPalette.css`, zachowując kolejność reguł i dotychczasowy wygląd.
 - Usunięto 3 scalone pliki CSS oraz ich wpisy z `build/assets.json` i zaktualizowano test w `tests/assets.test.js` (73 → 70 arkuszy CSS w `index.html`).
