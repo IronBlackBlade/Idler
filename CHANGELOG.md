@@ -1,5 +1,11 @@
 # Historia zmian Velmory
 
+## [0.5.180] - PORTRETY PRZECIWNIKÓW ZIELONEGO POGRANICZA
+
+- Dodano pięć osobnych ilustracji przeciwników Zielonego Pogranicza.
+- Portrety pojawiają się w karcie walki: Leśny pancerzowiec, Zaroślowy skrytożerca, Drobny leśny padlinożerca, Leśny drapieżnik i Zbieracz z pogranicza.
+- Pozostałe potwory nadal korzystają z dotychczasowych ikon.
+
 
 ## [0.5.179] - NOWE NAZWY I OPISY LOKACJI
 

@@ -991,13 +991,31 @@ function renderCombat() {
         enemyName.textContent = enemy.name;
     }
     if (enemyIcon) {
-        enemyIcon.textContent =
-            typeof getEnemyIcon ===
-                "function"
-                ? getEnemyIcon(
-                    enemy.id
-                )
-                : "👹";
+        const forestEnemyImages = {
+            beetle: "assets/enemies/beetle.webp",
+            sheep: "assets/enemies/grazer.webp",
+            rat: "assets/enemies/scavenger.webp",
+            wolf: "assets/enemies/wolf.webp",
+            goblin: "assets/enemies/goblin.webp"
+        };
+        const forestImage = forestEnemyImages[enemy.id];
+
+        if (forestImage) {
+            enemyIcon.replaceChildren();
+            const portrait = document.createElement("img");
+            portrait.src = forestImage;
+            portrait.alt = enemy.name;
+            portrait.loading = "eager";
+            portrait.decoding = "async";
+            enemyIcon.appendChild(portrait);
+            enemyIcon.setAttribute("aria-label", enemy.name);
+        } else {
+            enemyIcon.textContent =
+                typeof getEnemyIcon === "function"
+                    ? getEnemyIcon(enemy.id)
+                    : "👹";
+            enemyIcon.removeAttribute("aria-label");
+        }
     }
 
     if (enemyHp && !firstRoom) enemyHp.textContent = enemy.hp + "/" + enemy.maxHp;
