@@ -1,3 +1,9 @@
+## [0.5.195] - 2026-12-27
+
+### [LOCATION-ART]
+- Zastąpiono tymczasową grafikę Zielonego Pogranicza nową panoramą leśnej krainy z traktem, strumieniem, wodospadem i ruinami w oddali.
+- Zachowano dotychczasową ścieżkę `assets/locations/forest.webp`, dzięki czemu nie trzeba zmieniać odwołań w interfejsie.
+
 ## [0.5.194] - 2026-12-27
 - Panel „Bohater szuka kolejnego przeciwnika...” zajmuje teraz całą szerokość karty walki, zamiast tylko lewej kolumny siatki.
 - Zachowano wyśrodkowaną treść i pasek postępu; pozostałe elementy karty oraz mechanika walki bez zmian.
