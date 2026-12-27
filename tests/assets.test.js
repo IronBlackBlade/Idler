@@ -33,7 +33,7 @@ test('aktywności i poprawki kopalni są ładowane w prawidłowej kolejności', 
 
     assert.ok(activities >= 0, 'Brak wspólnych styli aktywności');
     assert.ok(miningFix > activities, 'Poprawka nagłówków kopalni musi być ładowana po wspólnych stylach aktywności');
-    assert.ok(css.includes('css/velmoraPaletteFinal.css'), 'Brak końcowej palety Velmory');
+    assert.ok(css.includes('css/velmoraPalette.css'), 'Brak palety Velmory');
     assert.ok(css.includes('css/velmoraComponents.css'), 'Brak wspólnych komponentów');
 });
 

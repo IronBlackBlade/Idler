@@ -1,3 +1,7 @@
+## [0.5.197] - 2026-12-27
+- Scalono arkusze palety i tła (`css/velmoraPalettePolish.css`, `css/velmoraPaletteFinal.css`, `css/velmoraPageBackground.css`) do jednego pliku `css/velmoraPalette.css`, zachowując kolejność reguł i dotychczasowy wygląd.
+- Usunięto 3 scalone pliki CSS oraz ich wpisy z `build/assets.json` i zaktualizowano test w `tests/assets.test.js` (73 → 70 arkuszy CSS w `index.html`).
+
 ## [0.5.196] - 2026-12-27
 - Przeniesiono `css/velmoraCookingFishingHotfix.css` i `css/velmoraSkillsDialogs.css` do manifestu `build/assets.json` (z zachowaniem kolejności ładowania i automatycznymi skrótami `?v=`), usuwając ręczne linki spoza bloku `ASSETS:CSS` w `index.html`.
 - Dodano test regresyjny w `tests/assets.test.js`, który pilnuje, aby żadne arkusze CSS ani skrypty JS nie znajdowały się poza blokami `ASSETS`.
