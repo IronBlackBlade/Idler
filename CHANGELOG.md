@@ -1,5 +1,10 @@
 # Historia zmian Velmory
 
+## [0.5.175] - OPANOWANIE LOKACJI: 2000 ZWYCIĘSTW I PROCENTY
+
+- Pełne opanowanie lokacji wymaga 2000 pokonanych potworów (wcześniej 500), jak w zbieractwie.
+- Licznik pokazuje procent z dokładnością do 0,05%.
+
 ## [0.5.174] - LOCH PRZERYWA DOPIERO PRZY STARCIE
 
 - Wejście do lochu (przygotowanie) nie przerywa polowania, kopania, zielarstwa ani łowienia.

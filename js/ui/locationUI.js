@@ -437,25 +437,7 @@ function renderLocations() {
                 : 0;
 
         const masteryPercentText =
-            Math.floor(
-                masteryPercent
-            ) +
-            "%";
-
-        const masteryKills =
-            Math.min(
-                totalKills,
-                typeof LOCATION_MASTERY_REQUIRED_KILLS !==
-                    "undefined"
-                    ? LOCATION_MASTERY_REQUIRED_KILLS
-                    : 200
-            );
-
-        const requiredMasteryKills =
-            typeof LOCATION_MASTERY_REQUIRED_KILLS !==
-                "undefined"
-                ? LOCATION_MASTERY_REQUIRED_KILLS
-                : 200;
+            formatLocationMasteryPercent(masteryPercent);
 
         const masteryRank =
             getLocationMasteryRank(
@@ -630,10 +612,7 @@ function renderLocations() {
 <span
     class="location-mastery-kills"
 >
-    ${masteryKills}
-    /
-    ${requiredMasteryKills}
-    zwycięstw
+    +0,05% za zwycięstwo
 </span>
 
         <span>
@@ -758,18 +737,6 @@ function refreshLocationProgressInterface(
             )
             : 0;
 
-    const requiredKills =
-        typeof LOCATION_MASTERY_REQUIRED_KILLS !==
-            "undefined"
-            ? LOCATION_MASTERY_REQUIRED_KILLS
-            : 200;
-
-    const masteryKills =
-        Math.min(
-            totalKills,
-            requiredKills
-        );
-
     const totalKillsElement =
         locationCard.querySelector(
             ".location-total-kills"
@@ -809,11 +776,6 @@ function refreshLocationProgressInterface(
     const masteryFillElement =
         locationCard.querySelector(
             ".location-mastery-fill"
-        );
-
-    const masteryKillsElement =
-        locationCard.querySelector(
-            ".location-mastery-kills"
         );
 
     const milestonesElement =
@@ -863,24 +825,13 @@ function refreshLocationProgressInterface(
 
     if (masteryPercentElement) {
         masteryPercentElement.textContent =
-            Math.floor(
-                masteryPercent
-            ) +
-            "%";
+            formatLocationMasteryPercent(masteryPercent);
     }
 
     if (masteryFillElement) {
         masteryFillElement.style.width =
             masteryPercent +
             "%";
-    }
-
-    if (masteryKillsElement) {
-        masteryKillsElement.textContent =
-            masteryKills +
-            " / " +
-            requiredKills +
-            " zwycięstw";
     }
 
     if (milestonesElement) {

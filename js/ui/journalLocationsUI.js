@@ -5,11 +5,6 @@ function renderLocationJournal() {
     return;
   }
 
-  const requiredKills =
-    typeof LOCATION_MASTERY_REQUIRED_KILLS !== "undefined"
-      ? LOCATION_MASTERY_REQUIRED_KILLS
-      : 200;
-
   const masteryRewards =
     typeof LOCATION_MASTERY_REWARDS !== "undefined"
       ? LOCATION_MASTERY_REWARDS
@@ -51,8 +46,6 @@ function renderLocationJournal() {
         typeof getLocationMasteryRank === "function"
           ? getLocationMasteryRank(masteryPercent)
           : "Początkujący";
-
-      const masteryKills = Math.min(totalKills, requiredKills);
 
       const requiredLevel = Number(location.requiredLevel) || 1;
 
@@ -197,7 +190,7 @@ function renderLocationJournal() {
                                 </div>
 
                                 <strong>
-                                    ${Math.floor(masteryPercent)}%
+                                    ${formatLocationMasteryPercent(masteryPercent)}
                                 </strong>
                             </div>
 
@@ -222,10 +215,7 @@ function renderLocationJournal() {
                                     journal-location-mastery-kills
                                 "
                             >
-                                ${masteryKills}
-                                /
-                                ${requiredKills}
-                                zwycięstw
+                                +0,05% za zwycięstwo
                             </div>
 
                             <div

@@ -206,6 +206,12 @@ function getLocationMasteryPercent(
 
 
 
+/* Procent do wyświetlenia, z dokładnością do 0,01 (np. „12,35%”). */
+function formatLocationMasteryPercent(percent) {
+    return (Math.floor((Number(percent) || 0) * 100 + 1e-6) / 100)
+        .toLocaleString("pl-PL", { maximumFractionDigits: 2 }) + "%";
+}
+
 function getLocationMasteryBonuses(
     locationId = player.location
 ) {
