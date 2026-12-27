@@ -44,7 +44,7 @@ function renderLocationJournal() {
 
       const masteryRank =
         typeof getLocationMasteryRank === "function"
-          ? getLocationMasteryRank(masteryPercent)
+          ? getLocationMasteryRank(getLocationMasteryEarnedPercent(location.id))
           : "Początkujący";
 
       const requiredLevel = Number(location.requiredLevel) || 1;
@@ -55,7 +55,7 @@ function renderLocationJournal() {
 
       const rewardsHtml = masteryRewards
         .map((reward) => {
-          const unlocked = masteryPercent >= reward.threshold;
+          const unlocked = getLocationMasteryEarnedPercent(location.id) >= reward.threshold;
 
           return `
                                 <div

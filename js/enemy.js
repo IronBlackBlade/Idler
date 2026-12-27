@@ -313,8 +313,8 @@ function getEnemyEncounterChances(masteryPercent) {
 
 function rollEnemyEncounterType() {
   const masteryPercent =
-    typeof getLocationMasteryPercent === "function"
-      ? getLocationMasteryPercent(player.location)
+    typeof getLocationMasteryEarnedPercent === "function"
+      ? getLocationMasteryEarnedPercent(player.location)
       : 0;
 
   const chances = getEnemyEncounterChances(masteryPercent);

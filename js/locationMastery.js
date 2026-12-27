@@ -206,6 +206,19 @@ function getLocationMasteryPercent(
 
 
 
+/*
+ * Procent, który decyduje o premiach i tytułach: bieżące opanowanie albo
+ * najwyższy próg zdobyty wcześniej (np. gdy 100% wymagało 500 zwycięstw).
+ */
+function getLocationMasteryEarnedPercent(
+    locationId = player.location
+) {
+    return Math.max(
+        getLocationMasteryPercent(locationId),
+        ...ensureLocationProgress(locationId).masteryUnlockedMilestones
+    );
+}
+
 /* Procent do wyświetlenia, z dokładnością do 0,01 (np. „12,35%”). */
 function formatLocationMasteryPercent(percent) {
     return (Math.floor((Number(percent) || 0) * 100 + 1e-6) / 100)
@@ -216,7 +229,7 @@ function getLocationMasteryBonuses(
     locationId = player.location
 ) {
     const masteryPercent =
-        getLocationMasteryPercent(
+        getLocationMasteryEarnedPercent(
             locationId
         );
 

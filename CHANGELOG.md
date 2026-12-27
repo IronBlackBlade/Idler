@@ -1,5 +1,9 @@
 # Historia zmian Velmory
 
+## [0.5.176] - ZDOBYTE PROGI OPANOWANIA ZOSTAJĄ
+
+- Po podniesieniu wymagań do 2000 zwycięstw zdobyte wcześniej progi, premie i tytuły lokacji nie znikają.
+
 ## [0.5.175] - OPANOWANIE LOKACJI: 2000 ZWYCIĘSTW I PROCENTY
 
 - Pełne opanowanie lokacji wymaga 2000 pokonanych potworów (wcześniej 500), jak w zbieractwie.

@@ -2518,9 +2518,9 @@ function getOfflineOffensiveSpellData(
         getOfflineBalancedEnemies(location).length;
 
     const masteryPercent =
-        typeof getLocationMasteryPercent ===
+        typeof getLocationMasteryEarnedPercent ===
             "function"
-            ? getLocationMasteryPercent(
+            ? getLocationMasteryEarnedPercent(
                 player.location
             )
             : 0;
@@ -5798,7 +5798,7 @@ function processOfflineCombatProgress(
         currentEnemyHp;
 
     const masteryPercentBefore =
-        getLocationMasteryPercent(
+        getLocationMasteryEarnedPercent(
             player.location
         );
 

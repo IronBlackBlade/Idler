@@ -93,7 +93,7 @@ function getJournalMasteredLocationData() {
     const mastered =
         locationList.filter(location => {
             return (
-                getLocationMasteryPercent(
+                getLocationMasteryEarnedPercent(
                     location.id
                 ) >= 100
             );

@@ -313,8 +313,8 @@ function estimateLocationHourlyRewards(locationId) {
         }
 
         const mastery =
-            typeof getLocationMasteryPercent === "function"
-                ? getLocationMasteryPercent(locationId)
+            typeof getLocationMasteryEarnedPercent === "function"
+                ? getLocationMasteryEarnedPercent(locationId)
                 : 0;
 
         const hpMultiplier =
@@ -441,7 +441,7 @@ function renderLocations() {
 
         const masteryRank =
             getLocationMasteryRank(
-                masteryPercent
+                getLocationMasteryEarnedPercent(location.id)
             );
 
         const bossChance = progress.bossChance || 0;
@@ -626,7 +626,7 @@ function renderLocations() {
         "
     >
         ${getLocationMasteryMilestonesHtml(
-                masteryPercent
+                getLocationMasteryEarnedPercent(location.id)
             )}
     </div>
 
@@ -819,7 +819,7 @@ function refreshLocationProgressInterface(
     if (masteryRankElement) {
         masteryRankElement.textContent =
             getLocationMasteryRank(
-                masteryPercent
+                getLocationMasteryEarnedPercent(location.id)
             );
     }
 
@@ -837,7 +837,7 @@ function refreshLocationProgressInterface(
     if (milestonesElement) {
         milestonesElement.innerHTML =
             getLocationMasteryMilestonesHtml(
-                masteryPercent
+                getLocationMasteryEarnedPercent(locationId)
             );
     }
     if (

@@ -27,3 +27,24 @@ test("opanowanie lokacji: 2000 zwycięstw = 100%, licznik w procentach co 0,05%"
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });
+
+test("opanowanie lokacji: progi zdobyte przy 500 zwycięstwach zostają", async () => {
+    const g = await openGame({ seed: 1 });
+    const r = await g.evaluate(() => {
+        enterLocation("forest");
+        const progress = ensureLocationProgress("forest");
+        progress.totalKills = 500;
+        progress.masteryUnlockedMilestones = [25, 50, 75, 100];
+        renderLocationJournal();
+        const bonuses = getLocationMasteryBonuses("forest");
+        return {
+            shown: formatLocationMasteryPercent(getLocationMasteryPercent("forest")),
+            bonuses: [bonuses.goldBonus, bonuses.experienceBonus, bonuses.chestChanceBonus, bonuses.lootChanceBonus],
+            mastered: getJournalMasteredLocationData().mastered,
+            journal: document.getElementById("journal-location-list").textContent.includes("Mistrz lokacji")
+        };
+    });
+    assert.deepEqual(r, { shown: "25%", bonuses: [5, 5, 15, 10], mastered: 1, journal: true });
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
