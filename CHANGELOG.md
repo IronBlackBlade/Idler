@@ -1,3 +1,35 @@
+## [0.5.194] - 2026-12-27
+- Panel „Bohater szuka kolejnego przeciwnika...” zajmuje teraz całą szerokość karty walki, zamiast tylko lewej kolumny siatki.
+- Zachowano wyśrodkowaną treść i pasek postępu; pozostałe elementy karty oraz mechanika walki bez zmian.
+
+## [0.5.193] - 2026-12-27
+- Uporządkowano kartę przeciwnika: portret i nazwa tworzą zwarty lewy blok, a HP oraz trzy statystyki są równo ułożone po prawej stronie.
+- Usunięto rozciąganie nagłówka na wysokość całej siatki, które tworzyło wrażenie dwóch osobnych kafelków i powodowało nierówne odstępy.
+- Zachowano układ mobilny oraz dotychczasową logikę walki.
+
+## [0.5.192] - 2026-12-27
+
+- Zmieniono układ karty przeciwnika na szerokich ekranach: portret znajduje się po lewej stronie, a pasek HP i trzy kafelki statystyk po prawej.
+- Pozostałe elementy karty (opis modyfikatora, szansa na bossa i księga czarów) zajmują pełną szerokość poniżej głównego układu.
+- Na telefonach i wąskich ekranach zachowano układ pionowy.
+- Zachowano proporcje ilustracji i dotychczasowe poprawki zapobiegające miganiu grafiki.
+
+## [0.5.191] - 2026-12-27
+
+- Zmniejszono portret przeciwnika w nagłówku polowania; nie zajmuje już niemal całej szerokości karty.
+- Obraz zachowuje naturalne proporcje (`height: auto`, `object-fit: contain`), dzięki czemu nie jest rozciągany ani sztucznie powiększany.
+- Zachowano układ obok nazwy przeciwnika również na telefonach.
+
+# Changelog
+
+## 0.5.190 — 2026-12-27
+- Naprawiono miganie portretu przeciwnika podczas ataków: obraz nie jest już tworzony ponownie przy każdym renderowaniu walki, jeśli przeciwnik się nie zmienił.
+
+
+- Zmniejszono maksymalną szerokość ilustracji przeciwnika, aby nie była nadmiernie powiększana na dużych ekranach.
+- Zachowano proporcje 16:9 i wyśrodkowanie grafiki; na telefonach obraz również zajmuje nieco mniej miejsca.
+- Nie zmieniono grafik, statystyk, układu pozostałych elementów ani mechaniki walki.
+
 ## 0.5.188 — Kryjówka Rabusiów z Arven i szersze portrety
 
 - Pierwszy loch przedstawia teraz ludzką bandę rabusiów z Arven zamiast goblinów; zachowano techniczne identyfikatory, aby nie naruszyć istniejących zapisów gry.

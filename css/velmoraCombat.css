@@ -42,11 +42,16 @@
 }
 
 #screen-combat .enemy-icon {
-  width: 100%;
+  /* Portret jest dodatkiem do nagłówka, a nie pełnoszerokim banerem. */
+  width: clamp(180px, 24vw, 260px);
+  max-width: 38%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: auto;
   min-width: 0;
   flex: 0 0 auto;
+  display: block;
+  margin-inline: 0;
+  object-fit: contain;
   border: 1px solid rgba(196,163,106,.62);
   border-radius: 18px;
   background: radial-gradient(circle at 48% 32%, rgba(75,155,145,.32), rgba(10,17,21,.96) 72%);
@@ -252,6 +257,68 @@
   min-height: 0;
 }
 
+/* Karta przeciwnika: portret po lewej, a HP i statystyki po prawej. */
+@media (min-width: 900px) {
+  #screen-combat .enemy-card {
+    display: grid;
+    grid-template-columns: minmax(220px, .72fr) minmax(0, 1.65fr);
+    grid-template-areas:
+      "portrait hp"
+      "portrait stats"
+      "modifier modifier"
+      "boss boss"
+      "respawn respawn"
+      "controls controls";
+    align-items: center;
+    column-gap: clamp(16px, 2vw, 28px);
+    row-gap: 10px;
+  }
+
+  #screen-combat .enemy-card > .enemy-card-top {
+    grid-area: portrait;
+    min-width: 0;
+    align-self: stretch;
+    justify-content: center;
+    gap: 12px;
+    margin: 0;
+    padding: 4px 0;
+    border-bottom: 0;
+  }
+
+  #screen-combat .enemy-card > .enemy-card-top .enemy-icon {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    max-height: 220px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  #screen-combat .enemy-card > .enemy-card-top .enemy-title-box {
+    min-width: 0;
+    width: 100%;
+  }
+
+  #screen-combat .enemy-card > .enemy-hp-section {
+    grid-area: hp;
+    width: 100%;
+    margin: 0;
+    align-self: end;
+  }
+
+  #screen-combat .enemy-card > .enemy-stats-row {
+    grid-area: stats;
+    width: 100%;
+    margin: 0;
+    align-self: start;
+  }
+
+  #screen-combat .enemy-card > .enemy-modifier-description { grid-area: modifier; }
+  #screen-combat .enemy-card > .boss-chance-panel { grid-area: boss; }
+  #screen-combat .enemy-card > .respawn-timer { grid-area: respawn; }
+  #screen-combat .enemy-card > .combat-controls { grid-area: controls; width: 100%; }
+}
+
 #screen-combat .combat-log-card {
   min-height: 0;
   max-height: 620px;
@@ -316,8 +383,9 @@
   }
   #screen-combat .enemy-card,
   #screen-combat .combat-log-card { padding: 10px; border-radius: 9px; }
+  #screen-combat .enemy-card { display: block; }
   #screen-combat .enemy-card-top { gap: 10px; margin-bottom: 10px; padding-bottom: 10px; }
-  #screen-combat .enemy-icon { width: 100%; height: auto; aspect-ratio: 16 / 9; min-width: 0; border-radius: 14px; font-size: 34px; }
+  #screen-combat .enemy-icon { width: min(46vw, 190px); max-width: 46%; max-height: none; height: auto; aspect-ratio: auto; min-width: 0; margin: 0; object-fit: contain; border-radius: 14px; font-size: 34px; }
   #screen-combat .enemy-stats-row { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 5px; }
   #screen-combat .enemy-stat-box { padding: 7px 4px; }
   #screen-combat .enemy-stat-box span { font-size: 12px; }
@@ -629,6 +697,11 @@
   display: none;
 }
 #screen-combat .enemy-card.enemy-searching > .enemy-searching-panel {
+  /* Panel szukania zajmuje całą szerokość karty, niezależnie od jej siatki. */
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   position: relative;
   display: grid;
   place-items: center;
@@ -767,8 +840,85 @@
 #screen-combat .enemy-icon img {
   display: block;
   width: 100%;
-  height: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  height: auto;
+  max-height: 150px;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
   border-radius: inherit;
+}
+
+/* 0.5.193 – spójny układ karty przeciwnika.
+   Nagłówek z portretem nie może rozciągać się na wysokość dwóch wierszy siatki,
+   bo tworzy to pusty, drugi panel i rozjeżdża wyrównanie. */
+@media (min-width: 900px) {
+  #screen-combat .enemy-card {
+    grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+    grid-template-areas:
+      "portrait hp"
+      "portrait stats"
+      "modifier modifier"
+      "boss boss"
+      "respawn respawn"
+      "controls controls";
+    align-items: center;
+    column-gap: clamp(16px, 2vw, 26px);
+    row-gap: 12px;
+  }
+
+  #screen-combat .enemy-card > .enemy-card-top {
+    align-self: center;
+    justify-self: stretch;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: max-content;
+    min-height: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    gap: 12px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  #screen-combat .enemy-card > .enemy-card-top .enemy-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: min(100%, 280px);
+    max-width: 280px;
+    height: auto;
+    max-height: none;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  #screen-combat .enemy-card > .enemy-card-top .enemy-icon img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+    object-fit: cover;
+  }
+
+  #screen-combat .enemy-card > .enemy-card-top .enemy-title-box {
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+  }
+
+  #screen-combat .enemy-card > .enemy-hp-section,
+  #screen-combat .enemy-card > .enemy-stats-row {
+    align-self: center;
+    width: 100%;
+    min-width: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
 }

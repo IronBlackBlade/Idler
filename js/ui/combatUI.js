@@ -1007,13 +1007,18 @@ function renderCombat() {
         const forestImage = forestEnemyImages[enemy.id];
 
         if (forestImage) {
-            enemyIcon.replaceChildren();
-            const portrait = document.createElement("img");
-            portrait.src = forestImage;
+            // renderCombat jest wywoływany również po każdym ataku.
+            // Nie twórz ponownie elementu <img>, jeśli przeciwnik się nie zmienił,
+            // bo przeglądarka ponownie inicjuje wtedy wyświetlanie grafiki.
+            let portrait = enemyIcon.querySelector("img");
+            if (!portrait || portrait.getAttribute("src") !== forestImage) {
+                portrait = document.createElement("img");
+                portrait.src = forestImage;
+                portrait.loading = "eager";
+                portrait.decoding = "async";
+                enemyIcon.replaceChildren(portrait);
+            }
             portrait.alt = enemy.name;
-            portrait.loading = "eager";
-            portrait.decoding = "async";
-            enemyIcon.appendChild(portrait);
             enemyIcon.setAttribute("aria-label", enemy.name);
         } else {
             enemyIcon.textContent =
