@@ -1,5 +1,11 @@
 # Historia zmian Velmory
 
+## [0.5.177] - MAGIA: MOCNIEJSZE ZAKLĘCIA Z WYŻSZYCH POZIOMÓW
+
+- Regeneracja: trwa 10 s i leczy łącznie więcej niż Uzdrowienie (24–44% HP zamiast 15–27%), wolniej na sekundę.
+- Podpalenie i Meteor zadają więcej obrażeń, żeby nie przegrywały z wcześniejszymi zaklęciami.
+- Lustrzane odbicie: 4–5 uników zamiast 1–2.
+
 ## [0.5.176] - ZDOBYTE PROGI OPANOWANIA ZOSTAJĄ
 
 - Po podniesieniu wymagań do 2000 zwycięstw zdobyte wcześniej progi, premie i tytuły lokacji nie znikają.

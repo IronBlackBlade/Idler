@@ -315,13 +315,13 @@ const skills = {
             baseCooldownSeconds: 10,
             cooldownReductionSecondsPerLevel: 0.5,
 
-            baseDamageMultiplier: 0.45,
-            damageMultiplierPerLevel: 0.08,
+            baseDamageMultiplier: 0.6,
+            damageMultiplierPerLevel: 0.12,
 
             durationSeconds: 5,
             tickSeconds: 1,
-            baseTickDamageMultiplier: 0.22,
-            tickDamageMultiplierPerLevel: 0.04
+            baseTickDamageMultiplier: 0.34,
+            tickDamageMultiplierPerLevel: 0.07
         }
     },
 
@@ -361,8 +361,8 @@ const skills = {
             baseCooldownSeconds: 18,
             cooldownReductionSecondsPerLevel: 1,
 
-            baseDamageMultiplier: 2.8,
-            damageMultiplierPerLevel: 0.45
+            baseDamageMultiplier: 6.5,
+            damageMultiplierPerLevel: 0.75
         }
     },
     destruction_mastery: {
@@ -536,7 +536,7 @@ const skills = {
         id: "regeneration",
         name: "Regeneracja",
         description:
-            "Poniżej 70% HP stopniowo przywraca zdrowie przez 6 sekund.",
+            "Poniżej 70% HP stopniowo przywraca zdrowie przez 10 sekund.",
 
         tree: "magic",
         requiredClass: "mage",
@@ -568,12 +568,12 @@ const skills = {
             baseCooldownSeconds: 14,
             cooldownReductionSecondsPerLevel: 0.75,
 
-            durationSeconds: 6,
+            durationSeconds: 10,
             tickSeconds: 1,
             triggerHpPercent: 70,
 
-            baseTotalHealingPercent: 15,
-            totalHealingPercentPerLevel: 3
+            baseTotalHealingPercent: 24,
+            totalHealingPercentPerLevel: 5
         }
     },
 
@@ -616,7 +616,7 @@ const skills = {
             durationSeconds: 8,
             triggerHpPercent: 45,
 
-            baseDodgeCharges: 1,
+            baseDodgeCharges: 4,
             additionalDodgeChargeAtLevel: 4
         }
     },
