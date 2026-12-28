@@ -559,7 +559,9 @@ function simulateOfflineHealingPotions({
 
                 while (
                     nextPotion &&
-                    hpAtPotion <= thresholdHp &&
+                    // Zapas na błąd zaokrągleń: bez niego 456,0000000001 > 456
+                    // i pętla stała w miejscu, zawieszając grę.
+                    hpAtPotion <= thresholdHp + 1e-6 &&
                     hpAtPotion < safeMaximumHp &&
                     batchPotionCount < 100
                 ) {
@@ -613,7 +615,10 @@ function simulateOfflineHealingPotions({
                 nextThresholdAt =
                     potionEventAt +
                     batchHealing / safeDamagePerSecond;
-                nextPotionUseAt = nextThresholdAt;
+                // Nic nie wypito: w tym życiu nie planujemy mikstury drugi raz
+                // w tej samej chwili (ochrona przed pętlą bez końca).
+                nextPotionUseAt =
+                    batchHealing > 0 ? nextThresholdAt : Infinity;
             } else {
                 /*
                  * Feniks (Ostatni płomień): leczy procent maks. HP,

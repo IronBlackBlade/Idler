@@ -1066,9 +1066,19 @@ function renderCombat() {
             guardian_phantom: "assets/enemies/alliance_risen_soldier.webp",
             ancient_arbiter: "assets/enemies/alliance_spectral_commander.webp",
             sanctum_colossus: "assets/enemies/alliance_knight.webp",
-            eternal_guardian: "assets/enemies/alliance_last_guardian.webp"
+            eternal_guardian: "assets/enemies/alliance_last_guardian.webp",
+            // Cytadela Ostatniego Przymierza (Polowanie 3).
+            ruins_scarab: "assets/enemies/ruins_scarab.webp",
+            ruin_scavenger: "assets/enemies/ruin_scavenger.webp",
+            animated_armor: "assets/enemies/animated_armor.webp",
+            ruin_sentinel: "assets/enemies/ruin_sentinel.webp",
+            spectral_knight: "assets/enemies/spectral_knight.webp",
+            ancient_guardian: "assets/enemies/ancient_guardian.webp"
         };
-        const forestImage = forestEnemyImages[enemy.id];
+        // Podczas przygotowania lochu renderujemy pierwszą salę, zanim enemy
+        // zostanie zastąpiony przeciwnikiem z tej sali. Wtedy źródłem ID jest firstRoom.
+        const portraitEnemyId = firstRoom?.id || enemy.id;
+        const forestImage = forestEnemyImages[portraitEnemyId];
 
         if (forestImage) {
             // renderCombat jest wywoływany również po każdym ataku.

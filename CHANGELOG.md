@@ -1,3 +1,30 @@
+## [0.5.225] - UI: NOWE PANORAMICZNE ILUSTRACJE CYTADELI
+
+- Zastąpiono sześć ilustracji przeciwników Polowania 3 nowymi, rozszerzonymi scenami 16:9 bez rozmytych pasów po bokach: Skarabeusz ruin, Łupieżca Cytadeli, Ożywiona Zbroja, Strażnik Cytadeli, Widmowy Obrońca i Ostatni Dowódca.
+- Dodano brakujące mapowania portretów Polowania 3 w Bestiariuszu.
+- Zachowano techniczne ID przeciwników, nazwy, statystyki, łupy i mechanikę gry.
+
+## [0.5.224] - UI: PANORAMICZNE ILUSTRACJE BESTIARIUSZA
+
+- Przywrócono panoramiczny kadr 16:9 dla ilustracji potworów w Bestiariuszu.
+- Usunięto kwadratowe ograniczenie wysokości; grafiki zachowują proporcje i wypełniają szeroki obszar bez rozmytych pasów po bokach.
+- Nie zmieniano oryginalnych plików graficznych ani mechaniki gry.
+
+## [0.5.223] - UI: KADR ILUSTRACJI BESTIARIUSZA
+
+- Zmieniono miniatury w Bestiariuszu na kwadratowy kadr z centralnym przycięciem, dzięki czemu rozmyte pasy po bokach oryginalnych grafik nie są widoczne.
+- Zachowano proporcje obrazu bez rozciągania; nie zmieniano plików grafik ani mechaniki gry.
+
+## [0.5.222] - UI: PORTRETY POTWORÓW POLowania 3 I LOCHU 3
+
+- Przywrócono miniatury sześciu przeciwników Cytadeli Ostatniego Przymierza w polowaniu.
+- Poprawiono wybór ID portretu podczas przygotowania wyprawy do lochu: miniatura korzysta teraz z przeciwnika pierwszej sali, a nie z poprzedniego przeciwnika.
+- Zachowano grafiki pomieszczeń, lokacji, statystyki, łupy i mechanikę walki.
+
+## [0.5.221] - NAPRAWA ZAWIESZANIA GRY
+
+- Naprawiono pętlę bez końca przy liczeniu zużycia mikstur (błąd zaokrąglenia progu HP). Gra mogła się zawiesić przy wczytywaniu zapisu lub po zalogowaniu.
+
 ## [0.5.220] - HOTFIX GITHUB PAGES / CACHE
 
 - Naprawiono nieaktualne skróty wersji plików JavaScript w index.html. Zmienione pliki combatUI.js i codexUI.js były nadal ładowane pod starymi adresami, co mogło powodować używanie nieaktualnych kopii z pamięci podręcznej Service Workera po wdrożeniu na GitHub Pages.
