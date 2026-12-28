@@ -956,15 +956,73 @@ function loadGame() {
 
     let offlineSummary = null;
 
-    if (offlineSeconds > 0) {
+    let simulatedSeconds = offlineSeconds;
+    let simulatedStartedAt =
+        // Gdy czas serwera skrócił nieobecność, moduły offline liczą od przesuniętego początku.
+        offlineInfo.source === "server"
+            ? Date.now() - offlineSeconds * 1000
+            : saveTime;
+
+    /*
+     * Bohater zginął przed zamknięciem gry: czekanie na odrodzenie trwa dalej.
+     * Za czas, gdy leżał, nie ma nagród z walki.
+     */
+    let pendingRespawn = null;
+    const respawnEndsAt = Number(player.respawnEndsAt) || 0;
+
+    if (respawnEndsAt > 0) {
+        const diedInDungeon = player.respawnFromDungeon === true;
+
+        if (respawnEndsAt > Date.now()) {
+            // Najdłużej tyle, ile wynosi limit czasu odrodzenia.
+            pendingRespawn = {
+                endsAt: Math.min(respawnEndsAt, Date.now() + 90000),
+                diedInDungeon
+            };
+            player.hp = 0;
+
+            if (loadedActivityType === "combat") {
+                simulatedSeconds = 0;
+            }
+        } else {
+            delete player.respawnEndsAt;
+            delete player.respawnFromDungeon;
+            player.hp = derived.maxHp;
+            player.mana = derived.maxMana;
+
+            // Po śmierci w lochu wracamy do aktywności sprzed wyprawy.
+            const returnActivity = diedInDungeon
+                ? player.dungeonReturnActivity || null
+                : null;
+
+            if (diedInDungeon) {
+                player.dungeonReturnActivity = null;
+            }
+
+            if (returnActivity && !loadedActivityType) {
+                loadedActivityType = returnActivity;
+
+                if (typeof restoreActivityStateForOffline === "function") {
+                    restoreActivityStateForOffline(returnActivity);
+                }
+            }
+
+            if (returnActivity || loadedActivityType === "combat") {
+                simulatedStartedAt = Math.max(simulatedStartedAt, respawnEndsAt);
+                simulatedSeconds = Math.max(
+                    0,
+                    Math.min(offlineSeconds, Math.floor((Date.now() - simulatedStartedAt) / 1000))
+                );
+            }
+        }
+    }
+
+    if (simulatedSeconds > 0) {
         offlineSummary =
             simulateOfflineProgress(
-                offlineSeconds,
+                simulatedSeconds,
                 loadedActivityType,
-                // Gdy czas serwera skrócił nieobecność, moduły offline liczą od przesuniętego początku.
-                offlineInfo.source === "server"
-                    ? Date.now() - offlineSeconds * 1000
-                    : saveTime
+                simulatedStartedAt
             );
     }
 
@@ -994,6 +1052,10 @@ function loadGame() {
     resumeLoadedActivity(
         loadedActivityType
     );
+
+    if (pendingRespawn && typeof resumeRespawnCooldown === "function") {
+        resumeRespawnCooldown(pendingRespawn.endsAt, pendingRespawn.diedInDungeon);
+    }
 
     if (offlineSummary) {
         /*

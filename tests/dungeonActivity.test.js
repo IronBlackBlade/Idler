@@ -93,7 +93,7 @@ test("loch: śmierć w lochu wraca do kopania po odrodzeniu", async () => {
         startRespawnCooldown();
         return { saved, dungeonOff: !isDungeonRunActive() };
     }, ids);
-    await g.advance(20000);
+    await g.advance(95000);
     const after = await g.evaluate(() => ({ type: getCurrentActivityTypeForSave(), ret: player.dungeonReturnActivity }));
     assert.equal(r.saved, "mining");
     assert.equal(r.dungeonOff, true);

@@ -232,3 +232,19 @@
         min-width: 32px;
     }
 }
+
+/*
+ * Pasek górny na telefonie zlewa się z paskiem stanu (godzina, bateria):
+ * sięga do krawędzi ekranu i zaczyna się tym samym kolorem co tło systemowe (theme-color).
+ */
+@media (max-width: 1000px) {
+    html body.has-mobile-menu #mobile-topbar.mobile-topbar {
+        width: auto;
+        margin: -8px -8px 0;
+        border-top: 0;
+        border-left: 0;
+        border-right: 0;
+        border-radius: 0;
+        background: linear-gradient(180deg, #171d22 0%, #1d2a2f 75%, #1a262b 100%) !important;
+    }
+}

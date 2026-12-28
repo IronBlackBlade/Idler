@@ -81,3 +81,20 @@ test("kropka zawodu: jest przy wolnych punktach, znika gdy nic nie da się rozwi
         await g.close();
     }
 });
+
+test("zamówienie w karczmie gotowe do podania nie zapala kropki", async () => {
+    const g = await openGame({ seed: 1 });
+    try {
+        const r = await g.evaluate(() => {
+            player.tavern.lastCompletedJob = null;
+            player.tavern.kitchen = { activeOrders: [{ id: "test" }] };
+            window.canCompleteTavernOrder = () => true;
+            updateMenuAlerts();
+            return document.querySelector('[data-menu-section="tavern"]').classList.contains("has-menu-alert");
+        });
+        assert.equal(r, false);
+        assert.deepEqual(g.pageErrors, []);
+    } finally {
+        await g.close();
+    }
+});

@@ -357,6 +357,8 @@ function resetPlayer() {
     delete player.codex;
     delete player.offlineSummaryHistory;
     delete player.outfits;
+    delete player.respawnEndsAt;
+    delete player.respawnFromDungeon;
     delete player.outfitRelics;
 
     player.gold = 0;

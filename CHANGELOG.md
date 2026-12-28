@@ -1,3 +1,30 @@
+## [0.5.210] - GÓRNY PASEK NA TELEFONIE
+
+- Górny pasek sięga do krawędzi ekranu i płynnie łączy się kolorem z paskiem stanu telefonu.
+
+## [0.5.209] - KROPKA W KARCZMIE
+
+- Kropka przy Karczmie świeci tylko wtedy, gdy czeka łup ze zlecenia. Zamówienia gotowe do podania już jej nie zapalają.
+
+## [0.5.208] - ODRODZENIE PO ODŚWIEŻENIU
+
+- Po odświeżeniu lub ponownym otwarciu gry licznik odrodzenia idzie dalej od pozostałego czasu (wcześniej w walce startował od nowa, a po śmierci w lochu znikał razem z powrotem do aktywności).
+- Za czas, gdy bohater leżał, nie są naliczane nagrody z walki offline.
+
+## [0.5.207] - UKŁAD WALKI W LOCHU
+
+- Naprawiony rozjechany układ karty przeciwnika w lochu (HP i statystyki zgniecione w wąskie kolumny, ilustracja pomieszczenia na dole).
+
+## [0.5.206] - TŁO LOKACJI PODCZAS SZUKANIA PRZECIWNIKA
+
+- Kafelek „Bohater szuka kolejnego przeciwnika” pokazuje grafikę aktualnej lokacji (wcześniej nie ładowała się przez błędną ścieżkę).
+- Jaśniejsze przyciemnienie, żeby grafika była lepiej widoczna.
+
+## [0.5.205] - CZAS ODRODZENIA
+
+- Czas odrodzenia bohatera rośnie z poziomem: 15 s na poziomie 1, +0,75 s za poziom, najwyżej 90 s (wcześniej zawsze 10 s).
+- Umiejętności skracające odrodzenie działają jak dotąd; ta sama zasada obowiązuje offline.
+
 ## [0.5.204] - 2026-12-28
 - Panel wyszukiwania kolejnego przeciwnika wykorzystuje teraz grafikę aktualnej lokacji jako tło.
 - Dodano przyciemnioną warstwę nad ilustracją, aby komunikat i animacja postępu pozostały czytelne.

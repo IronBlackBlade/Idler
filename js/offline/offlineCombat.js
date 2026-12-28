@@ -1446,8 +1446,8 @@ function getOfflineCombatSurvivalData(
     const respawnSeconds =
         typeof getPlayerRespawnDurationSeconds ===
             "function"
-            ? getPlayerRespawnDurationSeconds(10)
-            : 10;
+            ? getPlayerRespawnDurationSeconds()
+            : 15;
 
     const healingPotionSimulation =
         simulateOfflineHealingPotions({

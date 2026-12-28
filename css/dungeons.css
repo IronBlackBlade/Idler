@@ -293,3 +293,18 @@
         font-size: 15px;
     }
 }
+
+/* W lochu karta przeciwnika potrzebuje osobnego wiersza na ilustrację pomieszczenia.
+   Bez niego element z grid-area: scene dokłada ukryte kolumny i cała karta się rozjeżdża. */
+@media (min-width: 900px) {
+    #screen-combat .enemy-card:has(> .dng-active-room-scene:not([hidden])) {
+        grid-template-areas:
+            "scene scene"
+            "portrait hp"
+            "portrait stats"
+            "modifier modifier"
+            "boss boss"
+            "respawn respawn"
+            "controls controls";
+    }
+}

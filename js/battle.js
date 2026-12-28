@@ -1508,8 +1508,8 @@ function startRespawnCooldown() {
 
   const respawnDurationSeconds =
     typeof getPlayerRespawnDurationSeconds === "function"
-      ? getPlayerRespawnDurationSeconds(10)
-      : 10;
+      ? getPlayerRespawnDurationSeconds()
+      : 15;
 
   const respawnDurationMs = respawnDurationSeconds * 1000;
 
@@ -1535,20 +1535,38 @@ function startRespawnCooldown() {
   } else {
     handleBossEscapeAfterPlayerDefeat();
   }
-  addCombatLog("⏳ Odrodzenie za " + respawnDurationText + " sekundy...");
+  addCombatLog("⏳ Odrodzenie za " + respawnDurationText + " s...");
 
   if (typeof addSystemLog === "function") {
     addSystemLog(
       "☠️ Bohater został pokonany. Odrodzenie za " +
         respawnDurationText +
-        " sekundy.",
+        " s.",
       "death",
     );
   }
 
+  // Zapisujemy godzinę wstania, żeby odświeżenie strony nie pomijało czekania.
+  player.respawnEndsAt = respawnEndsAt;
+  player.respawnFromDungeon = diedInDungeon;
+
   refreshCombatInterface();
   saveGame();
+  runRespawnCountdown(respawnEndsAt, diedInDungeon);
+}
 
+/* Wznawia czekanie na odrodzenie po wczytaniu gry. */
+function resumeRespawnCooldown(respawnEndsAt, diedInDungeon) {
+  if (isRespawning) return;
+
+  isRespawning = true;
+  respawnTimeLeft = Math.ceil(Math.max(0, respawnEndsAt - Date.now()) / 100) / 10;
+  player.hp = 0;
+  refreshCombatInterface();
+  runRespawnCountdown(respawnEndsAt, diedInDungeon);
+}
+
+function runRespawnCountdown(respawnEndsAt, diedInDungeon) {
   const respawnInterval = setInterval(() => {
     const millisecondsLeft = Math.max(0, respawnEndsAt - Date.now());
 
@@ -1598,6 +1616,8 @@ function startRespawnCooldown() {
 
       isRespawning = false;
       respawnTimeLeft = 0;
+      delete player.respawnEndsAt;
+      delete player.respawnFromDungeon;
 
       addCombatLog("✨ Bohater odrodził się i wraca do walki.");
       if (respawnShieldHp > 0) {

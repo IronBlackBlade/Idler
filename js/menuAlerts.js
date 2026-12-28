@@ -34,17 +34,10 @@ function getMenuAlerts() {
         }
     } catch (e) { /* ogród niedostępny */ }
     try {
-        const tavern = player.tavern;
-        const texts = [];
-        if (tavern && tavern.lastCompletedJob && tavern.lastCompletedJob.claimed !== true) {
-            texts.push("Łup do odebrania");
-        }
-        const orders = (tavern && tavern.kitchen && tavern.kitchen.activeOrders) || [];
-        if (typeof canCompleteTavernOrder === "function" && orders.some((order) => canCompleteTavernOrder(order.id))) {
-            texts.push("Zamówienie gotowe do oddania");
-        }
-        if (texts.length) {
-            alerts.push({ selector: '[data-menu-section="tavern"]', text: texts.join(", ") });
+        const lastJob = player.tavern && player.tavern.lastCompletedJob;
+        // Kropka tylko dla łupu ze zlecenia; zamówienia kuchni jej nie zapalają.
+        if (lastJob && lastJob.claimed !== true) {
+            alerts.push({ selector: '[data-menu-section="tavern"]', text: "Łup do odebrania" });
         }
     } catch (e) { /* karczma niedostępna */ }
     if ((player.attributePoints || 0) > 0) {
