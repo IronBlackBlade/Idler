@@ -1,3 +1,7 @@
+## [0.5.207] - UKŁAD WALKI W LOCHU
+
+- Naprawiony rozjechany układ karty przeciwnika w lochu (HP i statystyki zgniecione w wąskie kolumny, ilustracja pomieszczenia na dole).
+
 ## [0.5.206] - TŁO LOKACJI PODCZAS SZUKANIA PRZECIWNIKA
 
 - Kafelek „Bohater szuka kolejnego przeciwnika” pokazuje grafikę aktualnej lokacji (wcześniej nie ładowała się przez błędną ścieżkę).
