@@ -1,3 +1,8 @@
+## [0.5.208] - ODRODZENIE PO ODŚWIEŻENIU
+
+- Po odświeżeniu lub ponownym otwarciu gry licznik odrodzenia idzie dalej od pozostałego czasu (wcześniej w walce startował od nowa, a po śmierci w lochu znikał razem z powrotem do aktywności).
+- Za czas, gdy bohater leżał, nie są naliczane nagrody z walki offline.
+
 ## [0.5.207] - UKŁAD WALKI W LOCHU
 
 - Naprawiony rozjechany układ karty przeciwnika w lochu (HP i statystyki zgniecione w wąskie kolumny, ilustracja pomieszczenia na dole).
