@@ -5,7 +5,6 @@
 let companionFeedOpenId = null;
 const companionDetailOpenIds = new Set();
 let companionTalentModalId = null;
-const companionTalentPrompted = new Set();
 
 function companionEl(tag, className, text) {
     const element = document.createElement(tag);
@@ -478,24 +477,6 @@ function openCompanionTalentModal(id) {
     renderCompanionTalentModal();
 }
 
-/* Po awansie na 3/6/9 otwieramy wybór raz; potem przypomina przycisk na karcie. */
-function maybePromptCompanionTalent(state) {
-    const container = document.getElementById("companions-content");
-    if (!container || container.offsetParent === null || companionTalentModalId) {
-        return;
-    }
-    const ids = Object.keys(state.owned).sort((a, b) => (b === state.activeId) - (a === state.activeId));
-    for (const id of ids) {
-        const tierLevel = getPendingTalentLevel(state.owned[id]);
-        const key = id + ":" + tierLevel;
-        if (tierLevel && !companionTalentPrompted.has(key)) {
-            companionTalentPrompted.add(key);
-            openCompanionTalentModal(id);
-            return;
-        }
-    }
-}
-
 /* ---------- Karta ---------- */
 
 function buildCompanionCard(def, state) {
@@ -683,9 +664,8 @@ function renderCompanionsScreen() {
     section.appendChild(grid);
     container.appendChild(section);
 
+    // Okno talentów otwiera tylko gracz przyciskiem na karcie; tu odświeżamy już otwarte.
     if (companionTalentModalId) {
         renderCompanionTalentModal();
-    } else {
-        maybePromptCompanionTalent(state);
     }
 }

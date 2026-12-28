@@ -1,3 +1,7 @@
+## [0.5.211] - TALENTY TOWARZYSZY NA ŻĄDANIE
+
+- Okno wyboru talentu nie wyskakuje już samo po wejściu w Towarzyszy. Otwierasz je przyciskiem „Wybierz talent” na karcie, kiedy chcesz.
+
 ## [0.5.210] - GÓRNY PASEK NA TELEFONIE
 
 - Górny pasek sięga do krawędzi ekranu i płynnie łączy się kolorem z paskiem stanu telefonu.
