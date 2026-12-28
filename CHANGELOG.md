@@ -1,3 +1,7 @@
+## [0.5.210] - GÓRNY PASEK NA TELEFONIE
+
+- Górny pasek sięga do krawędzi ekranu i płynnie łączy się kolorem z paskiem stanu telefonu.
+
 ## [0.5.209] - KROPKA W KARCZMIE
 
 - Kropka przy Karczmie świeci tylko wtedy, gdy czeka łup ze zlecenia. Zamówienia gotowe do podania już jej nie zapalają.
