@@ -484,13 +484,15 @@ test("ekran: poziom, pasek więzi, bonus, nastrój z czasem, talenty, następny 
     await g.close();
 });
 
-test("modal talentów: otwiera się po osiągnięciu progu, wybór jest trwały, reset darmowy poza walką", async () => {
+test("modal talentów: otwiera go gracz, wybór jest trwały, reset darmowy poza walką", async () => {
     const g = await openGame();
     const r = await g.evaluate(() => {
         const state = getCompanionState();
         state.owned.fox = { level: 3, exp: 0, talents: {}, moodMs: 0 };
         state.activeId = "fox";
         showScreen("screen-companions");
+        const autoOpened = !!document.getElementById("companion-talent-modal");
+        openCompanionTalentModal("fox");
         const modal = document.getElementById("companion-talent-modal");
         const opened = !!modal;
         const options = modal ? [...modal.querySelectorAll(".companion-talent-option")] : [];
@@ -506,8 +508,9 @@ test("modal talentów: otwiera się po osiągnięciu progu, wybór jest trwały,
         isFighting = false;
         const stillChosen = state.owned.fox.talents[3] === expected;
         const reset = resetCompanionTalentsFree("fox");
-        return { opened, total: options.length, enabled, chosen, expected, afterPick, persists, blocked, stillChosen, reset, after: JSON.stringify(state.owned.fox.talents) };
+        return { autoOpened, opened, total: options.length, enabled, chosen, expected, afterPick, persists, blocked, stillChosen, reset, after: JSON.stringify(state.owned.fox.talents) };
     });
+    assert.equal(r.autoOpened, false, "okno nie wyskakuje samo");
     assert.equal(r.opened, true);
     assert.equal(r.total, 6);
     assert.equal(r.enabled, 2, "tylko próg 3 jest dostępny");
