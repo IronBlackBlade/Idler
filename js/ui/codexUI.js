@@ -297,7 +297,12 @@ function codexBestiaryCard(id, lore, status, name) {
             kobold_sapper: "assets/enemies/stone_crawler.webp",
             kobold_shaman: "assets/enemies/crystal_feeder.webp",
             kobold_champion: "assets/enemies/deep_breaker.webp",
-            kobold_tunnel_king: "assets/enemies/deep_matriarch.webp"
+            kobold_tunnel_king: "assets/enemies/deep_matriarch.webp",
+            runic_sentinel: "assets/enemies/alliance_tomb_guardian.webp",
+            guardian_phantom: "assets/enemies/alliance_risen_soldier.webp",
+            ancient_arbiter: "assets/enemies/alliance_spectral_commander.webp",
+            sanctum_colossus: "assets/enemies/alliance_knight.webp",
+            eternal_guardian: "assets/enemies/alliance_last_guardian.webp"
         };
         const portraitSrc = forestPortraits[id];
         if (portraitSrc) {

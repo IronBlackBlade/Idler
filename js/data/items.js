@@ -382,22 +382,22 @@ const items = {
 
     guardian_sanctum_key: {
         id: "guardian_sanctum_key",
-        name: "Klucz do Sanktuarium Strażnika",
+        name: "Klucz do Krypty Ostatniego Przymierza",
         rarity: "legendary",
         type: "dungeon_key",
         description:
-            "Pozwala rozpocząć wyprawę do Sanktuarium Strażnika.",
+            "Pozwala rozpocząć wyprawę do Krypty Ostatniego Przymierza.",
         value: 0,
         canSell: false
     },
 
     eternal_guardian_trophy: {
         id: "eternal_guardian_trophy",
-        name: "Trofeum Wiecznego Strażnika",
+        name: "Trofeum Ostatniego Strażnika",
         rarity: "legendary",
         type: "dungeon_reward",
         description:
-            "Dowód ukończenia Sanktuarium Strażnika.",
+            "Dowód ukończenia Krypty Ostatniego Przymierza.",
         value: 0,
         canSell: false
     },

@@ -106,56 +106,52 @@ defineBestiaryBoss("kobold_tunnel_king", "nature", ["cave"], {
     outcome: "Pokonanie Matriarchy rozbija obronę gniazda i pozwala bezpieczniej zbadać jego najgłębsze partie."
 }, "koboldTunnels");
 
-/* ---------- Sanktuarium Strażnika (guardianSanctum) ---------- */
-defineBestiaryCreature("runic_sentinel", "construct", ["ruins"], "territorial", {
-    look: "Kamienna postać pokryta jarzącymi się runami.",
-    trait: "Wartownik sanktuarium.",
-    origin: "Zbudowany, by chronić wejścia. Runy mogą być kluczem do jego rozkazów.",
-    habitat: "Wejścia do sanktuarium.",
-    behavior: "Reaguje na ruch i znaki.",
-    flow: "Runy świecą dzięki Przepływowi.",
-    trivia: "Runy układają się w kolejność, której nie potrafi odczytać nikt z żyjących."
+/* ---------- Krypta Ostatniego Przymierza (guardianSanctum) ---------- */
+defineBestiaryCreature("runic_sentinel", "undead", ["ruins"], "territorial", {
+    look: "Pusta, ożywiona zbroja dawnego obrońcy, uzbrojona w miecz i tarczę.",
+    trait: "Strażnik grobowca, który nadal pilnuje wejścia do kompleksu pochówków.",
+    origin: "Zbroja należała do jednego z obrońców Cytadeli Ostatniego Przymierza.",
+    habitat: "Przedsionek Poległych, przy wejściu do krypty.",
+    behavior: "Atakuje intruzów, nie wydając żadnego głosu.",
+    trivia: "W środku zbroi nie ma ciała."
 }, "guardianSanctum");
-defineBestiaryCreature("guardian_phantom", "anomaly", ["ruins"], "aggressive", {
-    look: "Półprzezroczysta postać w zbroi, która unosi się nad ziemią.",
-    trait: "Widmo strażnika sprzed wieków.",
-    origin: "Według podań to ślad dawnej załogi. Dokładna natura jest niejasna.",
-    habitat: "Sale wewnętrzne sanktuarium.",
-    behavior: "Powtarza ostatnie zadanie i atakuje nieproszonych gości.",
-    echo: "Prawdopodobnie związane z Echem, które zachowuje pamięć strażników.",
-    trivia: "Jego kroki nie wydają dźwięku."
+defineBestiaryCreature("guardian_phantom", "undead", ["ruins"], "aggressive", {
+    look: "Rozkładające się ciało dawnego żołnierza, wciąż odziane we fragmenty starego wyposażenia.",
+    trait: "Nieumarły wojownik, który nadal posługuje się bronią z czasów Przymierza.",
+    origin: "Jeden z dawnych obrońców pochowanych w krypcie.",
+    habitat: "Sala Grobowców, pomiędzy kamiennymi sarkofagami.",
+    behavior: "Powolny, lecz nieustępliwy. Atakuje każdego, kto narusza spokój nekropolii.",
+    trivia: "Na fragmentach jego wyposażenia wciąż można rozpoznać znak Przymierza."
 }, "guardianSanctum");
-defineBestiaryCreature("ancient_arbiter", "construct", ["ruins"], "territorial", {
-    look: "Wysoka konstrukcja z szalami w dłoniach.",
-    trait: "Sędzia, który ocenia przybyszów.",
-    origin: "Zbudowany, aby decydować, kto może wejść. Kryteria jego decyzji są nieznane.",
-    habitat: "Sala sądu.",
-    behavior: "Waży przybyszów i atakuje tych, którzy zostaną uznani za niegodnych.",
-    flow: "Szale poruszają się dzięki Przepływowi.",
-    trivia: "Jedna z jego szal jest zawsze lżejsza."
+defineBestiaryCreature("ancient_arbiter", "undead", ["ruins"], "aggressive", {
+    look: "Półprzezroczysty duch dawnego oficera w zniszczonej zbroi i bordowym płaszczu.",
+    trait: "Widmowy dowódca, który nadal wydaje rozkazy nieistniejącemu oddziałowi.",
+    origin: "Duch jednego z oficerów dawnego Przymierza.",
+    habitat: "Galeria Dowódców, pośród posągów i płaskorzeźb upamiętniających dawnych oficerów.",
+    behavior: "Atakuje z dystansu i zakłóca ruchy przeciwników.",
+    trivia: "Jego gesty przypominają komendy wydawane żołnierzom."
 }, "guardianSanctum");
-defineBestiaryCreature("sanctum_colossus", "construct", ["ruins"], "territorial", {
-    look: "Olbrzymia, kamienna istota z twarzą wykutą w piersi.",
-    trait: "Ostatnia zapora przed Wiecznym Strażnikiem.",
-    origin: "Zbudowany jako ostatnia linia obrony sanktuarium.",
-    habitat: "Główna hala.",
-    behavior: "Stoi nieruchomo, dopóki ktoś się nie zbliży.",
-    flow: "Jest zasilany Przepływem, który gromadzi się w podłodze.",
-    trivia: "Jego twarz zdaje się zmieniać wyraz, gdy ktoś na niego patrzy."
+defineBestiaryCreature("sanctum_colossus", "undead", ["ruins"], "aggressive", {
+    look: "Potężny nieumarły wojownik w ciężkiej, ozdobionej symbolami Przymierza zbroi.",
+    trait: "Rycerz Przymierza, który nawet po śmierci strzeże zapieczętowanej części krypty.",
+    origin: "Dawny rycerz i obrońca pochowany za wewnętrznymi wrotami.",
+    habitat: "Zapieczętowana Krypta.",
+    behavior: "Nieustępliwie odpiera każdego, kto próbuje przejść dalej.",
+    trivia: "Jego zbroja jest znacznie lepiej zachowana niż wyposażenie pozostałych nieumarłych."
 }, "guardianSanctum");
-defineBestiaryBoss("eternal_guardian", "construct", ["ruins"], {
-    story: "Strażnik sanktuarium, który nigdy nie opuścił swojego miejsca.",
-    place: "Sanktuarium to najgłębsza część ruin, miejsce ciszy i rozkazów.",
-    meaning: "Chroni coś, co nie zostało nazwane w żadnych kronikach.",
-    origin: "Według legend został stworzony jako partner Pradawnego Strażnika. Nie jest to potwierdzone.",
-    role: "Ostatni wartownik sanktuarium.",
-    reason: "Zagradza drogę do wewnętrznej komnaty.",
-    ancient: "Zbudowany w czasach Wysokich Królestw, jego twórcy nie są znani.",
-    flowEcho: "Zasila go Przepływ, a jego rozkazy pochodzą z Echa.",
-    placeHistory: "Sanktuarium powstało jako schronienie, a stało się więzieniem dla tego, co w nim spoczywało.",
-    trueNature: "Konstrukt, który zachował wierność, choć nikt nie pamięta komu.",
-    secret: "Strzeże pustej komnaty, ale nie wie, że jest pusta.",
-    outcome: "Po jego upadku sanktuarium milknie, a ruiny przestają się powtarzać."
+defineBestiaryBoss("eternal_guardian", "undead", ["ruins"], {
+    story: "Ostatni Strażnik jest dawnym dowódcą, który nadal strzeże krypty.",
+    place: "Spoczywa w Komnacie Ostatniego Obrońcy, w najgłębszej części kompleksu pochówków.",
+    meaning: "Jest ostatnią przeszkodą oddzielającą intruzów od serca krypty.",
+    origin: "Dawny dowódca i obrońca Cytadeli Ostatniego Przymierza.",
+    role: "Ostatni obrońca krypty.",
+    reason: "Nadal strzeże powierzonego mu miejsca, choć nie wiadomo, dlaczego jego istnienie trwa.",
+    ancient: "Był jednym z dowódców Przymierza.",
+    flowEcho: "Nie ustalono, co podtrzymuje jego istnienie. Nie należy przypisywać tego automatycznie Przepływowi, Echu ani Wielkiemu Rozdarciu.",
+    placeHistory: "Krypta była zamkniętym kompleksem pochówków dawnych dowódców i obrońców.",
+    trueNature: "Nieumarły dawny dowódca.",
+    secret: "Przyczyna jego trwania pozostaje nieznana.",
+    outcome: "Pokonanie Ostatniego Strażnika kończy wyprawę do Krypty Ostatniego Przymierza."
 }, "guardianSanctum");
 
 /* ---------- Twierdza Szronu (frostCitadel) ---------- */

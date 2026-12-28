@@ -192,14 +192,18 @@ const dungeons = {
 
     guardianSanctum: {
         id: "guardianSanctum",
-        name: "Sanktuarium Strażnika",
-        icon: "🏛️",
+        name: "Krypta Ostatniego Przymierza",
+        description: "Zamknięty kompleks pochówków dawnych dowódców i obrońców Cytadeli Ostatniego Przymierza. Zabezpieczenia krypty zawodzą, a wśród grobowców pojawiają się ożywione zbroje, nieumarli i duchy. Przyczyna trwania Ostatniego Strażnika pozostaje nieznana.",
+        icon: "⚔️",
         keyItemId: "guardian_sanctum_key",
         recommendedLevel: 30,
+        coverImage: "assets/locations/dungeon_alliance_crypt_antechamber.webp",
         rooms: [
             {
                 id: "runic_sentinel",
-                name: "Runiczny wartownik",
+                roomName: "Przedsionek Poległych",
+                image: "assets/locations/dungeon_alliance_crypt_antechamber.webp",
+                name: "Strażnik Grobowca",
                 hp: 1247,
                 attack: 122,
                 gold: 1104,
@@ -211,7 +215,9 @@ const dungeons = {
             },
             {
                 id: "guardian_phantom",
-                name: "Widmo strażnika",
+                roomName: "Sala Grobowców",
+                image: "assets/locations/dungeon_alliance_crypt_tomb_hall.webp",
+                name: "Zmartwychwstały Żołnierz",
                 hp: 1791,
                 attack: 138,
                 gold: 1524,
@@ -223,7 +229,9 @@ const dungeons = {
             },
             {
                 id: "ancient_arbiter",
-                name: "Pradawny arbiter",
+                roomName: "Galeria Dowódców",
+                image: "assets/locations/dungeon_alliance_crypt_commanders_gallery.webp",
+                name: "Widmowy Dowódca",
                 hp: 2493,
                 attack: 155,
                 gold: 1997,
@@ -235,7 +243,9 @@ const dungeons = {
             },
             {
                 id: "sanctum_colossus",
-                name: "Kolos sanktuarium",
+                roomName: "Zapieczętowana Krypta",
+                image: "assets/locations/dungeon_alliance_crypt_sealed_crypt.webp",
+                name: "Rycerz Przymierza",
                 hp: 3389,
                 attack: 175,
                 gold: 2575,
@@ -247,7 +257,9 @@ const dungeons = {
             },
             {
                 id: "eternal_guardian",
-                name: "Wieczny Strażnik",
+                roomName: "Komnata Ostatniego Obrońcy",
+                image: "assets/locations/dungeon_alliance_crypt_last_defender_chamber.webp",
+                name: "Ostatni Strażnik",
                 hp: 10167,
                 attack: 280,
                 gold: 5518,

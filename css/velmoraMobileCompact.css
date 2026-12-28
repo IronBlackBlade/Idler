@@ -546,3 +546,23 @@
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     }
 }
+
+
+/* 0.5.219 – obrazy potworów na telefonie bez kwadratowego portretu i rozmytych boków. */
+html body #screen-combat .enemy-card > .enemy-card-top .enemy-icon {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9 !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  background: #10191d !important;
+  background-image: none !important;
+}
+html body #screen-combat .enemy-card > .enemy-card-top .enemy-icon img {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}

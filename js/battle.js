@@ -229,9 +229,9 @@ const dungeonKeyDropConfigs = {
     locationId: "ruins",
     bossId: "ancient_guardian",
     keyItemId: "guardian_sanctum_key",
-    bossName: "Pradawny Strażnik",
-    keyName: "Klucz do Sanktuarium Strażnika",
-    icon: "🏛️",
+    bossName: "Ostatni Strażnik",
+    keyName: "Klucz do Krypty Ostatniego Przymierza",
+    icon: "⚔️",
   },
 
   frostCitadel: {

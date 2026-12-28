@@ -1,3 +1,23 @@
+## [0.5.219] - KRYPTA OSTATNIEGO PRZYMIERZA + PORTRETY POTWORÓW
+
+- Zmieniono trzeci loch z roboczego Sanktuarium Strażnika na Kryptę Ostatniego Przymierza.
+- Dodano pięć zaakceptowanych ilustracji pomieszczeń i przypisano je do kolejnych etapów wyprawy.
+- Zaktualizowano nazwy pięciu przeciwników zgodnie z Kodeksem Lochów; zachowano ich techniczne ID, statystyki, poziom, łupy i nagrody.
+- Dodano pięć zaakceptowanych portretów przeciwników do walki i Bestiariusza.
+- Zaktualizowano opis lochu, nazwy klucza i trofeum oraz wpisy Bestiariusza.
+- Poprawiono prezentację ilustracji przeciwników w panelu polowania: obraz wypełnia szeroki kadr bez kwadratowego portretu i rozmytych boków.
+
+## [0.5.218] - ZAKŁADKI BOHATERA NA TELEFONIE
+
+- Zakładki w menu Bohater to teraz zaokrąglona karta z kafelkami (3 w rzędzie). Wszystkie widać bez przewijania w bok.
+
+## [0.5.217] - CYTADELA OSTATNIEGO PRZYMIERZA – POLOWANIE 3
+
+- Dodano główną grafikę Cytadeli Ostatniego Przymierza.
+- Dodano zaakceptowane portrety pięciu przeciwników i Ostatniego Dowódcy; grafiki są używane w walce i Bestiariuszu.
+- Uzupełniono opisy Bestiariusza zgodnie z zaakceptowanymi koncepcjami.
+- Zachowano identyfikatory, statystyki, poziom odblokowania, łupy i nagrody. Loch 3 nie został jeszcze zmieniony.
+
 # 0.5.216 – Poprawka tła wyszukiwania w lochach
 
 - Ustalanie aktywnego lochu podczas wyszukiwania przeciwnika korzysta teraz także z identyfikatora lochu przypisanego do aktualnego przeciwnika.
