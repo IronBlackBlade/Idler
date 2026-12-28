@@ -1,3 +1,7 @@
+## [0.5.221] - NAPRAWA ZAWIESZANIA GRY
+
+- Naprawiono pętlę bez końca przy liczeniu zużycia mikstur (błąd zaokrąglenia progu HP). Gra mogła się zawiesić przy wczytywaniu zapisu lub po zalogowaniu.
+
 ## [0.5.220] - HOTFIX GITHUB PAGES / CACHE
 
 - Naprawiono nieaktualne skróty wersji plików JavaScript w index.html. Zmienione pliki combatUI.js i codexUI.js były nadal ładowane pod starymi adresami, co mogło powodować używanie nieaktualnych kopii z pamięci podręcznej Service Workera po wdrożeniu na GitHub Pages.
