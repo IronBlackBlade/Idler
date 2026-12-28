@@ -1,3 +1,15 @@
+# 0.5.216 – Poprawka tła wyszukiwania w lochach
+
+- Ustalanie aktywnego lochu podczas wyszukiwania przeciwnika korzysta teraz także z identyfikatora lochu przypisanego do aktualnego przeciwnika.
+- Dodano dodatkowe źródła identyfikacji aktywnego/przygotowywanego lochu, aby nie podstawiać tła regionu polowania podczas przejść między pomieszczeniami.
+- Dla Gniazda Głębinowych Pełzaczy panel wyszukiwania powinien używać grafiki głównej gniazda, a nie grafiki Kamiennego Pogranicza.
+
+# 0.5.215 – Tło wyszukiwania przeciwnika w lochach
+
+- Podczas oczekiwania na kolejnego przeciwnika w aktywnym lochu panel wykorzystuje teraz grafikę główną danego lochu.
+- Dla lochów bez osobnej grafiki głównej używana jest grafika pierwszego pomieszczenia.
+- Poza lochami nadal wyświetla się tło aktualnego regionu polowania.
+
 ## [0.5.214] - GNIAZDO GŁĘBINOWYCH PEŁZACZY
 
 - Drugi loch otrzymał kanoniczną nazwę „Gniazdo Głębinowych Pełzaczy” oraz opis zgodny z zatwierdzonym Reworkiem Lochów.

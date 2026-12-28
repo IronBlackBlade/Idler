@@ -951,8 +951,34 @@ function renderCombat() {
             isSearchingForNextEnemy
         );
 
-        // Tło panelu oczekiwania dopasowujemy do aktualnego regionu.
-        // Grafiki są używane również na kartach lokacji i w Kodeksie.
+        // W lochu używamy jego własnej grafiki głównej (coverImage).
+        // Jeśli loch nie ma osobnej okładki, wykorzystujemy grafikę pierwszego pomieszczenia.
+        // Poza lochami pozostaje tło regionu polowania.
+        const activeDungeonForSearch =
+            typeof getActiveDungeonState === "function"
+                ? getActiveDungeonState()
+                : null;
+        // Podczas przejścia między przeciwnikami stan aktywnego pomieszczenia
+        // może być chwilowo niedostępny. Id lochu zapisane w aktualnym wrogu
+        // pozostaje wtedy pewniejszym źródłem niż player.location (region polowania).
+        const searchDungeonId =
+            (typeof enemy !== "undefined" && enemy?.isDungeonEncounter
+                ? enemy?.dungeonId
+                : null) ||
+            activeDungeonForSearch?.dungeonId ||
+            (typeof getActiveDungeonId === "function" ? getActiveDungeonId() : null) ||
+            (typeof getDungeonPreparationId === "function" ? getDungeonPreparationId() : null);
+        const searchDungeon =
+            searchDungeonId && typeof getDungeonDefinition === "function"
+                ? getDungeonDefinition(searchDungeonId)
+                : activeDungeonForSearch?.dungeon || null;
+        const dungeonBackground = searchDungeon
+            ? (
+                searchDungeon.coverImage ||
+                searchDungeon.rooms?.[0]?.image ||
+                null
+            )
+            : null;
         const locationBackgrounds = {
             forest: "assets/locations/forest.webp",
             cave: "assets/locations/cave.webp",
@@ -961,7 +987,8 @@ function renderCombat() {
             volcano: "assets/locations/volcano.webp",
             abyss: "assets/locations/abyss.webp"
         };
-        const locationBackground = locationBackgrounds[player?.location];
+        const locationBackground =
+            dungeonBackground || locationBackgrounds[player?.location];
         if (locationBackground) {
             enemyCard.style.setProperty(
                 "--enemy-search-location-image",
