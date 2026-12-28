@@ -125,26 +125,26 @@ defineBestiaryBoss("kobold_king", "nature", ["cave"], {
 
 /* ---------- ZAPOMNIANE RUINY (ruins) ---------- */
 defineBestiaryCreature("ruins_scarab", "nature", ["ruins"], "territorial", {
-    look: "Szeroki skarabeusz o pancerzu z piaskowymi żyłkami.",
-    trait: "Chrząszcz, który mieszka w szczelinach murów.",
-    origin: "Gatunek, który osiadł w ruinach, bo mury trzymają ciepło. Nie ma w nim nic magicznego.",
+    look: "Masywny skarabeusz o ciemnobrązowym, zwietrzałym pancerzu przypominającym kamień, z potężnymi żuwaczkami i kolczastymi odnóżami.",
+    trait: "Duży, agresywny chrząszcz, który wtapia się w rumowiska i szczeliny murów.",
+    origin: "Naturalny gatunek, który znalazł schronienie w ciepłych szczelinach i zawalonych częściach Cytadeli. Nie ma w nim nic magicznego.",
     habitat: "Szczeliny w kamieniach i podłoga dawnych sal.",
     behavior: "Broni swojej szczeliny, poza tym obojętny.",
     food: "Okruchy roślin i drobne owady.",
     trivia: "Zbieracze chętnie noszą jego pancerzyki jako amulety, mimo że nic nie robią."
 });
 defineBestiaryCreature("ruin_scavenger", "nature", ["ruins"], "territorial", {
-    look: "Wychudzony wędrowiec w łachmanach, z workiem przy pasie.",
-    trait: "Ktoś, kto żyje z przeszukiwania ruin.",
-    origin: "Zbieracz to zwykły człowiek lub inna istota, która przyszła szukać skarbów. Tutaj wielu zostało na stałe.",
+    look: "Wychudzona, lecz silna postać w poszarpanych ubraniach, skórzanych pasach i fragmentach zbroi zabranych z ruin.",
+    trait: "Przebiegły oportunista, który uczynił z ruin swoje terytorium łowieckie.",
+    origin: "To wędrowiec, który przybył szukać kosztowności, lecz z czasem przystosował się do życia w ruinach i zaczął bronić swoich znalezisk.",
     habitat: "Wejścia do ruin i rozwalone piwnice.",
     behavior: "Broni swojego znaleziska. Rzadko atakuje pierwszy.",
     food: "Zapasy ze skrzynek i resztki z poprzednich wypraw.",
     trivia: "Zbieracze rysują na ścianach znaki, że miejsce zostało już przeszukane."
 });
 defineBestiaryCreature("animated_armor", "construct", ["ruins"], "territorial", {
-    look: "Pusta zbroja płytowa, która porusza się bez właściciela.",
-    trait: "Strażnik, który pamięta swój posterunek.",
+    look: "Ciężka, pusta zbroja płytowa dawnego żołnierza, pokryta rdzą, mchem i śladami uderzeń; spod hełmu wyziera jedynie ciemna pustka.",
+    trait: "Bezcielesny pancerz, który nadal patroluje wyznaczoną trasę dawnej twierdzy.",
     origin: "Wykuta przez dawnych rzemieślników jako stróż twierdzy. Nie wiadomo, kto ją ożywił.",
     habitat: "Korytarze i sale dawnej warowni.",
     behavior: "Patroluje wyznaczoną trasę i atakuje każdego, kogo nie rozpoznaje.",
@@ -152,17 +152,17 @@ defineBestiaryCreature("animated_armor", "construct", ["ruins"], "territorial", 
     trivia: "Pod napierśnikiem nie ma niczego, a mimo to czasem słychać w niej echo kroków."
 });
 defineBestiaryCreature("ruin_sentinel", "construct", ["ruins"], "territorial", {
-    look: "Kamienna postać z tarczą i włócznią, pokryta mchem.",
-    trait: "Stróż bram, który stoi tam od wieków.",
-    origin: "Powstał, by strzec wejścia do twierdzy. Nie ustalono, czy jest dziełem tej samej cywilizacji co inne ruiny.",
+    look: "Masywny, żywy obrońca w zachowanej, ciężkiej zbroi dawnej armii, z bordowym płaszczem i długą halabardą.",
+    trait: "Taktyczny, nieustępliwy obrońca, który świadomie strzeże wejścia do najważniejszej części Cytadeli.",
+    origin: "Dawny żołnierz lub dowódca, którego służba nie zakończyła się wraz z upadkiem Cytadeli. Przyczyna jego obecnego stanu pozostaje nieznana.",
     habitat: "Bramy i dziedzińce.",
     behavior: "Nie ściga uciekających. Pilnuje wyłącznie swojego miejsca.",
     flow: "Poruszany słabnącym Przepływem.",
     trivia: "Jego twarz jest wytarta, ale oczy wciąż mają wyraźny wyraz skupienia."
 });
 defineBestiaryCreature("spectral_knight", "anomaly", ["ruins"], "aggressive", {
-    look: "Półprzezroczysty rycerz w zbroi, który pojawia się w mgle.",
-    trait: "Widmo z czasów, gdy twierdza jeszcze stała.",
+    look: "Półprzezroczysta postać dawnego obrońcy w fragmentach zbroi i poszarpanym bordowym płaszczu; jego oblicze przesłania chłodna mgła.",
+    trait: "Niematerialny obrońca, który wciąż traktuje każdego intruza jak zagrożenie dla dawnego przymierza.",
     origin: "Według opowieści to ślad załogi, która zginęła w noc upadku. Inni uważają, że to Echo odtwarza ich ostatnią walkę.",
     habitat: "Mury i dziedziniec twierdzy.",
     behavior: "Walczy tak, jakby nieustannie bronił bramy, i nie rozpoznaje żyjących.",
@@ -171,16 +171,16 @@ defineBestiaryCreature("spectral_knight", "anomaly", ["ruins"], "aggressive", {
 });
 defineBestiaryBoss("ancient_guardian", "construct", ["ruins"], {
     aggression: "territorial",
-    story: "Ogromny strażnik, który stoi w sercu ruin od czasów, których nikt nie pamięta.",
+    story: "Ostatni Dowódca trwa w głównej sali Cytadeli, jakby jego służba nigdy się nie skończyła.",
     place: "Jego sala leży za najstarszymi bramami twierdzy.",
     meaning: "Bez jego pokonania nie da się zajrzeć w głąb tajemnic ruin.",
-    origin: "Zbudowano go jako ostatnią linię obrony twierdzy. Zapis o jego twórcach spłonął razem z archiwum.",
-    role: "Pilnuje przejścia do wewnętrznych komnat.",
+    origin: "Jego postać łączy cechy dawnego dowódcy i widmowego obrońcy. Nie wiadomo, czy był prawdziwym dowódcą, czy czymś stworzonym na jego podobieństwo.",
+    role: "Pilnuje głównej sali i przejścia do wewnętrznych komnat Cytadeli.",
     reason: "Nie przepuści nikogo, kto nie ma dawnego pozwolenia, a nikt takiego nie ma.",
-    ancient: "Powstał w czasach Wysokich Królestw. Nie ustalono, który lud go stworzył.",
-    flowEcho: "Zasila go Przepływ, a jego rozkazy pochodzą z Echa dawnych strażników.",
-    placeHistory: "Twierdza strzegła przełęczy i upadła w jedną noc. Strażnik jako jedyny nie opuścił posterunku.",
-    trueNature: "Konstrukt, który nie wie, że świat poszedł naprzód. Nie jest zły, tylko wierny.",
+    ancient: "Jego zbroja nosi znaki dawnego przymierza, lecz nie wiadomo, kto ją wykonał ani kim był dowódca za życia.",
+    flowEcho: "Materialna zbroja łączy się z widmową energią. Nie wiadomo, czy to Przepływ, Echo, czy zjawisko, którego natury jeszcze nie rozumiemy.",
+    placeHistory: "Cytadela była miejscem spotkań kilku państw i punktem obronnym. Jej upadek pozostaje jedną z nierozwiązanych tajemnic regionu.",
+    trueNature: "Istota łącząca cechy dawnego dowódcy i widmowego obrońcy. Zachował świadomość, dumę i poczucie obowiązku.",
     secret: "Na jego plecach jest gniazdo na rozkaz, którego nikt nie włożył. Jaki to rozkaz, nie wiadomo.",
     outcome: "Pokonanie go otwiera drogę do głębszych sekretów twierdzy i pokazuje, że dawne dziedzictwo można w końcu odpuścić."
 });

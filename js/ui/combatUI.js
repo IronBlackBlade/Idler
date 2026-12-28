@@ -1061,7 +1061,13 @@ function renderCombat() {
             kobold_sapper: "assets/enemies/stone_crawler.webp",
             kobold_shaman: "assets/enemies/crystal_feeder.webp",
             kobold_champion: "assets/enemies/deep_breaker.webp",
-            kobold_tunnel_king: "assets/enemies/deep_matriarch.webp"
+            kobold_tunnel_king: "assets/enemies/deep_matriarch.webp",
+            ruins_scarab: "assets/enemies/ruins_scarab.webp",
+            ruin_scavenger: "assets/enemies/ruin_scavenger.webp",
+            animated_armor: "assets/enemies/animated_armor.webp",
+            ruin_sentinel: "assets/enemies/ruin_sentinel.webp",
+            spectral_knight: "assets/enemies/spectral_knight.webp",
+            ancient_guardian: "assets/enemies/ancient_guardian.webp",
         };
         const forestImage = forestEnemyImages[enemy.id];
 
