@@ -1,3 +1,7 @@
+## [0.5.226] - UI: POPRAWKA PORTRETU WIDMOWEGO ŻOŁNIERZA
+- Przywrócono właściwą ilustrację nieumarłego żołnierza w Krypcie Ostatniego Przymierza.
+- Rozdzielono grafikę przeciwnika od grafiki pomieszczenia lochu; nie zmieniono mechaniki ani danych zapisu.
+
 ## [0.5.225] - UI: NOWE PANORAMICZNE ILUSTRACJE CYTADELI
 
 - Zastąpiono sześć ilustracji przeciwników Polowania 3 nowymi, rozszerzonymi scenami 16:9 bez rozmytych pasów po bokach: Skarabeusz ruin, Łupieżca Cytadeli, Ożywiona Zbroja, Strażnik Cytadeli, Widmowy Obrońca i Ostatni Dowódca.
@@ -20,7 +24,6 @@
 - Przywrócono miniatury sześciu przeciwników Cytadeli Ostatniego Przymierza w polowaniu.
 - Poprawiono wybór ID portretu podczas przygotowania wyprawy do lochu: miniatura korzysta teraz z przeciwnika pierwszej sali, a nie z poprzedniego przeciwnika.
 - Zachowano grafiki pomieszczeń, lokacji, statystyki, łupy i mechanikę walki.
-
 
 ## [0.5.221] - NAPRAWA ZAWIESZANIA GRY
 
