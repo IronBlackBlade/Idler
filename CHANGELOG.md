@@ -22,6 +22,7 @@
 - Ustawienia walki na telefonach są rozmieszczone w dwóch kolumnach: czary ofensywny/defensywny oraz automatyczne leczenie/potrawa.
 - Zmniejszono odstępy i elementy sterujące w tych panelach, zachowując wszystkie dotychczasowe funkcje oraz układ desktopowy.
 
+
 ## [0.5.199] - 2026-12-27
 - Scalono `css/velmoraFishing.css` oraz `css/velmoraFishingReadable.css` do `css/fishing.css` (po sprawdzeniu braku konfliktów kaskady z arkuszami pośrednimi i zachowaniu kolejności reguł).
 - Usunięto oba scalone pliki z dysku i z `build/assets.json` (68 → 66 arkuszy CSS w `index.html`).
