@@ -91,7 +91,7 @@ const ruins = {
 
         {
             id: "ruin_scavenger",
-            name: "Łupieżca cytadeli",
+            name: "Łupieżca Cytadeli",
 
             hp: 190,
             attack: 24,
@@ -123,7 +123,7 @@ const ruins = {
 
         {
             id: "animated_armor",
-            name: "Ożywiona zbroja",
+            name: "Ożywiona Zbroja",
 
             hp: 230,
             attack: 28,
@@ -155,7 +155,7 @@ const ruins = {
 
         {
             id: "ruin_sentinel",
-            name: "Strażnik cytadeli",
+            name: "Strażnik Cytadeli",
 
             hp: 270,
             attack: 32,
@@ -187,7 +187,7 @@ const ruins = {
 
         {
             id: "spectral_knight",
-            name: "Widmowy obrońca",
+            name: "Widmowy Obrońca",
 
             hp: 320,
             attack: 36,
