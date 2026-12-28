@@ -21,6 +21,7 @@
 - Poprawiono wybór ID portretu podczas przygotowania wyprawy do lochu: miniatura korzysta teraz z przeciwnika pierwszej sali, a nie z poprzedniego przeciwnika.
 - Zachowano grafiki pomieszczeń, lokacji, statystyki, łupy i mechanikę walki.
 
+
 ## [0.5.221] - NAPRAWA ZAWIESZANIA GRY
 
 - Naprawiono pętlę bez końca przy liczeniu zużycia mikstur (błąd zaokrąglenia progu HP). Gra mogła się zawiesić przy wczytywaniu zapisu lub po zalogowaniu.
