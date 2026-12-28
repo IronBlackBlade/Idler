@@ -37,7 +37,7 @@ const cave = {
     enemies: [
         {
             id: "bat",
-            name: "Nietoperz jaskiniowy",
+            name: "Nietoperz Jaskiniowy",
             hp: 70,
             attack: 8,
             gold: 22,
@@ -50,7 +50,7 @@ const cave = {
         },
         {
             id: "cave_spider",
-            name: "Pająk skalny",
+            name: "Pająk Skalny",
             hp: 85,
             attack: 10,
             gold: 28,
@@ -63,7 +63,7 @@ const cave = {
         },
         {
             id: "skeleton",
-            name: "Szkielet górnika",
+            name: "Szkielet Górnika",
             hp: 105,
             attack: 12,
             gold: 36,
@@ -76,7 +76,7 @@ const cave = {
         },
         {
             id: "kobold",
-            name: "Skalny padlinożerca",
+            name: "Skalny Padlinożerca",
             hp: 135,
             attack: 14,
             gold: 48,
@@ -89,7 +89,7 @@ const cave = {
         },
         {
             id: "stone_golem",
-            name: "Kamienny strażnik",
+            name: "Kamienny Strażnik",
             hp: 170,
             attack: 17,
             gold: 70,

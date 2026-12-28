@@ -1023,7 +1023,13 @@ function renderCombat() {
             sheep: "assets/enemies/grazer.webp",
             rat: "assets/enemies/scavenger.webp",
             wolf: "assets/enemies/wolf.webp",
-            goblin: "assets/enemies/goblin.webp"
+            goblin: "assets/enemies/goblin.webp",
+            bat: "assets/enemies/bat.webp",
+            cave_spider: "assets/enemies/cave_spider.webp",
+            skeleton: "assets/enemies/skeleton.webp",
+            kobold: "assets/enemies/kobold.webp",
+            stone_golem: "assets/enemies/stone_golem.webp",
+            kobold_king: "assets/enemies/kobold_king.webp"
         };
         const forestImage = forestEnemyImages[enemy.id];
 

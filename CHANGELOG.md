@@ -1,3 +1,17 @@
+## [0.5.213] - 2026-12-28 - KAMIENNE POGRANICZE: GRAFIKI
+
+- Dodano zaakceptowaną grafikę wnętrza Kamiennego Pogranicza jako tło lokacji i panelu wyszukiwania przeciwnika.
+- Podłączono pięć zatwierdzonych portretów: Nietoperza Jaskiniowego, Pająka Skalnego, Szkielet Górnika, Skalnego Padlinożercę i Kamiennego Strażnika.
+- Dodano portret bossa Strażnika Głębokiego Szybu w walce i Bestiariuszu.
+- Zachowano dotychczasowe identyfikatory, statystyki, łupy, poziom odblokowania i mechanikę.
+
+## [0.5.212] - 2026-12-28 - KAMIENNE POGRANICZE
+
+- Ujednolicono nazwy pięciu przeciwników Kamiennego Pogranicza z zaakceptowanym nazewnictwem.
+- Zaktualizowano wpisy Bestiariusza: wygląd, charakterystykę, pochodzenie, siedliska i zachowanie pięciu stworzeń.
+- Zmieniono opis Strażnika Głębokiego Szybu, zachowując jego techniczne ID oraz dotychczasowe statystyki i łupy.
+- Nie zmieniano mechaniki walki, poziomu odblokowania ani tabel łupów.
+
 ## [0.5.211] - TALENTY TOWARZYSZY NA ŻĄDANIE
 
 - Okno wyboru talentu nie wyskakuje już samo po wejściu w Towarzyszy. Otwierasz je przyciskiem „Wybierz talent” na karcie, kiedy chcesz.

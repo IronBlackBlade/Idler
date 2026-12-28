@@ -61,66 +61,66 @@ defineBestiaryBoss("goblin_chief", "nature", ["forest"], {
     outcome: "Po pokonaniu Strażnika Starego Traktu podróż przez ten odcinek staje się bezpieczniejsza, choć sama bestia pozostaje zagadką."
 });
 
-/* ---------- JASKINIA (cave) ---------- */
+/* ---------- KAMIENNE POGRANICZE (cave) ---------- */
 defineBestiaryCreature("bat", "nature", ["cave"], "territorial", {
-    look: "Ciemny nietoperz o błoniastych skrzydłach i drobnych, szklistych oczach.",
-    trait: "Zwinny lotnik, który wisi pod sklepieniami.",
-    origin: "Zwyczajny gatunek jaskiniowy. Kolonia rozrosła się, bo jaskinie są ciche i bezpieczne.",
-    habitat: "Sklepienia sal i wąskie szczeliny.",
-    behavior: "Płoszy się od światła. Rzuca się tylko na tych, którzy wejdą w sam środek kolonii.",
-    food: "Owady i ćmy wlatujące do jaskini.",
-    trivia: "Kiedyś górnicy karmili je okruchami chleba, żeby ostrzegały przed złym powietrzem."
+    look: "Duży, naturalny nietoperz o ciemnym futrze, szerokich błoniastych skrzydłach, wyraźnych uszach i zakrzywionych pazurach.",
+    trait: "Nocny lotnik, który orientuje się w ciemności dzięki echolokacji.",
+    origin: "Zwyczajny gatunek jaskiniowy. Przystosował się do życia w rozległych komorach i wąskich szczelinach Kamiennego Pogranicza.",
+    habitat: "Sklepienia wysokich komór, skalne półki i szczeliny przy dawnych wyrobiskach.",
+    behavior: "Unika bezpośredniego kontaktu, lecz broni kolonii, gdy ktoś zakłóci jej spokój.",
+    food: "Owady i drobne stworzenia zamieszkujące jaskinie.",
+    trivia: "W całkowitej ciemności potrafi omijać przeszkody, korzystając z odbitego echa własnych odgłosów."
 });
 defineBestiaryCreature("cave_spider", "nature", ["cave"], "aggressive", {
-    look: "Blady pająk o długich odnóżach i oczach rozmieszczonych jak koraliki.",
-    trait: "Cichy łowca, który tka sieci w ciemnych korytarzach.",
-    origin: "Gatunek przystosowany do życia bez słońca, nie magiczny. Jego sieci przypominają jednak delikatną koronkę.",
-    habitat: "Wąskie przejścia i zakamarki jaskiń.",
-    behavior: "Czeka bez ruchu, aż coś zaplącze się w sieć.",
-    food: "Nietoperze, owady i drobne gady.",
-    trivia: "Górnicy rozciągali kiedyś jego nici jako struny prostych instrumentów."
+    look: "Masywny pająk o długich odnóżach i szaro-brunatnym, twardym pancerzu przypominającym kamień.",
+    trait: "Zasadzkujący drapieżnik, którego ubarwienie niemal zlewa się ze ścianami jaskini.",
+    origin: "Naturalny gatunek jaskiniowy. Kamienny wygląd pancerza pomaga mu ukrywać się wśród skał.",
+    habitat: "Skalne szczeliny, ciasne przejścia i zacienione komory dawnych wyrobisk.",
+    behavior: "Pozostaje nieruchomy, dopóki ofiara nie znajdzie się blisko. Wtedy atakuje gwałtownie.",
+    food: "Nietoperze, owady i inne niewielkie zwierzęta jaskiniowe.",
+    trivia: "Na ścianach w pobliżu jego kryjówek często można dostrzec cienkie nici, niemal niewidoczne na tle skały."
 });
 defineBestiaryCreature("skeleton", "anomaly", ["cave"], "aggressive", {
-    look: "Szkielet w resztkach górniczego odzienia, ze starym narzędziem w dłoni.",
-    trait: "Szczątki, które nadal chodzą po dawnych szybach.",
-    origin: "Nie wiadomo, skąd się bierze. Niektórzy mówią, że to ślady dawnych górników. Inni uważają, że Echo odtwarza ostatnie czynności zmarłych.",
-    habitat: "Opuszczone sztolnie i skrzyżowania tuneli.",
-    behavior: "Powtarza ostatnie ruchy z życia i atakuje to, co staje mu na drodze.",
-    flow: "Niepotwierdzone podejrzenia mówią o resztkach Przepływu w kościach.",
-    echo: "Według teorii to ślad Echa, które nie pozwala zapomnieć o dawnej pracy.",
-    trivia: "Idzie zawsze tą samą trasą. Jeśli ją przerwać, szuka drogi od początku."
+    look: "Szkielet w podniszczonym ubraniu górniczym, z resztkami skórzanego fartucha i starym, zardzewiałym kilofem.",
+    trait: "Nieumarłe szczątki dawnego pracownika kopalni, wciąż przemierzające opuszczone szyby.",
+    origin: "Szczątki należą do jednego z górników, którzy nie opuścili wyrobisk. Przyczyna ich ponownego ruchu pozostaje nieznana.",
+    habitat: "Opuszczone sztolnie, stare stanowiska wydobywcze i skrzyżowania podziemnych tuneli.",
+    behavior: "Porusza się powoli, jakby kontynuował przerwaną pracę. Atakuje tych, którzy staną mu na drodze.",
+    flow: "Nie potwierdzono, by szkielet był poruszany przez Przepływ.",
+    echo: "Nie wiadomo, czy jego ruch jest związany z Echem, czy z innym, niepoznanym zjawiskiem.",
+    trivia: "Kilof, który trzyma, jest mocno zużyty, ale nadal nosi ślady regularnego ostrzenia."
 });
 defineBestiaryCreature("kobold", "nature", ["cave"], "territorial", {
-    look: "Niski humanoid o szarej skórze i zakrzywionym pysku, w skórzanym kapturze.",
-    trait: "Mieszkaniec tuneli, który kopie i chroni swój teren.",
-    origin: "Kobold jest ludem podziemi. Nie ustalono jeszcze, czy to osobna rasa Velmory.",
-    habitat: "Sieci tuneli i wąskie komnaty pod wzgórzami.",
-    behavior: "Ostrożny i terytorialny, zastawia pułapki i broni kopalnianych wejść.",
-    food: "Grzyby, korzenie i owady z jaskiń.",
-    trivia: "Koboldzie zabawki z kamyków są tak gładkie, jakby polerowano je latami."
+    look: "Niewielki, krępy humanoid o szaro-brunatnej skórze przypominającej kamień, długich palcach, ostrych pazurach i żółtawych oczach. Nosi prymitywne wyposażenie.",
+    trait: "Zwinny mieszkaniec podziemi, który dobrze zna tunele i potrafi wykorzystywać ich ciasne przejścia.",
+    origin: "Istota przystosowana do życia pod ziemią. Jej dokładne pochodzenie nie zostało ustalone.",
+    habitat: "Naturalne tunele, skalne szczeliny i okolice dawnych obozów górniczych.",
+    behavior: "Jest ostrożny i terytorialny. Zwykle obserwuje intruza z ukrycia, a następnie broni swojej kryjówki.",
+    food: "Grzyby, korzenie i drobne stworzenia znajdowane w podziemiach.",
+    trivia: "Jego szarawa skóra sprawia, że w półmroku trudno odróżnić go od nieruchomej skały."
 });
 defineBestiaryCreature("stone_golem", "construct", ["cave"], "territorial", {
-    look: "Bryłowaty humanoid z surowych głazów, ze szczeliną zamiast twarzy.",
-    trait: "Stróż, który stoi nieruchomo, dopóki ktoś się nie zbliży.",
-    origin: "Stworzony w czasach, gdy dawne królestwa kopały tu rudę. Zbudowano go do pilnowania szybów, ale nikt nie zapisał, przez kogo.",
-    habitat: "Główne sale dawnych kopalń.",
-    behavior: "Wypełnia ostatni rozkaz, nawet jeśli nikt go nie pamięta.",
-    flow: "Przepływ nadal go porusza, słabo i wolno.",
-    trivia: "W pękniętym głazie na jego piersi widać wyryty znak dawnego cechu górniczego."
+    look: "Ciężki kamienny automat złożony z masywnych bloków skały i metalowych fragmentów pancerza. Na jego korpusie widnieją nieznane znaki.",
+    trait: "Nieruchomy strażnik, który ożywa, gdy ktoś zbliży się do pilnowanego przejścia.",
+    origin: "Konstrukcja nieznanego pochodzenia. Nie zachowały się wiarygodne informacje o jej twórcach ani pierwotnym przeznaczeniu.",
+    habitat: "Głębsze komory i przejścia w pobliżu dawnych szybów.",
+    behavior: "Pozostaje bez ruchu przez długi czas. Gdy wykryje intruza, rusza do ataku i nie odstępuje od obrony swojego stanowiska.",
+    flow: "Nie ustalono, co wprawia automat w ruch. Nie ma podstaw, by przypisywać to działaniu Przepływu.",
+    trivia: "Znaki na jego korpusie nie pasują do znanych oznaczeń górniczych ani cechowych."
 });
 defineBestiaryBoss("kobold_king", "nature", ["cave"], {
-    story: "Władca tuneli, który zebrał koboldy w jedno królestwo pod wzgórzami.",
-    place: "Jego sala jest największą komnatą jaskiń, ozdobioną rzeźbionymi kolumnami.",
-    meaning: "Rządzi sieciami tuneli i decyduje, kto może je przekraczać.",
-    origin: "Wywodzi się z rodu koboldów, który najgłębiej zszedł w skałę. Tytuł króla przyjął, gdy znalazł w dawnej sztolni złotą koronę.",
-    role: "Zarządza wydobyciem i obroną tuneli.",
-    reason: "Blokuje drogę w głąb jaskiń i żąda opłat od każdego, kto chce przejść.",
-    ancient: "Korona i tron pochodzą z dawnych kopalń, ale koboldy nie wiedzą, kto je stworzył.",
-    flowEcho: "Nie potwierdzono związku z Przepływem ani Echem.",
-    placeHistory: "Sala była kiedyś centralnym magazynem rudy. Koboldy przekształciły ją w siedzibę.",
-    trueNature: "Zwyczajny kobold, którego władza opiera się na legendzie korony.",
-    secret: "Korona jest podróbką z mosiądzu. Prawdziwa leży gdzie indziej, ale król nie wie o tym.",
-    outcome: "Jego upadek otwiera dalsze tunele i uspokaja koboldy, choć ich plemię przetrwa."
+    story: "Strażnik Głębokiego Szybu pilnuje najgłębszego znanego przejścia Kamiennego Pogranicza.",
+    place: "Jego stanowisko znajduje się w rozległej komorze przy końcu dawnych wyrobisk.",
+    meaning: "Jest ostatnią przeszkodą dla tych, którzy chcą zapuścić się w najgłębsze partie podziemi.",
+    origin: "Informacje o pochodzeniu Strażnika są niepełne. Dawne zapiski wspominają o obrońcy szybu, ale nie wskazują, kto powierzył mu tę funkcję.",
+    role: "Strzeże dostępu do głębokiego szybu i nie dopuszcza do niego niepowołanych osób.",
+    reason: "Atakuje każdego, kto próbuje przekroczyć pilnowane przejście.",
+    ancient: "Komora i szyb są pozostałościami dawnych prac górniczych. Ich pełna historia nie jest znana.",
+    flowEcho: "Nie potwierdzono związku Strażnika z Przepływem, Echem ani Wielkim Rozdarciem.",
+    placeHistory: "Dawne wyrobisko zostało opuszczone, lecz przejście nadal pozostaje strzeżone.",
+    trueNature: "Nie ma wystarczających dowodów, by określić naturę Strażnika lub sposób, w jaki utrzymuje się w ruchu.",
+    secret: "Nie wiadomo, czy Strażnik nadal wykonuje pierwotny rozkaz, czy sam wyznaczył sobie rolę obrońcy szybu.",
+    outcome: "Pokonanie Strażnika pozwala bezpieczniej badać najgłębsze partie Kamiennego Pogranicza."
 });
 
 /* ---------- ZAPOMNIANE RUINY (ruins) ---------- */

@@ -286,7 +286,13 @@ function codexBestiaryCard(id, lore, status, name) {
             goblin_guard: "assets/enemies/bandit_looter.webp",
             goblin_shaman: "assets/enemies/bandit_mercenary.webp",
             goblin_brute: "assets/enemies/bandit_enforcer.webp",
-            goblin_king: "assets/enemies/bandit_chieftain.webp"
+            goblin_king: "assets/enemies/bandit_chieftain.webp",
+            bat: "assets/enemies/bat.webp",
+            cave_spider: "assets/enemies/cave_spider.webp",
+            skeleton: "assets/enemies/skeleton.webp",
+            kobold: "assets/enemies/kobold.webp",
+            stone_golem: "assets/enemies/stone_golem.webp",
+            kobold_king: "assets/enemies/kobold_king.webp"
         };
         const portraitSrc = forestPortraits[id];
         if (portraitSrc) {
