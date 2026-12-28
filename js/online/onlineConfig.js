@@ -11,7 +11,7 @@
  * pokazuje informację, że konta nie są skonfigurowane.
  */
 window.IDLER_ONLINE_CONFIG = {
-  supabaseUrl: "https://yuwofzaczjkbggzerf.supabase.co",
+  supabaseUrl: "https://yuwofzaczczjkbggzerf.supabase.co",
   // Klucz publiczny VAPID do powiadomień push (docs/POWIADOMIENIA.md). Pusty = push wyłączony.
   vapidPublicKey: "BLGz_3v7Np6GQEZYTrhe6nzDtHSXhhxKy1vbVSxIFEy2ccJpy5QoatRqlauK67lQN4xD3LODLS9SQ-vIvXcw3XM",
   supabaseAnonKey: "sb_publishable_7SJo7bxNmR12UsloRdawww_nVcXjaXW",
