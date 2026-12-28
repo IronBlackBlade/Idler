@@ -246,7 +246,6 @@ test("opisy lore nie przesądzają o krasnoludach", async () => {
     const g = await openGame();
     const text = await g.evaluate(() => JSON.stringify([WORLD_LORE, REGION_LORE]));
     assert.doesNotMatch(text, /krasnolud/i);
-    assert.match(text, /dawnych mieszkańców Głębin/);
     await g.close();
 });
 

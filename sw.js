@@ -126,6 +126,42 @@ async function withCssDependencies(cache, urls, fetchMissing) {
     return all;
 }
 
+/*
+ * Obrazki podawane w plikach JS (portrety wrogów, tła lochów) nie występują w index.html
+ * ani w CSS, więc bez tego nie byłoby ich offline tuż po instalacji.
+ */
+async function precacheScriptImages(cache, urls) {
+    const images = new Set();
+
+    for (const url of urls) {
+        if (!new URL(url).pathname.endsWith(".js")) {
+            continue;
+        }
+
+        const response = await cache.match(url);
+
+        if (!response) {
+            continue;
+        }
+
+        const pattern = /["'](assets\/[\w\/.-]+\.(?:webp|png|jpg|svg))["']/g;
+
+        for (const match of (await response.text()).matchAll(pattern)) {
+            images.add(new URL(match[1], self.registration.scope).href);
+        }
+    }
+
+    await Promise.all([...images].map(async image => {
+        try {
+            if (!(await cache.match(image))) {
+                await cache.add(image);
+            }
+        } catch (error) {
+            // Brakujący obrazek nie może blokować instalacji service workera.
+        }
+    }));
+}
+
 async function precache() {
     const cache = await caches.open(CACHE);
     const response = await fetch(INDEX_URL, { cache: "reload" });
@@ -150,6 +186,7 @@ async function precache() {
 
     // Arkusze wciągane przez @import i czcionki z url(...) też muszą być offline od razu.
     await withCssDependencies(cache, urls, true);
+    await precacheScriptImages(cache, urls);
 }
 
 async function pruneUnused(html) {
