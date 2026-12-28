@@ -1,3 +1,8 @@
+## [0.5.205] - CZAS ODRODZENIA
+
+- Czas odrodzenia bohatera rośnie z poziomem: 15 s na poziomie 1, +0,75 s za poziom, najwyżej 90 s (wcześniej zawsze 10 s).
+- Umiejętności skracające odrodzenie działają jak dotąd; ta sama zasada obowiązuje offline.
+
 ## [0.5.204] - 2026-12-28
 - Panel wyszukiwania kolejnego przeciwnika wykorzystuje teraz grafikę aktualnej lokacji jako tło.
 - Dodano przyciemnioną warstwę nad ilustracją, aby komunikat i animacja postępu pozostały czytelne.

@@ -61,7 +61,7 @@ test("śmierć gracza: HP spada do 0, startuje odrodzenie i postać wraca z peł
         enemy.attack = 0;
         enemy.damage = 0;
     });
-    await g.advance(12000);
+    await g.advance(17000);
     const r = await g.evaluate(() => ({ hp: player.hp, max: getDerivedStats().maxHp, respawning: isRespawning }));
     assert.equal(r.respawning, false);
     assert.ok(r.hp > 0 && r.hp <= r.max);

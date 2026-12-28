@@ -1508,8 +1508,8 @@ function startRespawnCooldown() {
 
   const respawnDurationSeconds =
     typeof getPlayerRespawnDurationSeconds === "function"
-      ? getPlayerRespawnDurationSeconds(10)
-      : 10;
+      ? getPlayerRespawnDurationSeconds()
+      : 15;
 
   const respawnDurationMs = respawnDurationSeconds * 1000;
 
@@ -1535,13 +1535,13 @@ function startRespawnCooldown() {
   } else {
     handleBossEscapeAfterPlayerDefeat();
   }
-  addCombatLog("⏳ Odrodzenie za " + respawnDurationText + " sekundy...");
+  addCombatLog("⏳ Odrodzenie za " + respawnDurationText + " s...");
 
   if (typeof addSystemLog === "function") {
     addSystemLog(
       "☠️ Bohater został pokonany. Odrodzenie za " +
         respawnDurationText +
-        " sekundy.",
+        " s.",
       "death",
     );
   }

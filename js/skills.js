@@ -2676,12 +2676,24 @@ function getRespawnTimeReductionSkillBonus() {
     );
 }
 
+/*
+ * Bazowy czas odrodzenia rośnie z poziomem bohatera:
+ * 15 s na poziomie 1, +0,75 s za każdy poziom, najwyżej 90 s.
+ */
+function getBaseRespawnDurationSeconds(
+    level = player.level
+) {
+    const safeLevel = Math.max(1, Math.floor(Number(level) || 1));
+
+    return Math.min(90, Math.floor(15 + safeLevel * 0.75));
+}
+
 function getPlayerRespawnDurationSeconds(
-    baseDurationSeconds = 10
+    baseDurationSeconds = getBaseRespawnDurationSeconds()
 ) {
     const safeBaseDuration = Math.max(
         1,
-        Number(baseDurationSeconds) || 10
+        Number(baseDurationSeconds) || getBaseRespawnDurationSeconds()
     );
 
     const reductionPercent = Math.min(
