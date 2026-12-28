@@ -1,3 +1,9 @@
+## [0.5.220] - HOTFIX GITHUB PAGES / CACHE
+
+- Naprawiono nieaktualne skróty wersji plików JavaScript w index.html. Zmienione pliki combatUI.js i codexUI.js były nadal ładowane pod starymi adresami, co mogło powodować używanie nieaktualnych kopii z pamięci podręcznej Service Workera po wdrożeniu na GitHub Pages.
+- Ponownie wygenerowano sekcje zasobów index.html narzędziem buildIndex.js, aby adresy JS/CSS odpowiadały aktualnej zawartości plików.
+- Nie zmieniano mechaniki gry, danych lochów, statystyk ani łupów.
+
 ## [0.5.219] - KRYPTA OSTATNIEGO PRZYMIERZA + PORTRETY POTWORÓW
 
 - Zmieniono trzeci loch z roboczego Sanktuarium Strażnika na Kryptę Ostatniego Przymierza.
