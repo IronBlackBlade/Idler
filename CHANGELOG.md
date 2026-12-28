@@ -1,3 +1,7 @@
+## [0.5.209] - KROPKA W KARCZMIE
+
+- Kropka przy Karczmie świeci tylko wtedy, gdy czeka łup ze zlecenia. Zamówienia gotowe do podania już jej nie zapalają.
+
 ## [0.5.208] - ODRODZENIE PO ODŚWIEŻENIU
 
 - Po odświeżeniu lub ponownym otwarciu gry licznik odrodzenia idzie dalej od pozostałego czasu (wcześniej w walce startował od nowa, a po śmierci w lochu znikał razem z powrotem do aktywności).
