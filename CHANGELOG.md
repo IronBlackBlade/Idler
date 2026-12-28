@@ -1,3 +1,8 @@
+## [0.5.206] - TŁO LOKACJI PODCZAS SZUKANIA PRZECIWNIKA
+
+- Kafelek „Bohater szuka kolejnego przeciwnika” pokazuje grafikę aktualnej lokacji (wcześniej nie ładowała się przez błędną ścieżkę).
+- Jaśniejsze przyciemnienie, żeby grafika była lepiej widoczna.
+
 ## [0.5.205] - CZAS ODRODZENIA
 
 - Czas odrodzenia bohatera rośnie z poziomem: 15 s na poziomie 1, +0,75 s za poziom, najwyżej 90 s (wcześniej zawsze 10 s).

@@ -965,7 +965,8 @@ function renderCombat() {
         if (locationBackground) {
             enemyCard.style.setProperty(
                 "--enemy-search-location-image",
-                `url("${locationBackground}")`
+                // Pełny adres: względny url() w zmiennej CSS liczy się od folderu css/.
+                `url("${new URL(locationBackground, document.baseURI).href}")`
             );
         } else {
             enemyCard.style.removeProperty("--enemy-search-location-image");
