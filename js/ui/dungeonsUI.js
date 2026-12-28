@@ -123,8 +123,8 @@ function renderDungeonCard(dungeonId, index) {
                 </div>
             </div>
 
-            ${unlocked && dungeon.rooms?.[0]?.image
-                ? `<img class="dng-cover" src="${dungeon.rooms[0].image}" alt="${dungeon.name}" loading="lazy">`
+            ${unlocked && (dungeon.coverImage || dungeon.rooms?.[0]?.image)
+                ? `<img class="dng-cover" src="${dungeon.coverImage || dungeon.rooms[0].image}" alt="${dungeon.name}" loading="lazy">`
                 : ""}
             <p class="dng-desc">
                 ${unlocked

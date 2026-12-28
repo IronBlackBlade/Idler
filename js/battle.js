@@ -220,8 +220,8 @@ const dungeonKeyDropConfigs = {
     locationId: "cave",
     bossId: "kobold_king",
     keyItemId: "kobold_tunnels_key",
-    bossName: "Król Koboldów",
-    keyName: "Klucz do Tuneli Koboldów",
+    bossName: "Strażnik Głębokiego Szybu",
+    keyName: "Klucz do Gniazda Głębinowych Pełzaczy",
     icon: "⛏️",
   },
 

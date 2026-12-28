@@ -96,14 +96,18 @@ const dungeons = {
 
     koboldTunnels: {
         id: "koboldTunnels",
-        name: "Tunele Koboldów",
-        icon: "⛏️",
+        name: "Gniazdo Głębinowych Pełzaczy",
+        description: "Starsza sieć naturalnych tuneli odkryta przez górników pod Kamiennym Pograniczem. Po zaginięciach ekspedycji przejścia zamknięto. W głębi rozciąga się siedlisko agresywnych stworzeń jaskiniowych, które nie tworzą cywilizacji.",
+        icon: "🕷️",
         keyItemId: "kobold_tunnels_key",
         recommendedLevel: 20,
+        coverImage: "assets/locations/dungeon_deep_crawlers_nest.webp",
         rooms: [
             {
                 id: "kobold_scout",
-                name: "Kobold zwiadowca",
+                roomName: "Szczelinowa Nora",
+                image: "assets/locations/dungeon_deep_crawlers_crevice_nest.webp",
+                name: "Szczelinowy Zwiadowca",
                 hp: 631,
                 attack: 68,
                 gold: 291,
@@ -115,7 +119,9 @@ const dungeons = {
             },
             {
                 id: "kobold_sapper",
-                name: "Kobold miner",
+                roomName: "Skalna Komora",
+                image: "assets/locations/dungeon_deep_crawlers_rock_chamber.webp",
+                name: "Skalny Pełzacz",
                 hp: 947,
                 attack: 77,
                 gold: 408,
@@ -127,7 +133,9 @@ const dungeons = {
             },
             {
                 id: "kobold_shaman",
-                name: "Kobold runiczny",
+                roomName: "Kryształowe Żerowisko",
+                image: "assets/locations/dungeon_deep_crawlers_crystal_feeding_ground.webp",
+                name: "Kryształowy Żerownik",
                 hp: 1313,
                 attack: 88,
                 gold: 553,
@@ -139,7 +147,9 @@ const dungeons = {
             },
             {
                 id: "kobold_champion",
-                name: "Czempion koboldów",
+                roomName: "Głębinowe Legowisko",
+                image: "assets/locations/dungeon_deep_crawlers_deep_lair.webp",
+                name: "Głębinowy Łamacz",
                 hp: 1789,
                 attack: 103,
                 gold: 728,
@@ -151,7 +161,9 @@ const dungeons = {
             },
             {
                 id: "kobold_tunnel_king",
-                name: "Władca Podziemi",
+                roomName: "Komnata Matriarchy",
+                image: "assets/locations/dungeon_deep_crawlers_matriarch_chamber.webp",
+                name: "Matriarcha Głębin",
                 hp: 5367,
                 attack: 165,
                 gold: 1517,

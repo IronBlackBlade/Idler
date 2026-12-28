@@ -243,7 +243,7 @@ const items = {
 
     kobold_ear: {
         id: "kobold_ear",
-        name: "Ucho kobolda",
+        name: "Fragment chitynowego pancerza",
         rarity: "common",
         type: "vendor_trash",
         value: 18
@@ -251,7 +251,7 @@ const items = {
 
     kobold_pickaxe: {
         id: "kobold_pickaxe",
-        name: "Kilof kobolda",
+        name: "Zardzewiały kilof górniczy",
         rarity: "uncommon",
         type: "crafting_material",
         value: 38
@@ -283,7 +283,7 @@ const items = {
 
     kobold_crown_fragment: {
         id: "kobold_crown_fragment",
-        name: "Fragment korony kobolda",
+        name: "Odłamek mineralnego pancerza",
         rarity: "epic",
         type: "crafting_material",
         value: 120
@@ -291,22 +291,22 @@ const items = {
 
     kobold_tunnels_key: {
         id: "kobold_tunnels_key",
-        name: "Klucz do Tuneli Koboldów",
+        name: "Klucz do Gniazda Głębinowych Pełzaczy",
         rarity: "epic",
         type: "dungeon_key",
         description:
-            "Pozwala rozpocząć wyprawę do Tuneli Koboldów.",
+            "Pozwala rozpocząć wyprawę do Gniazda Głębinowych Pełzaczy.",
         value: 0,
         canSell: false
     },
 
     kobold_king_trophy: {
         id: "kobold_king_trophy",
-        name: "Trofeum Władcy Podziemi",
+        name: "Trofeum Matriarchy Głębin",
         rarity: "legendary",
         type: "dungeon_reward",
         description:
-            "Dowód ukończenia Tuneli Koboldów.",
+            "Dowód pokonania Matriarchy i ukończenia Gniazda Głębinowych Pełzaczy.",
         value: 0,
         canSell: false
     },

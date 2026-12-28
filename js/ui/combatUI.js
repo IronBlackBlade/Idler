@@ -1029,7 +1029,12 @@ function renderCombat() {
             skeleton: "assets/enemies/skeleton.webp",
             kobold: "assets/enemies/kobold.webp",
             stone_golem: "assets/enemies/stone_golem.webp",
-            kobold_king: "assets/enemies/kobold_king.webp"
+            kobold_king: "assets/enemies/kobold_king.webp",
+            kobold_scout: "assets/enemies/deep_crevice_scout.webp",
+            kobold_sapper: "assets/enemies/stone_crawler.webp",
+            kobold_shaman: "assets/enemies/crystal_feeder.webp",
+            kobold_champion: "assets/enemies/deep_breaker.webp",
+            kobold_tunnel_king: "assets/enemies/deep_matriarch.webp"
         };
         const forestImage = forestEnemyImages[enemy.id];
 

@@ -54,56 +54,56 @@ defineBestiaryBoss("goblin_king", "nature", ["forest"], {
     outcome: "Po jego upadku banda traci przywódcę, a szlaki wokół Arven stają się bezpieczniejsze."
 }, "goblinHideout");
 
-/* ---------- Tunele Koboldów (koboldTunnels) ---------- */
+/* ---------- Gniazdo Głębinowych Pełzaczy (koboldTunnels) ---------- */
 defineBestiaryCreature("kobold_scout", "nature", ["cave"], "territorial", {
-    look: "Zwinny kobold w czapce z zająca i z pochodnią.",
-    trait: "Zwiadowca, który zna tunele na pamięć.",
-    origin: "Kobold wyznaczony do obserwacji nowych przejść.",
-    habitat: "Wąskie boczne tunele.",
-    behavior: "Odwraca uwagę intruzów i prowadzi ich w pułapki.",
-    food: "Grzyby i robaki z jaskiń.",
-    trivia: "Zna tyle skrótów, że sam czasem się w nich gubi."
+    look: "Niewielki stawonóg o wydłużonym, segmentowanym ciele, licznych odnóżach i twardym, ciemnym pancerzu.",
+    trait: "Szybki zwiadowca, który wyczuwa drgania skał i reaguje na najmniejszy ruch w tunelach.",
+    origin: "Naturalny mieszkaniec starszych partii podziemi. Jego budowa pozwala mu przeciskać się przez wąskie szczeliny.",
+    habitat: "Wąskie rozpadliny i boczne szczeliny skalne na obrzeżach gniazda.",
+    behavior: "Unika otwartej walki, dopóki nie wykryje intruza. Wtedy błyskawicznie atakuje i wycofuje się w szczeliny.",
+    food: "Drobne jaskiniowe stworzenia i organiczne szczątki.",
+    trivia: "Potrafi wyczuć kroki przez grubą warstwę skały."
 }, "koboldTunnels");
 defineBestiaryCreature("kobold_sapper", "nature", ["cave"], "territorial", {
-    look: "Kobold z kilofem i workiem prochu.",
-    trait: "Górnik, który drąży nowe sztolnie.",
-    origin: "Specjalizuje się w kopaniu i podpieraniu stropów. Nazwa „miner” w grze jest nazwą techniczną.",
-    habitat: "Nowo wykopane tunele.",
-    behavior: "Pracuje w skupieniu i atakuje, gdy ktoś przeszkadza.",
-    food: "Skromne racje górnicze.",
-    trivia: "Stuka w ściany, aby sprawdzić, czy skała nie pęknie."
+    look: "Większe, nisko osadzone stworzenie o grubym mineralnym pancerzu, szerokim tułowiu i mocnych odnóżach.",
+    trait: "Powolny, wyjątkowo odporny pełzacz, którego pancerz przypomina warstwy miejscowej skały.",
+    origin: "Dojrzały osobnik głębinowej populacji. Z czasem na jego pancerzu osadzają się minerały z podłoża.",
+    habitat: "Rozległe skalne komory i naturalne półki, na których może odpoczywać i zagrzebywać się w rumowisku.",
+    behavior: "Nie ściga długo uciekających ofiar. Broni swojego terytorium, wykorzystując ciężar ciała i wytrzymały pancerz.",
+    food: "Twarde jaskiniowe organizmy oraz resztki większych zdobyczy.",
+    trivia: "Zrzucenie fragmentu pancerza nie osłabia go na długo — uszkodzone miejsce stopniowo zarasta nową warstwą."
 }, "koboldTunnels");
-defineBestiaryCreature("kobold_shaman", "nature", ["cave"], "territorial", {
-    look: "Kobold w płaszczu ze znakami wyrytymi runami.",
-    trait: "Przewodnik duchowy kolonii.",
-    origin: "Zajmuje się obrzędami kolonii. Runy na jego płaszczu pochodzą ze ścian tunelów.",
-    habitat: "Komnaty z runami.",
-    behavior: "Odprawia obrzędy ochronne i broni ich.",
-    flow: "Runy, których używa, mogą być związane z Przepływem. To jednak tylko przypuszczenie.",
-    trivia: "Nie umie czytać swoich run, uczył się ich na pamięć."
+defineBestiaryCreature("kobold_shaman", "nature", ["cave"], "aggressive", {
+    look: "Jaskiniowy drapieżnik o ciemnym ciele, ostrych kończynach i nieregularnych, fioletowych kryształach wyrastających z pancerza.",
+    trait: "Szybki łowca wykorzystujący ostre odnóża i kryształowe narośla do rozrywania zdobyczy.",
+    origin: "Naturalny drapieżnik, którego pancerz obrasta kryształami występującymi w głębszych partiach gniazda.",
+    habitat: "Kryształowe żerowiska, gdzie minerały tworzą liczne kryjówki i ostre skalne występy.",
+    behavior: "Zasadzka jest jego główną metodą polowania. Atakuje gwałtownie, a następnie odciąga zdobycz w głąb komory.",
+    food: "Średnie i małe stworzenia zamieszkujące podziemne tunele.",
+    trivia: "Kryształowe narośla są częścią jego pancerza, a nie osobną ozdobą."
 }, "koboldTunnels");
 defineBestiaryCreature("kobold_champion", "nature", ["cave"], "aggressive", {
-    look: "Zwalisty kobold w płytowym napierśniku.",
-    trait: "Najlepszy wojownik kolonii.",
-    origin: "Wybierany w turniejach plemienia.",
-    habitat: "Sale ćwiczeń.",
-    behavior: "Walczy z honorem i nie ściga uciekających.",
-    food: "Wzmocnione racje, w tym mięso z jaskiń.",
-    trivia: "Zdobywa kolejne blizny jako dowód zwycięstw."
+    look: "Masywne, nisko zawieszone stworzenie o potężnych szczękach, szerokim przodzie ciała i grubych, łopatowatych kończynach.",
+    trait: "Ciężki drapieżnik zdolny rozbijać przeszkody i miażdżyć zdobycz siłą przednich kończyn.",
+    origin: "Jeden z największych osobników spotykanych poza centralną komorą gniazda.",
+    habitat: "Głębokie legowiska w pobliżu głównych komór gniazda.",
+    behavior: "Nie poluje skrycie. Rusza na intruza frontalnie, wykorzystując masę, szczęki i siłę kończyn.",
+    food: "Duże stworzenia jaskiniowe oraz pozostałości po polowaniach innych pełzaczy.",
+    trivia: "Jego uderzenia potrafią naruszyć nawet mocno spękaną skałę."
 }, "koboldTunnels");
 defineBestiaryBoss("kobold_tunnel_king", "nature", ["cave"], {
-    story: "Władca tuneli, który rządzi najgłębszą kolonią koboldów.",
-    place: "Jego komnata leży w najgłębszym punkcie tuneli.",
-    meaning: "Kontroluje dostęp do najgłębszych tuneli.",
-    origin: "Jest kimś w rodzaju następcy Króla Koboldów, choć nikt tego nie potwierdził.",
-    role: "Zarządza koloniami podziemi.",
-    reason: "Trzyma klucz do dalszych sztolni.",
-    ancient: "Jego komnata to dawny szyb transportowy z czasów górników.",
-    flowEcho: "Brak potwierdzonych związków.",
-    placeHistory: "Dawne tunele górnicze rozrosły się, gdy koboldy kopały dalej.",
-    trueNature: "Kobold o niezwykłej cierpliwości i pamięci do tuneli.",
-    secret: "Tunele układają się w kształt, który przypomina plan miasta.",
-    outcome: "Po jego upadku zostają otwarte nowe przejścia."
+    story: "Matriarcha Głębin jest największym znanym osobnikiem głębinowych pełzaczy i centrum ich gniazda.",
+    place: "Jej komnata znajduje się w najgłębszej części sieci tuneli, pośród skupisk jaj, kryształów i naturalnych skalnych tarasów.",
+    meaning: "Jej obecność skupia życie całego gniazda. Pozostałe pełzacze utrzymują się w pobliżu jej legowiska i bronią prowadzących do niego przejść.",
+    origin: "Największa samica wśród głębinowych pełzaczy. Nie ma dowodów, by jej rozmiar lub zachowanie wynikały z działania magii.",
+    role: "Centralna samica rozrodcza i dominujący osobnik gniazda.",
+    reason: "Atakuje każdego, kto dociera do komory i zagraża jej jajom.",
+    ancient: "Brak dowodów na związek gniazda z dawną cywilizacją.",
+    flowEcho: "Nie stwierdzono potwierdzonego związku Matriarchy z Przepływem, Echem ani Wielkim Rozdarciem.",
+    placeHistory: "Gniazdo powstało w starszej sieci naturalnych tuneli, którą górnicy odkryli podczas ekspedycji. Po zaginięciach wypraw przejścia zamknięto.",
+    trueNature: "Naturalne stworzenie jaskiniowe — ogromna samica głębinowego gatunku.",
+    secret: "W centralnej komorze znajdują się skupiska jaj, których pilnuje Matriarcha.",
+    outcome: "Pokonanie Matriarchy rozbija obronę gniazda i pozwala bezpieczniej zbadać jego najgłębsze partie."
 }, "koboldTunnels");
 
 /* ---------- Sanktuarium Strażnika (guardianSanctum) ---------- */

@@ -1,3 +1,11 @@
+## [0.5.214] - GNIAZDO GŁĘBINOWYCH PEŁZACZY
+
+- Drugi loch otrzymał kanoniczną nazwę „Gniazdo Głębinowych Pełzaczy” oraz opis zgodny z zatwierdzonym Reworkiem Lochów.
+- Zmieniono nazwy pięciu pomieszczeń i przypisanych im przeciwników; zachowano techniczne ID, poziom, statystyki, łupy i nagrody.
+- Dodano zatwierdzoną grafikę główną gniazda, pięć teł pomieszczeń oraz pięć portretów przeciwników i Matriarchy.
+- Zaktualizowano wpisy Bestiariusza, portrety w Kodeksie i podczas walki oraz nazwy klucza i trofeum.
+- Zmieniono wersję gry na 0.5.214.
+
 ## [0.5.213] - 2026-12-28 - KAMIENNE POGRANICZE: GRAFIKI
 
 - Dodano zaakceptowaną grafikę wnętrza Kamiennego Pogranicza jako tło lokacji i panelu wyszukiwania przeciwnika.
