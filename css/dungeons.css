@@ -308,3 +308,58 @@
             "controls controls";
     }
 }
+
+
+/* 0.5.228 – komunikat wyszukiwania jest nakładką na grafikę pomieszczenia. */
+#screen-combat .dng-active-room-scene {
+    position: relative;
+}
+
+#screen-combat .dng-active-room-scene > .enemy-searching-panel {
+    display: none;
+}
+
+#screen-combat .enemy-card.enemy-searching .dng-active-room-scene > .enemy-searching-panel {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    bottom: 42px;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 76px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 0;
+    background: linear-gradient(180deg, transparent, rgba(9, 17, 20, .82));
+    box-shadow: none;
+}
+
+#screen-combat .dng-active-room-scene > .enemy-searching-panel .enemy-searching-panel-inner {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 520px;
+    padding: 4px 12px;
+    text-align: center;
+}
+
+#screen-combat .dng-active-room-scene > .enemy-searching-panel .enemy-searching-message {
+    color: #f0e5c9;
+    font-family: var(--font-head, Georgia, serif);
+    font-size: clamp(15px, 1.5vw, 19px);
+    font-weight: 700;
+    text-shadow: 0 2px 6px #000;
+}
+
+#screen-combat .dng-active-room-scene > .enemy-searching-panel .enemy-searching-progress {
+    width: min(100%, 300px);
+}
+
+#screen-combat .boss-chance-panel[hidden] {
+    display: none !important;
+}

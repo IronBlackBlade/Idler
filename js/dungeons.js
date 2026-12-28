@@ -135,8 +135,16 @@ function renderDungeonRoomScene() {
     }
 
     let scene = enemyCard.querySelector(":scope > .dng-active-room-scene");
+    const searchingPanel = enemyCard.querySelector(":scope > .enemy-searching-panel") ||
+        enemyCard.querySelector(".dng-active-room-scene > .enemy-searching-panel");
+
     if (!room?.image || !dungeon) {
         if (scene) {
+            // Poza lochami komunikat wyszukiwania wraca do standardowej karty walki.
+            if (searchingPanel && searchingPanel.parentElement === scene) {
+                const enemyHeader = enemyCard.querySelector(":scope > .enemy-card-top");
+                enemyCard.insertBefore(searchingPanel, enemyHeader || enemyCard.firstChild);
+            }
             scene.hidden = true;
             scene.removeAttribute("data-scene-key");
         }
@@ -154,6 +162,13 @@ function renderDungeonRoomScene() {
         image.decoding = "async";
         image.loading = "eager";
 
+        const searchingPanel = enemyCard.querySelector(":scope > .enemy-searching-panel");
+        if (searchingPanel) {
+            // Komunikat wyszukiwania jest nakładką na ilustrację pomieszczenia,
+            // zamiast osobnego panelu zajmującego miejsce pod grafiką.
+            scene.appendChild(searchingPanel);
+        }
+
         const caption = document.createElement("figcaption");
         caption.className = "dng-active-room-caption";
         const roomName = document.createElement("strong");
@@ -165,6 +180,11 @@ function renderDungeonRoomScene() {
 
         const enemyHeader = enemyCard.querySelector(":scope > .enemy-card-top");
         enemyCard.insertBefore(scene, enemyHeader || enemyCard.firstChild);
+    }
+
+    const searchingPanelForScene = enemyCard.querySelector(".enemy-searching-panel");
+    if (searchingPanelForScene && searchingPanelForScene.parentElement !== scene) {
+        scene.appendChild(searchingPanelForScene);
     }
 
     const sceneKey = dungeon.id + ":" + room.id;

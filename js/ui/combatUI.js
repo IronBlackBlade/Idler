@@ -1015,6 +1015,27 @@ function renderCombat() {
     const preparedDungeon =
         preparedDungeonId ? getDungeonDefinition(preparedDungeonId) : null;
 
+    // W lochach postęp pomieszczeń jest pokazany na grafice pomieszczenia.
+    // Nie opieramy ukrywania panelu wyłącznie na obiekcie activeDungeon,
+    // ponieważ podczas przejścia między pokojami może on być chwilowo pusty.
+    const dungeonEncounterActive = Boolean(
+        activeDungeon ||
+        preparedDungeon ||
+        (typeof isDungeonRunActive === "function" && isDungeonRunActive()) ||
+        (typeof getActiveDungeonId === "function" && getActiveDungeonId()) ||
+        (typeof enemy !== "undefined" && enemy?.isDungeonEncounter) ||
+        player?.dungeonPreparationId
+    );
+    const bossChancePanel = document.querySelector("#screen-combat .boss-chance-panel");
+    if (bossChancePanel) {
+        bossChancePanel.hidden = dungeonEncounterActive;
+        if (dungeonEncounterActive) {
+            bossChancePanel.style.setProperty("display", "none", "important");
+        } else {
+            bossChancePanel.style.removeProperty("display");
+        }
+    }
+
     if (currentLocationName && preparedDungeon) {
         currentLocationName.textContent =
             preparedDungeon.icon + " " + preparedDungeon.name + " · Przygotowanie do wyprawy";

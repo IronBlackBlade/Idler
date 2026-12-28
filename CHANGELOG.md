@@ -1,3 +1,19 @@
+## [0.5.229] - UI
+
+- Naprawiono ukrywanie panelu „Szansa na pojawienie się bossa” w aktywnym lochu: wykrywanie korzysta teraz także ze stanu aktywnej wyprawy, ID lochu i flagi spotkania przeciwnika.
+- Wymuszono ukrycie panelu w CSS/DOM podczas lochu, bez wpływu na zwykłe polowanie.
+
+## [0.5.228] - UI
+
+- Usunięto osobny panel „Szansa na pojawienie się bossa” podczas przygotowania i trwania lochów; ukrywanie działa również w stanie wyszukiwania przeciwnika.
+- Przeniesiono komunikat „Bohater szuka kolejnego przeciwnika…” na ilustrację aktualnego pomieszczenia jako dyskretną nakładkę.
+- Zachowano standardowy panel wyszukiwania i szansę na bossa podczas zwykłego polowania.
+
+## [0.5.227] - UI
+
+- Ukryto panel „Szansa na pojawienie się bossa” podczas przygotowania i trwania lochów.
+- Postęp lochu pozostaje widoczny na karcie pomieszczenia; panel szansy bossa nadal działa podczas zwykłego polowania.
+
 ## [0.5.226] - UI: POPRAWKA PORTRETU WIDMOWEGO ŻOŁNIERZA
 - Przywrócono właściwą ilustrację nieumarłego żołnierza w Krypcie Ostatniego Przymierza.
 - Rozdzielono grafikę przeciwnika od grafiki pomieszczenia lochu; nie zmieniono mechaniki ani danych zapisu.
