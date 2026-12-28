@@ -950,6 +950,26 @@ function renderCombat() {
             "enemy-searching",
             isSearchingForNextEnemy
         );
+
+        // Tło panelu oczekiwania dopasowujemy do aktualnego regionu.
+        // Grafiki są używane również na kartach lokacji i w Kodeksie.
+        const locationBackgrounds = {
+            forest: "assets/locations/forest.webp",
+            cave: "assets/locations/cave.webp",
+            ruins: "assets/locations/ruins.webp",
+            ice: "assets/locations/ice.webp",
+            volcano: "assets/locations/volcano.webp",
+            abyss: "assets/locations/abyss.webp"
+        };
+        const locationBackground = locationBackgrounds[player?.location];
+        if (locationBackground) {
+            enemyCard.style.setProperty(
+                "--enemy-search-location-image",
+                `url("${locationBackground}")`
+            );
+        } else {
+            enemyCard.style.removeProperty("--enemy-search-location-image");
+        }
     }
 
     const fightButton = document.getElementById("fight-btn");

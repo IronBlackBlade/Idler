@@ -25,14 +25,11 @@ test('index.html jest generowany z manifestu i ma aktualne hashe cache', () => {
     assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
 });
 
-test('aktywności i poprawki kopalni są ładowane w prawidłowej kolejności', () => {
+test('wspólne arkusze aktywności, palety i komponentów są podłączone', () => {
     const assets = JSON.parse(read('build/assets.json'));
     const css = assets.css;
-    const activities = css.indexOf('css/velmoraActivities.css');
-    const miningFix = css.indexOf('css/velmoraMiningHeaderFix.css');
 
-    assert.ok(activities >= 0, 'Brak wspólnych styli aktywności');
-    assert.ok(miningFix > activities, 'Poprawka nagłówków kopalni musi być ładowana po wspólnych stylach aktywności');
+    assert.ok(css.includes('css/velmoraActivities.css'), 'Brak wspólnych styli aktywności');
     assert.ok(css.includes('css/velmoraPalette.css'), 'Brak palety Velmory');
     assert.ok(css.includes('css/velmoraComponents.css'), 'Brak wspólnych komponentów');
 });

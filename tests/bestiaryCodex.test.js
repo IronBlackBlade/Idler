@@ -280,3 +280,33 @@ test("Bestiariusz na telefonie: bez poziomego przewijania i bez błędów", asyn
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });
+
+
+test("Kodeks: wszyscy przeciwnicy Kryjówki Rabusiów mają przypisane portrety", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        const ids = ["goblin_watcher", "goblin_guard", "goblin_shaman", "goblin_brute", "goblin_king"];
+        return ids.map(id => {
+            const lore = BESTIARY_LORE[id];
+            const card = codexBestiaryCard(id, lore, "encountered", dungeons.goblinHideout.rooms.find(room => room.id === id).name);
+            const image = card.querySelector(".codex-bestiary-portrait");
+            return {
+                id,
+                src: image?.getAttribute("src") || null,
+                alt: image?.getAttribute("alt") || null,
+                boss: lore.isBoss
+            };
+        });
+    });
+    assert.deepEqual(r.map(x => x.src), [
+        "assets/enemies/bandit_guard.webp",
+        "assets/enemies/bandit_looter.webp",
+        "assets/enemies/bandit_mercenary.webp",
+        "assets/enemies/bandit_enforcer.webp",
+        "assets/enemies/bandit_chieftain.webp"
+    ]);
+    assert.ok(r.every(x => x.alt && x.alt.length > 0));
+    assert.equal(r.filter(x => x.boss).length, 1);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});

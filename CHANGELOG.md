@@ -1,3 +1,35 @@
+## [0.5.204] - 2026-12-28
+- Panel wyszukiwania kolejnego przeciwnika wykorzystuje teraz grafikę aktualnej lokacji jako tło.
+- Dodano przyciemnioną warstwę nad ilustracją, aby komunikat i animacja postępu pozostały czytelne.
+- Tło aktualizuje się automatycznie po zmianie regionu; dla lokacji bez dedykowanej grafiki pozostaje dotychczasowe tło.
+
+## [0.5.203] - 2026-12-28
+- Dodano pięć zaakceptowanych portretów przeciwników Kryjówki Rabusiów z Arven do wpisów Kodeksu.
+- Portrety strażnika, łupieżcy, najemnika, egzekutora i herszta są wyświetlane w szczegółach wpisów Bestiariusza po odkryciu przeciwnika.
+- Dodano test regresyjny sprawdzający przypisanie portretów wszystkim pięciu przeciwnikom pierwszego lochu.
+
+## [0.5.202] - 2026-12-28
+- Usunięto wąski biały pasek z lewej krawędzi ilustracji trzech stworzeń Zielonego Pogranicza: Strażnika Starego Traktu, Leśnego drapieżnika i Zaroślowego skrytożercy.
+- Przycięto wyłącznie pojedynczą, pustą kolumnę obrazu; zachowano właściwą ilustrację i zapisano pliki WebP bezstratnie.
+
+## [0.5.201] - 2026-12-28
+- Dodano ilustrację aktualnego pomieszczenia w widoku przygotowania i eksploracji Kryjówki Rabusiów z Arven.
+- Grafika zmienia się wraz z przejściem do kolejnego z pięciu pomieszczeń; nazwa i numer pomieszczenia są wyświetlane bezpośrednio pod ilustracją.
+- Obraz jest ukrywany po zakończeniu lub przerwaniu wyprawy; nie jest ponownie ładowany przy każdym odświeżeniu interfejsu walki.
+
+## [0.5.200] - 2026-12-28
+- Na telefonach portret przeciwnika w polowaniu i lochach zajmuje całą szerokość karty w proporcjach 16:9; nazwa przeciwnika znajduje się bezpośrednio pod ilustracją.
+- Ustawienia walki na telefonach są rozmieszczone w dwóch kolumnach: czary ofensywny/defensywny oraz automatyczne leczenie/potrawa.
+- Zmniejszono odstępy i elementy sterujące w tych panelach, zachowując wszystkie dotychczasowe funkcje oraz układ desktopowy.
+
+## [0.5.199] - 2026-12-27
+- Scalono `css/velmoraFishing.css` oraz `css/velmoraFishingReadable.css` do `css/fishing.css` (po sprawdzeniu braku konfliktów kaskady z arkuszami pośrednimi i zachowaniu kolejności reguł).
+- Usunięto oba scalone pliki z dysku i z `build/assets.json` (68 → 66 arkuszy CSS w `index.html`).
+
+## [0.5.198] - 2026-12-27
+- Scalono `css/velmoraMiningHeaderFix.css` do `css/mining.css` oraz `css/velmoraHerbalismFinal.css` do `css/herbalism.css` (po sprawdzeniu braku konfliktów kaskady z arkuszami pośrednimi).
+- Usunięto oba scalone pliki z dysku i z `build/assets.json` oraz zaktualizowano test w `tests/assets.test.js` (70 → 68 arkuszy CSS w `index.html`).
+
 ## [0.5.197] - 2026-12-27
 - Scalono arkusze palety i tła (`css/velmoraPalettePolish.css`, `css/velmoraPaletteFinal.css`, `css/velmoraPageBackground.css`) do jednego pliku `css/velmoraPalette.css`, zachowując kolejność reguł i dotychczasowy wygląd.
 - Usunięto 3 scalone pliki CSS oraz ich wpisy z `build/assets.json` i zaktualizowano test w `tests/assets.test.js` (73 → 70 arkuszy CSS w `index.html`).

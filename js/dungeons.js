@@ -104,6 +104,86 @@ function getActiveDungeonState() {
     };
 }
 
+function renderDungeonRoomScene() {
+    const enemyCard = document.getElementById("enemy-card");
+    if (!enemyCard) return false;
+
+    let dungeon = null;
+    let room = null;
+    let roomNumber = 1;
+    let roomCount = 0;
+    let isPreparing = false;
+
+    const activeState = getActiveDungeonState();
+    if (activeState) {
+        dungeon = activeState.dungeon;
+        room = activeState.room;
+        roomNumber = activeState.roomNumber;
+        roomCount = activeState.roomCount;
+    } else {
+        const preparationId = typeof getDungeonPreparationId === "function"
+            ? getDungeonPreparationId()
+            : null;
+        if (preparationId) {
+            dungeon = getDungeonDefinition(preparationId);
+            const progress = ensureDungeonProgress(preparationId);
+            room = dungeon?.rooms?.[progress.roomIndex] || dungeon?.rooms?.[0] || null;
+            roomNumber = progress.roomIndex + 1;
+            roomCount = dungeon?.rooms?.length || 0;
+            isPreparing = true;
+        }
+    }
+
+    let scene = enemyCard.querySelector(":scope > .dng-active-room-scene");
+    if (!room?.image || !dungeon) {
+        if (scene) {
+            scene.hidden = true;
+            scene.removeAttribute("data-scene-key");
+        }
+        return false;
+    }
+
+    if (!scene) {
+        scene = document.createElement("figure");
+        scene.className = "dng-active-room-scene";
+        scene.setAttribute("aria-live", "polite");
+
+        const image = document.createElement("img");
+        image.className = "dng-active-room-image";
+        image.alt = "";
+        image.decoding = "async";
+        image.loading = "eager";
+
+        const caption = document.createElement("figcaption");
+        caption.className = "dng-active-room-caption";
+        const roomName = document.createElement("strong");
+        roomName.className = "dng-active-room-name";
+        const progress = document.createElement("span");
+        progress.className = "dng-active-room-progress";
+        caption.append(roomName, progress);
+        scene.append(image, caption);
+
+        const enemyHeader = enemyCard.querySelector(":scope > .enemy-card-top");
+        enemyCard.insertBefore(scene, enemyHeader || enemyCard.firstChild);
+    }
+
+    const sceneKey = dungeon.id + ":" + room.id;
+    if (scene.dataset.sceneKey !== sceneKey) {
+        const image = scene.querySelector(".dng-active-room-image");
+        image.src = room.image;
+        image.alt = dungeon.name + " — " + (room.roomName || room.name);
+        scene.dataset.sceneKey = sceneKey;
+    }
+
+    scene.querySelector(".dng-active-room-name").textContent =
+        room.roomName || room.name || "Pomieszczenie lochu";
+    scene.querySelector(".dng-active-room-progress").textContent =
+        (isPreparing ? "Przygotowanie · " : "") +
+        "Pomieszczenie " + roomNumber + "/" + roomCount;
+    scene.hidden = false;
+    return true;
+}
+
 function prepareDungeonRoom(dungeonId) {
     const state = getActiveDungeonState();
 
@@ -140,6 +220,7 @@ function prepareDungeonRoom(dungeonId) {
         recordBestiaryEncounter(enemy, player.location);
     }
 
+    renderDungeonRoomScene();
     return true;
 }
 
@@ -265,6 +346,7 @@ function startDungeonRun(dungeonId) {
 
     if (progress.active) {
         showScreen("screen-combat");
+        renderDungeonRoomScene();
 
         if (!isFighting) {
             player.combatCooldownUntil = 0;
@@ -384,6 +466,7 @@ function enterDungeonPreparation(dungeonId) {
     saveGame();
     showScreen("screen-combat");
     refreshCombatInterface();
+    renderDungeonRoomScene();
     renderDungeons();
 
     return true;
@@ -503,6 +586,7 @@ function completeDungeonRun(state, options = {}) {
 
     progress.active = false;
     progress.completed = true;
+    renderDungeonRoomScene();
     progress.completionCount++;
     progress.completedAt = Number(options.completedAt) || Date.now();
 
@@ -611,6 +695,7 @@ function abandonDungeonRun(reason = "Wyprawa została przerwana.") {
     state.progress.active = false;
     state.progress.roomIndex = 0;
     state.progress.failedRuns++;
+    renderDungeonRoomScene();
 
     stopFight(false);
     clearEnemyCombatEffects();

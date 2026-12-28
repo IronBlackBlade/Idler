@@ -102,3 +102,49 @@ test("loch: śmierć w lochu wraca do kopania po odrodzeniu", async () => {
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });
+
+
+test("loch: ilustracja aktywnego pomieszczenia zmienia się między pokojami", async () => {
+    const g = await openGame();
+    const result = await g.evaluate(() => {
+        player.level = 100;
+        player.gold = 1e9;
+        const id = "goblinHideout";
+        const dungeon = dungeons[id];
+        addItemToInventory(dungeon.keyItemId, 2);
+        const progress = ensureDungeonProgress(id);
+        beginDungeonRun(id, dungeon, progress);
+
+        const scene = document.querySelector("#enemy-card > .dng-active-room-scene");
+        const first = {
+            visible: Boolean(scene && !scene.hidden),
+            src: scene?.querySelector("img")?.getAttribute("src"),
+            name: scene?.querySelector(".dng-active-room-name")?.textContent,
+            progress: scene?.querySelector(".dng-active-room-progress")?.textContent
+        };
+
+        const defeated = { ...enemy };
+        handleDungeonEnemyDefeat(defeated);
+
+        const nextScene = document.querySelector("#enemy-card > .dng-active-room-scene");
+        const second = {
+            visible: Boolean(nextScene && !nextScene.hidden),
+            src: nextScene?.querySelector("img")?.getAttribute("src"),
+            name: nextScene?.querySelector(".dng-active-room-name")?.textContent,
+            progress: nextScene?.querySelector(".dng-active-room-progress")?.textContent
+        };
+        return { first, second, roomCount: dungeon.rooms.length };
+    });
+
+    assert.equal(result.first.visible, true);
+    assert.equal(result.first.src, "assets/locations/dungeon_bandit_watchtower.webp");
+    assert.equal(result.first.name, "Zewnętrzna Strażnica");
+    assert.match(result.first.progress, /Pomieszczenie 1\/5/);
+    assert.equal(result.second.visible, true);
+    assert.equal(result.second.src, "assets/locations/dungeon_bandit_treasure_warehouse.webp");
+    assert.equal(result.second.name, "Magazyn Łupów");
+    assert.match(result.second.progress, /Pomieszczenie 2\/5/);
+    assert.equal(result.roomCount, 5);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
