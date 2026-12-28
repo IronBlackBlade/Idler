@@ -1,3 +1,7 @@
+## [0.5.218] - ZAKŁADKI BOHATERA NA TELEFONIE
+
+- Zakładki w menu Bohater to teraz zaokrąglona karta z kafelkami (3 w rzędzie). Wszystkie widać bez przewijania w bok.
+
 ## [0.5.217] - CYTADELA OSTATNIEGO PRZYMIERZA – POLOWANIE 3
 
 - Dodano główną grafikę Cytadeli Ostatniego Przymierza.
