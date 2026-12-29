@@ -12,6 +12,7 @@
 
 - Władczyni Lodowego Szczytu: po pierwszym gwarantowanym kluczu kolejne zwycięstwa mają stałą szansę 25% na zdobycie Klucza do Twierdzy Szronu.
 
+
 ## [0.5.234] - Fartuchy alchemika, kucharza i rzemieślnika
 
 - Trzy nowe stroje prac w tle (po 10 stopni) z pierścieniem, amuletem i talizmanem. Działają po uszyciu, bez zakładania.
