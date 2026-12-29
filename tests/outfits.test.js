@@ -33,6 +33,7 @@ test("strój górnika: przykryty ekwipunek nie daje premii do kopania, a stopie�
         set.itemIds.forEach((id) => { player.equipment[items[id].type] = id; });
         const before = getActiveEquipmentSetActivityBonus("miningSpeedPercent");
         player.outfits = { mining: 10 };
+        player.wornOutfit = "mining";
         const after = getActiveEquipmentSetActivityBonus("miningSpeedPercent");
         const cost = professionOutfits.mining.relicCost;
         player.gold = cost.gold;
@@ -58,6 +59,7 @@ test("strój górnika: każdy koszt używa istniejących przedmiotów, a kopanie
         const missing = [...outfit.tiers, outfit.relicCost]
             .flatMap((entry) => Object.keys(entry.materials)).filter((id) => !items[id]);
         player.outfits = { mining: 10 };
+        player.wornOutfit = "mining";
         player.mining.level = 100;
         const area = miningAreas[2];
         let extra = 0;
@@ -83,6 +85,43 @@ test("strój górnika: nagroda za kopanie offline nalicza się ze strojem", asyn
         return getInventoryItemQuantity("stone") + getInventoryItemQuantity("coal") + getInventoryItemQuantity("copper_ore");
     });
     assert.ok(r > 0);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
+test("strój i komplety: walka zdejmuje strój i zakłada dostępne części kompletu, kopanie przywraca strój", async () => {
+    const g = await openGame({ seed: 1 });
+    const r = await g.evaluate(() => {
+        const weapons = Object.keys(items).filter((id) => items[id].type === "weapon");
+        const helmet = Object.keys(items).find((id) => items[id].type === "helmet");
+        const ring = Object.keys(items).find((id) => items[id].type === "ring");
+        const [sword, other] = weapons;
+        player.level = 500;
+        player.outfits = { mining: 1 };
+        player.equipment.weapon = sword;
+        player.equipment.helmet = helmet;
+        saveEquipmentLoadout("hunting");
+        player.equipment.weapon = other;
+        player.equipment.helmet = null;
+        player.equipment.ring = ring;
+        addItemToInventory(sword, 1);
+        setOutfitWorn("mining", true);
+        startFight();
+        const fight = {
+            worn: getWornOutfit(), weapon: player.equipment.weapon === sword,
+            helmetMissing: player.equipment.helmet === null, ringKept: player.equipment.ring === ring,
+            returned: getInventoryItemQuantity(other)
+        };
+        stopFight(false);
+        startMining();
+        const mining = { worn: getWornOutfit(), weapon: player.equipment.weapon === sword };
+        showScreen("screen-hero");
+        refreshHeroEquipmentView();
+        renderEquipmentSlots();
+        return { fight, mining };
+    });
+    assert.deepEqual(r.fight, { worn: null, weapon: true, helmetMissing: true, ringKept: true, returned: 1 });
+    assert.deepEqual(r.mining, { worn: "mining", weapon: true });
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });

@@ -506,6 +506,9 @@ function startHerbalism() {
     if (!activityCanStart) {
         return;
     }
+
+    applyActivityLoadout("herbalism");
+
     player.herbalism.isGathering =
         true;
 

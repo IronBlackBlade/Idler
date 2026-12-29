@@ -1,7 +1,9 @@
 /*
- * Stroje zawodowe – logika. Strój działa sam podczas pracy w swoim zawodzie:
- * przykrywa broń, tarczę, hełm, zbroję, spodnie, buty i rękawice (ich premie do tej pracy
- * są wtedy wyłączone). Pierścień, amulet i talizman działają dalej, a w walce cały ekwipunek.
+ * Stroje zawodowe – logika. Strój zakłada się w panelu bohatera (player.wornOutfit).
+ * Założony przykrywa broń, tarczę, hełm, zbroję, spodnie, buty i rękawice (zostają
+ * w player.equipment, tylko ich nie widać) i daje premie w swoim zawodzie.
+ * Pierścień, amulet i talizman działają dalej. Przy innej aktywności strój sam schodzi
+ * (js/activityLoadouts.js), więc w walce zawsze działa zwykły ekwipunek.
  */
 function getOutfitTier(professionId) {
     const outfit = professionOutfits[professionId];
@@ -14,14 +16,43 @@ function getOutfitStats(professionId) {
     return tier > 0 ? professionOutfits[professionId].tiers[tier - 1] : null;
 }
 
+function getWornOutfit() {
+    const professionId = player?.wornOutfit;
+    return professionId && getOutfitTier(professionId) > 0 ? professionId : null;
+}
+
+/* Czy gracz chce nosić ten strój podczas pracy (dopóki sam go nie zdejmie). */
+function isOutfitPreferred(professionId) {
+    return getOutfitTier(professionId) > 0 && player.outfitPreference?.[professionId] !== false;
+}
+
+/* Ręczne założenie / zdjęcie w panelu bohatera. */
+function setOutfitWorn(professionId, worn) {
+    if (!getOutfitTier(professionId)) {
+        return false;
+    }
+    if (worn && typeof isFighting !== "undefined" && isFighting) {
+        if (typeof showNotification === "function") {
+            showNotification("Nie możesz się przebrać w trakcie walki.", "error");
+        }
+        return false;
+    }
+    player.outfitPreference = { ...(player.outfitPreference || {}), [professionId]: worn };
+    player.wornOutfit = worn ? professionId : null;
+    return true;
+}
+
 /* Używane przez getProfessionSkillBonus (online, offline i szacunki EXP). */
 function getOutfitBonus(professionId, effectKey) {
+    if (getWornOutfit() !== professionId) {
+        return 0;
+    }
     return Number(getOutfitStats(professionId)?.[effectKey]) || 0;
 }
 
 /* Ekwipunek, którego premie liczą się przy pracy w zawodzie ze strojem. */
 function getEquipmentWithoutOutfitSlots(professionId, equipment) {
-    if (!getOutfitTier(professionId) || !equipment) {
+    if (getWornOutfit() !== professionId || !equipment) {
         return equipment;
     }
     const visible = { ...equipment };
@@ -97,6 +128,12 @@ function upgradeOutfit(professionId) {
     }
     payOutfitCost(next);
     player.outfits = { ...(player.outfits || {}), [professionId]: tier + 1 };
+    /* Świeżo uszyty strój zakładamy od razu, jeśli gracz akurat nie robi nic innego. */
+    const busy = (typeof isFighting !== "undefined" && isFighting) ||
+        player.herbalism?.isGathering || player.fishing?.isFishing;
+    if (tier === 0 && !busy) {
+        setOutfitWorn(professionId, true);
+    }
     announceOutfit(tier === 0
         ? "Uszyto: " + outfit.name + "."
         : outfit.name + " ulepszony na stopień " + (tier + 1) + ".");

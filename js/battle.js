@@ -1738,6 +1738,10 @@ function startFight() {
     return;
   }
 
+  applyActivityLoadout(
+    typeof isDungeonRunActive === "function" && isDungeonRunActive() ? "combat" : "hunting",
+  );
+
   if (typeof resetWarriorCombatState === "function") {
     resetWarriorCombatState();
   }

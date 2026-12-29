@@ -606,6 +606,8 @@ function startFishing() {
         return;
     }
 
+    applyActivityLoadout("fishing");
+
     player.fishing.isFishing = true;
     player.fishing.activeAreaId = area.id;
     beginFishingCycle(area);

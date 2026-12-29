@@ -1,3 +1,9 @@
+## [0.5.230] - Zakładany strój i komplety zakładane same
+
+- Strój górnika zakłada się w panelu bohatera (Wyposażenie); widać wtedy tylko strój, pierścień, amulet i talizman. Premie działają, gdy jest założony.
+- Wejście w polowanie, loch, kopanie, zielarstwo lub łowienie zakłada zapisany komplet tej aktywności. Brakujące elementy są pomijane; bez kompletu zostaje obecne wyposażenie.
+- Do walki i innych prac strój sam się zdejmuje, a przy kopaniu wraca. Komplet zapamiętuje też strój.
+
 ## [0.5.229] - UI
 
 - Naprawiono ukrywanie panelu „Szansa na pojawienie się bossa” w aktywnym lochu: wykrywanie korzysta teraz także ze stanu aktywnej wyprawy, ID lochu i flagi spotkania przeciwnika.

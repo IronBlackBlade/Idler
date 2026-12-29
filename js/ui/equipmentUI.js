@@ -1786,7 +1786,34 @@ function renderEquipmentSetSummary() {
         }).join("");
 }
 
+/* Założony strój zastępuje w panelu kafelki, które przykrywa. */
+function renderOutfitSlot() {
+    const grid = document.querySelector("#screen-hero .equipment-grid");
+    const bar = document.getElementById("equipment-outfit-bar");
+    if (!grid || !bar) return;
+
+    const professionId = "mining";
+    const tier = getOutfitTier(professionId);
+    const worn = getWornOutfit() === professionId;
+    const outfit = professionOutfits[professionId];
+    const tile = grid.querySelector(".slot-outfit");
+
+    bar.hidden = tier <= 0;
+    tile.hidden = !worn;
+    grid.classList.toggle("is-outfit-worn", worn);
+    if (tier <= 0) return;
+
+    const name = tier === outfit.tiers.length ? outfit.finalName : outfit.name;
+    bar.innerHTML = '<button type="button" onclick="toggleOutfitFromHero(\'' + professionId + '\')">' +
+        (worn ? "Zdejmij strój" : outfit.icon + " Załóż: " + name) + "</button>";
+    tile.querySelector("strong").innerHTML = name +
+        "<small>Stopień " + tier + " / " + outfit.tiers.length + " · " +
+        formatOutfitBonuses(getOutfitStats(professionId)) + "</small>";
+}
+
 function renderEquipmentSlots() {
+    renderOutfitSlot();
+
     const slots = {
         weapon: "slot-weapon",
         shield: "slot-shield",
@@ -1832,13 +1859,6 @@ function renderEquipmentSlots() {
             slotBox.dataset
                 .equipmentSlot =
                 slot;
-
-            slotBox.classList.toggle(
-                "outfit-covered",
-                Boolean(player.mining?.isMining) &&
-                getOutfitTier("mining") > 0 &&
-                OUTFIT_COVERED_SLOTS.includes(slot)
-            );
 
             slotBox.classList.toggle(
                 "selected-slot",

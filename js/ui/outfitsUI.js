@@ -33,8 +33,9 @@ function getOutfitCardHtml(professionId) {
     let html = '<article class="outfit-card"><header><span class="outfit-icon">' + outfit.icon + "</span><div>" +
         "<h4>" + name + "</h4><small>" + (tier ? "Etap: " + stage : "Jeszcze nie uszyty") + "</small></div>" +
         '<strong class="outfit-tier">' + tier + " / " + outfit.tiers.length + "</strong></header>" +
-        "<p>Działa sam podczas kopania. Przykrywa broń, tarczę, hełm, zbroję, spodnie, buty i rękawice; " +
-        "pierścień, amulet i talizman działają dalej. W walce działa zwykły ekwipunek.</p>" +
+        "<p>Zakładasz go w panelu bohatera. Przykrywa broń, tarczę, hełm, zbroję, spodnie, buty i rękawice; " +
+        "pierścień, amulet i talizman działają dalej. Do walki i innych prac zdejmuje się sam, " +
+        "a przy kopaniu wraca.</p>" +
         (current ? '<p class="outfit-bonus"><b>Teraz:</b> ' + formatOutfitBonuses(current) + "</p>" : "");
 
     if (next) {

@@ -432,6 +432,8 @@ function startMining() {
         return;
     }
 
+    applyActivityLoadout("mining");
+
     player.mining.isMining = true;
 
     player.mining.activeAreaId =
