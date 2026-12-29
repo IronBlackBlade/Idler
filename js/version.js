@@ -2,8 +2,8 @@
  * Numer wersji gry. Zmieniaj go przy każdej paczce wysyłanej testerom
  * (np. 0.1.1, 0.1.2…). Widać go w rogu ekranu i trafia do zgłoszeń błędów.
  */
-window.IDLER_VERSION = "0.5.229";
-window.IDLER_BUILD_DATE = "2026-12-28";
+window.IDLER_VERSION = "0.5.237";
+window.IDLER_BUILD_DATE = "2026-12-29";
 
 (function () {
   function addLabel() {

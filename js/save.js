@@ -175,6 +175,15 @@ function loadGame() {
 
     Object.assign(player, saveData.player);
 
+    if (typeof refundRemovedOutfitRelic === "function") {
+        refundRemovedOutfitRelic();
+    }
+
+    // Zapisy sprzed zakładanych strojów: strój działał sam, więc kopiący dalej go nosi.
+    if (player.wornOutfit === undefined && player.mining?.isMining && player.outfits?.mining > 0) {
+        player.wornOutfit = "mining";
+    }
+
     // Scal historyczne duplikaty stosów i odrzuć nieprawidłowe ilości.
     if (typeof normalizeInventoryStacks === "function") {
         normalizeInventoryStacks();

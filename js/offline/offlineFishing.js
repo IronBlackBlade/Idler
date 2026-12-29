@@ -153,7 +153,18 @@ function processOfflineFishingProgress(
             1 +
             (bait?.sizeBonus || 0) /
             100;
+        /* Strój rybaka: dodatkowe ryby z poprzedniego łowiska, bez EXP. */
+        const outfitSourceArea = fishingAreas[Math.max(0, fishingAreas.findIndex(entry => entry.id === area.id) - 1)];
         const groupRewards = [
+            ...distributeOfflineDrops(
+                outfitSourceArea.basicDrops,
+                getOfflineOccurrenceCount(
+                    cycleCount,
+                    typeof getOutfitBonus === "function" ? getOutfitBonus("fishing", "oreBonusChance") : 0
+                ),
+                "basic",
+                "noExperience"
+            ),
             ...distributeOfflineDrops(
                 area.basicDrops,
                 cycleCount,
@@ -265,10 +276,16 @@ function processOfflineFishingProgress(
                     typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("fishing", "doubleYieldChancePercent") : 0
                 );
 
+        const findQuantity =
+            reward.rarityGroup === "rare" && typeof getOutfitBonus === "function"
+                ? getOfflineOccurrenceCount(baseQuantity, getOutfitBonus("fishing", "rareDoubleChancePercent"))
+                : 0;
+
         reward.quantity =
             baseQuantity +
             bonusQuantity +
-            doubleQuantity;
+            doubleQuantity +
+            findQuantity;
     });
 
     if (

@@ -21,7 +21,7 @@ test("telefon: wyposażenie to jedna kolumna kompaktowych wierszy, bez pustych d
         await new Promise(resolve => setTimeout(resolve, 400));
         const grid = document.querySelector(".equipment-grid");
         const columns = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
-        const slots = [...document.querySelectorAll(".equipment-slot:not(.empty-slot)")].map(slot => {
+        const slots = [...document.querySelectorAll(".equipment-slot:not(.empty-slot):not([hidden])")].map(slot => {
             const label = slot.querySelector(":scope > span").getBoundingClientRect();
             const name = slot.querySelector(".equipment-item-name").getBoundingClientRect();
             const rect = slot.getBoundingClientRect();

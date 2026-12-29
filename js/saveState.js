@@ -73,7 +73,13 @@ function resumeLoadedActivity(
         typeof startFight ===
             "function"
     ) {
-        startFight();
+        /* Wczytanie gry nie przebiera bohatera: zostaje to, w czym był. */
+        activityLoadoutSuppressed = true;
+        try {
+            startFight();
+        } finally {
+            activityLoadoutSuppressed = false;
+        }
     }
 }
 

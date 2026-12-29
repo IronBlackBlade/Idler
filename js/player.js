@@ -360,6 +360,9 @@ function resetPlayer() {
     delete player.respawnEndsAt;
     delete player.respawnFromDungeon;
     delete player.outfitRelics;
+    delete player.wornOutfit;
+    delete player.outfitPreference;
+    delete player.outfitPieces;
 
     player.gold = 0;
     player.exp = 0;

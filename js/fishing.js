@@ -606,6 +606,8 @@ function startFishing() {
         return;
     }
 
+    applyActivityLoadout("fishing");
+
     player.fishing.isFishing = true;
     player.fishing.activeAreaId = area.id;
     beginFishingCycle(area);
@@ -1098,6 +1100,16 @@ function completeFishingCycle(area) {
         });
     }
 
+    /* Strój rybaka: dodatkowa ryba z poprzedniego łowiska. */
+    const outfitCatch =
+        typeof rollOutfitFishingBonusDrop === "function"
+            ? rollOutfitFishingBonusDrop(area)
+            : null;
+
+    if (outfitCatch) {
+        catches.push(outfitCatch);
+    }
+
     catches.forEach(catchItem => {
         if (
             catchItem.rarityGroup !==
@@ -1156,8 +1168,17 @@ function completeFishingCycle(area) {
                 ? 1
                 : 0;
 
+        /* Talizman rybaka: podwójne rzadkie ryby. */
+        const findBonus =
+            catchItem.rarityGroup === "rare" &&
+            catchItem.isBonusCatch !== true &&
+            typeof getOutfitBonus === "function" &&
+            Math.random() * 100 < getOutfitBonus("fishing", "rareDoubleChancePercent")
+                ? 1
+                : 0;
+
         catchItem.quantity =
-            catchQuantity + doubleBonus;
+            catchQuantity + doubleBonus + findBonus;
 
         addItemToInventory(
             catchItem.itemId,

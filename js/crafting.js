@@ -292,7 +292,8 @@ function getRecipeCraftingDurationMs(recipe) {
       : 0) + potionSpeedReduction +
       (typeof getSettlementBonus === "function"
         ? Math.max(0, Number(getSettlementBonus("productionSpeedPercent")) || 0)
-        : 0),
+        : 0) +
+      (typeof getOutfitBonus === "function" ? getOutfitBonus("crafting", "speedPercent") : 0),
   );
 
   /*
@@ -960,6 +961,8 @@ function getFinalCraftingGoldCost(recipe) {
 
 function addCraftingExp(amount) {
   amount = scaleProfessionExpForProfession(amount, "crafting");
+  /* Fartuch rzemieślnika: premia do EXP. */
+  amount *= 1 + (typeof getOutfitBonus === "function" ? getOutfitBonus("crafting", "expPercent") : 0) / 100;
   ensureCraftingState();
 
   const expGain =
@@ -1370,9 +1373,10 @@ function refundCraftingMaterialsFromTool(recipe, completedCraftCount) {
    * młota rzemieślniczego.
    */
   const refundChance =
-    typeof getProfessionToolBonus === "function"
+    (typeof getProfessionToolBonus === "function"
       ? getProfessionToolBonus("craftingHammer", "materialRefundChancePercent")
-      : 0;
+      : 0) +
+    (typeof getOutfitBonus === "function" ? getOutfitBonus("crafting", "materialRefundChancePercent") : 0);
 
   const safeRefundChance = Math.min(
     100,

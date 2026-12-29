@@ -1786,7 +1786,39 @@ function renderEquipmentSetSummary() {
         }).join("");
 }
 
+/* Założony strój zastępuje w panelu kafelki, które przykrywa. */
+function renderOutfitSlot() {
+    const grid = document.querySelector("#screen-hero .equipment-grid");
+    const bar = document.getElementById("equipment-outfit-bar");
+    if (!grid || !bar) return;
+
+    const owned = Object.keys(professionOutfits).filter(id => !isOutfitPassive(id) && getOutfitTier(id) > 0);
+    const wornId = getWornOutfit();
+    const tile = grid.querySelector(".slot-outfit");
+    const getName = id => getOutfitTier(id) === professionOutfits[id].tiers.length
+        ? professionOutfits[id].finalName : professionOutfits[id].name;
+
+    bar.hidden = owned.length === 0;
+    tile.hidden = !wornId;
+    grid.classList.toggle("is-outfit-worn", Boolean(wornId));
+
+    /* Po jednym przycisku na każdy uszyty strój; założony można zdjąć. */
+    bar.innerHTML = owned.map(id => '<button type="button" data-outfit="' + id + '" onclick="toggleOutfitFromHero(\'' +
+        id + '\')">' + (id === wornId ? "Zdejmij strój" : professionOutfits[id].icon + " Załóż: " + getName(id)) +
+        "</button>").join("");
+
+    if (!wornId) return;
+
+    const outfit = professionOutfits[wornId];
+    const tier = getOutfitTier(wornId);
+    tile.querySelector("strong").innerHTML = getName(wornId) +
+        "<small>Stopień " + tier + " / " + outfit.tiers.length + " · " +
+        formatOutfitBonuses(wornId, getOutfitStats(wornId)) + "</small>";
+}
+
 function renderEquipmentSlots() {
+    renderOutfitSlot();
+
     const slots = {
         weapon: "slot-weapon",
         shield: "slot-shield",
@@ -1834,13 +1866,6 @@ function renderEquipmentSlots() {
                 slot;
 
             slotBox.classList.toggle(
-                "outfit-covered",
-                Boolean(player.mining?.isMining) &&
-                getOutfitTier("mining") > 0 &&
-                OUTFIT_COVERED_SLOTS.includes(slot)
-            );
-
-            slotBox.classList.toggle(
                 "selected-slot",
                 selectedEquipmentSlot ===
                 slot
@@ -1864,6 +1889,24 @@ function renderEquipmentSlots() {
                     slot
                 );
             };
+        }
+
+        /* Biżuteria stroju zastępuje w panelu zwykłą, gdy strój jest założony. */
+        const outfitId = getWornOutfit();
+        const pieceLevel = outfitId ? getOutfitPieceLevel(outfitId, slot) : 0;
+
+        if (pieceLevel > 0) {
+            const piece = professionOutfits[outfitId].pieces[slot];
+
+            if (slotBox) {
+                slotBox.classList.remove("empty-slot", "selected-slot");
+                slotBox.onclick = null;
+            }
+
+            element.innerHTML = '<span class="equipment-item-name">' + piece.icon + " " + piece.name +
+                "</span><small>Poziom " + pieceLevel + " / " + piece.tiers.length + " · " +
+                formatOutfitPieceBonus(outfitId, piece, pieceLevel) + "</small>";
+            return;
         }
 
         const itemId = player.equipment[slot];

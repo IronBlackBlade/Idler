@@ -396,7 +396,12 @@ function tryGrantDungeonKey(defeatedEnemy, locationId = player.location) {
   } else {
     progress.bossKillsSinceKey++;
 
-    chance = getGoblinHideoutKeyDropChance(progress.bossKillsSinceKey);
+    // Władczyni Lodowego Szczytu: stała szansa 25% na klucz po pierwszym gwarantowanym dropie.
+    // Pozostali bossowie zachowują dotychczasowy system rosnącej szansy.
+    chance =
+      dungeonId === "frostCitadel"
+        ? 25
+        : getGoblinHideoutKeyDropChance(progress.bossKillsSinceKey);
 
     if (Math.random() * 100 > chance) {
       const nextChance = getGoblinHideoutKeyDropChance(
@@ -1737,6 +1742,10 @@ function startFight() {
   if (!activityCanStart) {
     return;
   }
+
+  applyActivityLoadout(
+    typeof isDungeonRunActive === "function" && isDungeonRunActive() ? "combat" : "hunting",
+  );
 
   if (typeof resetWarriorCombatState === "function") {
     resetWarriorCombatState();

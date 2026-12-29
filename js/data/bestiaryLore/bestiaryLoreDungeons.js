@@ -154,57 +154,52 @@ defineBestiaryBoss("eternal_guardian", "undead", ["ruins"], {
     outcome: "Pokonanie Ostatniego Strażnika kończy wyprawę do Krypty Ostatniego Przymierza."
 }, "guardianSanctum");
 
-/* ---------- Twierdza Szronu (frostCitadel) ---------- */
-defineBestiaryCreature("frostbound_knight", "anomaly", ["ice"], "aggressive", {
-    look: "Rycerz w zbroi pokrytej szronem, z mieczem z lodu.",
-    trait: "Strażnik wmarznięty w twierdzę.",
-    origin: "Według legend to załoga twierdzy, którą mróz zatrzymał w czasie.",
-    habitat: "Korytarze twierdzy.",
-    behavior: "Patroluje i atakuje obcych.",
-    echo: "Prawdopodobnie lód zatrzymał jego Echo.",
-    trivia: "Jego oddech tworzy w powietrzu delikatny szron."
+/* ---------- Opuszczona Strażnica Białych Rubieży (frostCitadel) ---------- */
+defineBestiaryCreature("ice_warg", "nature", ["ice"], "aggressive", {
+    look: "Duży, jasny wilkor o gęstym futrze, z lodem osiadłym na pysku i łapach.",
+    trait: "Drapieżnik, który urządził legowisko przy zamarzniętej bramie strażnicy.",
+    origin: "Naturalny mieszkaniec północnych rubieży, który nauczył się polować wśród ruin.",
+    habitat: "Zamarznięta brama i zasypane śniegiem podejścia do strażnicy.",
+    behavior: "Atakuje intruzów, broniąc swojego legowiska.",
+    food: "Górskie zwierzęta i drobne stworzenia żyjące pod śniegiem."
 }, "frostCitadel");
-defineBestiaryCreature("glacial_hunter", "nature", ["ice"], "aggressive", {
-    look: "Szczupły łowca w białym futrze z łukiem z kości.",
-    trait: "Myśliwy z północy.",
-    origin: "Człowiek lub inna istota, która żyje w lodowych krainach. Dlaczego broni twierdzy, nie wiadomo.",
-    habitat: "Zbocza wokół twierdzy.",
-    behavior: "Poluje cierpliwie i trzyma się cienia.",
-    food: "Renifery i ryby spod lodu.",
-    trivia: "Jego strzały są ostrzone z lodowych odłamków."
+defineBestiaryCreature("wild_frost_guardian", "anomaly", ["ice"], "aggressive", {
+    look: "Zdziczała, wychudzona postać dawnego strażnika w zniszczonym, oblodzonym wyposażeniu.",
+    trait: "Pozostałość po załodze, która nie opuściła koszar.",
+    origin: "Nie wiadomo, co doprowadziło dawnych mieszkańców do obecnego stanu.",
+    habitat: "Opuszczone koszary strażnicy.",
+    behavior: "Porusza się chaotycznie i gwałtownie reaguje na obcych.",
+    echo: "W ruinach mogą nadal rozbrzmiewać ślady dawnych rozkazów."
 }, "frostCitadel");
-defineBestiaryCreature("winter_oracle", "flow", ["ice"], "territorial", {
-    look: "Postać w bladych szatach, z oczami jak szron.",
-    trait: "Wyrocznia, która przepowiada śnieżne zamiecie.",
-    origin: "Według legend jest strażnikiem wiedzy zamrożonej w lodzie.",
-    habitat: "Zimowe świątynie.",
-    behavior: "Mówi zagadkami i atakuje tych, którzy zakłócają ciszę.",
-    flow: "Jej przepowiednie opierają się na Przepływie zimowych wiatrów.",
-    echo: "Przepowiednie mogą być odbiciem dawnych wydarzeń.",
-    trivia: "Jej przepowiednie zawsze zaczynają się od słowa „zima”."
+defineBestiaryCreature("frost_crawler", "nature", ["ice"], "aggressive", {
+    look: "Niskie, wydłużone stworzenie o segmentowanym ciele i pancerzu pokrytym grubym szronem.",
+    trait: "Pełzacz przystosowany do ciasnych, lodowych przejść.",
+    origin: "Gatunek, który zadomowił się w szczelinach i podziemnych korytarzach północy.",
+    habitat: "Lodowe korytarze i szczeliny pod strażnicą.",
+    behavior: "Wykorzystuje niską sylwetkę, by zbliżyć się do ofiary niezauważenie.",
+    food: "Drobne zwierzęta i resztki organiczne."
 }, "frostCitadel");
-defineBestiaryCreature("icebound_colossus", "construct", ["ice"], "territorial", {
-    look: "Olbrzymi lodowy posąg z wyrytymi znakami.",
-    trait: "Strażnik wejścia do sali tronowej.",
-    origin: "Zbudowany z lodu i kamienia przez dawne ludy północy.",
-    habitat: "Wielka hala.",
-    behavior: "Pozostaje nieruchomy, dopóki nie zostanie zaczepiony.",
-    flow: "Jest zasilany Przepływem zapisanym w lodzie.",
-    trivia: "Pod lodem widać twarz, która nie należy do nikogo z dzisiejszych mieszkańców."
+defineBestiaryCreature("frost_knight", "anomaly", ["ice"], "aggressive", {
+    look: "Wysoki rycerz w ciężkiej, skutej lodem zbroi, z długim ostrzem.",
+    trait: "Ostatni obrońca sali dowodzenia.",
+    origin: "Pochodzenie istoty pozostaje niejasne; zbroja może skrywać dawną osobę albo coś, co ją zastąpiło.",
+    habitat: "Sala dowodzenia Opuszczonej Strażnicy.",
+    behavior: "Atakuje każdego, kto przekroczy próg sali.",
+    echo: "W jego ruchach można dostrzec pozostałości dawnego wojskowego treningu."
 }, "frostCitadel");
-defineBestiaryBoss("winter_sovereign", "flow", ["ice"], {
-    story: "Władca twierdzy, w którego imieniu przemawia wieczna zima.",
-    place: "Twierdza stoi na zamarzniętej górze, a jej mury są zrobione z lodu i kamienia.",
-    meaning: "Mróz twierdzy podlega jego woli.",
-    origin: "Nie wiadomo, czy był kiedyś władcą, czy jest tworem lodu. Podania mówią o dwóch wersjach.",
-    role: "Władca twierdzy i strażnik zamrożonych wspomnień.",
-    reason: "Blokuje drogę do najgłębszej części twierdzy.",
-    ancient: "Twierdzę zbudowały dawne ludy, które wierzyły, że mróz najlepiej przechowuje wspomnienia.",
-    flowEcho: "Lód zatrzymał część Echa, którym on zarządza.",
-    placeHistory: "Twierdza była obserwatorium i świątynią, zanim zamieniła się w warownię.",
-    trueNature: "Niejasna. Może być związany z Królową Mrozu, ale nie ma dowodów.",
-    secret: "W jego tronie jest wmrożony przedmiot, którego nikt nie widział.",
-    outcome: "Po jego upadku lód twierdzy topnieje, a wspomnienia przestają się powtarzać."
+defineBestiaryBoss("ice_regent", "anomaly", ["ice"], {
+    story: "Lodowy Namiestnik czeka na dziedzińcu, jakby strażnica wciąż pozostawała pod jego władzą.",
+    place: "Dziedziniec Lodowego Władcy jest otwartą, skutą lodem przestrzenią otoczoną murami opuszczonej strażnicy.",
+    meaning: "Jego obecność sprawia, że opuszczona strażnica nadal wydaje się broniona.",
+    origin: "Nie wiadomo, czy był dawnym dowódcą, istotą z lodu, czy czymś, co przybrało postać strażnika.",
+    role: "Namiestnik pilnujący ostatniego dziedzińca.",
+    reason: "Nie pozwala nikomu wejść głębiej w obręb strażnicy.",
+    ancient: "Strażnica była niegdyś wysuniętym punktem obronnym na północnych rubieżach.",
+    flowEcho: "Nie ma pewności, czy jego trwanie wiąże się z Przepływem, Echem czy zjawiskiem naturalnym.",
+    placeHistory: "Po opuszczeniu strażnicy śnieg i lód stopniowo przejęły dziedziniec, koszary i sale dowodzenia.",
+    trueNature: "Pozostaje nieustalona.",
+    secret: "Nie wiadomo, dlaczego Namiestnik nie opuścił strażnicy razem z jej dawną załogą.",
+    outcome: "Pokonanie Lodowego Namiestnika kończy wyprawę do Opuszczonej Strażnicy Białych Rubieży."
 }, "frostCitadel");
 
 /* ---------- Serce Wulkanu (volcanoHeart) ---------- */

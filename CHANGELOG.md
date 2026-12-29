@@ -1,3 +1,44 @@
+## [0.5.237] - Korekta kolejności Lochu 5
+- Przywrócono zgodny z dokumentacją układ pięciu pomieszczeń Świątyni Żaru.
+- Poprawiono nazwy przeciwników: Popielny Skarabeusz, Obsydianowy Rozpruwacz, Lawowy Pełzacz, Strażnik Żaru oraz Władca Magmy.
+- Zachowano przypisanie grafik do właściwych przeciwników oraz dotychczasowe statystyki i nagrody.
+
+## [0.5.236] - Polowanie i Lochy 5
+- Dodano grafiki przeciwników i bossa Pogranicza Popiołów.
+- Dodano grafiki pomieszczeń i przeciwników lochu Serce Wulkanu.
+- Podłączono ilustracje w walce i bestiariuszu.
+
+## [0.5.235] - Klucz do Twierdzy Szronu
+
+- Władczyni Lodowego Szczytu: po pierwszym gwarantowanym kluczu kolejne zwycięstwa mają stałą szansę 25% na zdobycie Klucza do Twierdzy Szronu.
+
+## [0.5.234] - Fartuchy alchemika, kucharza i rzemieślnika
+
+- Trzy nowe stroje prac w tle (po 10 stopni) z pierścieniem, amuletem i talizmanem. Działają po uszyciu, bez zakładania.
+- Podzakładki: Alchemia, Gotowanie, Wytwarzanie.
+
+## [0.5.233] - Strój rybaka
+
+- Nowy strój rybaka (10 stopni) z pierścieniem, amuletem i talizmanem oraz podzakładka „Rybactwo”.
+
+## [0.5.232] - Strój zielarza i podzakładki zawodów
+
+- Nowy strój zielarza (10 stopni) z pierścieniem, amuletem i talizmanem, działający jak strój górnika.
+- Zakładka „Zawód” ma osobne podzakładki: Górnictwo i Zielarstwo.
+
+## [0.5.231] - Biżuteria górnika
+
+- Nowe elementy stroju: pierścień (od 2. stopnia stroju, szybkość kopania), amulet (od 3., rzadkie i wyjątkowe surowce), talizman (od 4., podwójne klejnoty i znaleziska). Po 10 poziomów, nie wyżej niż stopień stroju.
+- Założona razem ze strojem biżuteria górnika zastępuje zwykły pierścień, amulet i talizman.
+- Usunięto „Serce Góry” (koszt jest zwracany, jeśli zostało wytworzone).
+- Poprawka: w panelu bohatera brakowało przycisku zakładania i kafelka stroju (błąd z 0.5.230).
+
+## [0.5.230] - Zakładany strój i komplety zakładane same
+
+- Strój górnika zakłada się w panelu bohatera (Wyposażenie); widać wtedy tylko strój, pierścień, amulet i talizman. Premie działają, gdy jest założony.
+- Wejście w polowanie, loch, kopanie, zielarstwo lub łowienie zakłada zapisany komplet tej aktywności. Brakujące elementy są pomijane; bez kompletu zostaje obecne wyposażenie.
+- Do walki i innych prac strój sam się zdejmuje, a przy kopaniu wraca. Komplet zapamiętuje też strój.
+
 ## [0.5.229] - UI
 
 - Naprawiono ukrywanie panelu „Szansa na pojawienie się bossa” w aktywnym lochu: wykrywanie korzysta teraz także ze stanu aktywnej wyprawy, ID lochu i flagi spotkania przeciwnika.

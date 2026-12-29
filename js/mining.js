@@ -432,6 +432,8 @@ function startMining() {
         return;
     }
 
+    applyActivityLoadout("mining");
+
     player.mining.isMining = true;
 
     player.mining.activeAreaId =
@@ -814,8 +816,17 @@ function completeMiningCycle(area) {
                 ? 1
                 : 0;
 
+        /* Talizman górnika: podwójne klejnoty i znaleziska. */
+        const findBonus =
+            !resource.isToolBonus &&
+            resource.rarityGroup !== "basic" &&
+            typeof getOutfitBonus === "function" &&
+            Math.random() * 100 < getOutfitBonus("mining", "rareDoubleChancePercent")
+                ? 1
+                : 0;
+
         resource.quantity =
-            resourceQuantity + doubleBonus;
+            resourceQuantity + doubleBonus + findBonus;
 
         addItemToInventory(
             resource.itemId,

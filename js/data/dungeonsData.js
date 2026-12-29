@@ -288,62 +288,74 @@ const dungeons = {
 
     frostCitadel: {
         id: "frostCitadel",
-        name: "Twierdza Szronu",
+        name: "Opuszczona Strażnica Białych Rubieży",
+        description: "Dawna strażnica na skraju Białych Rubieży. Jej brama, koszary i sale dowodzenia zostały opuszczone, a mróz i śnieg przejęły kamienne korytarze. W głębi kompleksu czai się Lodowy Namiestnik.",
         icon: "❄️",
         keyItemId: "frost_citadel_key",
         recommendedLevel: 45,
+        coverImage: "assets/locations/dungeon_abandoned_watchtower.webp",
         rooms: [
             {
-                id: "frostbound_knight",
-                name: "Rycerz skutej lodem straży",
+                id: "ice_warg",
+                roomName: "Zamarznięta Brama",
+                image: "assets/locations/dungeon_abandoned_watchtower_gate.webp",
+                name: "Lodowy Wilkor",
                 hp: 2351,
                 attack: 194,
                 gold: 4333,
                 exp: 10268,
                 loot: [
-                    { item: "frozen_chain", chance: 50 },
+                    { item: "ice_wolf_fur", chance: 55 },
                     { item: "frost_essence", chance: 35 }
                 ]
             },
             {
-                id: "glacial_hunter",
-                name: "Lodowcowy łowca",
+                id: "wild_frost_guardian",
+                roomName: "Opuszczone Koszary",
+                image: "assets/locations/dungeon_abandoned_watchtower_barracks.webp",
+                name: "Zdziczały Strażnik",
                 hp: 3232,
                 attack: 213,
                 gold: 5696,
                 exp: 13510,
                 loot: [
-                    { item: "ice_wolf_fur", chance: 55 },
-                    { item: "ice_elemental_core", chance: 25 }
+                    { item: "frozen_chain", chance: 50 },
+                    { item: "frozen_bone", chance: 35 }
                 ]
             },
             {
-                id: "winter_oracle",
-                name: "Wyrocznia zimy",
+                id: "frost_crawler",
+                roomName: "Lodowe Korytarze",
+                image: "assets/locations/dungeon_abandoned_watchtower_ice_corridors.webp",
+                name: "Szronowy Pełzacz",
                 hp: 4298,
                 attack: 237,
                 gold: 7583,
                 exp: 17686,
                 loot: [
                     { item: "frost_essence", chance: 70 },
-                    { item: "frost_crown_fragment", chance: 35 }
+                    { item: "ice_elemental_core", chance: 35 }
                 ]
             },
             {
-                id: "icebound_colossus",
-                name: "Kolos lodowej twierdzy",
+                id: "frost_knight",
+                roomName: "Sala Dowodzenia",
+                image: "assets/locations/dungeon_abandoned_watchtower_command_hall.webp",
+                name: "Lodowy Rycerz",
                 hp: 5799,
                 attack: 267,
                 gold: 9749,
                 exp: 23336,
                 loot: [
-                    { item: "frost_giant_shard", chance: 60 },
-                    { item: "ice_elemental_core", chance: 50 }
+                    { item: "frozen_chain", chance: 60 },
+                    { item: "frost_giant_shard", chance: 50 }
                 ]
             },
             {
-                id: "winter_sovereign",
-                name: "Władca Wiecznej Zimy",
+                id: "ice_regent",
+                roomName: "Dziedziniec Lodowego Władcy",
+                image: "assets/locations/dungeon_abandoned_watchtower_ice_lord_courtyard.webp",
+                name: "Lodowy Namiestnik",
                 hp: 17397,
                 attack: 427,
                 gold: 20616,
@@ -376,10 +388,13 @@ const dungeons = {
         icon: "🌋",
         keyItemId: "volcano_heart_key",
         recommendedLevel: 65,
+        coverImage: "assets/locations/dungeon_volcano_over_lava.webp",
         rooms: [
             {
-                id: "magma_warrior",
-                name: "Wojownik magmy",
+                id: "ember_stalker",
+                roomName: "Popielny Przedsionek",
+                image: "assets/locations/dungeon_volcano_entrance.webp",
+                name: "Popielny Skarabeusz",
                 hp: 3359,
                 attack: 276,
                 gold: 15805,
@@ -390,8 +405,10 @@ const dungeons = {
                 ]
             },
             {
-                id: "ember_stalker",
-                name: "Łowca żaru",
+                id: "magma_warrior",
+                roomName: "Sala Obsydianowych Kolumn",
+                image: "assets/locations/dungeon_volcano_ruins.webp",
+                name: "Obsydianowy Rozpruwacz",
                 hp: 4648,
                 attack: 302,
                 gold: 20649,
@@ -403,7 +420,9 @@ const dungeons = {
             },
             {
                 id: "obsidian_sage",
-                name: "Obsydianowy mędrzec",
+                roomName: "Korytarze Magmy",
+                image: "assets/locations/dungeon_volcano_hall.webp",
+                name: "Lawowy Pełzacz",
                 hp: 6144,
                 attack: 330,
                 gold: 27017,
@@ -415,7 +434,9 @@ const dungeons = {
             },
             {
                 id: "inferno_colossus",
-                name: "Kolos inferna",
+                roomName: "Komnata Płomiennych Pieczęci",
+                image: "assets/locations/dungeon_volcano_seal.webp",
+                name: "Strażnik Żaru",
                 hp: 8290,
                 attack: 364,
                 gold: 34929,
@@ -427,7 +448,9 @@ const dungeons = {
             },
             {
                 id: "flame_tyrant",
-                name: "Tyran Płomieni",
+                roomName: "Serce Komory",
+                image: "assets/locations/dungeon_volcano_boss_arena.webp",
+                name: "Władca Magmy",
                 hp: 24870,
                 attack: 582,
                 gold: 71402,

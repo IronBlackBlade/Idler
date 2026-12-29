@@ -35,10 +35,13 @@ html body #screen-crafting .outfit-cost li { display: flex; justify-content: spa
 html body #screen-crafting .outfit-cost li.has-enough strong { color: #86c79a; }
 html body #screen-crafting .outfit-cost li.needs-more strong { color: #d98a80; }
 
-html body .equipment-slot.outfit-covered { opacity: .55; border-style: dashed !important; }
-html body .equipment-slot.outfit-covered::after {
-    content: "🦺 przykryty strojem";
-    display: block;
-    font-size: 11px;
-    color: var(--vm-gold-bright);
-}
+/* Panel bohatera: założony strój zamiast przykrytych kafelków. */
+html body #screen-hero .equipment-outfit-bar { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-bottom: 8px; }
+html body #screen-crafting .outfit-tabs { margin-bottom: 10px; }
+html body #screen-hero .equipment-outfit-bar[hidden],
+html body #screen-hero .slot-outfit[hidden] { display: none !important; }
+html body #screen-hero .equipment-grid.is-outfit-worn >
+    .equipment-slot:not(.slot-outfit, .slot-ring, .slot-amulet, .slot-talisman) { display: none !important; }
+html body #screen-hero .equipment-slot.slot-outfit { grid-column: 1 / -1 !important; border-color: var(--vm-gold-bright) !important; }
+html body #screen-hero .equipment-slot > strong > small,
+html body #screen-hero .slot-outfit small { display: block; margin-top: 4px; color: var(--vm-muted); }

@@ -309,7 +309,33 @@ function codexBestiaryCard(id, lore, status, name) {
             animated_armor: "assets/enemies/animated_armor.webp",
             ruin_sentinel: "assets/enemies/ruin_sentinel.webp",
             spectral_knight: "assets/enemies/spectral_knight.webp",
-            ancient_guardian: "assets/enemies/ancient_guardian.webp"
+            ancient_guardian: "assets/enemies/ancient_guardian.webp",
+            // Białe Rubieże (Polowanie 4).
+            frost_wisp: "assets/enemies/frost_wisp.webp",
+            ice_wolf: "assets/enemies/ice_wolf.webp",
+            frozen_warrior: "assets/enemies/frozen_warrior.webp",
+            frost_giant: "assets/enemies/frost_giant.webp",
+            ice_elemental: "assets/enemies/ice_elemental.webp",
+            frost_queen: "assets/enemies/frost_queen.webp",
+            // Opuszczona Strażnica Białych Rubieży (Loch 4).
+            ice_warg: "assets/enemies/ice_warg.webp",
+            wild_frost_guardian: "assets/enemies/wild_frost_guardian.webp",
+            frost_crawler: "assets/enemies/frost_crawler.webp",
+            frost_knight: "assets/enemies/frost_knight.webp",
+            ice_regent: "assets/enemies/ice_regent.webp",
+            // Pogranicze Popiołów (Polowanie 5).
+            ash_scorpion: "assets/enemies/ash_scorpion.webp",
+            lava_hound: "assets/enemies/lava_hound.webp",
+            charred_skeleton: "assets/enemies/charred_skeleton.webp",
+            magma_golem: "assets/enemies/magma_golem.webp",
+            fire_elemental: "assets/enemies/fire_elemental.webp",
+            volcanic_dragon: "assets/enemies/volcanic_dragon.webp",
+            // Serce Wulkanu (Loch 5).
+            magma_warrior: "assets/enemies/magma_warrior.webp",
+            ember_stalker: "assets/enemies/ember_stalker.webp",
+            obsidian_sage: "assets/enemies/obsidian_sage.webp",
+            inferno_colossus: "assets/enemies/inferno_colossus.webp",
+            flame_tyrant: "assets/enemies/flame_tyrant.webp"
         };
         const portraitSrc = forestPortraits[id];
         if (portraitSrc) {

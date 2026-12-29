@@ -208,6 +208,7 @@
     "js/ui/equipmentComparisonUI.js",
     "js/equipmentLoadoutSettings.js",
     "js/ui/equipmentUI.js",
+    "js/activityLoadouts.js",
     "js/ui/inventoryFiltersUI.js",
     "js/ui/itemIcons.js",
     "js/ui/quickPotionsUI.js",

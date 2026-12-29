@@ -54,7 +54,10 @@ function captureEquipmentLoadoutSettings() {
             thresholdPercent: Number(player.autoHealing?.thresholdPercent) || 40
         },
         combatFoodId: typeof foodId === "string" && foodId ? foodId : null,
-        baitId: typeof baitId === "string" && baitId ? baitId : null
+        baitId: typeof baitId === "string" && baitId ? baitId : null,
+        /* "none" = zapisano bez stroju (tylko gdy gracz ma już jakiś strój). */
+        outfit: getWornOutfit() ||
+            (Object.keys(professionOutfits).some(id => !isOutfitPassive(id) && getOutfitTier(id) > 0) ? "none" : null)
     };
 }
 
@@ -83,7 +86,8 @@ function normalizeEquipmentLoadoutSettings(raw) {
             thresholdPercent: Math.min(100, Math.max(1, Number(raw.autoHealing?.thresholdPercent) || 40))
         },
         combatFoodId: text(raw.combatFoodId),
-        baitId: text(raw.baitId)
+        baitId: text(raw.baitId),
+        outfit: text(raw.outfit)
     };
 }
 
@@ -94,7 +98,7 @@ function getEquipmentLoadoutSettings(loadoutId) {
 /* Ile "elementów ustawień" zapisano (do pokazania na karcie). */
 function getEquipmentLoadoutSettingsSummary(settings) {
     if (!settings) {
-        return { tools: 0, companion: false, spells: 0, potion: false, food: false, bait: false, total: 0 };
+        return { tools: 0, companion: false, spells: 0, potion: false, food: false, bait: false, outfit: false, total: 0 };
     }
 
     const tools = EQUIPMENT_LOADOUT_TOOL_TYPES.filter(type => settings.tools[type]).length;
@@ -105,11 +109,12 @@ function getEquipmentLoadoutSettingsSummary(settings) {
         spells,
         potion: !!settings.autoHealing.selectedPotionId,
         food: !!settings.combatFoodId,
-        bait: !!settings.baitId
+        bait: !!settings.baitId,
+        outfit: !!settings.outfit && settings.outfit !== "none"
     };
 
     summary.total =
-        tools + spells +
+        tools + spells + (summary.outfit ? 1 : 0) +
         (summary.companion ? 1 : 0) + (summary.potion ? 1 : 0) +
         (summary.food ? 1 : 0) + (summary.bait ? 1 : 0);
 
@@ -125,6 +130,7 @@ function formatEquipmentLoadoutSettingsSummary(settings) {
 
     const parts = [];
 
+    if (s.outfit) parts.push("🦺 strój");
     if (s.tools) parts.push("🧰 narzędzia: " + s.tools);
     if (s.companion) parts.push("🐾 towarzysz");
     if (s.spells) parts.push("🔮 czary: " + s.spells);
@@ -152,7 +158,8 @@ function isEquipmentLoadoutSettingsApplied(settings) {
             (settings.autoHealing.selectedPotionId === current.autoHealing.selectedPotionId &&
                 settings.autoHealing.thresholdPercent === current.autoHealing.thresholdPercent)) &&
         (!settings.combatFoodId || settings.combatFoodId === current.combatFoodId) &&
-        (!settings.baitId || settings.baitId === current.baitId)
+        (!settings.baitId || settings.baitId === current.baitId) &&
+        (!settings.outfit || settings.outfit === (getWornOutfit() || "none"))
     );
 }
 
@@ -170,6 +177,15 @@ function applyEquipmentLoadoutSettings(settings) {
 
     if (typeof ensureProfessionToolsState === "function") {
         ensureProfessionToolsState();
+    }
+
+    if (settings.outfit && settings.outfit !== (getWornOutfit() || "none")) {
+        const professionId = settings.outfit === "none" ? getWornOutfit() : settings.outfit;
+
+        if (!inCombat && professionOutfits[professionId] && getOutfitTier(professionId) > 0) {
+            player.wornOutfit = settings.outfit === "none" ? null : professionId;
+            result.applied.push(settings.outfit === "none" ? "zwykłe wyposażenie" : "strój");
+        }
     }
 
     EQUIPMENT_LOADOUT_TOOL_TYPES.forEach(toolType => {
