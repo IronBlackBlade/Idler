@@ -1,3 +1,8 @@
+## [0.5.238] - Czas wytwarzania strojów i EXP rzemiosła
+
+- Stroje powstają od 5 minut (1. stopień) do 12 godzin (10.), biżuteria o połowę krócej. Jedno naraz, także offline; można anulować ze zwrotem kosztów.
+- Po ukończeniu wpada EXP rzemiosła. Premie do szybkości wytwarzania skracają czas.
+
 ## [0.5.237] - Korekta kolejności Lochu 5
 - Przywrócono zgodny z dokumentacją układ pięciu pomieszczeń Świątyni Żaru.
 - Poprawiono nazwy przeciwników: Popielny Skarabeusz, Obsydianowy Rozpruwacz, Lawowy Pełzacz, Strażnik Żaru oraz Władca Magmy.

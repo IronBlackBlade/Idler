@@ -267,6 +267,25 @@ function isInstantCraftingRecipe(recipe) {
   return recipe.category === "materials" && resultItem?.type === "processed_material";
 }
 
+/* Łączne skrócenie czasu wytwarzania w procentach (maks. 75). */
+function getTotalCraftingSpeedReduction() {
+  const potionSpeedReduction =
+    typeof getActivePotionEffectValue === "function"
+      ? Math.max(0, Number(getActivePotionEffectValue("crafting_speed")) || 0)
+      : 0;
+
+  return Math.min(
+    75,
+    (typeof getCraftingSpeedReduction === "function"
+      ? getCraftingSpeedReduction()
+      : 0) + potionSpeedReduction +
+      (typeof getSettlementBonus === "function"
+        ? Math.max(0, Number(getSettlementBonus("productionSpeedPercent")) || 0)
+        : 0) +
+      (typeof getOutfitBonus === "function" ? getOutfitBonus("crafting", "speedPercent") : 0),
+  );
+}
+
 function getRecipeCraftingDurationMs(recipe) {
   if (isInstantCraftingRecipe(recipe)) {
     return 0;
@@ -280,21 +299,7 @@ function getRecipeCraftingDurationMs(recipe) {
 
   const baseDurationMs = Math.round(durationSeconds * 1000);
 
-  const potionSpeedReduction =
-    typeof getActivePotionEffectValue === "function"
-      ? Math.max(0, Number(getActivePotionEffectValue("crafting_speed")) || 0)
-      : 0;
-
-  const speedReduction = Math.min(
-    75,
-    (typeof getCraftingSpeedReduction === "function"
-      ? getCraftingSpeedReduction()
-      : 0) + potionSpeedReduction +
-      (typeof getSettlementBonus === "function"
-        ? Math.max(0, Number(getSettlementBonus("productionSpeedPercent")) || 0)
-        : 0) +
-      (typeof getOutfitBonus === "function" ? getOutfitBonus("crafting", "speedPercent") : 0),
-  );
+  const speedReduction = getTotalCraftingSpeedReduction();
 
   /*
    * Przykład:
@@ -2995,6 +3000,10 @@ function completeCraftingQueueCycle(
 
 function updateCraftingJob() {
   deliverFinishedMasterpieces();
+
+  if (typeof updateOutfitJob === "function") {
+    updateOutfitJob();
+  }
 
   if (typeof updateMasterpieceFinishingUI === "function") {
     updateMasterpieceFinishingUI();

@@ -37,6 +37,39 @@ function getOutfitCostHtml(cost) {
     ).join("") + "</ul>";
 }
 
+function formatOutfitDuration(milliseconds) {
+    const seconds = Math.max(0, Math.ceil(milliseconds / 1000));
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    if (hours) return hours + " godz. " + minutes + " min";
+    return minutes ? minutes + " min " + (seconds % 60) + " s" : seconds + " s";
+}
+
+function getOutfitJobInfoHtml(level, slot) {
+    return '<p class="outfit-bonus"><b>Czas:</b> ' + formatOutfitDuration(getOutfitJobDurationMs(level, slot)) +
+        " · <b>EXP rzemiosła:</b> " + formatCompactNumber(getOutfitJobBaseExp(level, slot)) + "</p>";
+}
+
+function getOutfitJobHtml() {
+    const job = getOutfitJob();
+    if (!job) return "";
+    return '<div class="outfit-job"><p><b>W trakcie:</b> ' + getOutfitJobName(job) + " (" +
+        (job.slot ? "poziom " : "stopień ") + job.level + ')</p><div class="outfit-job-track"><i></i></div>' +
+        '<p class="outfit-job-remaining"></p>' +
+        '<button type="button" onclick="cancelOutfitJobFromUI()">Anuluj (zwrot kosztów)</button></div>';
+}
+
+/* Odświeża sam pasek i czas, bez przerysowywania całej zakładki. */
+function updateOutfitJobUI() {
+    const job = getOutfitJob();
+    const box = document.querySelector("#crafting-list .outfit-job");
+    if (!job || !box) return;
+    const total = Math.max(1, job.finishesAt - job.startedAt);
+    const left = Math.max(0, job.finishesAt - Date.now());
+    box.querySelector(".outfit-job-track i").style.width = Math.min(100, (1 - left / total) * 100) + "%";
+    box.querySelector(".outfit-job-remaining").textContent = "Pozostało: " + formatOutfitDuration(left);
+}
+
 function getOutfitCardHtml(professionId) {
     const outfit = professionOutfits[professionId];
     const tier = getOutfitTier(professionId);
@@ -59,10 +92,11 @@ function getOutfitCardHtml(professionId) {
 
     if (next) {
         html += '<p class="outfit-bonus"><b>Stopień ' + (tier + 1) + ":</b> " + formatOutfitBonuses(professionId, next) + "</p>" +
-            getOutfitCostHtml(next) +
-            '<button type="button" ' + (ready ? "" : "disabled ") +
+            getOutfitCostHtml(next) + getOutfitJobInfoHtml(tier + 1, null) +
+            '<button type="button" ' + (ready && !getOutfitJob() ? "" : "disabled ") +
             "onclick=\"upgradeOutfitFromUI('" + professionId + "')\">" +
-            (blocker || (ready ? (tier ? "Ulepsz strój" : "Uszyj strój") : "Brakuje zasobów")) + "</button>";
+            (blocker || (getOutfitJob() ? "Trwa inne wytwarzanie"
+                : ready ? (tier ? "Ulepsz strój" : "Uszyj strój") : "Brakuje zasobów")) + "</button>";
     }
     return html + "</article>";
 }
@@ -83,10 +117,11 @@ function getOutfitPieceCardHtml(professionId, slot) {
         const locked = getOutfitTier(professionId) < piece.unlockTier;
         html += '<p class="outfit-bonus"><b>Poziom ' + (level + 1) + ":</b> " +
             formatOutfitPieceBonus(professionId, piece, level + 1) + "</p>" +
-            (locked ? "" : getOutfitCostHtml(next)) +
-            '<button type="button" ' + (ready ? "" : "disabled ") +
+            (locked ? "" : getOutfitCostHtml(next) + getOutfitJobInfoHtml(level + 1, slot)) +
+            '<button type="button" ' + (ready && !getOutfitJob() ? "" : "disabled ") +
             "onclick=\"upgradeOutfitPieceFromUI('" + professionId + "','" + slot + "')\">" +
-            (blocker || (ready ? (level ? "Ulepsz" : "Wytwórz") : "Brakuje zasobów")) + "</button>";
+            (blocker || (getOutfitJob() ? "Trwa inne wytwarzanie"
+                : ready ? (level ? "Ulepsz" : "Wytwórz") : "Brakuje zasobów")) + "</button>";
     }
     return html + "</article>";
 }
@@ -102,7 +137,10 @@ function getOutfitPanelHtml() {
         outfit.tabIcon + " " + outfit.tabName + "</button>"
     ).join("");
 
-    return '<div class="hero-tabs crafting-tabs outfit-tabs">' + tabs + "</div>" +
+    /* Pasek wypełniamy zaraz po wstawieniu HTML na stronę. */
+    if (getOutfitJob()) setTimeout(updateOutfitJobUI, 0);
+
+    return getOutfitJobHtml() + '<div class="hero-tabs crafting-tabs outfit-tabs">' + tabs + "</div>" +
         '<div class="outfit-grid">' + getOutfitCardHtml(professionId) +
         Object.keys(professionOutfits[professionId].pieces)
             .map((slot) => getOutfitPieceCardHtml(professionId, slot)).join("") +
@@ -112,6 +150,10 @@ function getOutfitPanelHtml() {
 function setOutfitTab(professionId) {
     currentOutfitTab = professionId;
     renderCrafting();
+}
+
+function cancelOutfitJobFromUI() {
+    if (cancelOutfitJob()) renderCrafting();
 }
 
 function upgradeOutfitFromUI(professionId) {

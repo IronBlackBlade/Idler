@@ -14,6 +14,9 @@ test("strój górnika: uszycie z zakładki „Zawód” pobiera koszt i daje pre
         setCraftingCategory("profession_outfit");
     });
     await g.page.click("#crafting-list .outfit-card button");
+    /* Szycie trwa 5 minut, więc przewijamy zegar. */
+    assert.equal(await g.evaluate(() => getOutfitTier("mining")), 0);
+    await g.advance(5 * 60000 + 2000);
     const r = await g.evaluate(() => ({
         tier: getOutfitTier("mining"), gold: player.gold, stone: getInventoryItemQuantity("stone"),
         exp: getProfessionSkillBonus("mining", "expPercent"),
@@ -39,7 +42,7 @@ test("strój górnika: przykryty ekwipunek nie daje premii do kopania, a stopie�
         const materials = professionOutfits.mining.pieces.ring.tiers[0];
         player.gold = materials.gold;
         Object.entries(materials.materials).forEach(([id, q]) => addItemToInventory(id, q));
-        const ring = [upgradeOutfitPiece("mining", "ring"), getOutfitPieceLevel("mining", "ring"), player.gold,
+        const ring = [upgradeOutfitPiece("mining", "ring"), (player.outfitJob.finishesAt = 0, updateOutfitJob()), getOutfitPieceLevel("mining", "ring"), player.gold,
             getProfessionSkillBonus("mining", "speedPercent")];
         player.outfitPieces.mining.ring = 4;
         const capped = getOutfitPieceBlocker("mining", "ring");
@@ -50,7 +53,7 @@ test("strój górnika: przykryty ekwipunek nie daje premii do kopania, a stopie�
     });
     assert.ok(r.before > 0);
     assert.ok(r.after < r.before);
-    assert.deepEqual(r.ring, [true, 1, 0, 1]);
+    assert.deepEqual(r.ring, [true, true, 1, 0, 1]);
     assert.equal(r.capped, "Wymaga stroju na 5. stopniu");
     assert.deepEqual(r.saved, [4, 4]);
     assert.deepEqual(r.reset, [0, 0]);
@@ -240,6 +243,35 @@ test("stroje prac w tle: działają bez zakładania, koszty istnieją, nie ma ic
     assert.equal(r.buttons, 0);
     assert.equal(r.tabs, 6);
     assert.match(r.text, /zwrot materiału \+12%/);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
+test("szycie trwa: jedno naraz, anulowanie zwraca koszt, ukończenie po wczytaniu daje EXP rzemiosła", async () => {
+    const g = await openGame({ seed: 1 });
+    const r = await g.evaluate(() => {
+        const cost = professionOutfits.mining.tiers[0];
+        const give = () => {
+            player.gold = cost.gold;
+            Object.entries(cost.materials).forEach(([id, q]) => addItemToInventory(id, q));
+        };
+        give();
+        const started = upgradeOutfit("mining");
+        give();
+        const second = upgradeOutfit("alchemy");
+        const cancelled = cancelOutfitJob();
+        const refunded = player.gold === cost.gold * 2;
+        upgradeOutfit("mining");
+        const exp = () => player.crafting.level * 1000000 + player.crafting.exp;
+        const before = exp();
+        player.outfitJob.finishesAt = Date.now() - 1000;
+        saveGame(); loadGame();
+        updateOutfitJob();
+        return { started, second, cancelled, refunded, tier: getOutfitTier("mining"),
+            gained: exp() > before, job: getOutfitJob() };
+    });
+    assert.deepEqual(r, { started: true, second: false, cancelled: true, refunded: true, tier: 1,
+        gained: true, job: null });
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });
