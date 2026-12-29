@@ -1,38 +1,33 @@
 /* Zakładka „Zawód” w Wytwarzaniu. */
-function formatOutfitPieceBonus(professionId, piece, level) {
+/* Opisy premii stroju i biżuterii: [klucz, nazwa w texts, jednostka]. */
+const OUTFIT_BONUS_LABELS = [
+    ["expPercent", "exp", "%"],
+    ["doubleYieldChancePercent", "yield", "%"],
+    ["extraPotionChancePercent", "extra", "%"],
+    ["ingredientSaveChancePercent", "save", "%"],
+    ["materialRefundChancePercent", "refund", "%"],
+    ["speedPercent", "speed", "%"],
+    ["rareChanceBonus", "rare", " pkt proc."],
+    ["oreBonusChance", "previous", "%"],
+    ["exceptionalChanceBonus", "exceptional", " pkt proc."],
+    ["treasureChanceBonus", "treasure", " pkt proc."],
+    ["rareDoubleChancePercent", "doubleFind", "%"]
+];
+
+function formatOutfitBonuses(professionId, stats) {
     const texts = professionOutfits[professionId].texts;
-    const value = (key) => String(Math.round((piece.effects[key] || 0) * level * 10) / 10).replace(".", ",");
-    const parts = [];
-    if (piece.effects.speedPercent) parts.push(texts.speed + " +" + value("speedPercent") + "%");
-    if (piece.effects.rareChanceBonus) parts.push(texts.rare + " +" + value("rareChanceBonus") + " pkt proc.");
-    if (piece.effects.exceptionalChanceBonus) {
-        parts.push("wyjątkowe +" + value("exceptionalChanceBonus") + " pkt proc.");
-    }
-    if (piece.effects.treasureChanceBonus) {
-        parts.push(texts.treasure + " +" + value("treasureChanceBonus") + " pkt proc.");
-    }
-    if (piece.effects.rareDoubleChancePercent) {
-        parts.push(texts.doubleFind + " +" + value("rareDoubleChancePercent") + "%");
-    }
-    return parts.join(", ");
+    return OUTFIT_BONUS_LABELS.filter(([key]) => stats[key]).map(([key, label, unit]) => {
+        const value = String(Math.round(stats[key] * 10) / 10).replace(".", ",");
+        return key === "oreBonusChance"
+            ? value + "% " + texts[label]
+            : texts[label] + " +" + value + unit;
+    }).join(", ");
 }
 
-function formatOutfitBonuses(professionId, tier) {
-    const texts = professionOutfits[professionId].texts;
-    const parts = [
-        texts.exp + " +" + tier.expPercent + "%",
-        texts.yield + " +" + tier.doubleYieldChancePercent + "%"
-    ];
-    if (tier.oreBonusChance) {
-        parts.push(tier.oreBonusChance + "% " + texts.previous);
-    }
-    if (tier.exceptionalChanceBonus) {
-        parts.push(texts.exceptional + " +" + String(tier.exceptionalChanceBonus).replace(".", ",") + " pkt proc.");
-    }
-    if (tier.treasureChanceBonus) {
-        parts.push(texts.treasure + " +" + String(tier.treasureChanceBonus).replace(".", ",") + " pkt proc.");
-    }
-    return parts.join(", ");
+function formatOutfitPieceBonus(professionId, piece, level) {
+    return formatOutfitBonuses(professionId, Object.fromEntries(
+        Object.entries(piece.effects).map(([key, value]) => [key, value * level])
+    ));
 }
 
 function getOutfitCostHtml(cost) {
@@ -55,9 +50,11 @@ function getOutfitCardHtml(professionId) {
     let html = '<article class="outfit-card"><header><span class="outfit-icon">' + outfit.icon + "</span><div>" +
         "<h4>" + name + "</h4><small>" + (tier ? "Etap: " + stage : "Jeszcze nie uszyty") + "</small></div>" +
         '<strong class="outfit-tier">' + tier + " / " + outfit.tiers.length + "</strong></header>" +
-        "<p>Zakładasz go w panelu bohatera. Przykrywa broń, tarczę, hełm, zbroję, spodnie, buty i rękawice; " +
-        "gdy masz biżuterię " + outfit.texts.jewelry + ", zastępuje ona Twój pierścień, amulet i talizman. " +
-        "Do walki i innych prac zdejmuje się sam, a " + outfit.texts.work + " wraca.</p>" +
+        "<p>" + (outfit.passive
+            ? "Działa zawsze po uszyciu, także w tle. Nie trzeba go zakładać i nie zajmuje miejsca w ekwipunku."
+            : "Zakładasz go w panelu bohatera. Przykrywa broń, tarczę, hełm, zbroję, spodnie, buty i rękawice; " +
+                "gdy masz biżuterię " + outfit.texts.jewelry + ", zastępuje ona Twój pierścień, amulet i talizman. " +
+                "Do walki i innych prac zdejmuje się sam, a " + outfit.texts.work + " wraca.") + "</p>" +
         (current ? '<p class="outfit-bonus"><b>Teraz:</b> ' + formatOutfitBonuses(professionId, current) + "</p>" : "");
 
     if (next) {
@@ -78,7 +75,7 @@ function getOutfitPieceCardHtml(professionId, slot) {
     const ready = Boolean(next) && !blocker && canPayOutfitCost(next);
 
     let html = '<article class="outfit-card"><header><span class="outfit-icon">' + piece.icon + "</span><div><h4>" +
-        piece.name + "</h4><small>" + (level ? "Zakładany razem ze strojem" : "Jeszcze nie wytworzony") +
+        piece.name + "</h4><small>" + (level ? (professionOutfits[professionId].passive ? "Działa zawsze" : "Zakładany razem ze strojem") : "Jeszcze nie wytworzony") +
         '</small></div><strong class="outfit-tier">' + level + " / " + piece.tiers.length + "</strong></header>" +
         (level ? '<p class="outfit-bonus"><b>Teraz:</b> ' + formatOutfitPieceBonus(professionId, piece, level) + "</p>" : "");
 

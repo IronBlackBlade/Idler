@@ -1,3 +1,8 @@
+## [0.5.234] - Fartuchy alchemika, kucharza i rzemieślnika
+
+- Trzy nowe stroje prac w tle (po 10 stopni) z pierścieniem, amuletem i talizmanem. Działają po uszyciu, bez zakładania.
+- Podzakładki: Alchemia, Gotowanie, Wytwarzanie.
+
 ## [0.5.233] - Strój rybaka
 
 - Nowy strój rybaka (10 stopni) z pierścieniem, amuletem i talizmanem oraz podzakładka „Rybactwo”.

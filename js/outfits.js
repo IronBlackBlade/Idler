@@ -21,6 +21,11 @@ function getWornOutfit() {
     return professionId && getOutfitTier(professionId) > 0 ? professionId : null;
 }
 
+/* Alchemia, gotowanie i wytwarzanie: strój działa bez zakładania. */
+function isOutfitPassive(professionId) {
+    return professionOutfits[professionId]?.passive === true;
+}
+
 /* Czy gracz chce nosić ten strój podczas pracy (dopóki sam go nie zdejmie). */
 function isOutfitPreferred(professionId) {
     return getOutfitTier(professionId) > 0 && player.outfitPreference?.[professionId] !== false;
@@ -28,7 +33,7 @@ function isOutfitPreferred(professionId) {
 
 /* Ręczne założenie / zdjęcie w panelu bohatera. */
 function setOutfitWorn(professionId, worn) {
-    if (!getOutfitTier(professionId)) {
+    if (!getOutfitTier(professionId) || isOutfitPassive(professionId)) {
         return false;
     }
     if (worn && typeof isFighting !== "undefined" && isFighting) {
@@ -56,7 +61,10 @@ function getOutfitPieceBonus(professionId, effectKey) {
 
 /* Używane przez getProfessionSkillBonus (online, offline i szacunki EXP). */
 function getOutfitBonus(professionId, effectKey) {
-    if (getWornOutfit() !== professionId) {
+    const active = isOutfitPassive(professionId)
+        ? getOutfitTier(professionId) > 0
+        : getWornOutfit() === professionId;
+    if (!active) {
         return 0;
     }
     return (Number(getOutfitStats(professionId)?.[effectKey]) || 0) + getOutfitPieceBonus(professionId, effectKey);

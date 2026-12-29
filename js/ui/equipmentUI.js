@@ -1792,7 +1792,7 @@ function renderOutfitSlot() {
     const bar = document.getElementById("equipment-outfit-bar");
     if (!grid || !bar) return;
 
-    const owned = Object.keys(professionOutfits).filter(id => getOutfitTier(id) > 0);
+    const owned = Object.keys(professionOutfits).filter(id => !isOutfitPassive(id) && getOutfitTier(id) > 0);
     const wornId = getWornOutfit();
     const tile = grid.querySelector(".slot-outfit");
     const getName = id => getOutfitTier(id) === professionOutfits[id].tiers.length

@@ -206,3 +206,40 @@ test("strój rybaka: koszty istnieją, premie działają w łowieniu online i of
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });
+
+test("stroje prac w tle: działają bez zakładania, koszty istnieją, nie ma ich w panelu bohatera", async () => {
+    const g = await openGame({ seed: 1 });
+    const r = await g.evaluate(() => {
+        const missing = Object.values(professionOutfits)
+            .flatMap((o) => [...o.tiers, ...Object.values(o.pieces).flatMap((piece) => piece.tiers)])
+            .flatMap((entry) => Object.keys(entry.materials)).filter((id) => !items[id]);
+        const recipe = recipes.find((entry) => entry.craftingTimeSeconds >= 60);
+        const before = getRecipeCraftingDurationMs(recipe);
+        player.outfits = { alchemy: 10, cooking: 10, crafting: 10 };
+        player.outfitPieces = { crafting: { ring: 10, amulet: 10, talisman: 10 } };
+        const bonus = [getProfessionSkillBonus("alchemy", "extraPotionChancePercent"),
+            getProfessionSkillBonus("cooking", "speedPercent"),
+            getOutfitBonus("crafting", "speedPercent"), getOutfitBonus("crafting", "materialRefundChancePercent")];
+        const faster = getRecipeCraftingDurationMs(recipe) < before;
+        const wear = setOutfitWorn("alchemy", true);
+        showScreen("screen-hero");
+        showHeroTab("equipment");
+        renderEquipmentSlots();
+        const buttons = document.querySelectorAll("#equipment-outfit-bar button").length;
+        showScreen("screen-crafting");
+        setCraftingCategory("profession_outfit");
+        setOutfitTab("crafting");
+        return { missing, bonus, faster, wear, buttons,
+            tabs: document.querySelectorAll("#crafting-list [data-outfit-tab]").length,
+            text: document.querySelector("#crafting-list .outfit-card").textContent };
+    });
+    assert.deepEqual(r.missing, []);
+    assert.deepEqual(r.bonus, [12, 5, 15, 22]);
+    assert.ok(r.faster);
+    assert.equal(r.wear, false);
+    assert.equal(r.buttons, 0);
+    assert.equal(r.tabs, 6);
+    assert.match(r.text, /zwrot materiału \+12%/);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});

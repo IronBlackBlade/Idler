@@ -57,7 +57,7 @@ function captureEquipmentLoadoutSettings() {
         baitId: typeof baitId === "string" && baitId ? baitId : null,
         /* "none" = zapisano bez stroju (tylko gdy gracz ma już jakiś strój). */
         outfit: getWornOutfit() ||
-            (Object.keys(professionOutfits).some(id => getOutfitTier(id) > 0) ? "none" : null)
+            (Object.keys(professionOutfits).some(id => !isOutfitPassive(id) && getOutfitTier(id) > 0) ? "none" : null)
     };
 }
 
