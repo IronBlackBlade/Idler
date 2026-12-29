@@ -1792,23 +1792,28 @@ function renderOutfitSlot() {
     const bar = document.getElementById("equipment-outfit-bar");
     if (!grid || !bar) return;
 
-    const professionId = "mining";
-    const tier = getOutfitTier(professionId);
-    const worn = getWornOutfit() === professionId;
-    const outfit = professionOutfits[professionId];
+    const owned = Object.keys(professionOutfits).filter(id => getOutfitTier(id) > 0);
+    const wornId = getWornOutfit();
     const tile = grid.querySelector(".slot-outfit");
+    const getName = id => getOutfitTier(id) === professionOutfits[id].tiers.length
+        ? professionOutfits[id].finalName : professionOutfits[id].name;
 
-    bar.hidden = tier <= 0;
-    tile.hidden = !worn;
-    grid.classList.toggle("is-outfit-worn", worn);
-    if (tier <= 0) return;
+    bar.hidden = owned.length === 0;
+    tile.hidden = !wornId;
+    grid.classList.toggle("is-outfit-worn", Boolean(wornId));
 
-    const name = tier === outfit.tiers.length ? outfit.finalName : outfit.name;
-    bar.innerHTML = '<button type="button" onclick="toggleOutfitFromHero(\'' + professionId + '\')">' +
-        (worn ? "Zdejmij strój" : outfit.icon + " Załóż: " + name) + "</button>";
-    tile.querySelector("strong").innerHTML = name +
+    /* Po jednym przycisku na każdy uszyty strój; założony można zdjąć. */
+    bar.innerHTML = owned.map(id => '<button type="button" data-outfit="' + id + '" onclick="toggleOutfitFromHero(\'' +
+        id + '\')">' + (id === wornId ? "Zdejmij strój" : professionOutfits[id].icon + " Załóż: " + getName(id)) +
+        "</button>").join("");
+
+    if (!wornId) return;
+
+    const outfit = professionOutfits[wornId];
+    const tier = getOutfitTier(wornId);
+    tile.querySelector("strong").innerHTML = getName(wornId) +
         "<small>Stopień " + tier + " / " + outfit.tiers.length + " · " +
-        formatOutfitBonuses(getOutfitStats(professionId)) + "</small>";
+        formatOutfitBonuses(wornId, getOutfitStats(wornId)) + "</small>";
 }
 
 function renderEquipmentSlots() {
@@ -1900,7 +1905,7 @@ function renderEquipmentSlots() {
 
             element.innerHTML = '<span class="equipment-item-name">' + piece.icon + " " + piece.name +
                 "</span><small>Poziom " + pieceLevel + " / " + piece.tiers.length + " · " +
-                formatOutfitPieceBonus(piece, pieceLevel) + "</small>";
+                formatOutfitPieceBonus(outfitId, piece, pieceLevel) + "</small>";
             return;
         }
 

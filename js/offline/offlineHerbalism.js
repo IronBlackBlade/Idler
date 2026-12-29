@@ -146,7 +146,21 @@ function processOfflineHerbalismProgress(
             (area.exceptionalChance || 0) + (typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("herbalism", "exceptionalChanceBonus") : 0)
         );
 
+    /* Strój zielarza: dodatkowe zioła z poprzedniego obszaru, bez EXP. */
+    const outfitSourceArea = herbalismAreas[Math.max(0, herbalismAreas.findIndex(entry => entry.id === area.id) - 1)];
+    const outfitExtraCount = getOfflineOccurrenceCount(
+        cycleProgress.completedCycles,
+        typeof getOutfitBonus === "function" ? getOutfitBonus("herbalism", "oreBonusChance") : 0
+    );
+
     const rewards = [
+        ...distributeOfflineDrops(
+            outfitSourceArea.basicDrops,
+            outfitExtraCount,
+            "basic",
+            "noExperience"
+        ),
+
         ...distributeOfflineDrops(
             area.basicDrops,
             basicDropCount,
@@ -214,10 +228,16 @@ function processOfflineHerbalismProgress(
                 typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("herbalism", "doubleYieldChancePercent") : 0
             );
 
+        const findQuantity =
+            reward.rarityGroup !== "basic" && typeof getOutfitBonus === "function"
+                ? getOfflineOccurrenceCount(baseQuantity, getOutfitBonus("herbalism", "rareDoubleChancePercent"))
+                : 0;
+
         reward.quantity =
             baseQuantity +
             bonusQuantity +
-            doubleQuantity;
+            doubleQuantity +
+            findQuantity;
     });
 
     /* Nasiona roślin ogrodowych (jak w completeHerbalismCycle: GARDEN_PLANT_SEED_DROP_CHANCE_PERCENT na cykl). */

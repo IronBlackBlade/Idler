@@ -25,7 +25,8 @@ const GATHERING_EXP_ESTIMATE_CONFIG = {
         potionEffect: "herbalism_speed",
         toolId: "sickle",
         toolBonus: "herbalismSpeedPercent",
-        setBonus: "herbalismSpeedPercent"
+        setBonus: "herbalismSpeedPercent",
+        professionId: "herbalism"
     },
     fishing: {
         expField: "fishingExp",

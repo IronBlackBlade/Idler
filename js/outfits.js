@@ -74,19 +74,35 @@ function getEquipmentWithoutOutfitSlots(professionId, equipment) {
     return visible;
 }
 
-function getMasteredMiningAreaCount() {
-    return miningAreas.filter((area) => getGatheringMasteryPercent("mining", area.id) >= 100).length;
+function getOutfitAreas(professionId) {
+    return professionId === "herbalism" ? herbalismAreas : miningAreas;
 }
 
-/* Od 5. stopnia: szansa na dodatkowy zwykły surowiec z poprzedniego szybu. */
-function rollOutfitMiningBonusDrop(area) {
-    const chance = getOutfitBonus("mining", "oreBonusChance");
-    const index = miningAreas.findIndex((entry) => entry.id === area?.id);
+function getMasteredOutfitAreaCount(professionId) {
+    return getOutfitAreas(professionId)
+        .filter((area) => getGatheringMasteryPercent(professionId, area.id) >= 100).length;
+}
+
+/* Od 5. stopnia: szansa na dodatkowy zwykły surowiec z poprzedniego obszaru. */
+function getOutfitPreviousAreaDrops(professionId, area) {
+    const chance = getOutfitBonus(professionId, "oreBonusChance");
+    const areas = getOutfitAreas(professionId);
+    const index = areas.findIndex((entry) => entry.id === area?.id);
     if (!chance || index < 0 || Math.random() * 100 >= chance) {
         return null;
     }
-    const source = miningAreas[Math.max(0, index - 1)];
-    const drop = chooseWeightedMiningDrop(source.basicDrops);
+    return areas[Math.max(0, index - 1)].basicDrops;
+}
+
+function rollOutfitHerbalismBonusDrop(area) {
+    const drops = getOutfitPreviousAreaDrops("herbalism", area);
+    const drop = drops && chooseWeightedHerbalismDrop(drops);
+    return drop ? { ...drop, herbalismExp: 0, rarityGroup: "basic", isToolBonus: true } : null;
+}
+
+function rollOutfitMiningBonusDrop(area) {
+    const drops = getOutfitPreviousAreaDrops("mining", area);
+    const drop = drops && chooseWeightedMiningDrop(drops);
     /* Bez dodatkowego EXP: to premia do surowców. */
     return drop ? { ...drop, miningExp: 0, rarityGroup: "basic", isToolBonus: true } : null;
 }
@@ -118,11 +134,13 @@ function getOutfitUpgradeBlocker(professionId) {
     if (!next) {
         return "Najwyższy stopień";
     }
+    const texts = professionOutfits[professionId].texts;
     if ((Number(player[professionId]?.level) || 1) < next.level) {
-        return "Wymaga poziomu kopania " + next.level;
+        return "Wymaga poziomu " + texts.level + " " + next.level;
     }
-    if (next.masteredAreas && getMasteredMiningAreaCount() < next.masteredAreas) {
-        return "Wymaga opanowanych szybów: " + getMasteredMiningAreaCount() + "/" + next.masteredAreas;
+    if (next.masteredAreas && getMasteredOutfitAreaCount(professionId) < next.masteredAreas) {
+        return "Wymaga opanowanych " + texts.areas + ": " +
+            getMasteredOutfitAreaCount(professionId) + "/" + next.masteredAreas;
     }
     return "";
 }
@@ -143,8 +161,10 @@ function upgradeOutfit(professionId) {
     payOutfitCost(next);
     player.outfits = { ...(player.outfits || {}), [professionId]: tier + 1 };
     /* Świeżo uszyty strój zakładamy od razu, jeśli gracz akurat nie robi nic innego. */
-    const busy = (typeof isFighting !== "undefined" && isFighting) ||
-        player.herbalism?.isGathering || player.fishing?.isFishing;
+    const activity = player.mining?.isMining ? "mining"
+        : player.herbalism?.isGathering ? "herbalism" : null;
+    const busy = (typeof isFighting !== "undefined" && isFighting) || player.fishing?.isFishing ||
+        (activity ? activity !== professionId : Boolean(getWornOutfit()));
     if (tier === 0 && !busy) {
         setOutfitWorn(professionId, true);
     }

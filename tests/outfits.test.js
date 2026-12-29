@@ -141,11 +141,43 @@ test("panel bohatera: przycisk zakłada strój i zostają kafelki stroju i biżu
         showHeroTab("equipment");
         renderEquipmentSlots();
     });
-    await g.page.click("#equipment-outfit-bar button");
+    await g.page.click('#equipment-outfit-bar button[data-outfit="mining"]');
     const visible = await g.evaluate(() => [...document.querySelectorAll("#screen-hero .equipment-grid > .equipment-slot")]
         .filter((slot) => getComputedStyle(slot).display !== "none")
         .map((slot) => slot.className.match(/slot-(\w+)/)[1]).sort());
     assert.deepEqual(visible, ["amulet", "outfit", "ring", "talisman"]);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
+test("strój zielarza: osobna podzakładka, poprawne koszty, premie i przebieranie między zawodami", async () => {
+    const g = await openGame({ seed: 1 });
+    await g.evaluate(() => {
+        showScreen("screen-crafting");
+        setCraftingCategory("profession_outfit");
+    });
+    await g.page.click('#crafting-list [data-outfit-tab="herbalism"]');
+    const r = await g.evaluate(() => {
+        const title = document.querySelector("#crafting-list .outfit-card h4").textContent;
+        const outfit = professionOutfits.herbalism;
+        const missing = [...outfit.tiers, ...Object.values(outfit.pieces).flatMap((piece) => piece.tiers)]
+            .flatMap((entry) => Object.keys(entry.materials)).filter((id) => !items[id]);
+        player.outfits = { mining: 1, herbalism: 10 };
+        player.outfitPieces = { herbalism: { ring: 10, amulet: 10, talisman: 10 } };
+        player.herbalism.level = 100;
+        setOutfitWorn("mining", true);
+        startHerbalism();
+        const herbs = [getWornOutfit(), getProfessionSkillBonus("herbalism", "speedPercent")];
+        processOfflineHerbalismProgress(Date.now() - 3600000, Date.now());
+        const gathered = player.inventory.length;
+        startMining();
+        return { title, missing, herbs, gathered, after: getWornOutfit() };
+    });
+    assert.equal(r.title, "Strój zielarza");
+    assert.deepEqual(r.missing, []);
+    assert.deepEqual(r.herbs, ["herbalism", 10]);
+    assert.ok(r.gathered > 0);
+    assert.equal(r.after, "mining");
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });

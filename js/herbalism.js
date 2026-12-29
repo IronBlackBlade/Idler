@@ -1075,6 +1075,13 @@ function completeHerbalismCycle(
         }
     }
 
+    const outfitDrop = typeof rollOutfitHerbalismBonusDrop === "function"
+        ? rollOutfitHerbalismBonusDrop(area)
+        : null;
+    if (outfitDrop) {
+        foundIngredients.push(outfitDrop);
+    }
+
     let totalHerbalismExp = 0;
     const foundSeeds = [];
 
@@ -1102,8 +1109,17 @@ function completeHerbalismCycle(
                     ? 1
                     : 0;
 
+            /* Talizman zielarza: podwójne rzadkie i wyjątkowe zioła. */
+            const findBonus =
+                !ingredient.isToolBonus &&
+                ingredient.rarityGroup !== "basic" &&
+                typeof getOutfitBonus === "function" &&
+                Math.random() * 100 < getOutfitBonus("herbalism", "rareDoubleChancePercent")
+                    ? 1
+                    : 0;
+
             ingredient.quantity =
-                ingredientQuantity + doubleBonus;
+                ingredientQuantity + doubleBonus + findBonus;
 
             addItemToInventory(
                 ingredient.itemId,

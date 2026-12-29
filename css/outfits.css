@@ -36,7 +36,8 @@ html body #screen-crafting .outfit-cost li.has-enough strong { color: #86c79a; }
 html body #screen-crafting .outfit-cost li.needs-more strong { color: #d98a80; }
 
 /* Panel bohatera: założony strój zamiast przykrytych kafelków. */
-html body #screen-hero .equipment-outfit-bar { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+html body #screen-hero .equipment-outfit-bar { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-bottom: 8px; }
+html body #screen-crafting .outfit-tabs { margin-bottom: 10px; }
 html body #screen-hero .equipment-outfit-bar[hidden],
 html body #screen-hero .slot-outfit[hidden] { display: none !important; }
 html body #screen-hero .equipment-grid.is-outfit-worn >

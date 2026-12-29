@@ -1,3 +1,8 @@
+## [0.5.232] - Strój zielarza i podzakładki zawodów
+
+- Nowy strój zielarza (10 stopni) z pierścieniem, amuletem i talizmanem, działający jak strój górnika.
+- Zakładka „Zawód” ma osobne podzakładki: Górnictwo i Zielarstwo.
+
 ## [0.5.231] - Biżuteria górnika
 
 - Nowe elementy stroju: pierścień (od 2. stopnia stroju, szybkość kopania), amulet (od 3., rzadkie i wyjątkowe surowce), talizman (od 4., podwójne klejnoty i znaleziska). Po 10 poziomów, nie wyżej niż stopień stroju.

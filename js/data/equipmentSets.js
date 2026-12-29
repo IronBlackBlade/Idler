@@ -511,9 +511,10 @@ function getActiveEquipmentSetActivityBonus(
         return 0;
     }
 
-    // Strój górnika przykrywa część ekwipunku podczas kopania.
-    if (bonusKey === "miningSpeedPercent" && typeof getEquipmentWithoutOutfitSlots === "function") {
-        equipment = getEquipmentWithoutOutfitSlots("mining", equipment);
+    // Strój zawodowy przykrywa część ekwipunku podczas pracy w swoim zawodzie.
+    const outfitProfession = { miningSpeedPercent: "mining", herbalismSpeedPercent: "herbalism" }[bonusKey];
+    if (outfitProfession && typeof getEquipmentWithoutOutfitSlots === "function") {
+        equipment = getEquipmentWithoutOutfitSlots(outfitProfession, equipment);
     }
 
     return Math.max(
