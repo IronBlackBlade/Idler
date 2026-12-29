@@ -1,3 +1,7 @@
+## [0.5.233] - Strój rybaka
+
+- Nowy strój rybaka (10 stopni) z pierścieniem, amuletem i talizmanem oraz podzakładka „Rybactwo”.
+
 ## [0.5.232] - Strój zielarza i podzakładki zawodów
 
 - Nowy strój zielarza (10 stopni) z pierścieniem, amuletem i talizmanem, działający jak strój górnika.

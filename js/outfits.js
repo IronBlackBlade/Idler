@@ -75,6 +75,7 @@ function getEquipmentWithoutOutfitSlots(professionId, equipment) {
 }
 
 function getOutfitAreas(professionId) {
+    if (professionId === "fishing") return fishingAreas;
     return professionId === "herbalism" ? herbalismAreas : miningAreas;
 }
 
@@ -98,6 +99,12 @@ function rollOutfitHerbalismBonusDrop(area) {
     const drops = getOutfitPreviousAreaDrops("herbalism", area);
     const drop = drops && chooseWeightedHerbalismDrop(drops);
     return drop ? { ...drop, herbalismExp: 0, rarityGroup: "basic", isToolBonus: true } : null;
+}
+
+function rollOutfitFishingBonusDrop(area) {
+    const drops = getOutfitPreviousAreaDrops("fishing", area);
+    const drop = drops && chooseWeightedFishingDrop(drops);
+    return drop ? { ...drop, fishingExp: 0, rarityGroup: "basic", isBonusCatch: true } : null;
 }
 
 function rollOutfitMiningBonusDrop(area) {
@@ -162,8 +169,9 @@ function upgradeOutfit(professionId) {
     player.outfits = { ...(player.outfits || {}), [professionId]: tier + 1 };
     /* Świeżo uszyty strój zakładamy od razu, jeśli gracz akurat nie robi nic innego. */
     const activity = player.mining?.isMining ? "mining"
-        : player.herbalism?.isGathering ? "herbalism" : null;
-    const busy = (typeof isFighting !== "undefined" && isFighting) || player.fishing?.isFishing ||
+        : player.herbalism?.isGathering ? "herbalism"
+            : player.fishing?.isFishing ? "fishing" : null;
+    const busy = (typeof isFighting !== "undefined" && isFighting) ||
         (activity ? activity !== professionId : Boolean(getWornOutfit()));
     if (tier === 0 && !busy) {
         setOutfitWorn(professionId, true);

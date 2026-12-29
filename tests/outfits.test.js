@@ -181,3 +181,28 @@ test("strój zielarza: osobna podzakładka, poprawne koszty, premie i przebieran
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });
+
+test("strój rybaka: koszty istnieją, premie działają w łowieniu online i offline", async () => {
+    const g = await openGame({ seed: 1 });
+    const r = await g.evaluate(() => {
+        const outfit = professionOutfits.fishing;
+        const missing = [...outfit.tiers, ...Object.values(outfit.pieces).flatMap((piece) => piece.tiers)]
+            .flatMap((entry) => Object.keys(entry.materials)).filter((id) => !items[id]);
+        player.outfits = { fishing: 10 };
+        player.outfitPieces = { fishing: { ring: 10, amulet: 10, talisman: 10 } };
+        player.fishing.level = 100;
+        startFishing();
+        const bonus = [getWornOutfit(), getProfessionSkillBonus("fishing", "speedPercent"),
+            Math.round(getProfessionSkillBonus("fishing", "treasureChanceBonus") * 10) / 10];
+        for (let i = 0; i < 200; i += 1) completeFishingCycle(getFishingArea(player.fishing.activeAreaId));
+        const before = player.fishing.statistics.totalFish;
+        processOfflineFishingProgress(Date.now() - 3600000, Date.now());
+        return { missing, bonus, online: before > 200, offline: player.fishing.statistics.totalFish > before };
+    });
+    assert.deepEqual(r.missing, []);
+    assert.deepEqual(r.bonus, ["fishing", 10, 1.5]);
+    assert.ok(r.online);
+    assert.ok(r.offline);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});

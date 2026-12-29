@@ -16,6 +16,12 @@ const HERB_PIECE_BASE_COSTS = [
     [350000, "aether_petals", 200], [600000, "worldroot_sprout", 300], [1000000, "ancient_bark", 600]
 ];
 
+const FISH_PIECE_BASE_COSTS = [
+    [1500, "river_perch", 60], [4000, "silver_roach", 80], [10000, "stone_eel", 80], [25000, "shadow_tench", 60],
+    [50000, "ruins_bream", 80], [100000, "ice_pike", 100], [200000, "lava_eel", 120],
+    [350000, "magma_ray", 200], [600000, "snow_salmon", 300], [1000000, "azure_tuna", 600]
+];
+
 function createOutfitPieceTiers(gems, baseCosts = OUTFIT_PIECE_BASE_COSTS) {
     return baseCosts.map(([gold, material, quantity], index) => ({
         gold,
@@ -155,6 +161,71 @@ const professionOutfits = Object.freeze({
                     { mandrake_root: 20 }, { spirit_bloom: 25 }, { ancient_tree_seed: 8 }, { corruption_essence: 12 },
                     { lunar_essence: 8 }, { life_essence: 8, time_bloom: 60 }
                 ], HERB_PIECE_BASE_COSTS)
+            }
+        }
+    }),
+    fishing: Object.freeze({
+        icon: "🧥",
+        name: "Strój rybaka",
+        finalName: "Strój Pana Toni",
+        stageNames: ["Nauka", "Fach", "Mistrzostwo"],
+        tabName: "Rybactwo",
+        tabIcon: "🎣",
+        texts: {
+            level: "łowienia", areas: "łowisk", work: "przy łowieniu", exp: "EXP łowienia",
+            yield: "podwójny połów", previous: "szansy na rybę z poprzedniego łowiska",
+            exceptional: "wyjątkowa ryba", speed: "szybkość łowienia", rare: "rzadkie ryby",
+            treasure: "skarby", doubleFind: "podwójne rzadkie ryby", jewelry: "rybaka"
+        },
+        tiers: [
+            { level: 1, expPercent: 1, doubleYieldChancePercent: 1, gold: 500,
+                materials: { small_carp: 60, river_perch: 40, silver_roach: 40 } },
+            { level: 10, expPercent: 2, doubleYieldChancePercent: 2, gold: 2000,
+                materials: { small_carp: 80, river_perch: 60, golden_trout: 10 } },
+            { level: 20, expPercent: 3, doubleYieldChancePercent: 3, gold: 6000,
+                materials: { blind_cavefish: 90, stone_eel: 60, crystal_fish: 10 } },
+            { level: 35, expPercent: 4, doubleYieldChancePercent: 4, gold: 15000,
+                materials: { shadow_tench: 120, ruins_bream: 80, crystal_fish: 20, sunken_lockbox: 3 } },
+            { level: 50, expPercent: 5, doubleYieldChancePercent: 5, gold: 35000, oreBonusChance: 10,
+                materials: { azure_tuna: 150, ancient_eel: 100, royal_lionfish: 20, coral_relic: 3 } },
+            { level: 65, expPercent: 6, doubleYieldChancePercent: 6, gold: 70000, oreBonusChance: 10,
+                materials: { frost_cod: 150, ice_pike: 120, crystal_sturgeon: 25, coral_relic: 6 } },
+            { level: 85, expPercent: 7, doubleYieldChancePercent: 8, gold: 150000, oreBonusChance: 10,
+                materials: { emberfish: 200, lava_eel: 150, phoenix_koi: 30, frostbound_chest: 6 } },
+            { level: 100, expPercent: 8, doubleYieldChancePercent: 9, gold: 300000, oreBonusChance: 10, masteredAreas: 2,
+                materials: { magma_ray: 300, snow_salmon: 200, phoenix_koi: 50, volcanic_cache: 5 } },
+            { level: 100, expPercent: 9, doubleYieldChancePercent: 10, gold: 600000, oreBonusChance: 10, masteredAreas: 3,
+                materials: { ancient_eel: 500, crystal_sturgeon: 80, volcanic_cache: 10, freshwater_pearl: 30 } },
+            { level: 100, expPercent: 10, doubleYieldChancePercent: 12, gold: 1200000, oreBonusChance: 20, treasureChanceBonus: 0.5, masteredAreas: 5,
+                materials: { emberfish: 600, phoenix_koi: 150, volcanic_cache: 20, frostbound_chest: 20 } }
+        ],
+        pieces: {
+            ring: {
+                name: "Pierścień rybaka", icon: "💍", unlockTier: 2,
+                effects: { speedPercent: 1 },
+                tiers: createOutfitPieceTiers([
+                    { golden_trout: 8 }, { golden_trout: 15 }, { crystal_fish: 10 }, { crystal_fish: 20 },
+                    { royal_lionfish: 20 }, { crystal_sturgeon: 20 }, { phoenix_koi: 20 }, { phoenix_koi: 35 },
+                    { crystal_sturgeon: 80 }, { volcanic_cache: 10, phoenix_koi: 60 }
+                ], FISH_PIECE_BASE_COSTS)
+            },
+            amulet: {
+                name: "Amulet rybaka", icon: "📿", unlockTier: 3,
+                effects: { rareChanceBonus: 0.5, treasureChanceBonus: 0.1 },
+                tiers: createOutfitPieceTiers([
+                    { freshwater_pearl: 2 }, { freshwater_pearl: 4 }, { sunken_lockbox: 2 }, { sunken_lockbox: 4 },
+                    { coral_relic: 4 }, { frostbound_chest: 4 }, { volcanic_cache: 4 }, { volcanic_cache: 7 },
+                    { coral_relic: 20 }, { volcanic_cache: 12, freshwater_pearl: 30 }
+                ], FISH_PIECE_BASE_COSTS)
+            },
+            talisman: {
+                name: "Talizman rybaka", icon: "🔮", unlockTier: 4,
+                effects: { rareDoubleChancePercent: 2 },
+                tiers: createOutfitPieceTiers([
+                    { golden_trout: 10 }, { freshwater_pearl: 5 }, { crystal_fish: 10 }, { sunken_lockbox: 4 },
+                    { royal_lionfish: 20 }, { crystal_sturgeon: 25 }, { phoenix_koi: 20 }, { frostbound_chest: 10 },
+                    { royal_lionfish: 80 }, { phoenix_koi: 80, volcanic_cache: 10 }
+                ], FISH_PIECE_BASE_COSTS)
             }
         }
     })

@@ -33,7 +33,8 @@ const GATHERING_EXP_ESTIMATE_CONFIG = {
         potionEffect: "fishing_speed",
         toolId: "fishingRod",
         toolBonus: "fishingSpeedPercent",
-        setBonus: null
+        setBonus: null,
+        professionId: "fishing"
     }
 };
 

@@ -8,6 +8,9 @@ function formatOutfitPieceBonus(professionId, piece, level) {
     if (piece.effects.exceptionalChanceBonus) {
         parts.push("wyjątkowe +" + value("exceptionalChanceBonus") + " pkt proc.");
     }
+    if (piece.effects.treasureChanceBonus) {
+        parts.push(texts.treasure + " +" + value("treasureChanceBonus") + " pkt proc.");
+    }
     if (piece.effects.rareDoubleChancePercent) {
         parts.push(texts.doubleFind + " +" + value("rareDoubleChancePercent") + "%");
     }
@@ -25,6 +28,9 @@ function formatOutfitBonuses(professionId, tier) {
     }
     if (tier.exceptionalChanceBonus) {
         parts.push(texts.exceptional + " +" + String(tier.exceptionalChanceBonus).replace(".", ",") + " pkt proc.");
+    }
+    if (tier.treasureChanceBonus) {
+        parts.push(texts.treasure + " +" + String(tier.treasureChanceBonus).replace(".", ",") + " pkt proc.");
     }
     return parts.join(", ");
 }
