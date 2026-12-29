@@ -42,4 +42,5 @@ html body #screen-hero .slot-outfit[hidden] { display: none !important; }
 html body #screen-hero .equipment-grid.is-outfit-worn >
     .equipment-slot:not(.slot-outfit, .slot-ring, .slot-amulet, .slot-talisman) { display: none !important; }
 html body #screen-hero .equipment-slot.slot-outfit { grid-column: 1 / -1 !important; border-color: var(--vm-gold-bright) !important; }
+html body #screen-hero .equipment-slot > strong > small,
 html body #screen-hero .slot-outfit small { display: block; margin-top: 4px; color: var(--vm-muted); }

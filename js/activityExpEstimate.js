@@ -17,7 +17,8 @@ const GATHERING_EXP_ESTIMATE_CONFIG = {
         potionEffect: "mining_speed",
         toolId: "pickaxe",
         toolBonus: "miningSpeedPercent",
-        setBonus: "miningSpeedPercent"
+        setBonus: "miningSpeedPercent",
+        professionId: "mining"
     },
     herbalism: {
         expField: "herbalismExp",
@@ -69,7 +70,11 @@ function getGatheringSpeedBonusPercent(config) {
         ? getGatheringSpeedSkillBonus()
         : 0;
 
-    return safe(potion) + safe(tool) + safe(set) + safe(skill);
+    const profession = config.professionId && typeof getProfessionSkillBonus === "function"
+        ? getProfessionSkillBonus(config.professionId, "speedPercent")
+        : 0;
+
+    return safe(potion) + safe(tool) + safe(set) + safe(skill) + safe(profession);
 }
 
 /* Szansa na rzadkie ryby i skarby zależy od przynęty i wędki (jak w completeFishingCycle). */

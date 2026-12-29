@@ -1886,6 +1886,24 @@ function renderEquipmentSlots() {
             };
         }
 
+        /* Biżuteria stroju zastępuje w panelu zwykłą, gdy strój jest założony. */
+        const outfitId = getWornOutfit();
+        const pieceLevel = outfitId ? getOutfitPieceLevel(outfitId, slot) : 0;
+
+        if (pieceLevel > 0) {
+            const piece = professionOutfits[outfitId].pieces[slot];
+
+            if (slotBox) {
+                slotBox.classList.remove("empty-slot", "selected-slot");
+                slotBox.onclick = null;
+            }
+
+            element.innerHTML = '<span class="equipment-item-name">' + piece.icon + " " + piece.name +
+                "</span><small>Poziom " + pieceLevel + " / " + piece.tiers.length + " · " +
+                formatOutfitPieceBonus(piece, pieceLevel) + "</small>";
+            return;
+        }
+
         const itemId = player.equipment[slot];
 
         if (!itemId) {

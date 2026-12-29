@@ -1,7 +1,22 @@
 /*
  * Stroje zawodowe. Każdy stopień to osobny wpis; koszt płaci się przy przejściu na ten stopień.
  * Stroje nie są przedmiotami w plecaku: stan to player.outfits[zawód] = numer stopnia.
+ * Biżuteria stroju (pieces): player.outfitPieces[zawód][slot] = poziom 1–10, nie wyższy niż stopień stroju.
  */
+/* Wspólna część kosztu poziomu biżuterii: [złoto, surowiec, ilość]. Do tego klejnot z listy elementu. */
+const OUTFIT_PIECE_BASE_COSTS = [
+    [1500, "iron_ore", 60], [4000, "silver_ore", 80], [10000, "gold_ore", 80], [25000, "platinum_ore", 40],
+    [50000, "mithril_ore", 80], [100000, "orichalcum_ore", 50], [200000, "dragonsteel_ore", 150],
+    [350000, "astral_ore", 200], [600000, "titan_stone", 400], [1000000, "adamantite_ore", 600]
+];
+
+function createOutfitPieceTiers(gems) {
+    return OUTFIT_PIECE_BASE_COSTS.map(([gold, ore, quantity], index) => ({
+        gold,
+        materials: { [ore]: quantity, ...gems[index] }
+    }));
+}
+
 const OUTFIT_COVERED_SLOTS = Object.freeze(["weapon", "shield", "helmet", "armor", "pants", "boots", "gloves"]);
 
 const professionOutfits = Object.freeze({
@@ -10,7 +25,6 @@ const professionOutfits = Object.freeze({
         name: "Strój górnika",
         finalName: "Strój Władcy Głębin",
         stageNames: ["Nauka", "Fach", "Mistrzostwo"],
-        relicName: "Serce Góry",
         tiers: [
             { level: 1, expPercent: 1, doubleYieldChancePercent: 1, gold: 500,
                 materials: { stone: 60, copper_ore: 40, coal: 40 } },
@@ -34,10 +48,34 @@ const professionOutfits = Object.freeze({
                 exceptionalChanceBonus: 0.5, masteredAreas: 7,
                 materials: { dragonsteel_ore: 800, sunstone: 150, earth_core_shard: 40, crystal_heart: 25, forge_titan_heart: 3 } }
         ],
-        relicCost: {
-            gold: 1000000,
-            materials: { mine_amber: 40, pure_crystal: 35, ancient_fossil: 30, burning_crystal: 25,
-                earth_core_shard: 30, crystal_heart: 20 }
+        pieces: {
+            ring: {
+                name: "Pierścień górnika", icon: "💍", unlockTier: 2,
+                effects: { speedPercent: 1 },
+                tiers: createOutfitPieceTiers([
+                    { amethyst: 10 }, { sapphire: 10 }, { ruby: 15 }, { ruby: 30 }, { diamond: 20 },
+                    { prismatic_gem: 25 }, { sunstone: 30 }, { crystal_heart: 10 }, { prismatic_core: 6 },
+                    { mountain_heart: 4, astral_diamond: 60 }
+                ])
+            },
+            amulet: {
+                name: "Amulet górnika", icon: "📿", unlockTier: 3,
+                effects: { rareChanceBonus: 0.5, exceptionalChanceBonus: 0.1 },
+                tiers: createOutfitPieceTiers([
+                    { amethyst: 10 }, { mine_amber: 5 }, { pure_crystal: 8 }, { ancient_fossil: 10 },
+                    { burning_crystal: 8 }, { prismatic_gem: 25 }, { crystal_heart: 8 }, { astral_diamond: 40 },
+                    { mountain_heart: 3 }, { abyss_heart: 6, earth_core_shard: 30 }
+                ])
+            },
+            talisman: {
+                name: "Talizman górnika", icon: "🔮", unlockTier: 4,
+                effects: { rareDoubleChancePercent: 2 },
+                tiers: createOutfitPieceTiers([
+                    { mine_amber: 5 }, { sapphire: 12 }, { ancient_fossil: 6 }, { diamond: 15 },
+                    { burning_crystal: 8 }, { sunstone: 25 }, { crystal_heart: 8 }, { earth_core_shard: 20 },
+                    { prismatic_core: 6 }, { forge_titan_heart: 3, astral_diamond: 60 }
+                ])
+            }
         }
     })
 });

@@ -243,10 +243,16 @@ function processOfflineMiningProgress(
                 typeof getProfessionSkillBonus === "function" ? getProfessionSkillBonus("mining", "doubleYieldChancePercent") : 0
             );
 
+        const findQuantity =
+            reward.rarityGroup !== "basic" && typeof getOutfitBonus === "function"
+                ? getOfflineOccurrenceCount(baseQuantity, getOutfitBonus("mining", "rareDoubleChancePercent"))
+                : 0;
+
         reward.quantity =
             baseQuantity +
             bonusQuantity +
-            doubleQuantity;
+            doubleQuantity +
+            findQuantity;
     });
 
     /*

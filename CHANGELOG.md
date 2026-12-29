@@ -1,3 +1,10 @@
+## [0.5.231] - Biżuteria górnika
+
+- Nowe elementy stroju: pierścień (od 2. stopnia stroju, szybkość kopania), amulet (od 3., rzadkie i wyjątkowe surowce), talizman (od 4., podwójne klejnoty i znaleziska). Po 10 poziomów, nie wyżej niż stopień stroju.
+- Założona razem ze strojem biżuteria górnika zastępuje zwykły pierścień, amulet i talizman.
+- Usunięto „Serce Góry” (koszt jest zwracany, jeśli zostało wytworzone).
+- Poprawka: w panelu bohatera brakowało przycisku zakładania i kafelka stroju (błąd z 0.5.230).
+
 ## [0.5.230] - Zakładany strój i komplety zakładane same
 
 - Strój górnika zakłada się w panelu bohatera (Wyposażenie); widać wtedy tylko strój, pierścień, amulet i talizman. Premie działają, gdy jest założony.

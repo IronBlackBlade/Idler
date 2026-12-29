@@ -1,4 +1,18 @@
 /* Zakładka „Zawód” w Wytwarzaniu. */
+function formatOutfitPieceBonus(piece, level) {
+    const value = (key) => String(Math.round((piece.effects[key] || 0) * level * 10) / 10).replace(".", ",");
+    const parts = [];
+    if (piece.effects.speedPercent) parts.push("szybkość kopania +" + value("speedPercent") + "%");
+    if (piece.effects.rareChanceBonus) parts.push("rzadkie surowce +" + value("rareChanceBonus") + " pkt proc.");
+    if (piece.effects.exceptionalChanceBonus) {
+        parts.push("wyjątkowe +" + value("exceptionalChanceBonus") + " pkt proc.");
+    }
+    if (piece.effects.rareDoubleChancePercent) {
+        parts.push("podwójne klejnoty i znaleziska +" + value("rareDoubleChancePercent") + "%");
+    }
+    return parts.join(", ");
+}
+
 function formatOutfitBonuses(tier) {
     const parts = [
         "EXP kopania +" + tier.expPercent + "%",
@@ -34,7 +48,7 @@ function getOutfitCardHtml(professionId) {
         "<h4>" + name + "</h4><small>" + (tier ? "Etap: " + stage : "Jeszcze nie uszyty") + "</small></div>" +
         '<strong class="outfit-tier">' + tier + " / " + outfit.tiers.length + "</strong></header>" +
         "<p>Zakładasz go w panelu bohatera. Przykrywa broń, tarczę, hełm, zbroję, spodnie, buty i rękawice; " +
-        "pierścień, amulet i talizman działają dalej. Do walki i innych prac zdejmuje się sam, " +
+        "gdy masz biżuterię górnika, zastępuje ona Twój pierścień, amulet i talizman. Do walki i innych prac zdejmuje się sam, " +
         "a przy kopaniu wraca.</p>" +
         (current ? '<p class="outfit-bonus"><b>Teraz:</b> ' + formatOutfitBonuses(current) + "</p>" : "");
 
@@ -48,31 +62,40 @@ function getOutfitCardHtml(professionId) {
     return html + "</article>";
 }
 
-function getOutfitRelicCardHtml(professionId) {
-    const outfit = professionOutfits[professionId];
-    const owned = hasOutfitRelic(professionId);
-    const unlocked = getOutfitTier(professionId) === outfit.tiers.length;
-    const ready = !owned && unlocked && canPayOutfitCost(outfit.relicCost);
-    return '<article class="outfit-card"><header><span class="outfit-icon">🏔️</span><div><h4>' + outfit.relicName +
-        "</h4><small>Część legendarnego talizmanu (1 z 6)</small></div></header>" +
-        "<p>Pozostałe części dojdą razem ze strojami kolejnych zawodów.</p>" +
-        (owned ? '<p class="outfit-bonus">✅ Zdobyte</p>' :
-            (unlocked ? getOutfitCostHtml(outfit.relicCost) : "") +
+function getOutfitPieceCardHtml(professionId, slot) {
+    const piece = professionOutfits[professionId].pieces[slot];
+    const level = getOutfitPieceLevel(professionId, slot);
+    const next = piece.tiers[level];
+    const blocker = next ? getOutfitPieceBlocker(professionId, slot) : "";
+    const ready = Boolean(next) && !blocker && canPayOutfitCost(next);
+
+    let html = '<article class="outfit-card"><header><span class="outfit-icon">' + piece.icon + "</span><div><h4>" +
+        piece.name + "</h4><small>" + (level ? "Zakładany razem ze strojem" : "Jeszcze nie wytworzony") +
+        '</small></div><strong class="outfit-tier">' + level + " / " + piece.tiers.length + "</strong></header>" +
+        (level ? '<p class="outfit-bonus"><b>Teraz:</b> ' + formatOutfitPieceBonus(piece, level) + "</p>" : "");
+
+    if (next) {
+        const locked = getOutfitTier(professionId) < piece.unlockTier;
+        html += '<p class="outfit-bonus"><b>Poziom ' + (level + 1) + ":</b> " +
+            formatOutfitPieceBonus(piece, level + 1) + "</p>" +
+            (locked ? "" : getOutfitCostHtml(next)) +
             '<button type="button" ' + (ready ? "" : "disabled ") +
-            "onclick=\"craftOutfitRelicFromUI('" + professionId + "')\">" +
-            (!unlocked ? "Wymaga stroju na " + outfit.tiers.length + ". stopniu" : ready ? "Wytwórz" : "Brakuje zasobów") +
-            "</button>") +
-        "</article>";
+            "onclick=\"upgradeOutfitPieceFromUI('" + professionId + "','" + slot + "')\">" +
+            (blocker || (ready ? (level ? "Ulepsz" : "Wytwórz") : "Brakuje zasobów")) + "</button>";
+    }
+    return html + "</article>";
 }
 
 function getOutfitPanelHtml() {
-    return '<div class="outfit-grid">' + getOutfitCardHtml("mining") + getOutfitRelicCardHtml("mining") + "</div>";
+    return '<div class="outfit-grid">' + getOutfitCardHtml("mining") +
+        Object.keys(professionOutfits.mining.pieces).map((slot) => getOutfitPieceCardHtml("mining", slot)).join("") +
+        "</div>";
 }
 
 function upgradeOutfitFromUI(professionId) {
     if (upgradeOutfit(professionId)) renderCrafting();
 }
 
-function craftOutfitRelicFromUI(professionId) {
-    if (craftOutfitRelic(professionId)) renderCrafting();
+function upgradeOutfitPieceFromUI(professionId, slot) {
+    if (upgradeOutfitPiece(professionId, slot)) renderCrafting();
 }

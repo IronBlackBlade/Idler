@@ -42,12 +42,24 @@ function setOutfitWorn(professionId, worn) {
     return true;
 }
 
+function getOutfitPieceLevel(professionId, slot) {
+    const piece = professionOutfits[professionId]?.pieces[slot];
+    const level = Math.floor(Number(player?.outfitPieces?.[professionId]?.[slot]) || 0);
+    return piece ? Math.max(0, Math.min(piece.tiers.length, level)) : 0;
+}
+
+function getOutfitPieceBonus(professionId, effectKey) {
+    return Object.entries(professionOutfits[professionId]?.pieces || {}).reduce((sum, [slot, piece]) => {
+        return sum + (Number(piece.effects[effectKey]) || 0) * getOutfitPieceLevel(professionId, slot);
+    }, 0);
+}
+
 /* Używane przez getProfessionSkillBonus (online, offline i szacunki EXP). */
 function getOutfitBonus(professionId, effectKey) {
     if (getWornOutfit() !== professionId) {
         return 0;
     }
-    return Number(getOutfitStats(professionId)?.[effectKey]) || 0;
+    return (Number(getOutfitStats(professionId)?.[effectKey]) || 0) + getOutfitPieceBonus(professionId, effectKey);
 }
 
 /* Ekwipunek, którego premie liczą się przy pracy w zawodzie ze strojem. */
@@ -56,7 +68,9 @@ function getEquipmentWithoutOutfitSlots(professionId, equipment) {
         return equipment;
     }
     const visible = { ...equipment };
-    OUTFIT_COVERED_SLOTS.forEach((slot) => { visible[slot] = null; });
+    const pieceSlots = Object.keys(professionOutfits[professionId].pieces)
+        .filter((slot) => getOutfitPieceLevel(professionId, slot) > 0);
+    OUTFIT_COVERED_SLOTS.concat(pieceSlots).forEach((slot) => { visible[slot] = null; });
     return visible;
 }
 
@@ -134,24 +148,52 @@ function upgradeOutfit(professionId) {
     if (tier === 0 && !busy) {
         setOutfitWorn(professionId, true);
     }
+    Object.values(outfit.pieces)
+        .filter((piece) => piece.unlockTier === tier + 1)
+        .forEach((piece) => announceOutfit("Odblokowano do wytworzenia: " + piece.name + "."));
     announceOutfit(tier === 0
         ? "Uszyto: " + outfit.name + "."
         : outfit.name + " ulepszony na stopień " + (tier + 1) + ".");
     return true;
 }
 
-function hasOutfitRelic(professionId) {
-    return player?.outfitRelics?.[professionId] === true;
+/* Co blokuje następny poziom biżuterii (poza kosztem). Pusty napis = nic. */
+function getOutfitPieceBlocker(professionId, slot) {
+    const piece = professionOutfits[professionId]?.pieces[slot];
+    const level = getOutfitPieceLevel(professionId, slot);
+    if (!piece || level >= piece.tiers.length) {
+        return "Najwyższy poziom";
+    }
+    const requiredTier = Math.max(piece.unlockTier, level + 1);
+    return getOutfitTier(professionId) < requiredTier
+        ? "Wymaga stroju na " + requiredTier + ". stopniu"
+        : "";
 }
 
-function craftOutfitRelic(professionId) {
-    const outfit = professionOutfits[professionId];
-    if (!outfit || hasOutfitRelic(professionId) || getOutfitTier(professionId) < outfit.tiers.length ||
-        !canPayOutfitCost(outfit.relicCost)) {
+function upgradeOutfitPiece(professionId, slot) {
+    const piece = professionOutfits[professionId]?.pieces[slot];
+    const level = getOutfitPieceLevel(professionId, slot);
+    const next = piece?.tiers[level];
+    if (!next || getOutfitPieceBlocker(professionId, slot) || !canPayOutfitCost(next)) {
         return false;
     }
-    payOutfitCost(outfit.relicCost);
-    player.outfitRelics = { ...(player.outfitRelics || {}), [professionId]: true };
-    announceOutfit("Zdobyto część legendarnego talizmanu: " + outfit.relicName + ".");
+    payOutfitCost(next);
+    player.outfitPieces = {
+        ...(player.outfitPieces || {}),
+        [professionId]: { ...(player.outfitPieces?.[professionId] || {}), [slot]: level + 1 }
+    };
+    announceOutfit(level === 0
+        ? "Wytworzono: " + piece.name + "."
+        : piece.name + " ulepszony na poziom " + (level + 1) + ".");
     return true;
+}
+
+/* „Serce Góry” zostało zastąpione biżuterią: oddajemy koszt, jeśli ktoś je wytworzył. */
+function refundRemovedOutfitRelic() {
+    if (player.outfitRelics?.mining) {
+        player.gold = (Number(player.gold) || 0) + 1000000;
+        Object.entries({ mine_amber: 40, pure_crystal: 35, ancient_fossil: 30, burning_crystal: 25,
+            earth_core_shard: 30, crystal_heart: 20 }).forEach(([id, quantity]) => addItemToInventory(id, quantity));
+    }
+    delete player.outfitRelics;
 }
