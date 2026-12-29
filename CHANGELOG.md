@@ -1,3 +1,7 @@
+## [0.5.241] - Podsumowanie offline się nie rozjeżdża
+
+- Długa nazwa bossa przechodzi pod podpis zamiast ściskać go do jednej litery w wierszu.
+
 ## [0.5.240] - Wersja gry w menu na telefonie
 
 - Numer wersji widać w rozwijanym menu pod przyciskiem „Ustawienia”.

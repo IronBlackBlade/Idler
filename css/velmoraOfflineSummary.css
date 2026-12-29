@@ -368,3 +368,33 @@
     transition: none;
   }
 }
+
+/* Długa wartość (np. nazwa bossa) przechodzi pod podpis, zamiast go ściskać. */
+#offline-summary-overlay .offline-summary-stat,
+#offline-summary-overlay .offline-summary-item,
+#screen-hero .offline-history-entry .offline-summary-stat,
+#screen-hero .offline-history-entry .offline-summary-item {
+  flex-wrap: wrap !important;
+  row-gap: 2px !important;
+}
+
+#offline-summary-overlay .offline-summary-stat span,
+#offline-summary-overlay .offline-summary-item span,
+#screen-hero .offline-history-entry .offline-summary-stat span,
+#screen-hero .offline-history-entry .offline-summary-item span {
+  flex: 0 1 auto;
+  max-width: 100%;
+  overflow-wrap: break-word !important;
+}
+
+#offline-summary-overlay .offline-summary-stat strong,
+#offline-summary-overlay .offline-summary-item strong,
+#screen-hero .offline-history-entry .offline-summary-stat strong,
+#screen-hero .offline-history-entry .offline-summary-item strong {
+  flex: 0 1 auto !important;
+  min-width: 0;
+  max-width: 100%;
+  margin-left: auto !important;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
