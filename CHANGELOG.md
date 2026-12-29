@@ -1,3 +1,7 @@
+## [0.5.239] - Stroje wyglądają jak receptury
+
+- Zakładka „Zawód” ma teraz ten sam układ co wytwarzanie uzbrojenia: zwijane karty ze znacznikami, zielone oznaczenie gotowych, kafelki materiałów z podpowiedzią skąd je zdobyć.
+
 ## [0.5.238] - Czas wytwarzania strojów i EXP rzemiosła
 
 - Stroje powstają od 5 minut (1. stopień) do 12 godzin (10.), biżuteria o połowę krócej. Jedno naraz, także offline; można anulować ze zwrotem kosztów.

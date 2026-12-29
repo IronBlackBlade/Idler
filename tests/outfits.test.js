@@ -13,6 +13,8 @@ test("strój górnika: uszycie z zakładki „Zawód” pobiera koszt i daje pre
         showScreen("screen-crafting");
         setCraftingCategory("profession_outfit");
     });
+    /* Karty są zwinięte jak receptury: najpierw klik w nagłówek. */
+    await g.page.click("#crafting-list .outfit-card .crafting-item-header");
     await g.page.click("#crafting-list .outfit-card button");
     /* Szycie trwa 5 minut, więc przewijamy zegar. */
     assert.equal(await g.evaluate(() => getOutfitTier("mining")), 0);
@@ -21,10 +23,10 @@ test("strój górnika: uszycie z zakładki „Zawód” pobiera koszt i daje pre
         tier: getOutfitTier("mining"), gold: player.gold, stone: getInventoryItemQuantity("stone"),
         exp: getProfessionSkillBonus("mining", "expPercent"),
         other: getProfessionSkillBonus("herbalism", "expPercent"),
-        next: document.querySelector("#crafting-list .outfit-card button").textContent,
+        next: document.querySelector("#crafting-list .outfit-card .crafting-level-lock-message").textContent.trim(),
         disabled: document.querySelector("#crafting-list .outfit-card button").disabled
     }));
-    assert.deepEqual(r, { tier: 1, gold: 0, stone: 0, exp: 1, other: 0, next: "Wymaga poziomu kopania 10", disabled: true });
+    assert.deepEqual(r, { tier: 1, gold: 0, stone: 0, exp: 1, other: 0, next: "🔒 Wymaga poziomu kopania 10", disabled: true });
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });
@@ -161,7 +163,7 @@ test("strój zielarza: osobna podzakładka, poprawne koszty, premie i przebieran
     });
     await g.page.click('#crafting-list [data-outfit-tab="herbalism"]');
     const r = await g.evaluate(() => {
-        const title = document.querySelector("#crafting-list .outfit-card h4").textContent;
+        const title = document.querySelector("#crafting-list .outfit-card .crafting-item-name").textContent;
         const outfit = professionOutfits.herbalism;
         const missing = [...outfit.tiers, ...Object.values(outfit.pieces).flatMap((piece) => piece.tiers)]
             .flatMap((entry) => Object.keys(entry.materials)).filter((id) => !items[id]);
@@ -176,7 +178,7 @@ test("strój zielarza: osobna podzakładka, poprawne koszty, premie i przebieran
         startMining();
         return { title, missing, herbs, gathered, after: getWornOutfit() };
     });
-    assert.equal(r.title, "Strój zielarza");
+    assert.equal(r.title, "🍀 Strój zielarza");
     assert.deepEqual(r.missing, []);
     assert.deepEqual(r.herbs, ["herbalism", 10]);
     assert.ok(r.gathered > 0);
