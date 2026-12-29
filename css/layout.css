@@ -265,10 +265,12 @@ main {
 
 .menu-category-chevron::before {
     content: "▼";
+    display: inline-block;
 }
 
+/* Ten sam znak obrócony: iPhone zamieniał osobny trójkąt w prawo na niebieskie emoji. */
 .menu-category.is-collapsed .menu-category-chevron::before {
-    content: "▶";
+    transform: rotate(-90deg);
 }
 
 .menu-category.has-active-item .menu-category-toggle {

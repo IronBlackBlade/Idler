@@ -1,3 +1,7 @@
+## [0.5.242] - Jednakowe strzałki w menu
+
+- Zwinięte i rozwinięte działy menu mają tę samą złotą strzałkę (na iPhonie zwinięte pokazywały niebieskie emoji).
+
 ## [0.5.241] - Podsumowanie offline się nie rozjeżdża
 
 - Długa nazwa bossa przechodzi pod podpis zamiast ściskać go do jednej litery w wierszu.
