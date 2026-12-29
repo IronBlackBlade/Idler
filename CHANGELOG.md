@@ -1,3 +1,7 @@
+## [0.5.240] - Wersja gry w menu na telefonie
+
+- Numer wersji widać w rozwijanym menu pod przyciskiem „Ustawienia”.
+
 ## [0.5.239] - Stroje wyglądają jak receptury
 
 - Zakładka „Zawód” ma teraz ten sam układ co wytwarzanie uzbrojenia: zwijane karty ze znacznikami, zielone oznaczenie gotowych, kafelki materiałów z podpowiedzią skąd je zdobyć.
