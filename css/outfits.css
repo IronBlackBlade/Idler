@@ -13,7 +13,3 @@ html body #screen-hero .equipment-slot.slot-outfit { grid-column: 1 / -1 !import
 html body #screen-hero .equipment-slot > strong > small,
 html body #screen-hero .slot-outfit small { display: block; margin-top: 4px; color: var(--vm-muted); }
 
-html body #screen-crafting .outfit-job { border: 1px solid var(--vm-gold-bright); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
-html body #screen-crafting .outfit-job p { margin: 0 0 6px; }
-html body #screen-crafting .outfit-job-track { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.12); overflow: hidden; margin-bottom: 6px; }
-html body #screen-crafting .outfit-job-track i { display: block; height: 100%; width: 0; background: var(--vm-gold-bright); }

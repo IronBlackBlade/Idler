@@ -14,7 +14,7 @@ function renderCraftingActivity(container) {
     return;
   }
 
-  const recipe = getCraftingRecipeById(job.recipeId);
+  const recipe = getCraftingJobRecipe(job);
 
   if (!recipe) {
     return;
@@ -366,7 +366,7 @@ function renderCraftingQueue(container) {
     }
 
     const recipe =
-      getCraftingRecipeById(job.recipeId);
+      getCraftingJobRecipe(job);
 
     if (!recipe) {
       return;
@@ -577,7 +577,7 @@ function updateCraftingProgressUI() {
   }
 
   const recipe =
-    getCraftingRecipeById(job.recipeId);
+    getCraftingJobRecipe(job);
   const resultItem = recipe
     ? items[recipe.resultItemId]
     : null;

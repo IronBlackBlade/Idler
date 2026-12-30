@@ -90,11 +90,9 @@ function getCurrentBackgroundWorks() {
 
     if (craftingJob) {
         const recipe =
-            typeof getCraftingRecipeById ===
+            typeof getCraftingJobRecipe ===
                 "function"
-                ? getCraftingRecipeById(
-                    craftingJob.recipeId
-                )
+                ? getCraftingJobRecipe(craftingJob)
                 : null;
 
         const resultItem =

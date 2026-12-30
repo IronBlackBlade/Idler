@@ -38,26 +38,6 @@ function formatOutfitDuration(milliseconds) {
     return minutes ? minutes + " min " + (seconds % 60) + " s" : seconds + " s";
 }
 
-function getOutfitJobHtml() {
-    const job = getOutfitJob();
-    if (!job) return "";
-    return '<div class="outfit-job"><p><b>W trakcie:</b> ' + getOutfitJobName(job) + " (" +
-        (job.slot ? "poziom " : "stopień ") + job.level + ')</p><div class="outfit-job-track"><i></i></div>' +
-        '<p class="outfit-job-remaining"></p>' +
-        '<button type="button" onclick="cancelOutfitJobFromUI()">Anuluj (zwrot kosztów)</button></div>';
-}
-
-/* Odświeża sam pasek i czas, bez przerysowywania całej zakładki. */
-function updateOutfitJobUI() {
-    const job = getOutfitJob();
-    const box = document.querySelector("#crafting-list .outfit-job");
-    if (!job || !box) return;
-    const total = Math.max(1, job.finishesAt - job.startedAt);
-    const left = Math.max(0, job.finishesAt - Date.now());
-    box.querySelector(".outfit-job-track i").style.width = Math.min(100, (1 - left / total) * 100) + "%";
-    box.querySelector(".outfit-job-remaining").textContent = "Pozostało: " + formatOutfitDuration(left);
-}
-
 /* Rzadkość (kolor karty) rośnie ze stopniem, który powstanie. */
 function getOutfitRarity(level) {
     return ["common", "uncommon", "rare", "epic", "legendary"][Math.max(0, Math.ceil(level / 2) - 1)];
@@ -83,7 +63,9 @@ function getOutfitRecipeCardHtml(entry) {
     const next = entry.next;
     const level = next ? entry.level + 1 : entry.level;
     const rarity = getOutfitRarity(level);
-    const job = getOutfitJob();
+    const professionId = entry.id.slice("outfit_".length).split("_")[0];
+    const queued = getOutfitQueuedJob(professionId, entry.slot);
+    const queueFull = getCraftingQueue().length >= craftingBalance.queue.maxSize;
 
     let html = '<div class="crafting-item outfit-card rarity-' + rarity +
         (next && entry.blocker ? " crafting-level-locked" : "") + '" data-crafting-recipe-id="' + entry.id + '">';
@@ -116,7 +98,7 @@ function getOutfitRecipeCardHtml(entry) {
 
     if (next) {
         const affordable = canPayOutfitCost(next);
-        const ready = !entry.blocker && !job && affordable;
+        const ready = !entry.blocker && !queued && !queueFull && affordable;
         const gold = Math.max(0, Number(player.gold) || 0);
 
         html += '<div class="crafting-batch-panel"><div class="crafting-batch-row"><div class="crafting-batch-details-row">' +
@@ -125,7 +107,7 @@ function getOutfitRecipeCardHtml(entry) {
             formatCompactNumber(next.gold) + "</strong></span>" +
             '<button type="button" class="crafting-main-btn ' + (ready ? "" : "crafting-button-unavailable") +
             '" data-crafting-action="craft" ' + (ready ? "" : "disabled ") + 'onclick="' + entry.onclick + '">' +
-            (entry.blocker ? "Zablokowane" : job ? "Trwa inne wytwarzanie"
+            (entry.blocker ? "Zablokowane" : queued ? "W kolejce" : queueFull ? "Kolejka pełna"
                 : affordable ? entry.buttonText : "Brakuje zasobów") +
             "</button></div></div></div></div>" + getOutfitMaterialsHtml(next);
     }
@@ -193,10 +175,7 @@ function getOutfitPanelHtml() {
         outfit.tabIcon + " " + outfit.tabName + "</button>"
     ).join("");
 
-    /* Pasek wypełniamy zaraz po wstawieniu HTML na stronę. */
-    if (getOutfitJob()) setTimeout(updateOutfitJobUI, 0);
-
-    return getOutfitJobHtml() + '<div class="hero-tabs crafting-subcategory-tabs outfit-tabs">' + tabs + "</div>" +
+    return '<div class="hero-tabs crafting-subcategory-tabs outfit-tabs">' + tabs + "</div>" +
         '<div class="crafting-category-items">' + getOutfitCardHtml(professionId) +
         Object.keys(professionOutfits[professionId].pieces)
             .map((slot) => getOutfitPieceCardHtml(professionId, slot)).join("") +
@@ -206,10 +185,6 @@ function getOutfitPanelHtml() {
 function setOutfitTab(professionId) {
     currentOutfitTab = professionId;
     renderCrafting();
-}
-
-function cancelOutfitJobFromUI() {
-    if (cancelOutfitJob()) renderCrafting();
 }
 
 function upgradeOutfitFromUI(professionId) {

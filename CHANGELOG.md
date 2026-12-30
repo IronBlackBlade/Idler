@@ -1,3 +1,10 @@
+## [0.5.248] - STROJE W KOLEJCE WYTWARZANIA
+
+- Stroje i biżuteria zawodów trafiają do tej samej kolejki co broń i zbroje.
+- Można je anulować (zwrot kosztów), przestawiać i nadać im priorytet; liczą się też offline.
+- Można zlecić kilka różnych strojów naraz; ten sam element dopiero po ukończeniu poprzedniego poziomu.
+- Trwające szycie ze starego zapisu przenosi się do kolejki z zachowaniem czasu.
+
 ## [0.5.247] - Zamówienia gości rosną z postępem
 
 - Goście zamawiają z 6 najlepszych odblokowanych zamówień, a lepsze trafiają się częściej; najtańsze z czasem znikają.

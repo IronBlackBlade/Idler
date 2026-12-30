@@ -235,6 +235,23 @@ function ensureCraftingState() {
   if (!Array.isArray(player.crafting.queue)) {
     player.crafting.queue = [];
   }
+
+  if (player.outfitJob && typeof migrateLegacyOutfitJob === "function") {
+    migrateLegacyOutfitJob();
+  }
+}
+
+/* Receptura zadania z kolejki: zwykła albo strój/biżuteria. */
+function getCraftingJobRecipe(job) {
+  if (!job) {
+    return null;
+  }
+
+  if (job.outfit) {
+    return typeof getOutfitQueueRecipe === "function" ? getOutfitQueueRecipe(job) : null;
+  }
+
+  return recipes.find((recipeEntry) => recipeEntry.id === job.recipeId) || null;
 }
 
 function recordCraftingProgress(amount = 1) {
@@ -2801,9 +2818,7 @@ function completeCraftingQueueCycle(
     firstCycleFinishesAt +
     (safeCompletedCycleCount - 1) * job.craftingDurationMs;
 
-  const recipe = recipes.find((recipeEntry) => {
-    return recipeEntry.id === job.recipeId;
-  });
+  const recipe = getCraftingJobRecipe(job);
 
   if (!recipe) {
     cancelCraftingQueueJob(job.id);
@@ -2843,10 +2858,9 @@ function completeCraftingQueueCycle(
   const totalCompletedCycleCount =
     safeCompletedCycleCount + appliedInstantCycleCount;
 
-  const completionResult = addCompletedCraftingResults(
-    recipe,
-    totalCompletedCycleCount,
-  );
+  const completionResult = job.outfit
+    ? { resultQuantity: 1, finalCraftingExp: completeOutfitQueueJob(job), refundedMaterials: [] }
+    : addCompletedCraftingResults(recipe, totalCompletedCycleCount);
 
   recordCraftingProgress(totalCompletedCycleCount);
 
@@ -2931,7 +2945,8 @@ function completeCraftingQueueCycle(
   if (jobFinished) {
     activateCompletedProfessionToolUpgrade(recipe, job);
 
-    if (options.notify !== false) {
+    /* Strój sam ogłasza ukończenie. */
+    if (options.notify !== false && !job.outfit) {
       notifyCraftingQueueJobCompleted(recipe, job);
     }
 
@@ -2985,7 +3000,10 @@ function completeCraftingQueueCycle(
     render();
   }
 
-  if (options.render !== false && typeof refreshCraftingView === "function") {
+  /* Po ukończeniu stroju karta zmienia stopień, więc przerysowujemy ją od razu (także pod kursorem). */
+  if (options.render !== false && job.outfit && typeof renderCrafting === "function") {
+    renderCrafting();
+  } else if (options.render !== false && typeof refreshCraftingView === "function") {
     refreshCraftingView();
   }
 
@@ -3000,10 +3018,6 @@ function completeCraftingQueueCycle(
 
 function updateCraftingJob() {
   deliverFinishedMasterpieces();
-
-  if (typeof updateOutfitJob === "function") {
-    updateOutfitJob();
-  }
 
   if (typeof updateMasterpieceFinishingUI === "function") {
     updateMasterpieceFinishingUI();
