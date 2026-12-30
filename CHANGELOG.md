@@ -1,3 +1,7 @@
+## [0.5.245] - Zadania na polowanie znów naliczają postęp
+
+- Po zmianie nazw potworów część zadań szukała starych nazw i nie liczyła zabójstw. Zadania i ich opisy mają teraz aktualne nazwy, a zapisany postęp zostaje.
+
 ## [0.5.244] - Klucze do lochów
 
 - Białe Rubieże mają te same szanse na klucz co reszta lokacji (działa tam też talent towarzysza, a Dziennik pokazuje prawdziwą szansę).

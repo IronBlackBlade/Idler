@@ -4,8 +4,8 @@ const combatQuests = [
         chainStage: 1,
         chainLength: 4,
         title: "Pierwsze polowanie",
-        description: "Pokonaj 5 chrząszczy.",
-        targetEnemyName: "Chrząszcz",
+        description: "Pokonaj 5 leśnych pancerzowców.",
+        targetEnemyName: "Leśny pancerzowiec",
         requiredKills: 5,
         currentKills: 0,
         rewardGold: 20,
@@ -24,13 +24,13 @@ const combatQuests = [
         chainLength: 4,
 
         title:
-            "Chrząszcze: drugi etap",
+            "Leśne pancerzowce: drugi etap",
 
         description:
-            "Pokonaj 25 chrząszczy.",
+            "Pokonaj 25 leśnych pancerzowców.",
 
         targetEnemyName:
-            "Chrząszcz",
+            "Leśny pancerzowiec",
 
         requiredKills: 25,
         currentKills: 0,
@@ -51,13 +51,13 @@ const combatQuests = [
         chainLength: 4,
 
         title:
-            "Chrząszcze: trzeci etap",
+            "Leśne pancerzowce: trzeci etap",
 
         description:
-            "Pokonaj 50 chrząszczy.",
+            "Pokonaj 50 leśnych pancerzowców.",
 
         targetEnemyName:
-            "Chrząszcz",
+            "Leśny pancerzowiec",
 
         requiredKills: 50,
         currentKills: 0,
@@ -78,13 +78,13 @@ const combatQuests = [
         chainLength: 4,
 
         title:
-            "Chrząszcze: ostatni etap",
+            "Leśne pancerzowce: ostatni etap",
 
         description:
-            "Pokonaj 100 chrząszczy.",
+            "Pokonaj 100 leśnych pancerzowców.",
 
         targetEnemyName:
-            "Chrząszcz",
+            "Leśny pancerzowiec",
 
         requiredKills: 100,
         currentKills: 0,
@@ -100,9 +100,9 @@ const combatQuests = [
         id: "kill_sheep_1",
         chainStage: 1,
         chainLength: 4,
-        title: "Wełniany problem",
-        description: "Pokonaj 5 owiec.",
-        targetEnemyName: "Owca",
+        title: "Cień w zaroślach",
+        description: "Pokonaj 5 zaroślowych skrytożerców.",
+        targetEnemyName: "Zaroślowy skrytożerca",
         requiredKills: 5,
         currentKills: 0,
         rewardGold: 25,
@@ -116,10 +116,10 @@ const combatQuests = [
             "kill_sheep",
 
         title:
-            "Wełniany problem",
+            "Cień w zaroślach",
 
         targetEnemyName:
-            "Owca",
+            "Zaroślowy skrytożerca",
 
         requiredKills: [
             25,
@@ -128,9 +128,9 @@ const combatQuests = [
         ],
 
         descriptions: [
-            "Pokonaj 25 owiec.",
-            "Pokonaj 50 owiec.",
-            "Pokonaj 100 owiec."
+            "Pokonaj 25 zaroślowych skrytożerców.",
+            "Pokonaj 50 zaroślowych skrytożerców.",
+            "Pokonaj 100 zaroślowych skrytożerców."
         ],
 
         rewardGold: [
@@ -150,9 +150,9 @@ const combatQuests = [
         id: "kill_rats_1",
         chainStage: 1,
         chainLength: 4,
-        title: "Szczury w lesie",
-        description: "Pokonaj 6 olbrzymich szczurów.",
-        targetEnemyName: "Olbrzymi szczur",
+        title: "Leśni padlinożercy",
+        description: "Pokonaj 6 drobnych leśnych padlinożerców.",
+        targetEnemyName: "Drobny leśny padlinożerca",
         requiredKills: 6,
         currentKills: 0,
         rewardGold: 40,
@@ -166,10 +166,10 @@ const combatQuests = [
             "kill_rats",
 
         title:
-            "Szczury w lesie",
+            "Leśni padlinożercy",
 
         targetEnemyName:
-            "Olbrzymi szczur",
+            "Drobny leśny padlinożerca",
 
         requiredKills: [
             25,
@@ -178,9 +178,9 @@ const combatQuests = [
         ],
 
         descriptions: [
-            "Pokonaj 25 olbrzymich szczurów.",
-            "Pokonaj 50 olbrzymich szczurów.",
-            "Pokonaj 100 olbrzymich szczurów."
+            "Pokonaj 25 drobnych leśnych padlinożerców.",
+            "Pokonaj 50 drobnych leśnych padlinożerców.",
+            "Pokonaj 100 drobnych leśnych padlinożerców."
         ],
 
         rewardGold: [
@@ -200,9 +200,9 @@ const combatQuests = [
         id: "kill_wolves_1",
         chainStage: 1,
         chainLength: 4,
-        title: "Młode wilki",
-        description: "Pokonaj 6 młodych wilków.",
-        targetEnemyName: "Młody wilk",
+        title: "Leśne drapieżniki",
+        description: "Pokonaj 6 leśnych drapieżników.",
+        targetEnemyName: "Leśny drapieżnik",
         requiredKills: 6,
         currentKills: 0,
         rewardGold: 60,
@@ -216,10 +216,10 @@ const combatQuests = [
             "kill_wolves",
 
         title:
-            "Młode wilki",
+            "Leśne drapieżniki",
 
         targetEnemyName:
-            "Młody wilk",
+            "Leśny drapieżnik",
 
         requiredKills: [
             25,
@@ -228,9 +228,9 @@ const combatQuests = [
         ],
 
         descriptions: [
-            "Pokonaj 25 młodych wilków.",
-            "Pokonaj 50 młodych wilków.",
-            "Pokonaj 100 młodych wilków."
+            "Pokonaj 25 leśnych drapieżników.",
+            "Pokonaj 50 leśnych drapieżników.",
+            "Pokonaj 100 leśnych drapieżników."
         ],
 
         rewardGold: [
@@ -250,9 +250,9 @@ const combatQuests = [
         id: "kill_goblins_1",
         chainStage: 1,
         chainLength: 4,
-        title: "Goblińskie kłopoty",
-        description: "Pokonaj 8 goblinów.",
-        targetEnemyName: "Goblin",
+        title: "Kłopoty na pograniczu",
+        description: "Pokonaj 8 zbieraczy z pogranicza.",
+        targetEnemyName: "Zbieracz z pogranicza",
         requiredKills: 8,
         currentKills: 0,
         rewardGold: 100,
@@ -266,10 +266,10 @@ const combatQuests = [
             "kill_goblins",
 
         title:
-            "Goblińskie kłopoty",
+            "Kłopoty na pograniczu",
 
         targetEnemyName:
-            "Goblin",
+            "Zbieracz z pogranicza",
 
         requiredKills: [
             25,
@@ -278,9 +278,9 @@ const combatQuests = [
         ],
 
         descriptions: [
-            "Pokonaj 25 goblinów.",
-            "Pokonaj 50 goblinów.",
-            "Pokonaj 100 goblinów."
+            "Pokonaj 25 zbieraczy z pogranicza.",
+            "Pokonaj 50 zbieraczy z pogranicza.",
+            "Pokonaj 100 zbieraczy z pogranicza."
         ],
 
         rewardGold: [
@@ -300,9 +300,9 @@ const combatQuests = [
         id: "kill_forest_boss_1",
         chainStage: 1,
         chainLength: 3,
-        title: "Władca lasu",
-        description: "Pokonaj Gobliniego Herszta.",
-        targetEnemyName: "👑 Goblini Herszt",
+        title: "Strażnik traktu",
+        description: "Pokonaj Strażnika Starego Traktu.",
+        targetEnemyName: "👑 Strażnik Starego Traktu",
         requiredKills: 1,
         currentKills: 0,
         rewardGold: 250,
@@ -316,10 +316,10 @@ const combatQuests = [
             "kill_forest_boss",
 
         title:
-            "Władca lasu",
+            "Strażnik traktu",
 
         targetEnemyName:
-            "👑 Goblini Herszt",
+            "👑 Strażnik Starego Traktu",
 
         requiredKills: [
             3,
@@ -327,8 +327,8 @@ const combatQuests = [
         ],
 
         descriptions: [
-            "Pokonaj Gobliniego Herszta łącznie 3 razy.",
-            "Pokonaj Gobliniego Herszta łącznie 5 razy."
+            "Pokonaj Strażnika Starego Traktu łącznie 3 razy.",
+            "Pokonaj Strażnika Starego Traktu łącznie 5 razy."
         ],
 
         rewardGold: [
@@ -347,8 +347,8 @@ const combatQuests = [
         chainStage: 1,
         chainLength: 4,
         title: "Cień pod sklepieniem",
-        description: "Pokonaj 8 nietoperzy.",
-        targetEnemyName: "Nietoperz",
+        description: "Pokonaj 8 nietoperzy jaskiniowych.",
+        targetEnemyName: "Nietoperz Jaskiniowy",
         requiredKills: 8,
         requiredLevel: 10,
         currentKills: 0,
@@ -366,7 +366,7 @@ const combatQuests = [
             "Cień pod sklepieniem",
 
         targetEnemyName:
-            "Nietoperz",
+            "Nietoperz Jaskiniowy",
 
         requiredLevel: 10,
 
@@ -377,9 +377,9 @@ const combatQuests = [
         ],
 
         descriptions: [
-            "Pokonaj łącznie 25 nietoperzy.",
-            "Pokonaj łącznie 50 nietoperzy.",
-            "Pokonaj łącznie 100 nietoperzy."
+            "Pokonaj łącznie 25 nietoperzy jaskiniowych.",
+            "Pokonaj łącznie 50 nietoperzy jaskiniowych.",
+            "Pokonaj łącznie 100 nietoperzy jaskiniowych."
         ],
 
         rewardGold: [
@@ -400,8 +400,8 @@ const combatQuests = [
         chainStage: 1,
         chainLength: 4,
         title: "Pajęcza sieć",
-        description: "Pokonaj 8 pająków jaskiniowych.",
-        targetEnemyName: "Pająk jaskiniowy",
+        description: "Pokonaj 8 pająków skalnych.",
+        targetEnemyName: "Pająk Skalny",
         requiredKills: 8,
         requiredLevel: 10,
         currentKills: 0,
@@ -419,7 +419,7 @@ const combatQuests = [
             "Pajęcza sieć",
 
         targetEnemyName:
-            "Pająk jaskiniowy",
+            "Pająk Skalny",
 
         requiredLevel: 10,
 
@@ -430,9 +430,9 @@ const combatQuests = [
         ],
 
         descriptions: [
-            "Pokonaj łącznie 25 pająków jaskiniowych.",
-            "Pokonaj łącznie 50 pająków jaskiniowych.",
-            "Pokonaj łącznie 100 pająków jaskiniowych."
+            "Pokonaj łącznie 25 pająków skalnych.",
+            "Pokonaj łącznie 50 pająków skalnych.",
+            "Pokonaj łącznie 100 pająków skalnych."
         ],
 
         rewardGold: [
@@ -453,8 +453,8 @@ const combatQuests = [
         chainStage: 1,
         chainLength: 4,
         title: "Kości nie kłamią",
-        description: "Pokonaj 10 szkieletów.",
-        targetEnemyName: "Szkielet",
+        description: "Pokonaj 10 szkieletów górników.",
+        targetEnemyName: "Szkielet Górnika",
         requiredKills: 10,
         requiredLevel: 10,
         currentKills: 0,
@@ -472,7 +472,7 @@ const combatQuests = [
             "Kości nie kłamią",
 
         targetEnemyName:
-            "Szkielet",
+            "Szkielet Górnika",
 
         requiredLevel: 10,
 
@@ -483,9 +483,9 @@ const combatQuests = [
         ],
 
         descriptions: [
-            "Pokonaj łącznie 25 szkieletów.",
-            "Pokonaj łącznie 50 szkieletów.",
-            "Pokonaj łącznie 100 szkieletów."
+            "Pokonaj łącznie 25 szkieletów górników.",
+            "Pokonaj łącznie 50 szkieletów górników.",
+            "Pokonaj łącznie 100 szkieletów górników."
         ],
 
         rewardGold: [
@@ -505,9 +505,9 @@ const combatQuests = [
         id: "kill_kobolds_1",
         chainStage: 1,
         chainLength: 4,
-        title: "Problem z koboldami",
-        description: "Pokonaj 10 koboldów.",
-        targetEnemyName: "Kobold",
+        title: "Problem z padlinożercami",
+        description: "Pokonaj 10 skalnych padlinożerców.",
+        targetEnemyName: "Skalny Padlinożerca",
         requiredKills: 10,
         requiredLevel: 10,
         currentKills: 0,
@@ -522,10 +522,10 @@ const combatQuests = [
             "kill_kobolds",
 
         title:
-            "Problem z koboldami",
+            "Problem z padlinożercami",
 
         targetEnemyName:
-            "Kobold",
+            "Skalny Padlinożerca",
 
         requiredLevel: 10,
 
@@ -536,9 +536,9 @@ const combatQuests = [
         ],
 
         descriptions: [
-            "Pokonaj łącznie 25 koboldów.",
-            "Pokonaj łącznie 50 koboldów.",
-            "Pokonaj łącznie 100 koboldów."
+            "Pokonaj łącznie 25 skalnych padlinożerców.",
+            "Pokonaj łącznie 50 skalnych padlinożerców.",
+            "Pokonaj łącznie 100 skalnych padlinożerców."
         ],
 
         rewardGold: [
@@ -559,8 +559,8 @@ const combatQuests = [
         chainStage: 1,
         chainLength: 4,
         title: "Kamienne zagrożenie",
-        description: "Pokonaj 6 kamiennych golemów.",
-        targetEnemyName: "Kamienny golem",
+        description: "Pokonaj 6 kamiennych strażników.",
+        targetEnemyName: "Kamienny Strażnik",
         requiredKills: 6,
         requiredLevel: 10,
         currentKills: 0,
@@ -578,7 +578,7 @@ const combatQuests = [
             "Kamienne zagrożenie",
 
         targetEnemyName:
-            "Kamienny golem",
+            "Kamienny Strażnik",
 
         requiredLevel: 10,
 
@@ -589,9 +589,9 @@ const combatQuests = [
         ],
 
         descriptions: [
-            "Pokonaj łącznie 25 kamiennych golemów.",
-            "Pokonaj łącznie 50 kamiennych golemów.",
-            "Pokonaj łącznie 100 kamiennych golemów."
+            "Pokonaj łącznie 25 kamiennych strażników.",
+            "Pokonaj łącznie 50 kamiennych strażników.",
+            "Pokonaj łącznie 100 kamiennych strażników."
         ],
 
         rewardGold: [
@@ -611,9 +611,9 @@ const combatQuests = [
         id: "kill_cave_boss_1",
         chainStage: 1,
         chainLength: 3,
-        title: "Król pod ziemią",
-        description: "Pokonaj Króla Koboldów.",
-        targetEnemyName: "👑 Król Koboldów",
+        title: "Strażnik szybu",
+        description: "Pokonaj Strażnika Głębokiego Szybu.",
+        targetEnemyName: "👑 Strażnik Głębokiego Szybu",
         requiredKills: 1,
         requiredLevel: 10,
         currentKills: 0,
@@ -628,10 +628,10 @@ const combatQuests = [
             "kill_cave_boss",
 
         title:
-            "Król pod ziemią",
+            "Strażnik szybu",
 
         targetEnemyName:
-            "👑 Król Koboldów",
+            "👑 Strażnik Głębokiego Szybu",
 
         requiredLevel: 10,
 
@@ -641,8 +641,8 @@ const combatQuests = [
         ],
 
         descriptions: [
-            "Pokonaj Króla Koboldów łącznie 3 razy.",
-            "Pokonaj Króla Koboldów łącznie 5 razy."
+            "Pokonaj Strażnika Głębokiego Szybu łącznie 3 razy.",
+            "Pokonaj Strażnika Głębokiego Szybu łącznie 5 razy."
         ],
 
         rewardGold: [
@@ -725,10 +725,10 @@ const combatQuests = [
         chainLength: 4,
         title: "Złodzieje przeszłości",
         description:
-            "Pokonaj 10 zbieraczy z ruin.",
+            "Pokonaj 10 łupieżców Cytadeli.",
 
         targetEnemyName:
-            "Zbieracz z ruin",
+            "Łupieżca Cytadeli",
 
         requiredLevel: 20,
         requiredKills: 10,
@@ -749,7 +749,7 @@ const combatQuests = [
             "Złodzieje przeszłości",
 
         targetEnemyName:
-            "Zbieracz z ruin",
+            "Łupieżca Cytadeli",
 
         requiredLevel: 20,
 
@@ -760,9 +760,9 @@ const combatQuests = [
         ],
 
         descriptions: [
-            "Pokonaj łącznie 25 zbieraczy z ruin.",
-            "Pokonaj łącznie 50 zbieraczy z ruin.",
-            "Pokonaj łącznie 100 zbieraczy z ruin."
+            "Pokonaj łącznie 25 łupieżców Cytadeli.",
+            "Pokonaj łącznie 50 łupieżców Cytadeli.",
+            "Pokonaj łącznie 100 łupieżców Cytadeli."
         ],
 
         rewardGold: [
@@ -787,7 +787,7 @@ const combatQuests = [
             "Pokonaj 10 ożywionych zbroi.",
 
         targetEnemyName:
-            "Ożywiona zbroja",
+            "Ożywiona Zbroja",
 
         requiredLevel: 20,
         requiredKills: 10,
@@ -808,7 +808,7 @@ const combatQuests = [
             "Puste pancerze",
 
         targetEnemyName:
-            "Ożywiona zbroja",
+            "Ożywiona Zbroja",
 
         requiredLevel: 20,
 
@@ -843,10 +843,10 @@ const combatQuests = [
         chainLength: 4,
         title: "Strażnicy bez pana",
         description:
-            "Pokonaj 8 strażników ruin.",
+            "Pokonaj 8 strażników Cytadeli.",
 
         targetEnemyName:
-            "Strażnik ruin",
+            "Strażnik Cytadeli",
 
         requiredLevel: 20,
         requiredKills: 8,
@@ -867,7 +867,7 @@ const combatQuests = [
             "Strażnicy bez pana",
 
         targetEnemyName:
-            "Strażnik ruin",
+            "Strażnik Cytadeli",
 
         requiredLevel: 20,
 
@@ -878,9 +878,9 @@ const combatQuests = [
         ],
 
         descriptions: [
-            "Pokonaj łącznie 25 strażników ruin.",
-            "Pokonaj łącznie 50 strażników ruin.",
-            "Pokonaj łącznie 100 strażników ruin."
+            "Pokonaj łącznie 25 strażników Cytadeli.",
+            "Pokonaj łącznie 50 strażników Cytadeli.",
+            "Pokonaj łącznie 100 strażników Cytadeli."
         ],
 
         rewardGold: [
@@ -900,12 +900,12 @@ const combatQuests = [
         id: "kill_spectral_knights_1",
         chainStage: 1,
         chainLength: 4,
-        title: "Rycerze zza grobu",
+        title: "Obrońcy zza grobu",
         description:
-            "Pokonaj 8 widmowych rycerzy.",
+            "Pokonaj 8 widmowych obrońców.",
 
         targetEnemyName:
-            "Widmowy rycerz",
+            "Widmowy Obrońca",
 
         requiredLevel: 20,
         requiredKills: 8,
@@ -923,10 +923,10 @@ const combatQuests = [
             "kill_spectral_knights",
 
         title:
-            "Rycerze zza grobu",
+            "Obrońcy zza grobu",
 
         targetEnemyName:
-            "Widmowy rycerz",
+            "Widmowy Obrońca",
 
         requiredLevel: 20,
 
@@ -937,9 +937,9 @@ const combatQuests = [
         ],
 
         descriptions: [
-            "Pokonaj łącznie 25 widmowych rycerzy.",
-            "Pokonaj łącznie 50 widmowych rycerzy.",
-            "Pokonaj łącznie 100 widmowych rycerzy."
+            "Pokonaj łącznie 25 widmowych obrońców.",
+            "Pokonaj łącznie 50 widmowych obrońców.",
+            "Pokonaj łącznie 100 widmowych obrońców."
         ],
 
         rewardGold: [
@@ -961,10 +961,10 @@ const combatQuests = [
         chainLength: 3,
         title: "Serce ruin",
         description:
-            "Pokonaj Pradawnego Strażnika.",
+            "Pokonaj Ostatniego Dowódcę.",
 
         targetEnemyName:
-            "👑 Pradawny Strażnik",
+            "👑 Ostatni Dowódca",
 
         requiredLevel: 20,
         requiredKills: 1,
@@ -985,7 +985,7 @@ const combatQuests = [
             "Serce ruin",
 
         targetEnemyName:
-            "👑 Pradawny Strażnik",
+            "👑 Ostatni Dowódca",
 
         requiredLevel: 20,
 
@@ -995,8 +995,8 @@ const combatQuests = [
         ],
 
         descriptions: [
-            "Pokonaj Pradawnego Strażnika łącznie 3 razy.",
-            "Pokonaj Pradawnego Strażnika łącznie 5 razy."
+            "Pokonaj Ostatniego Dowódcę łącznie 3 razy.",
+            "Pokonaj Ostatniego Dowódcę łącznie 5 razy."
         ],
 
         rewardGold: [
@@ -1079,10 +1079,10 @@ const combatQuests = [
         chainLength: 4,
         title: "Wilki wiecznej zimy",
         description:
-            "Pokonaj 10 lodowych wilków.",
+            "Pokonaj 10 białych wilków.",
 
         targetEnemyName:
-            "Lodowy wilk",
+            "Biały wilk",
 
         requiredLevel: 30,
         requiredKills: 10,
@@ -1103,7 +1103,7 @@ const combatQuests = [
             "Wilki wiecznej zimy",
 
         targetEnemyName:
-            "Lodowy wilk",
+            "Biały wilk",
 
         requiredLevel: 30,
 
@@ -1114,9 +1114,9 @@ const combatQuests = [
         ],
 
         descriptions: [
-            "Pokonaj łącznie 25 lodowych wilków.",
-            "Pokonaj łącznie 50 lodowych wilków.",
-            "Pokonaj łącznie 100 lodowych wilków."
+            "Pokonaj łącznie 25 białych wilków.",
+            "Pokonaj łącznie 50 białych wilków.",
+            "Pokonaj łącznie 100 białych wilków."
         ],
 
         rewardGold: [
@@ -1138,10 +1138,10 @@ const combatQuests = [
         chainLength: 4,
         title: "Armia pod lodem",
         description:
-            "Pokonaj 10 zamarzniętych wojowników.",
+            "Pokonaj 10 zamarzniętych wartowników.",
 
         targetEnemyName:
-            "Zamarznięty wojownik",
+            "Zamarznięty wartownik",
 
         requiredLevel: 30,
         requiredKills: 10,
@@ -1162,7 +1162,7 @@ const combatQuests = [
             "Armia pod lodem",
 
         targetEnemyName:
-            "Zamarznięty wojownik",
+            "Zamarznięty wartownik",
 
         requiredLevel: 30,
 
@@ -1173,9 +1173,9 @@ const combatQuests = [
         ],
 
         descriptions: [
-            "Pokonaj łącznie 25 zamarzniętych wojowników.",
-            "Pokonaj łącznie 50 zamarzniętych wojowników.",
-            "Pokonaj łącznie 100 zamarzniętych wojowników."
+            "Pokonaj łącznie 25 zamarzniętych wartowników.",
+            "Pokonaj łącznie 50 zamarzniętych wartowników.",
+            "Pokonaj łącznie 100 zamarzniętych wartowników."
         ],
 
         rewardGold: [
@@ -1313,12 +1313,12 @@ const combatQuests = [
         id: "kill_frost_queen_1",
         chainStage: 1,
         chainLength: 3,
-        title: "Upadek królowej",
+        title: "Upadek władczyni",
         description:
-            "Pokonaj Królową Mrozu.",
+            "Pokonaj Władczynię Lodowego Szczytu.",
 
         targetEnemyName:
-            "👑 Królowa Mrozu",
+            "👑 Władczyni Lodowego Szczytu",
 
         requiredLevel: 30,
         requiredKills: 1,
@@ -1336,10 +1336,10 @@ const combatQuests = [
             "kill_frost_queen",
 
         title:
-            "Upadek królowej",
+            "Upadek władczyni",
 
         targetEnemyName:
-            "👑 Królowa Mrozu",
+            "👑 Władczyni Lodowego Szczytu",
 
         requiredLevel: 30,
 
@@ -1349,8 +1349,8 @@ const combatQuests = [
         ],
 
         descriptions: [
-            "Pokonaj Królową Mrozu łącznie 3 razy.",
-            "Pokonaj Królową Mrozu łącznie 5 razy."
+            "Pokonaj Władczynię Lodowego Szczytu łącznie 3 razy.",
+            "Pokonaj Władczynię Lodowego Szczytu łącznie 5 razy."
         ],
 
         rewardGold: [
@@ -1433,10 +1433,10 @@ const combatQuests = [
         chainLength: 4,
         title: "Ogary z głębin",
         description:
-            "Pokonaj 10 ogarów lawy.",
+            "Pokonaj 10 ogarów żużlowych.",
 
         targetEnemyName:
-            "Ogar lawy",
+            "Ogar żużlowy",
 
         requiredLevel: 45,
         requiredKills: 10,
@@ -1457,7 +1457,7 @@ const combatQuests = [
             "Ogary z głębin",
 
         targetEnemyName:
-            "Ogar lawy",
+            "Ogar żużlowy",
 
         requiredLevel: 45,
 
@@ -1468,9 +1468,9 @@ const combatQuests = [
         ],
 
         descriptions: [
-            "Pokonaj łącznie 25 ogarów lawy.",
-            "Pokonaj łącznie 50 ogarów lawy.",
-            "Pokonaj łącznie 100 ogarów lawy."
+            "Pokonaj łącznie 25 ogarów żużlowych.",
+            "Pokonaj łącznie 50 ogarów żużlowych.",
+            "Pokonaj łącznie 100 ogarów żużlowych."
         ],
 
         rewardGold: [
@@ -1490,12 +1490,12 @@ const combatQuests = [
         id: "kill_charred_skeletons_1",
         chainStage: 1,
         chainLength: 4,
-        title: "Kości w ogniu",
+        title: "Wojownicy w ogniu",
         description:
-            "Pokonaj 10 zwęglonych szkieletów.",
+            "Pokonaj 10 zwęglonych wojowników.",
 
         targetEnemyName:
-            "Zwęglony szkielet",
+            "Zwęglony wojownik",
 
         requiredLevel: 45,
         requiredKills: 10,
@@ -1513,10 +1513,10 @@ const combatQuests = [
             "kill_charred_skeletons",
 
         title:
-            "Kości w ogniu",
+            "Wojownicy w ogniu",
 
         targetEnemyName:
-            "Zwęglony szkielet",
+            "Zwęglony wojownik",
 
         requiredLevel: 45,
 
@@ -1527,9 +1527,9 @@ const combatQuests = [
         ],
 
         descriptions: [
-            "Pokonaj łącznie 25 zwęglonych szkieletów.",
-            "Pokonaj łącznie 50 zwęglonych szkieletów.",
-            "Pokonaj łącznie 100 zwęglonych szkieletów."
+            "Pokonaj łącznie 25 zwęglonych wojowników.",
+            "Pokonaj łącznie 50 zwęglonych wojowników.",
+            "Pokonaj łącznie 100 zwęglonych wojowników."
         ],
 
         rewardGold: [
@@ -1551,10 +1551,10 @@ const combatQuests = [
         chainLength: 4,
         title: "Kamień i magma",
         description:
-            "Pokonaj 8 magmowych golemów.",
+            "Pokonaj 8 obsydianowych kolosów.",
 
         targetEnemyName:
-            "Magmowy golem",
+            "Obsydianowy kolos",
 
         requiredLevel: 45,
         requiredKills: 8,
@@ -1575,7 +1575,7 @@ const combatQuests = [
             "Kamień i magma",
 
         targetEnemyName:
-            "Magmowy golem",
+            "Obsydianowy kolos",
 
         requiredLevel: 45,
 
@@ -1586,9 +1586,9 @@ const combatQuests = [
         ],
 
         descriptions: [
-            "Pokonaj łącznie 25 magmowych golemów.",
-            "Pokonaj łącznie 50 magmowych golemów.",
-            "Pokonaj łącznie 100 magmowych golemów."
+            "Pokonaj łącznie 25 obsydianowych kolosów.",
+            "Pokonaj łącznie 50 obsydianowych kolosów.",
+            "Pokonaj łącznie 100 obsydianowych kolosów."
         ],
 
         rewardGold: [
@@ -1610,10 +1610,10 @@ const combatQuests = [
         chainLength: 4,
         title: "Żywy płomień",
         description:
-            "Pokonaj 8 żywiołaków ognia.",
+            "Pokonaj 8 istot żaru.",
 
         targetEnemyName:
-            "Żywiołak ognia",
+            "Istota żaru",
 
         requiredLevel: 45,
         requiredKills: 8,
@@ -1634,7 +1634,7 @@ const combatQuests = [
             "Żywy płomień",
 
         targetEnemyName:
-            "Żywiołak ognia",
+            "Istota żaru",
 
         requiredLevel: 45,
 
@@ -1645,9 +1645,9 @@ const combatQuests = [
         ],
 
         descriptions: [
-            "Pokonaj łącznie 25 żywiołaków ognia.",
-            "Pokonaj łącznie 50 żywiołaków ognia.",
-            "Pokonaj łącznie 100 żywiołaków ognia."
+            "Pokonaj łącznie 25 istot żaru.",
+            "Pokonaj łącznie 50 istot żaru.",
+            "Pokonaj łącznie 100 istot żaru."
         ],
 
         rewardGold: [
@@ -1781,12 +1781,12 @@ const combatQuests = [
         id: "kill_dimension_weavers_1",
         chainStage: 1,
         chainLength: 4,
-        title: "Przędza wymiarów",
+        title: "W szczelinach",
         description:
-            "Pokonaj 10 tkaczy wymiarów.",
+            "Pokonaj 10 szczelinowców.",
 
         targetEnemyName:
-            "Tkacz wymiarów",
+            "Szczelinowiec",
 
         requiredLevel: 65,
         requiredKills: 10,
@@ -1804,10 +1804,10 @@ const combatQuests = [
             "kill_dimension_weavers",
 
         title:
-            "Przędza wymiarów",
+            "W szczelinach",
 
         targetEnemyName:
-            "Tkacz wymiarów",
+            "Szczelinowiec",
 
         requiredLevel: 65,
 
@@ -1818,9 +1818,9 @@ const combatQuests = [
         ],
 
         descriptions: [
-            "Pokonaj łącznie 25 tkaczy wymiarów.",
-            "Pokonaj łącznie 50 tkaczy wymiarów.",
-            "Pokonaj łącznie 100 tkaczy wymiarów."
+            "Pokonaj łącznie 25 szczelinowców.",
+            "Pokonaj łącznie 50 szczelinowców.",
+            "Pokonaj łącznie 100 szczelinowców."
         ],
 
         rewardGold: [
@@ -1899,12 +1899,12 @@ const combatQuests = [
         id: "kill_void_heralds_1",
         chainStage: 1,
         chainLength: 4,
-        title: "Echo Pustki",
+        title: "Echo szczeliny",
         description:
-            "Pokonaj 8 heroldów Pustki.",
+            "Pokonaj 8 heroldów szczeliny.",
 
         targetEnemyName:
-            "Herold Pustki",
+            "Herold szczeliny",
 
         requiredLevel: 65,
         requiredKills: 8,
@@ -1922,10 +1922,10 @@ const combatQuests = [
             "kill_void_heralds",
 
         title:
-            "Echo Pustki",
+            "Echo szczeliny",
 
         targetEnemyName:
-            "Herold Pustki",
+            "Herold szczeliny",
 
         requiredLevel: 65,
 
@@ -1936,9 +1936,9 @@ const combatQuests = [
         ],
 
         descriptions: [
-            "Pokonaj łącznie 25 heroldów Pustki.",
-            "Pokonaj łącznie 50 heroldów Pustki.",
-            "Pokonaj łącznie 100 heroldów Pustki."
+            "Pokonaj łącznie 25 heroldów szczeliny.",
+            "Pokonaj łącznie 50 heroldów szczeliny.",
+            "Pokonaj łącznie 100 heroldów szczeliny."
         ],
 
         rewardGold: [
@@ -1960,10 +1960,10 @@ const combatQuests = [
         chainLength: 4,
         title: "Rozdarcie rzeczywistości",
         description:
-            "Pokonaj 8 architektów Rozdarcia.",
+            "Pokonaj 8 konstrukcji z pogranicza.",
 
         targetEnemyName:
-            "Architekt Rozdarcia",
+            "Konstrukcja z pogranicza",
 
         requiredLevel: 65,
         requiredKills: 8,
@@ -1984,7 +1984,7 @@ const combatQuests = [
             "Rozdarcie rzeczywistości",
 
         targetEnemyName:
-            "Architekt Rozdarcia",
+            "Konstrukcja z pogranicza",
 
         requiredLevel: 65,
 
@@ -1995,9 +1995,9 @@ const combatQuests = [
         ],
 
         descriptions: [
-            "Pokonaj łącznie 25 architektów Rozdarcia.",
-            "Pokonaj łącznie 50 architektów Rozdarcia.",
-            "Pokonaj łącznie 100 architektów Rozdarcia."
+            "Pokonaj łącznie 25 konstrukcji z pogranicza.",
+            "Pokonaj łącznie 50 konstrukcji z pogranicza.",
+            "Pokonaj łącznie 100 konstrukcji z pogranicza."
         ],
 
         rewardGold: [
@@ -2017,12 +2017,12 @@ const combatQuests = [
         id: "kill_abyss_lord_1",
         chainStage: 1,
         chainLength: 3,
-        title: "Kres Otchłani",
+        title: "Kres Szczeliny",
         description:
-            "Pokonaj Władcę Otchłani.",
+            "Pokonaj Władcę Szczeliny.",
 
         targetEnemyName:
-            "👑 Władca Otchłani",
+            "👑 Władca Szczeliny",
 
         requiredLevel: 65,
         requiredKills: 1,
@@ -2040,10 +2040,10 @@ const combatQuests = [
             "kill_abyss_lord",
 
         title:
-            "Kres Otchłani",
+            "Kres Szczeliny",
 
         targetEnemyName:
-            "👑 Władca Otchłani",
+            "👑 Władca Szczeliny",
 
         requiredLevel: 65,
 
@@ -2053,8 +2053,8 @@ const combatQuests = [
         ],
 
         descriptions: [
-            "Pokonaj Władcę Otchłani łącznie 3 razy.",
-            "Pokonaj Władcę Otchłani łącznie 5 razy."
+            "Pokonaj Władcę Szczeliny łącznie 3 razy.",
+            "Pokonaj Władcę Szczeliny łącznie 5 razy."
         ],
 
         rewardGold: [
@@ -2074,10 +2074,10 @@ const combatQuests = [
         chainLength: 4,
         title: "Straż pod falami",
         description:
-            "Pokonaj 10 topielców Królewskiej Gwardii.",
+            "Pokonaj 10 strażników Zatopionego Dworu.",
 
         targetEnemyName:
-            "Topielec Królewskiej Gwardii",
+            "Strażnik Zatopionego Dworu",
 
         requiredLevel: 80,
         requiredKills: 10,
@@ -2098,7 +2098,7 @@ const combatQuests = [
             "Straż pod falami",
 
         targetEnemyName:
-            "Topielec Królewskiej Gwardii",
+            "Strażnik Zatopionego Dworu",
 
         requiredLevel: 80,
 
@@ -2109,9 +2109,9 @@ const combatQuests = [
         ],
 
         descriptions: [
-            "Pokonaj łącznie 25 topielców Królewskiej Gwardii.",
-            "Pokonaj łącznie 50 topielców Królewskiej Gwardii.",
-            "Pokonaj łącznie 100 topielców Królewskiej Gwardii."
+            "Pokonaj łącznie 25 strażników Zatopionego Dworu.",
+            "Pokonaj łącznie 50 strażników Zatopionego Dworu.",
+            "Pokonaj łącznie 100 strażników Zatopionego Dworu."
         ],
 
         rewardGold: [
@@ -2136,7 +2136,7 @@ const combatQuests = [
             "Pokonaj 10 głębinowych łowców.",
 
         targetEnemyName:
-            "Głębinowy Łowca",
+            "Głębinowy łowca",
 
         requiredLevel: 80,
         requiredKills: 10,
@@ -2157,7 +2157,7 @@ const combatQuests = [
             "Łowy w głębinie",
 
         targetEnemyName:
-            "Głębinowy Łowca",
+            "Głębinowy łowca",
 
         requiredLevel: 80,
 
@@ -2192,10 +2192,10 @@ const combatQuests = [
         chainLength: 4,
         title: "Pieśń syren",
         description:
-            "Pokonaj 10 syren Otchłani.",
+            "Pokonaj 10 syren głębin.",
 
         targetEnemyName:
-            "Syrena Otchłani",
+            "Syrena głębin",
 
         requiredLevel: 80,
         requiredKills: 10,
@@ -2216,7 +2216,7 @@ const combatQuests = [
             "Pieśń syren",
 
         targetEnemyName:
-            "Syrena Otchłani",
+            "Syrena głębin",
 
         requiredLevel: 80,
 
@@ -2227,9 +2227,9 @@ const combatQuests = [
         ],
 
         descriptions: [
-            "Pokonaj łącznie 25 syren Otchłani.",
-            "Pokonaj łącznie 50 syren Otchłani.",
-            "Pokonaj łącznie 100 syren Otchłani."
+            "Pokonaj łącznie 25 syren głębin.",
+            "Pokonaj łącznie 50 syren głębin.",
+            "Pokonaj łącznie 100 syren głębin."
         ],
 
         rewardGold: [

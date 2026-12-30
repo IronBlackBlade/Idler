@@ -703,3 +703,16 @@ test("craftingBalance: klucze materialQuantityOverrides nie powtarzają się (os
     const duplicates = keys.filter((key, index) => keys.indexOf(key) !== index);
     assert.deepEqual(duplicates, []);
 });
+
+test("każde zadanie na polowanie wskazuje potwora lub bossa, który istnieje w lokacji", async () => {
+    const game = await openGame({ seed: 1 });
+    try {
+        const missing = await game.evaluate(() => {
+            const names = new Set(Object.values(locations).flatMap(l => [l.boss, ...l.enemies]).map(e => e.name));
+            return combatQuests.filter(q => !names.has(q.targetEnemyName)).map(q => q.id + ": " + q.targetEnemyName);
+        });
+        assert.deepEqual(missing, []);
+    } finally {
+        await game.close();
+    }
+});
