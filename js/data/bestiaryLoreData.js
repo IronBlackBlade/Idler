@@ -19,7 +19,8 @@ const BESTIARY_CATEGORIES = [
     { id: "nature", icon: "🐾", name: "Stworzenia naturalne" },
     { id: "flow", icon: "🌊", name: "Istoty zmienione przez Przepływ" },
     { id: "construct", icon: "⚙️", name: "Konstrukty dawnych cywilizacji" },
-    { id: "anomaly", icon: "🔔", name: "Istoty Echa i anomalie" }
+    { id: "anomaly", icon: "🔔", name: "Istoty Echa i anomalie" },
+    { id: "undead", icon: "💀", name: "Nieumarli" }
 ];
 
 /* Jak stworzenie zachowuje się wobec bohatera. */

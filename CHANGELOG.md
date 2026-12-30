@@ -1,3 +1,7 @@
+## [0.5.246] - Nieumarli w Bestiariuszu
+
+- Przeciwnicy z Krypty Ostatniego Przymierza mają własną kategorię „💀 Nieumarli” zamiast ikony „❓”, razem z filtrem.
+
 ## [0.5.245] - Zadania na polowanie znów naliczają postęp
 
 - Po zmianie nazw potworów część zadań szukała starych nazw i nie liczyła zabójstw. Zadania i ich opisy mają teraz aktualne nazwy, a zapisany postęp zostaje.
