@@ -1,3 +1,8 @@
+## [0.5.244] - Klucze do lochów
+
+- Białe Rubieże mają te same szanse na klucz co reszta lokacji (działa tam też talent towarzysza, a Dziennik pokazuje prawdziwą szansę).
+- Komunikaty o kluczach używają aktualnych nazw bossów.
+
 ## [0.5.243] - Drzewko walki na telefonie i dolny pasek
 
 - Po wyborze ścieżki drzewko walki jest wyśrodkowane, a obie klasy broni stoją obok siebie.
