@@ -1,3 +1,8 @@
+## [0.5.243] - Drzewko walki na telefonie i dolny pasek
+
+- Po wyborze ścieżki drzewko walki jest wyśrodkowane, a obie klasy broni stoją obok siebie.
+- Próba naprawy dolnego paska, który na iPhonie czasem zostawał w połowie ekranu.
+
 ## [0.5.242] - Jednakowe strzałki w menu
 
 - Zwinięte i rozwinięte działy menu mają tę samą złotą strzałkę (na iPhonie zwinięte pokazywały niebieskie emoji).
