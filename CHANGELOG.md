@@ -1,3 +1,8 @@
+## [0.5.247] - Zamówienia gości rosną z postępem
+
+- Goście zamawiają z 6 najlepszych odblokowanych zamówień, a lepsze trafiają się częściej; najtańsze z czasem znikają.
+- Z poziomem Karczmy rośnie liczba potraw (do +50%), a razem z nią nagroda.
+
 ## [0.5.246] - Nieumarli w Bestiariuszu
 
 - Przeciwnicy z Krypty Ostatniego Przymierza mają własną kategorię „💀 Nieumarli” zamiast ikony „❓”, razem z filtrem.
