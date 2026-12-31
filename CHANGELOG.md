@@ -1,3 +1,8 @@
+## [0.5.253] - KOMPLETY I PÓŁPRODUKTY
+
+- Komplet z danego progu (razem ze zużytymi półproduktami) daje około 70% drogi do następnego progu; resztę trzeba dobić półproduktami.
+- EXP półproduktów zależy od ich poziomu i jest wyrównane: około 100 dodatkowych na próg.
+
 ## [0.5.252] - PORZĄDEK W EXP WYTWARZANIA
 
 - EXP za ekwipunek zależy od czasu wytwarzania, a lepsze przedmioty dają więcej na minutę; klepanie najtańszego miecza przestało się najbardziej opłacać.

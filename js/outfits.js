@@ -174,9 +174,9 @@ const OUTFIT_JOB_MINUTES = [5, 15, 30, 60, 120, 180, 240, 360, 480, 720];
 
 /* Biżuteria to połowa czasu i EXP stroju na tym samym poziomie. */
 function getOutfitJobBaseExp(level, slot) {
-    /* Ta sama stawka za sekundę co przy ekwipunku; stopień 1–10 to odpowiednik poziomów 1–65. */
+    const { min, max } = craftingBalance.experience.outfitExpPerSecond;
     const seconds = (OUTFIT_JOB_MINUTES[level - 1] || 0) * 60 * (slot ? 0.5 : 1);
-    return Math.floor(getGearExpPerSecond(1 + (level - 1) * 64 / 9) * seconds);
+    return Math.floor((min + (max - min) * (level - 1) / 9) * seconds);
 }
 
 /* Te same premie do szybkości co przy zwykłych recepturach. */

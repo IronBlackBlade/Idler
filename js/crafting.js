@@ -55,38 +55,33 @@ const CRAFTED_GEAR_TYPES = [
   "talisman",
 ];
 
-/*
- * EXP za ekwipunek (i stroje) zależy od czasu wytwarzania: stawka za sekundę rośnie
- * z wymaganym poziomem, więc lepsze przedmioty zawsze opłacają się bardziej.
- * Liczymy czas z receptury, bez premii do szybkości.
- */
-function getGearExpPerSecond(requiredLevel) {
-  const { min, max, maxLevel } = craftingBalance.experience.gearExpPerSecond;
-  const progress = Math.min(1, Math.max(0, (Number(requiredLevel) - 1) / (maxLevel - 1)));
+/* Wartość z tabeli dla najbliższego progu nie wyższego niż wymagany poziom. */
+function getCraftingExpFromTable(table, requiredLevel) {
+  const level = Object.keys(table)
+    .map(Number)
+    .filter((entry) => entry <= Math.max(1, Number(requiredLevel) || 1))
+    .pop();
 
-  return min + (max - min) * progress;
+  return table[level];
 }
 
+/* EXP ekwipunku i półproduktów pochodzi z tabel w craftingBalance, reszta z receptury. */
 function getRecipeCraftingExp(recipe) {
   const resultItem =
     typeof items !== "undefined" ? items[recipe?.resultItemId] : null;
+  const balance = craftingBalance.experience;
 
   if (resultItem && CRAFTED_GEAR_TYPES.includes(resultItem.type)) {
-    const seconds =
-      Number(recipe.craftingTimeSeconds) ||
-      craftingBalance.timing.defaultDurationSeconds;
+    return getCraftingExpFromTable(balance.gearExpByLevel, recipe.requiredCraftingLevel);
+  }
 
-    return Math.max(
-      1,
-      Math.floor(getGearExpPerSecond(recipe.requiredCraftingLevel || 1) * seconds),
-    );
+  if (resultItem && isInstantCraftingRecipe(recipe)) {
+    return getCraftingExpFromTable(balance.halfProductExpByLevel, recipe.requiredCraftingLevel);
   }
 
   return Math.max(
     1,
-    Math.floor(
-      Number(recipe?.craftingExp) || craftingBalance.experience.defaultRecipeExp,
-    ),
+    Math.floor(Number(recipe?.craftingExp) || balance.defaultRecipeExp),
   );
 }
 

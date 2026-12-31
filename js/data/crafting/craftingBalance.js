@@ -7,9 +7,22 @@ const craftingBalance = {
     // Mnożnik całej krzywej poziomów wytwarzania (0.6 = o 40% mniej EXP na poziom).
     levelCurveMultiplier: 0.6,
     defaultRecipeExp: 10,
-    // Ekwipunek i stroje: surowy EXP za sekundę wytwarzania (przed skalą zawodów 0,6),
-    // od min na 1 poziomie do max na maxLevel.
-    gearExpPerSecond: { min: 5, max: 15, maxLevel: 65 },
+    /*
+     * Surowy EXP (przed skalą zawodów 0,6) według wymaganego poziomu receptury.
+     * Cel: komplet 10 sztuk z danego progu razem z półproduktami, które zużywa,
+     * daje ok. 70% drogi do następnego progu; resztę (ok. 100 półproduktów) trzeba dofarmić.
+     * Przy zmianie krzywej poziomów te liczby trzeba przeliczyć.
+     */
+    gearExpByLevel: {
+      1: 84, 5: 492, 10: 1108, 15: 2250, 20: 4004, 25: 6843, 30: 24000,
+      40: 24000, 45: 27942, 50: 39213, 55: 53016, 60: 77281, 65: 104989,
+    },
+    halfProductExpByLevel: {
+      1: 6, 5: 25, 10: 56, 15: 108, 20: 193, 25: 322,
+      35: 1283, 45: 1603, 50: 2209, 55: 2972, 60: 3917,
+    },
+    // Stroje i biżuteria zawodów: surowy EXP za sekundę (stopień 1 = min, stopień 10 = max).
+    outfitExpPerSecond: { min: 5, max: 15 },
   },
 
   queue: {

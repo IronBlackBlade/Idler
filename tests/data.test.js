@@ -486,39 +486,41 @@ test("półprodukty (sztabki, osełki) powstają natychmiast, bez kolejki; sprz�
     await g.close();
 });
 
-/* EXP craftingu: ekwipunek liczony z czasu wytwarzania, stawka rośnie z poziomem. */
-test("crafting: EXP za ekwipunek zależy od czasu i rośnie z poziomem, a nagroda podlega skali profesji", async () => {
+/* EXP craftingu: komplet z progu daje ok. 70% drogi do następnego, resztę dają dodatkowe półprodukty. */
+test("crafting: komplet z półproduktami nie wystarcza sam na następny próg, ale daje większość drogi", async () => {
     const g = await openGame();
     const r = await g.evaluate(() => {
-        const gear = ["weapon", "armor", "helmet", "pants", "boots", "gloves", "shield", "ring", "amulet", "talisman"];
-        const rows = recipes
-            .filter(rc => items[rc.resultItemId] && gear.includes(items[rc.resultItemId].type) && rc.tier)
-            .map(rc => ({
-                id: rc.id,
-                level: rc.requiredCraftingLevel || 1,
-                seconds: rc.craftingTimeSeconds || craftingBalance.timing.defaultDurationSeconds,
-                rawExp: getRecipeCraftingExp(rc)
-            }));
-        const material = recipes.find(rc => !rc.tier && items[rc.resultItemId] && !gear.includes(items[rc.resultItemId].type));
-        return {
-            rows,
-            materialExp: getRecipeCraftingExp(material),
-            materialDefault: material.craftingExp || craftingBalance.experience.defaultRecipeExp,
-            outfitLevels: professionOutfits.crafting.tiers.map(t => t.level),
-            outfitRates: professionOutfits.crafting.tiers.map((t, i) => getOutfitJobBaseExp(i + 1, null) / getOutfitJobDurationMs(i + 1, null) * 1000)
+        const types = ["weapon", "armor", "helmet", "pants", "boots", "gloves", "shield", "ring", "amulet", "talisman"];
+        const half = new Map(recipes.filter(isInstantCraftingRecipe).map(rc => [rc.resultItemId, rc]));
+        const halfExp = (id, quantity) => {
+            const recipe = half.get(id);
+            if (!recipe) return 0;
+            const crafts = quantity / (recipe.resultQuantity || 1);
+            return crafts * getRecipeCraftingExp(recipe) * REWARD_SCALE.professionExp +
+                recipe.materials.reduce((sum, m) => sum + halfExp(m.itemId, m.quantity * crafts), 0);
         };
+        const gear = recipes.filter(rc => !isProfessionToolUpgradeRecipe(rc) && types.includes(items[rc.resultItemId]?.type));
+        const levels = [...new Set(gear.map(rc => rc.requiredCraftingLevel || 1))].sort((a, b) => a - b);
+        const total = level => { let sum = 0; for (let l = 1; l < level; l++) sum += getCraftingExpToNextLevel(l); return sum; };
+        const tiers = levels.map((level, i) => {
+            const ofLevel = gear.filter(rc => (rc.requiredCraftingLevel || 1) === level);
+            const set = types.reduce((sum, type) => {
+                const list = ofLevel.filter(rc => items[rc.resultItemId].type === type);
+                return sum + list.reduce((part, rc) => part + getRecipeCraftingExp(rc) * REWARD_SCALE.professionExp +
+                    rc.materials.reduce((h, m) => h + halfExp(m.itemId, m.quantity), 0), 0) / list.length;
+            }, 0);
+            return { level, share: set / (total(levels[i + 1] || level + 5) - total(level)),
+                item: getRecipeCraftingExp(ofLevel[0]) };
+        });
+        return { tiers, halfByLevel: [...half.values()].map(rc => [getRecipeRequiredCraftingLevel(rc), getRecipeCraftingExp(rc)])
+            .sort((a, b) => a[0] - b[0]).map(entry => entry[1]), outfitLevels: professionOutfits.crafting.tiers.map(t => t.level) };
     });
-    assert.ok(r.rows.length > 100, "sprawdzono wszystkie receptury wyposażenia");
-    let previousRate = 0;
-    r.rows.sort((a, b) => a.level - b.level).forEach(row => {
-        const rate = row.rawExp / row.seconds;
-        assert.ok(rate >= previousRate - 0.1, row.id + " – lepszy przedmiot nie daje mniej EXP na sekundę");
-        assert.ok(rate >= 4.9 && rate <= 15, row.id + " – stawka w zakresie");
-        previousRate = rate;
+    r.tiers.forEach((tier, i) => {
+        assert.ok(tier.share >= 0.6 && tier.share <= 0.8, "próg " + tier.level + ": komplet daje " + tier.share.toFixed(2));
+        assert.ok(i === 0 || tier.item >= r.tiers[i - 1].item, "próg " + tier.level + ": nie mniej EXP niż niższy");
     });
-    assert.equal(r.materialExp, r.materialDefault, "materiały bez zmian");
-    assert.equal(Math.max(...r.outfitLevels), 65, "strój rzemieślnika nie wymaga więcej niż ostatnie receptury");
-    assert.ok(r.outfitRates.every(rate => rate >= 4.9 && rate <= 15.1), "stroje dają tyle samo co ekwipunek");
+    assert.deepEqual(r.halfByLevel, [...r.halfByLevel].sort((a, b) => a - b), "wyższy półprodukt nie daje mniej");
+    assert.equal(Math.max(...r.outfitLevels), 65);
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });

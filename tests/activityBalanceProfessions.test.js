@@ -17,8 +17,7 @@ function loadProfessionCurves() {
                 power: 1.65,
                 powerMultiplier: 28,
                 levelCurveMultiplier: 0.6,
-                defaultRecipeExp: 10,
-                gearExpPerSecond: { min: 5, max: 15, maxLevel: 65 }
+                defaultRecipeExp: 10
             }
         }
     };
