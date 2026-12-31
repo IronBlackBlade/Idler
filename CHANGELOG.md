@@ -1,3 +1,8 @@
+## [0.5.249] - SZYBSZE POZIOMY WYTWARZANIA (TEST)
+
+- Próg EXP wytwarzania rośnie łagodniej: na poziomie 100 mnożnik 20 zamiast 65,79.
+- Zdobyte EXP zostaje; po wczytaniu należne poziomy przyznają się same.
+
 ## [0.5.248] - STROJE W KOLEJCE WYTWARZANIA
 
 - Stroje i biżuteria zawodów trafiają do tej samej kolejki co broń i zbroje.
