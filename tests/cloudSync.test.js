@@ -84,6 +84,24 @@ test("niewysłana gra z tego urządzenia nadal daje okno wyboru, a nie ciche nad
     assert.match(device.calls.notes.join(" "), /nie jest synchronizowany/);
 });
 
+test("nowe urządzenie: gra wie, że czeka na zapis, aż uda się go pobrać", async () => {
+    const device = openDevice({ failFirst: 1 });
+    device.store.clear();
+    assert.equal(device.api.getState().waitingForSave, false);
+    await device.signIn();
+    assert.equal(device.api.getState().status, "offline");
+    assert.equal(device.api.getState().waitingForSave, true);
+    device.events.online();
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(device.calls.reloads, 1);
+});
+
+test("urządzenie z postacią nie czeka na zapis, nawet bez sieci", async () => {
+    const device = openDevice({ failFirst: 1 });
+    await device.signIn();
+    assert.equal(device.api.getState().waitingForSave, false);
+});
+
 test("po nieudanym sprawdzeniu (brak sieci) synchronizacja jest ponawiana", async () => {
     const device = openDevice({ failFirst: 1 });
     await device.signIn();

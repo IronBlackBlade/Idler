@@ -1,3 +1,7 @@
+## [0.5.251] - OKNO WCZYTYWANIA ZAPISU Z CHMURY
+
+- Na urządzeniu bez postaci po zalogowaniu gra pokazuje „Wczytuję Twój zapis”, a gdy się nie uda, mówi o tym zamiast pokazywać sam poziom 1.
+
 ## [0.5.250] - SYNCHRONIZACJA ZAPISU MIĘDZY URZĄDZENIAMI
 
 - Urządzenie ze starym zapisem samo pobiera nowszy z chmury (autozapis przy starcie już w tym nie przeszkadza).

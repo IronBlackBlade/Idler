@@ -4,6 +4,22 @@ const { openGame, closeBrowser } = require("./helpers");
 
 test.after(closeBrowser);
 
+test("nowe urządzenie: okno czekania na zapis pokazuje błąd i daje grać mimo to", async () => {
+    const g = await openGame({ seed: 1 });
+    try {
+        await g.evaluate(() => window.IdlerCloudSaveUI._updateWaiting({ waitingForSave: true, status: "offline" }));
+        const text = await g.page.textContent(".cloud-wait-dialog");
+        assert.match(text, /Nie pobrano zapisu/);
+        assert.match(text, /postęp nie zniknął/);
+        await g.page.click(".cloud-wait-dialog button:has-text('Graj mimo to')");
+        await g.evaluate(() => window.IdlerCloudSaveUI._updateWaiting({ waitingForSave: true, status: "offline" }));
+        assert.equal(await g.page.locator(".cloud-wait-dialog").count(), 0);
+        assert.deepEqual(g.pageErrors, []);
+    } finally {
+        await g.close();
+    }
+});
+
 test("okno konfliktu zapisów pokazuje szczegóły i podpowiada, który zapis jest dalej", async () => {
     const g = await openGame({ seed: 1 });
     try {

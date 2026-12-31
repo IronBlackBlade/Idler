@@ -68,7 +68,19 @@ const IdlerCloudSave = (function () {
       message: state.message,
       flagged: state.flagged,
       flagReason: state.flagReason,
+      waitingForSave: isWaitingForSave(),
     };
+  }
+
+  // Na tym urządzeniu nie ma jeszcze postaci, a zapisu z chmury nie udało się (jeszcze) sprawdzić.
+  function isWaitingForSave() {
+    if (!userId || initialSyncDone || state.status === "conflict") {
+      return false;
+    }
+
+    const local = readLocal();
+
+    return !local || local.pristine;
   }
 
   function getConflict() {
