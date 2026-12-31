@@ -1,3 +1,9 @@
+## [0.5.250] - SYNCHRONIZACJA ZAPISU MIĘDZY URZĄDZENIAMI
+
+- Urządzenie ze starym zapisem samo pobiera nowszy z chmury (autozapis przy starcie już w tym nie przeszkadza).
+- Po nieudanym sprawdzeniu (brak sieci) synchronizacja jest ponawiana.
+- Przy nierozstrzygniętym konflikcie gra przypomina, że zapis się nie synchronizuje.
+
 ## [0.5.249] - SZYBSZE POZIOMY WYTWARZANIA (TEST)
 
 - Próg EXP wytwarzania rośnie łagodniej: na poziomie 100 mnożnik 20 zamiast 65,79.
