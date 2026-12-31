@@ -7,10 +7,9 @@ const craftingBalance = {
     // Mnożnik całej krzywej poziomów wytwarzania (0.6 = o 40% mniej EXP na poziom).
     levelCurveMultiplier: 0.6,
     defaultRecipeExp: 10,
-    // Wytworzenie sztuki ekwipunku to kamień milowy: wielokrotność EXP receptury.
-    gearMultiplier: 6,
-    // Zestawy (tier 13+) – najcenniejsze wytworzenia.
-    setGearMultiplier: 10,
+    // Ekwipunek i stroje: surowy EXP za sekundę wytwarzania (przed skalą zawodów 0,6),
+    // od min na 1 poziomie do max na maxLevel.
+    gearExpPerSecond: { min: 5, max: 15, maxLevel: 65 },
   },
 
   queue: {

@@ -1,3 +1,9 @@
+## [0.5.252] - PORZĄDEK W EXP WYTWARZANIA
+
+- EXP za ekwipunek zależy od czasu wytwarzania, a lepsze przedmioty dają więcej na minutę; klepanie najtańszego miecza przestało się najbardziej opłacać.
+- Stroje i biżuteria dają EXP w tym samym tempie co ekwipunek (dużo więcej niż dotąd).
+- Strój rzemieślnika wymaga najwyżej 65 poziomu wytwarzania (dotąd 100).
+
 ## [0.5.251] - OKNO WCZYTYWANIA ZAPISU Z CHMURY
 
 - Na urządzeniu bez postaci po zalogowaniu gra pokazuje „Wczytuję Twój zapis”, a gdy się nie uda, mówi o tym zamiast pokazywać sam poziom 1.

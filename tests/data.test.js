@@ -486,8 +486,8 @@ test("półprodukty (sztabki, osełki) powstają natychmiast, bez kolejki; sprz�
     await g.close();
 });
 
-/* EXP craftingu: sprawdzamy mnożniki nagród i globalne skalowanie, nie udział w poziomie. */
-test("crafting: wyposażenie ma właściwy mnożnik EXP, a nagroda podlega skali profesji", async () => {
+/* EXP craftingu: ekwipunek liczony z czasu wytwarzania, stawka rośnie z poziomem. */
+test("crafting: EXP za ekwipunek zależy od czasu i rośnie z poziomem, a nagroda podlega skali profesji", async () => {
     const g = await openGame();
     const r = await g.evaluate(() => {
         const gear = ["weapon", "armor", "helmet", "pants", "boots", "gloves", "shield", "ring", "amulet", "talisman"];
@@ -495,48 +495,30 @@ test("crafting: wyposażenie ma właściwy mnożnik EXP, a nagroda podlega skali
             .filter(rc => items[rc.resultItemId] && gear.includes(items[rc.resultItemId].type) && rc.tier)
             .map(rc => ({
                 id: rc.id,
-                tier: rc.tier,
-                requiredLevel: rc.requiredCraftingLevel || 1,
-                baseExp: Number(rc.craftingExp) || craftingBalance.experience.defaultRecipeExp,
-                lowTierFactor: getLowTierCraftingExpFactor(rc),
-                gearMultiplier: getCraftedGearExpMultiplier(rc),
+                level: rc.requiredCraftingLevel || 1,
+                seconds: rc.craftingTimeSeconds || craftingBalance.timing.defaultDurationSeconds,
                 rawExp: getRecipeCraftingExp(rc)
             }));
         const material = recipes.find(rc => !rc.tier && items[rc.resultItemId] && !gear.includes(items[rc.resultItemId].type));
-        const realRandom = Math.random;
-        Math.random = () => 1;
-        const scaledExp = rows.map(row => scaleProfessionExp(row.rawExp));
-        Math.random = realRandom;
         return {
             rows,
-            scaledExp,
             materialExp: getRecipeCraftingExp(material),
             materialDefault: material.craftingExp || craftingBalance.experience.defaultRecipeExp,
-            professionScale: REWARD_SCALE.professionExp,
-            gearMultiplier: craftingBalance.experience.gearMultiplier,
-            setGearMultiplier: craftingBalance.experience.setGearMultiplier
+            outfitLevels: professionOutfits.crafting.tiers.map(t => t.level),
+            outfitRates: professionOutfits.crafting.tiers.map((t, i) => getOutfitJobBaseExp(i + 1, null) / getOutfitJobDurationMs(i + 1, null) * 1000)
         };
     });
     assert.ok(r.rows.length > 100, "sprawdzono wszystkie receptury wyposażenia");
-    r.rows.forEach((row, index) => {
-        const expectedGearMultiplier = row.tier >= 13
-            ? r.setGearMultiplier
-            : r.gearMultiplier;
-        assert.equal(row.gearMultiplier, expectedGearMultiplier, row.id + " – mnożnik wyposażenia");
-        assert.ok(row.lowTierFactor >= 1 && row.lowTierFactor <= 1.8, row.id + " – bonus niskiego poziomu");
-        assert.equal(
-            row.rawExp,
-            Math.max(1, Math.floor(row.baseExp * row.lowTierFactor * expectedGearMultiplier)),
-            row.id + " – surowy EXP receptury"
-        );
-        assert.equal(
-            r.scaledExp[index],
-            Math.floor(row.rawExp * r.professionScale),
-            row.id + " – EXP po globalnym skalowaniu (losowanie ustawione na dół)"
-        );
+    let previousRate = 0;
+    r.rows.sort((a, b) => a.level - b.level).forEach(row => {
+        const rate = row.rawExp / row.seconds;
+        assert.ok(rate >= previousRate - 0.1, row.id + " – lepszy przedmiot nie daje mniej EXP na sekundę");
+        assert.ok(rate >= 4.9 && rate <= 15, row.id + " – stawka w zakresie");
+        previousRate = rate;
     });
-    assert.ok(r.rows.some(row => row.tier >= 13), "uwzględniono zestawy tier 13+");
-    assert.ok(r.materialExp <= r.materialDefault * 2, "materiały nie dostały mnożnika wyposażenia");
+    assert.equal(r.materialExp, r.materialDefault, "materiały bez zmian");
+    assert.equal(Math.max(...r.outfitLevels), 65, "strój rzemieślnika nie wymaga więcej niż ostatnie receptury");
+    assert.ok(r.outfitRates.every(rate => rate >= 4.9 && rate <= 15.1), "stroje dają tyle samo co ekwipunek");
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });

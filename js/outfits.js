@@ -171,11 +171,12 @@ function announceOutfit(message) {
  * tak jak broń czy zbroja. Zadanie ma dodatkowo pole outfit: { professionId, slot (null = strój), level }.
  */
 const OUTFIT_JOB_MINUTES = [5, 15, 30, 60, 120, 180, 240, 360, 480, 720];
-const OUTFIT_JOB_EXP = [200, 500, 1200, 3000, 6000, 10000, 15000, 22000, 30000, 45000];
 
 /* Biżuteria to połowa czasu i EXP stroju na tym samym poziomie. */
 function getOutfitJobBaseExp(level, slot) {
-    return Math.round((OUTFIT_JOB_EXP[level - 1] || 0) * (slot ? 0.5 : 1));
+    /* Ta sama stawka za sekundę co przy ekwipunku; stopień 1–10 to odpowiednik poziomów 1–65. */
+    const seconds = (OUTFIT_JOB_MINUTES[level - 1] || 0) * 60 * (slot ? 0.5 : 1);
+    return Math.floor(getGearExpPerSecond(1 + (level - 1) * 64 / 9) * seconds);
 }
 
 /* Te same premie do szybkości co przy zwykłych recepturach. */

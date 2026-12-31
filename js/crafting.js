@@ -42,34 +42,6 @@ function hasRequiredProfessionLevelForRecipe(recipe) {
   return !requirement || requirement.met;
 }
 
-// Niskopoziomowe receptury na ekwipunek dają więcej EXP profesji
-// (do +80% przy poziomie 1, malejąco do zera przy poziomie 30), bo ich
-// przedmioty gracz nosi krótko, a to one budują poziom rzemiosła.
-function getLowTierCraftingExpFactor(recipe) {
-  const resultItem =
-    typeof items !== "undefined" ? items[recipe?.resultItemId] : null;
-
-  if (
-    !resultItem ||
-    !["weapon", "armor", "helmet", "pants", "boots", "gloves", "shield", "ring", "amulet", "talisman"].includes(
-      resultItem.type,
-    )
-  ) {
-    return 1;
-  }
-
-  const craftingLevel = Math.max(
-    1,
-    Number(recipe?.requiredCraftingLevel) || 1,
-  );
-
-  if (craftingLevel >= 30) {
-    return 1;
-  }
-
-  return 1 + (0.8 * (30 - craftingLevel)) / 29;
-}
-
 const CRAFTED_GEAR_TYPES = [
   "weapon",
   "armor",
@@ -83,36 +55,37 @@ const CRAFTED_GEAR_TYPES = [
   "talisman",
 ];
 
-// Wytworzenie sztuki ekwipunku to kamień milowy (zwykle robi się je raz),
-// więc daje wielokrotnie więcej EXP niż materiał czy półprodukt.
-// Zestawy (tier 13+) są najcenniejsze.
-function getCraftedGearExpMultiplier(recipe) {
-  const resultItem =
-    typeof items !== "undefined" ? items[recipe?.resultItemId] : null;
+/*
+ * EXP za ekwipunek (i stroje) zależy od czasu wytwarzania: stawka za sekundę rośnie
+ * z wymaganym poziomem, więc lepsze przedmioty zawsze opłacają się bardziej.
+ * Liczymy czas z receptury, bez premii do szybkości.
+ */
+function getGearExpPerSecond(requiredLevel) {
+  const { min, max, maxLevel } = craftingBalance.experience.gearExpPerSecond;
+  const progress = Math.min(1, Math.max(0, (Number(requiredLevel) - 1) / (maxLevel - 1)));
 
-  if (!resultItem || !CRAFTED_GEAR_TYPES.includes(resultItem.type)) {
-    return 1;
-  }
-
-  const isSetTier = Number(recipe?.tier) >= 13;
-
-  return (
-    Number(
-      isSetTier
-        ? craftingBalance.experience.setGearMultiplier
-        : craftingBalance.experience.gearMultiplier,
-    ) || 1
-  );
+  return min + (max - min) * progress;
 }
 
 function getRecipeCraftingExp(recipe) {
+  const resultItem =
+    typeof items !== "undefined" ? items[recipe?.resultItemId] : null;
+
+  if (resultItem && CRAFTED_GEAR_TYPES.includes(resultItem.type)) {
+    const seconds =
+      Number(recipe.craftingTimeSeconds) ||
+      craftingBalance.timing.defaultDurationSeconds;
+
+    return Math.max(
+      1,
+      Math.floor(getGearExpPerSecond(recipe.requiredCraftingLevel || 1) * seconds),
+    );
+  }
+
   return Math.max(
     1,
     Math.floor(
-      (Number(recipe?.craftingExp) ||
-        craftingBalance.experience.defaultRecipeExp) *
-        getLowTierCraftingExpFactor(recipe) *
-        getCraftedGearExpMultiplier(recipe),
+      Number(recipe?.craftingExp) || craftingBalance.experience.defaultRecipeExp,
     ),
   );
 }
