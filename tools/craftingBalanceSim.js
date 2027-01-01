@@ -30,6 +30,8 @@ const DATA_FILES = [
   "js/data/mining.js",
   "js/data/herbalismData.js",
   "js/data/fishingData.js",
+  "js/data/alchemyData.js",
+  "js/data/cookingData.js",
   "js/data/crafting/craftingBalance.js",
   "js/data/crafting/weaponRecipes.js",
   "js/data/crafting/armorRecipes.js",
@@ -84,6 +86,8 @@ function loadGameData() {
     miningAreas: vm.runInContext("miningAreas", context),
     herbalismAreas: vm.runInContext("herbalismAreas", context),
     fishingAreas: vm.runInContext("fishingAreas", context),
+    // Mikstury i potrawy bywają składnikami narzędzi profesji.
+    consumableRecipes: vm.runInContext("[...alchemyRecipes, ...cookingRecipes]", context),
     merchantItems: vm.runInContext("merchantItems", context),
     professionToolItems: vm.runInContext("professionToolItems", context),
     craftingBalance: vm.runInContext("craftingBalance", context),
@@ -228,22 +232,6 @@ function buildRawSources(data, options) {
     });
   }
 
-  // Sklep sprzedaje bezpośrednio wyłącznie podstawowe narzędzia profesji.
-  for (const [itemId, item] of Object.entries(data.professionToolItems)) {
-    if (item?.toolTier !== 1) continue;
-    addSource(sources, itemId, {
-      sourceType: "merchant",
-      sourceName: "Sklep – podstawowe narzędzia profesji",
-      sourceId: "profession-tools-shop",
-      timeSecondsPerCycle: 0,
-      quantityPerCycle: 1,
-      cyclesPerUnit: 0,
-      killsPerUnit: 0,
-      gatheringCyclesPerUnit: 0,
-      goldPerUnit: Math.max(0, Number(item.shopPrice) || 0),
-    });
-  }
-
   return sources;
 }
 
@@ -379,17 +367,31 @@ function createItemAcquisitionMap(data, rawSources, options, craftingLevel, expB
   const recipeDuration = new Map(recipes.map(recipe => [recipe.id,
     data.getRecipeCraftingDurationMs(recipe) / 1000]));
 
+  const consumables = data.consumableRecipes.map(recipe => ({
+    ...recipe,
+    materials: recipe.ingredients || recipe.materials || [],
+    isConsumable: true,
+  }));
+  for (const recipe of consumables) {
+    recipeExp.set(recipe.id, 0);
+    recipeDuration.set(recipe.id, Number(recipe.craftingDurationSeconds) || 0);
+  }
+
   let changed = true;
   let pass = 0;
   while (changed && pass < options.maxRelaxationPasses) {
     changed = false;
     pass++;
 
-    for (const recipe of recipes) {
+    for (const recipe of [...recipes, ...consumables]) {
+      // Premie warsztatu (zwroty, dodatkowe sztuki) nie dotyczą mikstur i potraw.
+      const recipeModifiers = recipe.isConsumable
+        ? getCraftingScenarioModifiers(1, "baseline")
+        : modifiers;
       const materials = Array.isArray(recipe.materials) ? recipe.materials : [];
-      if (materials.some(material => getExpectedMaterialQuantity(material, recipe, modifiers) > 1e-9 && !acquisition.has(material.itemId))) continue;
+      if (materials.some(material => getExpectedMaterialQuantity(material, recipe, recipeModifiers) > 1e-9 && !acquisition.has(material.itemId))) continue;
 
-      const resultQuantity = getExpectedRecipeOutputQuantity(recipe, modifiers);
+      const resultQuantity = getExpectedRecipeOutputQuantity(recipe, recipeModifiers);
       const candidate = {
         timeSeconds: recipeDuration.get(recipe.id),
         craftingExp: recipeExp.get(recipe.id),
@@ -397,20 +399,20 @@ function createItemAcquisitionMap(data, rawSources, options, craftingLevel, expB
         miningCycles: 0,
         herbalismCycles: 0,
         fishingCycles: 0,
-        crafts: 1,
+        crafts: recipe.isConsumable ? 0 : 1,
         gold: 0,
         combatSeconds: 0,
         miningSeconds: 0,
         herbalismSeconds: 0,
         fishingSeconds: 0,
-        craftingSeconds: recipeDuration.get(recipe.id),
+        craftingSeconds: recipe.isConsumable ? 0 : recipeDuration.get(recipe.id),
         sourceType: "crafting",
         sourceName: recipe.name,
         recipeId: recipe.id,
       };
 
       for (const material of materials) {
-        const quantity = getExpectedMaterialQuantity(material, recipe, modifiers);
+        const quantity = getExpectedMaterialQuantity(material, recipe, recipeModifiers);
         if (quantity > 1e-9) mergeMetrics(candidate, acquisition.get(material.itemId), quantity);
       }
 

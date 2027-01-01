@@ -151,123 +151,54 @@ const professionToolTypeConfig = Object.freeze([
   }),
 ]);
 
-const professionToolUpgradeMaterialConfig = Object.freeze({
-  pickaxe: Object.freeze({
-    2: Object.freeze([
-      Object.freeze({ itemId: "iron_ingot", quantity: 4 }),
-      Object.freeze({ itemId: "whetstone", quantity: 1 }),
-    ]),
-    3: Object.freeze([
-      Object.freeze({ itemId: "steel_ingot", quantity: 4 }),
-      Object.freeze({ itemId: "amethyst", quantity: 2 }),
-    ]),
-    4: Object.freeze([
-      Object.freeze({ itemId: "platinum_ingot", quantity: 4 }),
-      Object.freeze({ itemId: "prismatic_gem", quantity: 2 }),
-    ]),
-    5: Object.freeze([
-      Object.freeze({ itemId: "mithril_ingot", quantity: 8 }),
-      Object.freeze({ itemId: "astral_diamond", quantity: 2 }),
-      Object.freeze({ itemId: "titan_core", quantity: 1 }),
-    ]),
-  }),
-  sickle: Object.freeze({
-    2: Object.freeze([
-      Object.freeze({ itemId: "iron_ingot", quantity: 3 }),
-      Object.freeze({ itemId: "tanned_wolf_leather", quantity: 2 }),
-    ]),
-    3: Object.freeze([
-      Object.freeze({ itemId: "steel_ingot", quantity: 3 }),
-      Object.freeze({ itemId: "silver_leaf", quantity: 3 }),
-    ]),
-    4: Object.freeze([
-      Object.freeze({ itemId: "platinum_ingot", quantity: 3 }),
-      Object.freeze({ itemId: "lunar_essence", quantity: 1 }),
-    ]),
-    5: Object.freeze([
-      Object.freeze({ itemId: "mithril_ingot", quantity: 5 }),
-      Object.freeze({ itemId: "celestial_lotus", quantity: 2 }),
-      Object.freeze({ itemId: "life_essence", quantity: 1 }),
-    ]),
-  }),
-  fishingRod: Object.freeze({
-    2: Object.freeze([
-      Object.freeze({ itemId: "bronze_ingot", quantity: 3 }),
-      Object.freeze({ itemId: "spider_silk", quantity: 2 }),
-    ]),
-    3: Object.freeze([
-      Object.freeze({ itemId: "gold_ingot", quantity: 2 }),
-      Object.freeze({ itemId: "crystal_fish", quantity: 2 }),
-    ]),
-    4: Object.freeze([
-      Object.freeze({ itemId: "platinum_ingot", quantity: 3 }),
-      Object.freeze({ itemId: "crystal_sturgeon", quantity: 2 }),
-    ]),
-    5: Object.freeze([
-      Object.freeze({ itemId: "mithril_ingot", quantity: 5 }),
-      Object.freeze({ itemId: "diamond", quantity: 2 }),
-      Object.freeze({ itemId: "phoenix_koi", quantity: 1 }),
-    ]),
-  }),
-  alchemyKit: Object.freeze({
-    2: Object.freeze([
-      Object.freeze({ itemId: "copper_ingot", quantity: 3 }),
-      Object.freeze({ itemId: "quartz", quantity: 2 }),
-    ]),
-    3: Object.freeze([
-      Object.freeze({ itemId: "silver_ingot", quantity: 3 }),
-      Object.freeze({ itemId: "mandrake_root", quantity: 3 }),
-      Object.freeze({ itemId: "cave_crystal", quantity: 1 }),
-    ]),
-    4: Object.freeze([
-      Object.freeze({ itemId: "platinum_ingot", quantity: 2 }),
-      Object.freeze({ itemId: "spectral_essence", quantity: 2 }),
-      Object.freeze({ itemId: "crystal_orchid", quantity: 2 }),
-    ]),
-    5: Object.freeze([
-      Object.freeze({ itemId: "mithril_ingot", quantity: 4 }),
-      Object.freeze({ itemId: "diamond", quantity: 2 }),
-      Object.freeze({ itemId: "volcanic_heart_fragment", quantity: 1 }),
-    ]),
-  }),
-  cookingTools: Object.freeze({
-    2: Object.freeze([
-      Object.freeze({ itemId: "iron_ingot", quantity: 3 }),
-      Object.freeze({ itemId: "coal", quantity: 5 }),
-    ]),
-    3: Object.freeze([
-      Object.freeze({ itemId: "gold_ingot", quantity: 3 }),
-      Object.freeze({ itemId: "golden_trout", quantity: 2 }),
-    ]),
-    4: Object.freeze([
-      Object.freeze({ itemId: "platinum_ingot", quantity: 3 }),
-      Object.freeze({ itemId: "royal_lionfish", quantity: 2 }),
-    ]),
-    5: Object.freeze([
-      Object.freeze({ itemId: "mithril_ingot", quantity: 4 }),
-      Object.freeze({ itemId: "diamond", quantity: 2 }),
-      Object.freeze({ itemId: "magma_ray", quantity: 2 }),
-    ]),
-  }),
-  craftingHammer: Object.freeze({
-    2: Object.freeze([
-      Object.freeze({ itemId: "iron_ingot", quantity: 5 }),
-      Object.freeze({ itemId: "whetstone", quantity: 2 }),
-    ]),
-    3: Object.freeze([
-      Object.freeze({ itemId: "steel_ingot", quantity: 6 }),
-      Object.freeze({ itemId: "stone_core", quantity: 2 }),
-    ]),
-    4: Object.freeze([
-      Object.freeze({ itemId: "mithril_ingot", quantity: 5 }),
-      Object.freeze({ itemId: "guardian_core", quantity: 2 }),
-    ]),
-    5: Object.freeze([
-      Object.freeze({ itemId: "mithril_ingot", quantity: 8 }),
-      Object.freeze({ itemId: "diamond", quantity: 2 }),
-      Object.freeze({ itemId: "volcanic_heart_fragment", quantity: 1 }),
-    ]),
-  }),
+/*
+ * Materiały narzędzi: najpierw składniki z profesji danego narzędzia
+ * (ruda i klejnoty, zioła, ryby, mikstury, potrawy, półprodukty), potem
+ * ogólne – sztabki, kamień itp. Klucz to ranga narzędzia (1 = wytworzenie).
+ */
+const professionToolMaterialConfig = Object.freeze({
+  pickaxe: {
+    1: { stone: 10, coal: 5, copper_ingot: 3 },
+    2: { amethyst: 3, sapphire: 2, iron_ingot: 4, whetstone: 1 },
+    3: { ruby: 3, obsidian: 15, steel_ingot: 5, stone: 30 },
+    4: { prismatic_gem: 3, runic_stone: 15, platinum_ingot: 5 },
+    5: { astral_diamond: 2, titan_stone: 15, titan_core: 1, mithril_ingot: 8 },
+  },
+  sickle: {
+    1: { mint_leaf: 5, nettle: 5, copper_ingot: 3 },
+    2: { mountain_sage: 8, blood_flower: 3, iron_ingot: 3, tanned_wolf_leather: 2 },
+    3: { moon_leaf: 10, mandrake_root: 3, steel_ingot: 3 },
+    4: { dusk_leaf: 10, spirit_bloom: 4, lunar_essence: 1, platinum_ingot: 3 },
+    5: { aether_petals: 12, celestial_lotus: 3, life_essence: 1, mithril_ingot: 5 },
+  },
+  fishingRod: {
+    1: { small_carp: 5, river_perch: 3, copper_ingot: 2 },
+    2: { stone_eel: 8, crystal_fish: 2, bronze_ingot: 3, spider_silk: 2 },
+    3: { azure_tuna: 10, royal_lionfish: 2, gold_ingot: 3 },
+    4: { ice_pike: 10, crystal_sturgeon: 3, platinum_ingot: 3 },
+    5: { magma_ray: 10, phoenix_koi: 2, mithril_ingot: 5, diamond: 2 },
+  },
+  alchemyKit: {
+    1: { mining_speed_potion: 2, copper_ingot: 3, stone: 8 },
+    2: { health_potion: 5, iron_ingot: 3, quartz: 3 },
+    3: { large_health_potion: 5, silver_ingot: 3, cave_crystal: 1 },
+    4: { renewal_elixir: 5, platinum_ingot: 3, spectral_essence: 2 },
+    5: { aether_herbalism_essence: 3, mithril_ingot: 4, diamond: 2 },
+  },
+  cookingTools: {
+    1: { mint_carp_broth: 2, copper_ingot: 3, coal: 5 },
+    2: { cave_eel_stew: 5, iron_ingot: 3, coal: 10 },
+    3: { sage_tuna_steak: 5, gold_ingot: 3 },
+    4: { twilight_cod_plate: 5, platinum_ingot: 3 },
+    5: { aether_magma_feast: 5, mithril_ingot: 4, diamond: 2 },
+  },
+  craftingHammer: {
+    1: { whetstone: 2, copper_ingot: 4, stone: 10 },
+    2: { obsidian_whetstone: 3, ancient_chitin_plate: 2, iron_ingot: 6 },
+    3: { abyssal_whetstone: 3, runic_core: 3, steel_ingot: 6, stone_core: 2 },
+    4: { prismatic_plate: 3, prismatic_bowstring: 3, mithril_ingot: 5, guardian_core: 2 },
+    5: { prismatic_mace_head: 5, deepsea_whetstone: 5, dragonsteel_ingot: 6, diamond: 2, volcanic_heart_fragment: 1 },
+  },
 });
 
 function getProfessionToolItemId(toolDefinition, tierDefinition) {
@@ -343,17 +274,8 @@ const professionToolItems = Object.fromEntries(
 
 /*
  * Pierwszy poziom narzędzia też się wytwarza (kupiec ich nie sprzedaje).
- * Materiały muszą być dostępne od początku gry – kopalnia nie wymaga kilofa.
+ * Materiały muszą być dostępne od początku gry – zbieranie nie wymaga narzędzia.
  */
-const professionToolBaseMaterialConfig = Object.freeze({
-  pickaxe: { copper_ingot: 3, stone: 10 },
-  sickle: { copper_ingot: 3, coal: 5 },
-  fishingRod: { copper_ingot: 2, stone: 10 },
-  alchemyKit: { copper_ingot: 3, stone: 8 },
-  cookingTools: { copper_ingot: 3, coal: 5 },
-  craftingHammer: { copper_ingot: 4, stone: 10 },
-});
-
 const professionToolBaseRecipes = professionToolTypeConfig.map(
   (toolDefinition) => {
     const resultItemId = getProfessionToolItemId(
@@ -376,7 +298,7 @@ const professionToolBaseRecipes = professionToolTypeConfig.map(
       unlockCost: 0,
       goldCost: 100,
       materials: Object.entries(
-        professionToolBaseMaterialConfig[toolDefinition.toolType],
+        professionToolMaterialConfig[toolDefinition.toolType][1],
       ).map(([itemId, quantity]) => ({ itemId, quantity })),
     };
   },
@@ -402,10 +324,11 @@ const professionToolTierUpgradeRecipes = professionToolTypeConfig.flatMap(
           previousTierDefinition,
         );
 
-        const additionalMaterials =
-          professionToolUpgradeMaterialConfig[toolDefinition.toolType][
+        const additionalMaterials = Object.entries(
+          professionToolMaterialConfig[toolDefinition.toolType][
             tierDefinition.tier
-          ];
+          ],
+        ).map(([itemId, quantity]) => ({ itemId, quantity }));
 
         const tierIndex = tierDefinition.tier - 2;
 
@@ -437,11 +360,7 @@ const professionToolTierUpgradeRecipes = professionToolTypeConfig.flatMap(
               itemId: previousItemId,
               quantity: 1,
             },
-            ...additionalMaterials.map((material) => {
-              return {
-                ...material,
-              };
-            }),
+            ...additionalMaterials,
           ],
         };
       });

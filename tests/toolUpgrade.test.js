@@ -60,8 +60,8 @@ test("pierwsze narzędzie wytwarza się z panelu (nie ma go w sklepie) i zakład
     const start = await g.evaluate(() => {
         rebuildShopItems();
         player.gold = 100;
-        addItemToInventory("copper_ingot", 3);
-        addItemToInventory("stone", 10);
+        professionToolUpgradeRecipes.find((r) => r.resultItemId === "simple_pickaxe")
+            .materials.forEach((m) => addItemToInventory(m.itemId, m.quantity));
         const added = upgradeProfessionToolFromPanel("pickaxe");
         return {
             inShop: shopItems.filter((x) => items[x.itemId]?.type === "profession_tool").length,
@@ -76,5 +76,32 @@ test("pierwsze narzędzie wytwarza się z panelu (nie ma go w sklepie) i zakład
     }));
     assert.deepEqual(done, { active: "simple_pickaxe", owned: 1 });
     assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
+test("każde narzędzie wymaga składników ze swojej profesji, dostępnych przed poziomem używania", async () => {
+    const g = await openGame();
+    const problems = await g.evaluate(() => {
+        const gathered = (areas, levelKey) => (id, max) => areas.some((a) => a[levelKey] <= max
+            && Object.values(a).some((v) => Array.isArray(v) && v.some((d) => d.itemId === id)));
+        const made = (list, levelKey) => (id, max) => list.some((r) => r.resultItemId === id && r[levelKey] <= max);
+        const source = {
+            pickaxe: gathered(miningAreas, "requiredMiningLevel"),
+            sickle: gathered(herbalismAreas, "requiredHerbalismLevel"),
+            fishingRod: gathered(fishingAreas, "requiredFishingLevel"),
+            alchemyKit: made(alchemyRecipes, "requiredAlchemyLevel"),
+            cookingTools: made(cookingRecipes, "requiredCookingLevel"),
+            craftingHammer: made(craftingMaterialRecipes, "requiredCraftingLevel")
+        };
+        const out = [];
+        professionToolUpgradeRecipes.forEach((recipe) => {
+            const tool = items[recipe.resultItemId];
+            const own = recipe.materials.filter((m) => source[tool.toolType](m.itemId, tool.requiredProfessionLevel));
+            if (!own.length) out.push(recipe.id + ": brak składnika z profesji");
+            recipe.materials.forEach((m) => { if (!items[m.itemId]) out.push(recipe.id + ": nieznany " + m.itemId); });
+        });
+        return out;
+    });
+    assert.deepEqual(problems, []);
     await g.close();
 });

@@ -1,3 +1,7 @@
+## [0.5.258] - Składniki narzędzi z ich profesji
+
+- Każde narzędzie (wytworzenie i ulepszenia) wymaga składników ze swojej profesji oraz sztabek, kamienia i podobnych materiałów.
+
 ## [0.5.257] - Wszystkie narzędzia się wytwarza
 
 - Kupiec nie sprzedaje już narzędzi profesji; pierwszy poziom wytwarza się w panelu narzędzia (2 min, miedź i kamień lub węgiel, 100 złota).
