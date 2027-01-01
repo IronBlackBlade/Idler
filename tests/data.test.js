@@ -311,7 +311,7 @@ test("czasy wytwarzania sprzętu: broń/pancerz 30 s, 2 min, potem 5–20 min, b
             amulet6: pick("amulet", 6).craftingTimeSeconds,
             sword13: pick("sword", 13).craftingTimeSeconds,
             sword14: pick("sword", 14).craftingTimeSeconds,
-            tool: recipes.filter(x => items[x.resultItemId] && items[x.resultItemId].toolType).every(x => [900, 3600, 14400, 28800].includes(x.craftingTimeSeconds)),
+            tool: recipes.filter(x => items[x.resultItemId] && items[x.resultItemId].toolType).every(x => [120, 900, 3600, 14400, 28800].includes(x.craftingTimeSeconds)),
             ms: getRecipeCraftingDurationMs(pick("sword", 12))
         };
     });

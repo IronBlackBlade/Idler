@@ -54,3 +54,27 @@ test("anulowanie ulepszenia oddaje i zakłada stare narzędzie", async () => {
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });
+
+test("pierwsze narzędzie wytwarza się z panelu (nie ma go w sklepie) i zakłada się samo", async () => {
+    const g = await openGame({ seed: 1 });
+    const start = await g.evaluate(() => {
+        rebuildShopItems();
+        player.gold = 100;
+        addItemToInventory("copper_ingot", 3);
+        addItemToInventory("stone", 10);
+        const added = upgradeProfessionToolFromPanel("pickaxe");
+        return {
+            inShop: shopItems.filter((x) => items[x.itemId]?.type === "profession_tool").length,
+            added, again: upgradeProfessionToolFromPanel("pickaxe"), gold: player.gold,
+            duration: player.crafting.queue[0].craftingDurationMs
+        };
+    });
+    assert.deepEqual(start, { inShop: 0, added: true, again: false, gold: 0, duration: 120000 });
+    await g.advance(122000);
+    const done = await g.evaluate(() => ({
+        active: player.professionTools.pickaxe, owned: getInventoryItemQuantity("simple_pickaxe")
+    }));
+    assert.deepEqual(done, { active: "simple_pickaxe", owned: 1 });
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});

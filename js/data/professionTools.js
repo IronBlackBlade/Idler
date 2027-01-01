@@ -341,7 +341,48 @@ const professionToolItems = Object.fromEntries(
   }),
 );
 
-const professionToolUpgradeRecipes = professionToolTypeConfig.flatMap(
+/*
+ * Pierwszy poziom narzędzia też się wytwarza (kupiec ich nie sprzedaje).
+ * Materiały muszą być dostępne od początku gry – kopalnia nie wymaga kilofa.
+ */
+const professionToolBaseMaterialConfig = Object.freeze({
+  pickaxe: { copper_ingot: 3, stone: 10 },
+  sickle: { copper_ingot: 3, coal: 5 },
+  fishingRod: { copper_ingot: 2, stone: 10 },
+  alchemyKit: { copper_ingot: 3, stone: 8 },
+  cookingTools: { copper_ingot: 3, coal: 5 },
+  craftingHammer: { copper_ingot: 4, stone: 10 },
+});
+
+const professionToolBaseRecipes = professionToolTypeConfig.map(
+  (toolDefinition) => {
+    const resultItemId = getProfessionToolItemId(
+      toolDefinition,
+      professionToolTierConfig[0],
+    );
+
+    return {
+      id: resultItemId + "_recipe",
+      name: toolDefinition.names[0],
+      category: "profession_tools",
+      subcategory: toolDefinition.toolType,
+      upgradeType: "profession_tool",
+      targetToolTier: 1,
+      resultItemId,
+      requiredCraftingLevel: 1,
+      craftingExp: 150,
+      craftingTimeSeconds: 120,
+      requiresScroll: false,
+      unlockCost: 0,
+      goldCost: 100,
+      materials: Object.entries(
+        professionToolBaseMaterialConfig[toolDefinition.toolType],
+      ).map(([itemId, quantity]) => ({ itemId, quantity })),
+    };
+  },
+);
+
+const professionToolTierUpgradeRecipes = professionToolTypeConfig.flatMap(
   (toolDefinition) => {
     return professionToolTierConfig
       .filter((tierDefinition) => {
@@ -406,3 +447,8 @@ const professionToolUpgradeRecipes = professionToolTypeConfig.flatMap(
       });
   },
 );
+
+const professionToolUpgradeRecipes = [
+  ...professionToolBaseRecipes,
+  ...professionToolTierUpgradeRecipes,
+];

@@ -482,9 +482,9 @@ function getProfessionToolCardHtml(
                     </strong>
 
                     <span>
-                        Kup lub wytwórz narzędzie,
-                        a następnie wybierz je
-                        z listy powyżej.
+                        Wytwórz narzędzie w panelu
+                        na ekranie tej profesji
+                        albo wybierz je z listy powyżej.
                     </span>
                 </div>
             </article>

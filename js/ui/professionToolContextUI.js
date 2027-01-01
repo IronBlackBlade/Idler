@@ -92,30 +92,23 @@ function getProfessionToolContextModel(
             usableOwnedTools.length - 1
         ] || null;
 
-    if (!activeTool) {
-        return {
-            definition,
-            professionLevel,
-            ownedTools,
-            bestOwnedTool:
-                bestOwnedEntry?.tool ||
-                null,
-            activeTool: null,
-            nextTool: null,
-            upgradeRecipe: null,
-            materialStates: [],
-            canUpgrade: false
-        };
-    }
-
     const upgradeRecipe =
         typeof professionToolUpgradeRecipes !==
         "undefined"
             ? professionToolUpgradeRecipes.find(
                 recipe => {
+                    if (activeTool) {
+                        return (
+                            recipe.upgradeFromItemId ===
+                            activeTool.id
+                        );
+                    }
+
+                    // Bez narzędzia: wytworzenie pierwszego poziomu.
                     return (
-                        recipe.upgradeFromItemId ===
-                        activeTool.id
+                        !recipe.upgradeFromItemId &&
+                        items[recipe.resultItemId].toolType ===
+                            toolType
                     );
                 }
             ) || null
@@ -371,6 +364,25 @@ function renderLegacyEmptyProfessionToolContext(
 ) {
     const hasOwnedTool =
         Boolean(model.bestOwnedTool);
+    const craftHtml =
+        hasOwnedTool || !model.upgradeRecipe
+            ? ""
+            : model.isQueued
+                ? `<p>⏳ ${model.nextTool.name} czeka w kolejce wytwarzania.</p>`
+                : `<div class="profession-tool-context-materials">
+                        ${model.materialStates.map(material => `
+                            <span class="${material.hasEnough ? "is-ready" : "is-missing"}">
+                                ${material.hasEnough ? "✓" : "✕"}
+                                ${material.item?.name || material.itemId}
+                                <strong>${material.owned}/${material.required}</strong>
+                            </span>`).join("")}
+                        <span class="${model.hasGold ? "is-ready" : "is-missing"}">
+                            ${model.hasGold ? "✓" : "✕"}
+                            Złoto
+                            <strong>${Math.floor(player.gold)}/${model.goldCost}</strong>
+                        </span>
+                    </div>
+                    <p>⏱️ ${formatCraftingTime(Math.ceil(getRecipeCraftingDurationMs(model.upgradeRecipe) / 1000))} · ⭐ +${previewProfessionExp(getRecipeCraftingExp(model.upgradeRecipe))} EXP</p>`;
 
     container.innerHTML = `
         <section class="profession-tool-context-card is-empty">
@@ -392,28 +404,30 @@ function renderLegacyEmptyProfessionToolContext(
                     <strong>
                         ${hasOwnedTool
                             ? "Masz narzędzie gotowe do użycia"
-                            : "Zacznij od narzędzia podstawowego"
+                            : "Wytwórz narzędzie podstawowe"
                         }
                     </strong>
                     <p>
                         ${hasOwnedTool
                             ? model.bestOwnedTool.name + " czeka w plecaku. Aktywuj je jednym kliknięciem."
-                            : "Kup podstawowe narzędzie u kupca, a kolejne rangi ulepszaj w warsztacie."
+                            : "Po wytworzeniu założy się samo, a kolejne rangi ulepszysz w tym panelu."
                         }
                     </p>
                 </div>
+                ${craftHtml}
 
                 <button
                     type="button"
-                    class="profession-tool-context-button"
+                    class="profession-tool-context-button ${model.canUpgrade ? "is-ready" : ""}"
                     onclick="${hasOwnedTool
-                        ? "activateBestProfessionToolFromPanel('" + model.definition.toolType + "')"
-                        : "openProfessionToolShop()"
-                    }"
+                        ? "activateBestProfessionToolFromPanel"
+                        : "upgradeProfessionToolFromPanel"
+                    }('${model.definition.toolType}')"
+                    ${!hasOwnedTool && model.isQueued ? "disabled" : ""}
                 >
                     ${hasOwnedTool
                         ? "Załóż " + model.bestOwnedTool.name
-                        : "Przejdź do kupca"
+                        : model.isQueued ? "W kolejce" : "Wytwórz"
                     }
                 </button>
             </div>
@@ -643,10 +657,6 @@ function getProfessionToolUpgradeBlockedMessage(
         return "To narzędzie jest już w kolejce wytwarzania.";
     }
 
-    if (!model?.activeTool) {
-        return "Najpierw załóż narzędzie profesji.";
-    }
-
     if (!model.upgradeRecipe || !model.nextTool) {
         return "To narzędzie ma już rangę mistrzowską.";
     }
@@ -779,14 +789,6 @@ function openProfessionToolsInventory() {
     if (typeof showHeroTab === "function") {
         showHeroTab(
             "profession-tools"
-        );
-    }
-}
-
-function openProfessionToolShop() {
-    if (typeof showScreen === "function") {
-        showScreen(
-            "screen-shop"
         );
     }
 }

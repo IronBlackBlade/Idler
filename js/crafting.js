@@ -327,11 +327,11 @@ function createCraftingQueueJob(recipe, craftCount) {
   const activeProfessionToolId = resultItem?.toolType
     ? player.professionTools?.[resultItem.toolType]
     : null;
-  const shouldReplaceActiveTool = Boolean(
-    sourceItemId &&
-    activeProfessionToolId === sourceItemId &&
-    sourceQuantityBeforeReservation <= sourceQuantityToReserve,
-  );
+  // Nowe narzędzie (bez poprzednika) zakłada się samo, gdy slot jest pusty.
+  const shouldReplaceActiveTool = sourceItemId
+    ? activeProfessionToolId === sourceItemId &&
+      sourceQuantityBeforeReservation <= sourceQuantityToReserve
+    : Boolean(isToolUpgrade && !activeProfessionToolId);
 
   return {
     id:
@@ -2628,7 +2628,8 @@ function notifyCraftingQueueJobCompleted(recipe, job) {
 
   const isToolUpgrade =
     typeof isProfessionToolUpgradeRecipe === "function" &&
-    isProfessionToolUpgradeRecipe(recipe);
+    isProfessionToolUpgradeRecipe(recipe) &&
+    Boolean(recipe.upgradeFromItemId);
 
   const message = isToolUpgrade
     ? "Ulepszono narzędzie: " + resultName

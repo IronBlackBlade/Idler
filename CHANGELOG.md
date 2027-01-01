@@ -1,3 +1,8 @@
+## [0.5.257] - Wszystkie narzędzia się wytwarza
+
+- Kupiec nie sprzedaje już narzędzi profesji; pierwszy poziom wytwarza się w panelu narzędzia (2 min, miedź i kamień lub węgiel, 100 złota).
+- Posiadane narzędzia zostają bez zmian.
+
 ## [0.5.256] - Ulepszenia narzędzi z czasem i większym EXP
 
 - Ulepszenia narzędzi trwają 15 min / 1 h / 4 h / 8 h i dają dużo więcej EXP wytwarzania.
