@@ -486,7 +486,7 @@ test("półprodukty (sztabki, osełki) powstają natychmiast, bez kolejki; sprz�
     await g.close();
 });
 
-/* EXP craftingu: komplet z progu daje ok. 70% drogi do następnego, resztę dają dodatkowe półprodukty. */
+/* EXP craftingu: komplet z progu daje najwyżej 70% drogi do następnego, resztę dają dodatkowe półprodukty. */
 test("crafting: komplet z półproduktami nie wystarcza sam na następny próg, ale daje większość drogi", async () => {
     const g = await openGame();
     const r = await g.evaluate(() => {
@@ -516,7 +516,7 @@ test("crafting: komplet z półproduktami nie wystarcza sam na następny próg, 
             .sort((a, b) => a[0] - b[0]).map(entry => entry[1]), outfitLevels: professionOutfits.crafting.tiers.map(t => t.level) };
     });
     r.tiers.forEach((tier, i) => {
-        assert.ok(tier.share >= 0.6 && tier.share <= 0.85, "próg " + tier.level + ": komplet daje " + tier.share.toFixed(2));
+        assert.ok(tier.share >= 0.6 && tier.share <= 0.7, "próg " + tier.level + ": komplet daje " + tier.share.toFixed(2));
         assert.ok(i === 0 || tier.item >= r.tiers[i - 1].item, "próg " + tier.level + ": nie mniej EXP niż niższy");
     });
     assert.deepEqual(r.halfByLevel, [...r.halfByLevel].sort((a, b) => a - b), "wyższy półprodukt nie daje mniej");

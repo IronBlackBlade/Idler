@@ -1,3 +1,8 @@
+## [0.5.260] - Komplet daje najwyżej 70% drogi do następnego progu
+
+- Komplet z półproduktami daje teraz 60–70% drogi do następnego progu wytwarzania.
+- Mniej EXP za półprodukty od 35 poziomu, wyrównany EXP za sprzęt.
+
 ## [0.5.259] - Trochę mniej EXP za sprzęt na poziomach 30–55
 
 - Sprzęt: poziom 30 i 40 o 6% mniej EXP, poziomy 45–55 o ok. 15% mniej.

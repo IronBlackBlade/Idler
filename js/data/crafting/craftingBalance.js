@@ -23,12 +23,12 @@ const craftingBalance = {
      * Przy zmianie krzywej poziomów te liczby trzeba przeliczyć.
      */
     gearExpByLevel: {
-      1: 84, 5: 492, 10: 1108, 15: 2250, 20: 4004, 25: 6843, 30: 22500,
-      40: 22500, 45: 23800, 50: 33200, 55: 45400, 60: 77281, 65: 104989,
+      1: 84, 5: 492, 10: 1000, 15: 2090, 20: 3660, 25: 6400, 30: 21500,
+      40: 21500, 45: 28000, 50: 38000, 55: 49200, 60: 73700, 65: 101400,
     },
     halfProductExpByLevel: {
       1: 6, 5: 25, 10: 56, 15: 108, 20: 193, 25: 322,
-      35: 1283, 45: 1603, 50: 2209, 55: 2972, 60: 3917,
+      35: 600, 45: 962, 50: 1325, 55: 1783, 60: 2350,
     },
     // Stroje i biżuteria zawodów: surowy EXP za sekundę (stopień 1 = min, stopień 10 = max).
     outfitExpPerSecond: { min: 1, max: 3 },
