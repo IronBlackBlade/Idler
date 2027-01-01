@@ -50,7 +50,14 @@ const IdlerCloudSave = (function () {
   let syncedUserId = null;
   let timer = null;
   let busy = false;
+  // Czy udało się już porównać zapisy po zalogowaniu (bez tego ponawiamy próbę).
+  let initialSyncDone = false;
   const listeners = new Set();
+  // Po tylu ms od otwarcia gry porównujemy już bieżący zapis, a nie ten sprzed otwarcia.
+  const BOOT_SNAPSHOT_MS = 60 * 1000;
+  const bootAt = Date.now();
+  // Czas zapisu sprzed tej sesji: ten plik wczytuje się, zanim gra cokolwiek zapisze.
+  let bootSavedTime = null;
 
   // ---------- Stan i zdarzenia ----------
 
@@ -61,7 +68,19 @@ const IdlerCloudSave = (function () {
       message: state.message,
       flagged: state.flagged,
       flagReason: state.flagReason,
+      waitingForSave: isWaitingForSave(),
     };
+  }
+
+  // Na tym urządzeniu nie ma jeszcze postaci, a zapisu z chmury nie udało się (jeszcze) sprawdzić.
+  function isWaitingForSave() {
+    if (!userId || initialSyncDone || state.status === "conflict") {
+      return false;
+    }
+
+    const local = readLocal();
+
+    return !local || local.pristine;
   }
 
   function getConflict() {
@@ -536,6 +555,7 @@ const IdlerCloudSave = (function () {
       if (!cloud) {
         if (local && foreignLocal) {
           // Zapis lokalny należy do innego konta, a to konto nie ma jeszcze zapisu.
+          initialSyncDone = true;
           conflict = {
             kind: "foreign-new",
             local: describeLocal(local),
@@ -560,6 +580,7 @@ const IdlerCloudSave = (function () {
           localStorage.setItem(OWNER_KEY, userId);
         }
 
+        initialSyncDone = true;
         state.lastSyncedAt = Date.now();
         setState("synced", "");
         return;
@@ -578,23 +599,31 @@ const IdlerCloudSave = (function () {
       }
 
       if (ownLocal && localRevision === cloud.revision) {
+        initialSyncDone = true;
         state.lastSyncedAt = Date.now();
         setState("synced", "");
         return;
       }
+
+      // Gra zapisuje się sama już przy starcie, więc pytamy, czy coś było grane przed otwarciem.
+      const playedTime =
+        bootSavedTime !== null && Date.now() - bootAt < BOOT_SNAPSHOT_MS
+          ? bootSavedTime
+          : local.time;
 
       if (
         ownLocal &&
         localRevision !== null &&
         localRevision < cloud.revision &&
         syncedTime !== null &&
-        local.time - syncedTime <= UNCHANGED_TOLERANCE_MS
+        playedTime - syncedTime <= UNCHANGED_TOLERANCE_MS
       ) {
         // Lokalnie nic ważnego się nie zmieniło, a chmura jest nowsza: bezpiecznie wczytujemy.
         await applyCloudSave();
         return;
       }
 
+      initialSyncDone = true;
       raiseConflict(ownLocal ? "diverged" : "first-sync", local, cloud);
     } catch (error) {
       handleError(error);
@@ -612,6 +641,12 @@ const IdlerCloudSave = (function () {
 
     if (["off", "checking", "conflict"].includes(state.status)) {
       return { ok: false, reason: "paused" };
+    }
+
+    // Sprawdzenie po zalogowaniu się nie udało (np. brak sieci): najpierw je powtarzamy.
+    if (!initialSyncDone) {
+      await syncOnLogin();
+      return { ok: state.status === "synced", reason: state.status };
     }
 
     const local = readLocal();
@@ -716,6 +751,14 @@ const IdlerCloudSave = (function () {
   function startTimer() {
     stopTimer();
     timer = setInterval(() => {
+      // Nierozstrzygnięty konflikt wstrzymuje synchronizację, więc o tym przypominamy.
+      if (state.status === "conflict" && typeof showNotification === "function") {
+        showNotification(
+          "Zapis nie jest synchronizowany. Otwórz kartę Konto i wybierz „Rozwiąż konflikt”.",
+          "error",
+        );
+      }
+
       uploadIfNeeded();
     }, UPLOAD_INTERVAL_MS);
   }
@@ -726,6 +769,7 @@ const IdlerCloudSave = (function () {
 
       if (syncedUserId !== userId) {
         syncedUserId = userId;
+        initialSyncDone = false;
         startTimer();
         syncOnLogin();
       }
@@ -757,7 +801,17 @@ const IdlerCloudSave = (function () {
         uploadIfNeeded();
       }
     });
+
+    // Po powrocie sieci od razu dokańczamy nieudane sprawdzenie.
+    window.addEventListener?.("online", () => {
+      if (userId && !initialSyncDone) {
+        syncOnLogin();
+      }
+    });
   }
+
+  // Musi być tutaj, a nie w start(): do DOMContentLoaded gra zdąży już nadpisać zapis.
+  bootSavedTime = readLocal()?.time || null;
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", start);

@@ -133,8 +133,46 @@ function getAvailableTavernOrderTemplates() {
     });
 }
 
+/* Goście zamawiają tylko z kilku najlepszych odblokowanych zamówień – im lepsze, tym częściej. */
+const TAVERN_ORDER_POOL_SIZE = 6;
+/* Za każdy poziom Karczmy ponad wymagany: +10% potraw w zamówieniu, najwyżej +50%. */
+const TAVERN_ORDER_GROWTH_PER_LEVEL = 0.1;
+const TAVERN_ORDER_GROWTH_MAX = 0.5;
+
+function getTavernOrderTemplateValue(template) {
+    return template.requirements.reduce((total, requirement) => {
+        const itemValue = Math.max(1, Number(items[requirement.itemId]?.value) || 1);
+        const average = (requirement.minQuantity + requirement.maxQuantity) / 2;
+        return total + itemValue * average;
+    }, 0) * template.goldMultiplier;
+}
+
+/* Od najtańszego do najlepszego; najstarsze wypadają z puli. */
+function getTavernOrderPool() {
+    return getAvailableTavernOrderTemplates()
+        .sort((a, b) => getTavernOrderTemplateValue(a) - getTavernOrderTemplateValue(b))
+        .slice(-TAVERN_ORDER_POOL_SIZE);
+}
+
+function pickTavernOrderTemplate(pool) {
+    const totalWeight = pool.reduce((total, template, index) => total + index + 1, 0);
+    let roll = Math.random() * totalWeight;
+
+    for (let index = 0; index < pool.length; index++) {
+        roll -= index + 1;
+        if (roll < 0) return pool[index];
+    }
+
+    return pool[pool.length - 1];
+}
+
+function getTavernOrderQuantityMultiplier(template, tavernLevel) {
+    const levelsAbove = Math.max(0, tavernLevel - template.requiredTavernLevel);
+    return 1 + Math.min(TAVERN_ORDER_GROWTH_MAX, levelsAbove * TAVERN_ORDER_GROWTH_PER_LEVEL);
+}
+
 function generateTavernOrder(excludedTemplateIds = []) {
-    const availableTemplates = getAvailableTavernOrderTemplates();
+    const availableTemplates = getTavernOrderPool();
 
     if (availableTemplates.length === 0) {
         return null;
@@ -146,16 +184,18 @@ function generateTavernOrder(excludedTemplateIds = []) {
     const templatePool = preferredTemplates.length > 0
         ? preferredTemplates
         : availableTemplates;
-    const template = templatePool[
-        getRandomInteger(0, templatePool.length - 1)
-    ];
+    const template = pickTavernOrderTemplate(templatePool);
+    const quantityMultiplier = getTavernOrderQuantityMultiplier(
+        template,
+        getTavernKitchen().level
+    );
     const requirements = template.requirements.map(requirement => {
         return {
             itemId: requirement.itemId,
-            quantity: getRandomInteger(
+            quantity: Math.round(getRandomInteger(
                 requirement.minQuantity,
                 requirement.maxQuantity
-            )
+            ) * quantityMultiplier)
         };
     });
     const mealValue = requirements.reduce((total, requirement) => {

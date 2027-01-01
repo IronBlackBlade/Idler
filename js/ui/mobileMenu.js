@@ -221,6 +221,26 @@
             query.addListener(onChange);
         }
 
+        // iPhone po zamknięciu klawiatury potrafi zostawić dolny pasek
+        // w połowie ekranu. Przesunięcie strony o 1 px i z powrotem
+        // wymusza ponowne ustawienie przyklejonych elementów.
+        document.addEventListener("focusout", function (event) {
+            if (!event.target.matches || !event.target.matches("input, textarea, select")) {
+                return;
+            }
+
+            window.setTimeout(function () {
+                const active = document.activeElement;
+
+                if (active && active.matches("input, textarea, select")) {
+                    return;
+                }
+
+                window.scrollBy(0, 1);
+                window.scrollBy(0, -1);
+            }, 300);
+        });
+
         syncTopbar();
         window.setInterval(syncTopbar, SYNC_INTERVAL_MS);
     }

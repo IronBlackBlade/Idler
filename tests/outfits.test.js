@@ -13,15 +13,21 @@ test("strój górnika: uszycie z zakładki „Zawód” pobiera koszt i daje pre
         showScreen("screen-crafting");
         setCraftingCategory("profession_outfit");
     });
+    /* Karty są zwinięte jak receptury: najpierw klik w nagłówek. */
+    await g.page.click("#crafting-list .outfit-card .crafting-item-header");
     await g.page.click("#crafting-list .outfit-card button");
+    /* Szycie trwa 5 minut, więc przewijamy zegar. */
+    assert.equal(await g.evaluate(() => getOutfitTier("mining")), 0);
+    await g.skip(5 * 60000);
+    await g.advance(2000);
     const r = await g.evaluate(() => ({
         tier: getOutfitTier("mining"), gold: player.gold, stone: getInventoryItemQuantity("stone"),
         exp: getProfessionSkillBonus("mining", "expPercent"),
         other: getProfessionSkillBonus("herbalism", "expPercent"),
-        next: document.querySelector("#crafting-list .outfit-card button").textContent,
+        next: document.querySelector("#crafting-list .outfit-card .crafting-level-lock-message").textContent.trim(),
         disabled: document.querySelector("#crafting-list .outfit-card button").disabled
     }));
-    assert.deepEqual(r, { tier: 1, gold: 0, stone: 0, exp: 1, other: 0, next: "Wymaga poziomu kopania 10", disabled: true });
+    assert.deepEqual(r, { tier: 1, gold: 0, stone: 0, exp: 1, other: 0, next: "🔒 Wymaga poziomu kopania 10", disabled: true });
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });
@@ -39,7 +45,8 @@ test("strój górnika: przykryty ekwipunek nie daje premii do kopania, a stopie�
         const materials = professionOutfits.mining.pieces.ring.tiers[0];
         player.gold = materials.gold;
         Object.entries(materials.materials).forEach(([id, q]) => addItemToInventory(id, q));
-        const ring = [upgradeOutfitPiece("mining", "ring"), getOutfitPieceLevel("mining", "ring"), player.gold,
+        const ring = [upgradeOutfitPiece("mining", "ring"), (player.crafting.queue[0].cycleStartedAt = 1, player.crafting.queue[0].cycleFinishesAt = 2,
+            updateCraftingJob(), player.crafting.queue.length === 0), getOutfitPieceLevel("mining", "ring"), player.gold,
             getProfessionSkillBonus("mining", "speedPercent")];
         player.outfitPieces.mining.ring = 4;
         const capped = getOutfitPieceBlocker("mining", "ring");
@@ -50,7 +57,7 @@ test("strój górnika: przykryty ekwipunek nie daje premii do kopania, a stopie�
     });
     assert.ok(r.before > 0);
     assert.ok(r.after < r.before);
-    assert.deepEqual(r.ring, [true, 1, 0, 1]);
+    assert.deepEqual(r.ring, [true, true, 1, 0, 1]);
     assert.equal(r.capped, "Wymaga stroju na 5. stopniu");
     assert.deepEqual(r.saved, [4, 4]);
     assert.deepEqual(r.reset, [0, 0]);
@@ -158,7 +165,7 @@ test("strój zielarza: osobna podzakładka, poprawne koszty, premie i przebieran
     });
     await g.page.click('#crafting-list [data-outfit-tab="herbalism"]');
     const r = await g.evaluate(() => {
-        const title = document.querySelector("#crafting-list .outfit-card h4").textContent;
+        const title = document.querySelector("#crafting-list .outfit-card .crafting-item-name").textContent;
         const outfit = professionOutfits.herbalism;
         const missing = [...outfit.tiers, ...Object.values(outfit.pieces).flatMap((piece) => piece.tiers)]
             .flatMap((entry) => Object.keys(entry.materials)).filter((id) => !items[id]);
@@ -173,7 +180,7 @@ test("strój zielarza: osobna podzakładka, poprawne koszty, premie i przebieran
         startMining();
         return { title, missing, herbs, gathered, after: getWornOutfit() };
     });
-    assert.equal(r.title, "Strój zielarza");
+    assert.equal(r.title, "🍀 Strój zielarza");
     assert.deepEqual(r.missing, []);
     assert.deepEqual(r.herbs, ["herbalism", 10]);
     assert.ok(r.gathered > 0);
@@ -240,6 +247,69 @@ test("stroje prac w tle: działają bez zakładania, koszty istnieją, nie ma ic
     assert.equal(r.buttons, 0);
     assert.equal(r.tabs, 6);
     assert.match(r.text, /zwrot materiału \+12%/);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
+test("stroje w kolejce wytwarzania: wspólna kolejka, anulowanie zwraca koszt, ukończenie daje EXP", async () => {
+    const g = await openGame({ seed: 1 });
+    const r = await g.evaluate(() => {
+        const cost = professionOutfits.mining.tiers[0];
+        const give = (c) => {
+            player.gold += c.gold;
+            Object.entries(c.materials).forEach(([id, q]) => addItemToInventory(id, q));
+        };
+        player.gold = 0;
+        give(cost);
+        const started = upgradeOutfit("mining");
+        give(cost);
+        const sameAgain = upgradeOutfit("mining");
+        give(professionOutfits.alchemy.tiers[0]);
+        const other = upgradeOutfit("alchemy");
+        const queue = () => getCraftingQueue().map((job) => job.recipeId);
+        const both = queue();
+        cancelCraftingQueueJob(getCraftingQueue()[1].id);
+        const cancelled = queue();
+        currentCraftingCategory = "profession";
+        const exp = () => player.crafting.level * 1000000 + player.crafting.exp;
+        const before = exp();
+        Object.assign(getCraftingQueue()[0], { cycleStartedAt: 1, cycleFinishesAt: Date.now() - 1000 });
+        saveGame(); loadGame();
+        updateCraftingJob();
+        return { started, sameAgain, other, both, cancelled, tier: getOutfitTier("mining"),
+            gained: exp() > before, left: queue() };
+    });
+    assert.deepEqual(r, { started: true, sameAgain: false, other: true, both: ["outfit_mining", "outfit_alchemy"],
+        cancelled: ["outfit_mining"], tier: 1, gained: true, left: [] });
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
+test("stroje w kolejce: stoją za zwykłym przedmiotem, liczą się offline, stare szycie ze zapisu trafia do kolejki", async () => {
+    const g = await openGame({ seed: 1 });
+    const r = await g.evaluate(() => {
+        const now = Date.now();
+        player.outfitJob = { professionId: "mining", slot: null, level: 1, startedAt: now - 1000, finishesAt: now + 60000 };
+        const migrated = getCraftingQueue().map((job) => [job.recipeId, job.reservedGoldCost]);
+        const legacyGone = !player.outfitJob;
+        const recipe = recipes.find((entry) => !isInstantCraftingRecipe(entry) && entry.category !== "materials");
+        const job = createCraftingQueueJob(recipe, 1);
+        getCraftingQueue().unshift(job);
+        const names = getCraftingQueue().map((entry) => getCraftingJobRecipe(entry).name);
+        render(); renderCrafting();
+        const rows = [...document.querySelectorAll(".crafting-queue-item strong")].map((node) => node.textContent);
+        const summary = processOfflineCraftingProgress(now, now + 24 * 3600000);
+        return { migrated: migrated.length === 1 && migrated[0][1] === professionOutfits.mining.tiers[0].gold,
+            legacyGone, name: names[1], rows, tier: getOutfitTier("mining"), left: getCraftingQueue().length,
+            stat: summary.sections[0].stats.find((entry) => entry.label.startsWith("Gotowy strój"))?.value };
+    });
+    assert.equal(r.migrated, true);
+    assert.equal(r.legacyGone, true);
+    assert.match(r.name, /stopień 1/);
+    assert.deepEqual(r.rows, [r.name]);
+    assert.equal(r.tier, 1);
+    assert.equal(r.left, 0);
+    assert.equal(r.stat, r.name);
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });

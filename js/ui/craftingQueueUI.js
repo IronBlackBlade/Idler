@@ -14,7 +14,7 @@ function renderCraftingActivity(container) {
     return;
   }
 
-  const recipe = getCraftingRecipeById(job.recipeId);
+  const recipe = getCraftingJobRecipe(job);
 
   if (!recipe) {
     return;
@@ -24,7 +24,7 @@ function renderCraftingActivity(container) {
   const resultName = resultItem?.name || recipe.name;
   const isToolUpgrade =
     typeof isProfessionToolUpgradeRecipe === "function" &&
-    isProfessionToolUpgradeRecipe(recipe);
+    isProfessionToolUpgradeRecipe(recipe) && Boolean(recipe.upgradeFromItemId);
   const completedCraftCount = Math.min(
     job.totalCraftCount,
     job.completedCraftCount,
@@ -366,7 +366,7 @@ function renderCraftingQueue(container) {
     }
 
     const recipe =
-      getCraftingRecipeById(job.recipeId);
+      getCraftingJobRecipe(job);
 
     if (!recipe) {
       return;
@@ -391,7 +391,7 @@ function renderCraftingQueue(container) {
 
     const isToolUpgrade =
       typeof isProfessionToolUpgradeRecipe === "function" &&
-      isProfessionToolUpgradeRecipe(recipe);
+      isProfessionToolUpgradeRecipe(recipe) && Boolean(recipe.upgradeFromItemId);
     const resultItem =
       items[recipe.resultItemId];
 
@@ -577,14 +577,14 @@ function updateCraftingProgressUI() {
   }
 
   const recipe =
-    getCraftingRecipeById(job.recipeId);
+    getCraftingJobRecipe(job);
   const resultItem = recipe
     ? items[recipe.resultItemId]
     : null;
   const isToolUpgrade = Boolean(
     recipe &&
     typeof isProfessionToolUpgradeRecipe === "function" &&
-    isProfessionToolUpgradeRecipe(recipe),
+    isProfessionToolUpgradeRecipe(recipe) && Boolean(recipe.upgradeFromItemId),
   );
 
   const currentCraftNumber = Math.min(

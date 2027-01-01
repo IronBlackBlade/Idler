@@ -211,7 +211,7 @@ const dungeonKeyDropConfigs = {
     locationId: "forest",
     bossId: "goblin_chief",
     keyItemId: "goblin_hideout_key",
-    bossName: "Goblini Herszt",
+    bossName: "Strażnik Starego Traktu",
     keyName: "Klucz do Kryjówki Goblinów",
     icon: "🗝️",
   },
@@ -229,7 +229,7 @@ const dungeonKeyDropConfigs = {
     locationId: "ruins",
     bossId: "ancient_guardian",
     keyItemId: "guardian_sanctum_key",
-    bossName: "Ostatni Strażnik",
+    bossName: "Ostatni Dowódca",
     keyName: "Klucz do Krypty Ostatniego Przymierza",
     icon: "⚔️",
   },
@@ -238,7 +238,7 @@ const dungeonKeyDropConfigs = {
     locationId: "ice",
     bossId: "frost_queen",
     keyItemId: "frost_citadel_key",
-    bossName: "Królowa Mrozu",
+    bossName: "Władczyni Lodowego Szczytu",
     keyName: "Klucz do Twierdzy Szronu",
     icon: "❄️",
   },
@@ -256,7 +256,7 @@ const dungeonKeyDropConfigs = {
     locationId: "abyss",
     bossId: "abyss_lord",
     keyItemId: "abyss_citadel_key",
-    bossName: "Władca Otchłani",
+    bossName: "Władca Szczeliny",
     keyName: "Klucz do Cytadeli Otchłani",
     icon: "🌌",
   },
@@ -396,12 +396,7 @@ function tryGrantDungeonKey(defeatedEnemy, locationId = player.location) {
   } else {
     progress.bossKillsSinceKey++;
 
-    // Władczyni Lodowego Szczytu: stała szansa 25% na klucz po pierwszym gwarantowanym dropie.
-    // Pozostali bossowie zachowują dotychczasowy system rosnącej szansy.
-    chance =
-      dungeonId === "frostCitadel"
-        ? 25
-        : getGoblinHideoutKeyDropChance(progress.bossKillsSinceKey);
+    chance = getGoblinHideoutKeyDropChance(progress.bossKillsSinceKey);
 
     if (Math.random() * 100 > chance) {
       const nextChance = getGoblinHideoutKeyDropChance(

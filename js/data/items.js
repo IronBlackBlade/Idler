@@ -702,22 +702,22 @@ const items = {
 
     abyss_citadel_key: {
         id: "abyss_citadel_key",
-        name: "Klucz do Cytadeli Otchłani",
+        name: "Klucz do Fortecy Pękniętej Rzeczywistości",
         rarity: "legendary",
         type: "dungeon_key",
         description:
-            "Pozwala rozpocząć wyprawę do Cytadeli Otchłani.",
+            "Pozwala rozpocząć wyprawę do Fortecy Pękniętej Rzeczywistości.",
         value: 0,
         canSell: false
     },
 
     abyss_sovereign_trophy: {
         id: "abyss_sovereign_trophy",
-        name: "Trofeum Suwerena Otchłani",
+        name: "Trofeum Strażnika Rozdarcia",
         rarity: "legendary",
         type: "dungeon_reward",
         description:
-            "Dowód ukończenia Cytadeli Otchłani.",
+            "Dowód pokonania Strażnika Rozdarcia w Fortecy Pękniętej Rzeczywistości.",
         value: 0,
         canSell: false
     },

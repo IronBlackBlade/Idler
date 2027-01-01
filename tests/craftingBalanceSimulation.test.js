@@ -14,7 +14,7 @@ test("symulator ładuje pełne dane craftingu i dynamiczne receptury tier 13–1
   const data = loadGameData();
 
   assert.equal(Object.keys(data.items).length, 685);
-  assert.equal(data.recipes.length, 276);
+  assert.equal(data.recipes.length, 282);
   assert.equal(data.recipes.filter(recipe => recipe.category === "materials").length, 42);
   assert.equal(data.recipes.filter(recipe => Number(recipe.tier) === 13).length, 15);
   assert.equal(data.recipes.filter(recipe => Number(recipe.tier) === 14).length, 15);
@@ -38,7 +38,7 @@ test("symulacja uwzględnia wszystkie składniki i zwraca powtarzalne wyniki", (
   const first = simulateCraftingBalance({ combatDps: 100 });
   const second = simulateCraftingBalance({ combatDps: 100 });
 
-  assert.equal(first.dataSummary.recipeCount, 276);
+  assert.equal(first.dataSummary.recipeCount, 282);
   assert.equal(first.dataSummary.instantMaterialRecipes, 42);
   assert.equal(first.unresolvedMaterials.length, 0);
   assert.ok(first.progression.hoursTo100 > 0);

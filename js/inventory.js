@@ -1212,19 +1212,44 @@ function getProfessionMasteryBonus(toolType, bonusName) {
   return 0;
 }
 
+/* Ulepszenie narzędzia czekające w kolejce wytwarzania (albo null). */
+function getQueuedProfessionToolUpgrade(toolType) {
+  const job = player.crafting?.queue?.find(
+    (queueJob) => queueJob.professionToolUpgrade?.toolType === toolType,
+  );
+
+  return job?.professionToolUpgrade || null;
+}
+
+/*
+ * Narzędzie, którego bonus teraz działa. Gdy założone narzędzie jest właśnie
+ * ulepszane (zostało zabrane z plecaka), działa dalej do końca pracy.
+ */
+function getWorkingProfessionToolId(toolType) {
+  ensureProfessionToolsState();
+
+  const itemId = player.professionTools[toolType];
+
+  if (itemId) {
+    if (getInventoryItemQuantity(itemId) > 0) {
+      return itemId;
+    }
+
+    player.professionTools[toolType] = null;
+  }
+
+  const upgrade = getQueuedProfessionToolUpgrade(toolType);
+
+  return upgrade?.shouldReplaceActiveTool ? upgrade.sourceItemId : null;
+}
+
 function getProfessionToolBonus(toolType, bonusName) {
   ensureProfessionToolsState();
 
   const masteryBonus = getProfessionMasteryBonus(toolType, bonusName);
-  const itemId = player.professionTools[toolType];
+  const itemId = getWorkingProfessionToolId(toolType);
 
   if (!itemId) {
-    return masteryBonus;
-  }
-
-  if (getInventoryItemQuantity(itemId) <= 0) {
-    player.professionTools[toolType] = null;
-
     return masteryBonus;
   }
 

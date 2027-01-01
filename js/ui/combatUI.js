@@ -1120,7 +1120,20 @@ function renderCombat() {
             ember_stalker: "assets/enemies/ember_stalker.webp",
             obsidian_sage: "assets/enemies/obsidian_sage.webp",
             inferno_colossus: "assets/enemies/inferno_colossus.webp",
-            flame_tyrant: "assets/enemies/flame_tyrant.webp"
+            flame_tyrant: "assets/enemies/flame_tyrant.webp",
+            // Ziemie Pękniętej Rzeczywistości (Polowanie 6).
+            memory_devourer: "assets/enemies/memory_devourer.webp",
+            dimension_weaver: "assets/enemies/dimension_weaver.webp",
+            nameless_observer: "assets/enemies/nameless_observer.webp",
+            void_herald: "assets/enemies/void_herald.webp",
+            rift_architect: "assets/enemies/rift_architect.webp",
+            abyss_lord: "assets/enemies/abyss_lord.webp",
+            // Forteca Pękniętej Rzeczywistości (Loch 6).
+            memory_keeper: "assets/enemies/memory_keeper.webp",
+            rift_stalker: "assets/enemies/rift_stalker.webp",
+            void_seer: "assets/enemies/void_seer.webp",
+            chaos_colossus: "assets/enemies/chaos_colossus.webp",
+            abyss_citadel_sovereign: "assets/enemies/abyss_citadel_sovereign.webp"
         };
         // Podczas przygotowania lochu renderujemy pierwszą salę, zanim enemy
         // zostanie zastąpiony przeciwnikiem z tej sali. Wtedy źródłem ID jest firstRoom.

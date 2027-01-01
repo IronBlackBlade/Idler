@@ -60,7 +60,7 @@ test("lore pokrywa wszystkich przeciwników i bossów z gry, bez duplikatów i b
     assert.deepEqual(r.bossMismatch, []);
     assert.deepEqual(r.badRegion, []);
     assert.deepEqual(r.statKeys, []);
-    assert.deepEqual(r.categoriesUsed, ["anomaly", "construct", "flow", "nature"]);
+    assert.deepEqual(r.categoriesUsed, ["anomaly", "construct", "flow", "nature", "undead"]);
     assert.doesNotMatch(r.json, /krasnolud/i);
     await g.close();
 });

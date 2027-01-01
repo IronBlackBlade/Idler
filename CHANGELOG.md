@@ -1,3 +1,122 @@
+## [0.5.261] - Wdrożenie lokacji i lochu 6
+
+- Dodano zatwierdzone grafiki 16:9 dla Ziem Pękniętej Rzeczywistości: tło lokacji oraz portrety przeciwników i bossa.
+- Cytadelę Otchłani zastąpiono Fortecą Pękniętej Rzeczywistości; dodano grafikę główną i osobne tła pięciu pomieszczeń.
+- Zaktualizowano nazwy przeciwników, klucza i trofeum oraz wpisy bestiariusza zgodnie z zatwierdzonym kodeksem.
+- Zachowano dotychczasowe identyfikatory, poziom lochu, statystyki, nagrody, dropy i mechanikę, aby nie naruszyć istniejących zapisów.
+
+## [0.5.260] - Komplet daje najwyżej 70% drogi do następnego progu
+
+- Komplet z półproduktami daje teraz 60–70% drogi do następnego progu wytwarzania.
+- Mniej EXP za półprodukty od 35 poziomu, wyrównany EXP za sprzęt.
+
+## [0.5.259] - Trochę mniej EXP za sprzęt na poziomach 30–55
+
+- Sprzęt: poziom 30 i 40 o 6% mniej EXP, poziomy 45–55 o ok. 15% mniej.
+- Komplet z półproduktami daje teraz ok. 70–82% drogi do następnego progu.
+
+## [0.5.258] - Składniki narzędzi z ich profesji
+
+- Każde narzędzie (wytworzenie i ulepszenia) wymaga składników ze swojej profesji oraz sztabek, kamienia i podobnych materiałów.
+
+## [0.5.257] - Wszystkie narzędzia się wytwarza
+
+- Kupiec nie sprzedaje już narzędzi profesji; pierwszy poziom wytwarza się w panelu narzędzia (2 min, miedź i kamień lub węgiel, 100 złota).
+- Posiadane narzędzia zostają bez zmian.
+
+## [0.5.256] - Ulepszenia narzędzi z czasem i większym EXP
+
+- Ulepszenia narzędzi trwają 15 min / 1 h / 4 h / 8 h i dają dużo więcej EXP wytwarzania.
+- Przycisk „Ulepsz” w panelu narzędzia dodaje pracę do kolejki zamiast ulepszać natychmiast.
+- Ulepszane narzędzie daje swój bonus do końca pracy.
+
+## [0.5.255] - WIĘCEJ PÓŁPRODUKTÓW, TAŃSZE WYTWARZANIE
+
+- Sprzęt i biżuteria biorą więcej półproduktów: od 10 poziomu 1,5 raza, od 30 poziomu 2 razy.
+- Koszt złota za sprzęt od 10 poziomu spadł o połowę, a za półprodukty o 2/3 (od 10 poziomu) i 3/4 (od 30).
+- EXP za sztuki bez zmian; komplet z półproduktami daje teraz 70–88% drogi do następnego progu.
+
+## [0.5.254] - MNIEJ EXP ZA STROJE
+
+- Stroje i biżuteria dają 5 razy mniej EXP wytwarzania niż w 0.5.252–0.5.253: są dodatkiem, a nie skrótem przez progi.
+
+## [0.5.253] - KOMPLETY I PÓŁPRODUKTY
+
+- Komplet z danego progu (razem ze zużytymi półproduktami) daje około 70% drogi do następnego progu; resztę trzeba dobić półproduktami.
+- EXP półproduktów zależy od ich poziomu i jest wyrównane: około 100 dodatkowych na próg.
+
+## [0.5.252] - PORZĄDEK W EXP WYTWARZANIA
+
+- EXP za ekwipunek zależy od czasu wytwarzania, a lepsze przedmioty dają więcej na minutę; klepanie najtańszego miecza przestało się najbardziej opłacać.
+- Stroje i biżuteria dają EXP w tym samym tempie co ekwipunek (dużo więcej niż dotąd).
+- Strój rzemieślnika wymaga najwyżej 65 poziomu wytwarzania (dotąd 100).
+
+## [0.5.251] - OKNO WCZYTYWANIA ZAPISU Z CHMURY
+
+- Na urządzeniu bez postaci po zalogowaniu gra pokazuje „Wczytuję Twój zapis”, a gdy się nie uda, mówi o tym zamiast pokazywać sam poziom 1.
+
+## [0.5.250] - SYNCHRONIZACJA ZAPISU MIĘDZY URZĄDZENIAMI
+
+- Urządzenie ze starym zapisem samo pobiera nowszy z chmury (autozapis przy starcie już w tym nie przeszkadza).
+- Po nieudanym sprawdzeniu (brak sieci) synchronizacja jest ponawiana.
+- Przy nierozstrzygniętym konflikcie gra przypomina, że zapis się nie synchronizuje.
+
+## [0.5.249] - SZYBSZE POZIOMY WYTWARZANIA (TEST)
+
+- Próg EXP wytwarzania rośnie łagodniej: na poziomie 100 mnożnik 20 zamiast 65,79.
+- Zdobyte EXP zostaje; po wczytaniu należne poziomy przyznają się same.
+
+## [0.5.248] - STROJE W KOLEJCE WYTWARZANIA
+
+- Stroje i biżuteria zawodów trafiają do tej samej kolejki co broń i zbroje.
+- Można je anulować (zwrot kosztów), przestawiać i nadać im priorytet; liczą się też offline.
+- Można zlecić kilka różnych strojów naraz; ten sam element dopiero po ukończeniu poprzedniego poziomu.
+- Trwające szycie ze starego zapisu przenosi się do kolejki z zachowaniem czasu.
+
+## [0.5.247] - Zamówienia gości rosną z postępem
+
+- Goście zamawiają z 6 najlepszych odblokowanych zamówień, a lepsze trafiają się częściej; najtańsze z czasem znikają.
+- Z poziomem Karczmy rośnie liczba potraw (do +50%), a razem z nią nagroda.
+
+## [0.5.246] - Nieumarli w Bestiariuszu
+
+- Przeciwnicy z Krypty Ostatniego Przymierza mają własną kategorię „💀 Nieumarli” zamiast ikony „❓”, razem z filtrem.
+
+## [0.5.245] - Zadania na polowanie znów naliczają postęp
+
+- Po zmianie nazw potworów część zadań szukała starych nazw i nie liczyła zabójstw. Zadania i ich opisy mają teraz aktualne nazwy, a zapisany postęp zostaje.
+
+## [0.5.244] - Klucze do lochów
+
+- Białe Rubieże mają te same szanse na klucz co reszta lokacji (działa tam też talent towarzysza, a Dziennik pokazuje prawdziwą szansę).
+- Komunikaty o kluczach używają aktualnych nazw bossów.
+
+## [0.5.243] - Drzewko walki na telefonie i dolny pasek
+
+- Po wyborze ścieżki drzewko walki jest wyśrodkowane, a obie klasy broni stoją obok siebie.
+- Próba naprawy dolnego paska, który na iPhonie czasem zostawał w połowie ekranu.
+
+## [0.5.242] - Jednakowe strzałki w menu
+
+- Zwinięte i rozwinięte działy menu mają tę samą złotą strzałkę (na iPhonie zwinięte pokazywały niebieskie emoji).
+
+## [0.5.241] - Podsumowanie offline się nie rozjeżdża
+
+- Długa nazwa bossa przechodzi pod podpis zamiast ściskać go do jednej litery w wierszu.
+
+## [0.5.240] - Wersja gry w menu na telefonie
+
+- Numer wersji widać w rozwijanym menu pod przyciskiem „Ustawienia”.
+
+## [0.5.239] - Stroje wyglądają jak receptury
+
+- Zakładka „Zawód” ma teraz ten sam układ co wytwarzanie uzbrojenia: zwijane karty ze znacznikami, zielone oznaczenie gotowych, kafelki materiałów z podpowiedzią skąd je zdobyć.
+
+## [0.5.238] - Czas wytwarzania strojów i EXP rzemiosła
+
+- Stroje powstają od 5 minut (1. stopień) do 12 godzin (10.), biżuteria o połowę krócej. Jedno naraz, także offline; można anulować ze zwrotem kosztów.
+- Po ukończeniu wpada EXP rzemiosła. Premie do szybkości wytwarzania skracają czas.
+
 ## [0.5.237] - Korekta kolejności Lochu 5
 - Przywrócono zgodny z dokumentacją układ pięciu pomieszczeń Świątyni Żaru.
 - Poprawiono nazwy przeciwników: Popielny Skarabeusz, Obsydianowy Rozpruwacz, Lawowy Pełzacz, Strażnik Żaru oraz Władca Magmy.

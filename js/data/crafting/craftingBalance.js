@@ -1,4 +1,13 @@
 const craftingBalance = {
+  /*
+   * Od tych progów sprzęt i biżuteria biorą więcej półproduktów (quantity),
+   * a sam półprodukt z tego poziomu kosztuje mniej złota (gold).
+   */
+  halfProductScaling: [
+    { minLevel: 30, quantity: 2, gold: 1 / 4 },
+    { minLevel: 10, quantity: 1.5, gold: 1 / 3 },
+  ],
+
   experience: {
     base: 300,
     linearPerLevel: 110,
@@ -7,10 +16,22 @@ const craftingBalance = {
     // Mnożnik całej krzywej poziomów wytwarzania (0.6 = o 40% mniej EXP na poziom).
     levelCurveMultiplier: 0.6,
     defaultRecipeExp: 10,
-    // Wytworzenie sztuki ekwipunku to kamień milowy: wielokrotność EXP receptury.
-    gearMultiplier: 6,
-    // Zestawy (tier 13+) – najcenniejsze wytworzenia.
-    setGearMultiplier: 10,
+    /*
+     * Surowy EXP (przed skalą zawodów 0,6) według wymaganego poziomu receptury.
+     * Cel: komplet 10 sztuk z danego progu razem z półproduktami, które zużywa,
+     * daje ok. 70% drogi do następnego progu; resztę (ok. 100 półproduktów) trzeba dofarmić.
+     * Przy zmianie krzywej poziomów te liczby trzeba przeliczyć.
+     */
+    gearExpByLevel: {
+      1: 84, 5: 492, 10: 1000, 15: 2090, 20: 3660, 25: 6400, 30: 21500,
+      40: 21500, 45: 28000, 50: 38000, 55: 49200, 60: 73700, 65: 101400,
+    },
+    halfProductExpByLevel: {
+      1: 6, 5: 25, 10: 56, 15: 108, 20: 193, 25: 322,
+      35: 600, 45: 962, 50: 1325, 55: 1783, 60: 2350,
+    },
+    // Stroje i biżuteria zawodów: surowy EXP za sekundę (stopień 1 = min, stopień 10 = max).
+    outfitExpPerSecond: { min: 1, max: 3 },
   },
 
   queue: {

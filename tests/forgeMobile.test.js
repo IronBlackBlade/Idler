@@ -107,17 +107,15 @@ test("wytwarzanie: kliknięcie w składnik otwiera źródło lub listę źróde�
     assert.equal(r.popup, false, "jedno źródło otwiera się bez listy");
     const popup = await g.evaluate(() => {
         const multi = Object.keys(items).find(id => getCraftingMaterialSourceOptions(id).length > 1);
-        if (!multi) return { skipped: true };
+        if (!multi) return { n: 0 };
         openCraftingMaterialSource(multi);
         const p = document.getElementById("crafting-material-source-popup");
         const n = p ? p.querySelectorAll("button").length : 0;
         closeCraftingMaterialSourcePopup();
         return { n, closed: !document.getElementById("crafting-material-source-popup") };
     });
-    if (!popup.skipped) {
-        assert.ok(popup.n > 1, "kilka źródeł → lista wyboru");
-        assert.equal(popup.closed, true);
-    }
+    assert.ok(popup.n > 1, "kilka źródeł → lista wyboru");
+    assert.equal(popup.closed, true);
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });

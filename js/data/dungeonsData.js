@@ -478,109 +478,85 @@ const dungeons = {
     },
     abyssCitadel: {
         id: "abyssCitadel",
-        name: "Cytadela Otchłani",
-        icon: "🌌",
+        name: "Forteca Pękniętej Rzeczywistości",
+        description: "Tajemnicza fortyfikacja na obszarze dotkniętym Wielkim Rozdarciem. Fragmenty murów unoszą się nad ziemią, a układ wnętrza nie odpowiada architekturze widocznej z zewnątrz. Nie wiadomo, kto ją zbudował.",
+        icon: "🏰",
+        coverImage: "assets/locations/dungeon_fractured_fortress.webp",
         keyItemId: "abyss_citadel_key",
         recommendedLevel: 80,
 
         rooms: [
             {
                 id: "memory_keeper",
-                name: "Strażnik wspomnień",
+                roomName: "Pęknięta Brama",
+                image: "assets/locations/dungeon_fractured_fortress_broken_gate.webp",
+                name: "Rozdarci Wędrowcy",
                 hp: 4926,
                 attack: 391,
                 gold: 45116,
                 exp: 76735,
                 loot: [
-                    {
-                        item: "memory_fragment",
-                        chance: 65
-                    },
-                    {
-                        item: "crystallized_thought",
-                        chance: 40
-                    }
+                    { item: "memory_fragment", chance: 65 },
+                    { item: "crystallized_thought", chance: 40 }
                 ]
             },
             {
                 id: "rift_stalker",
-                name: "Tropiciel Rozdarcia",
+                roomName: "Sala Zniekształceń",
+                image: "assets/locations/dungeon_fractured_fortress_distortions.webp",
+                name: "Przestrzenny Łowca",
                 hp: 6328,
                 attack: 429,
                 gold: 56432,
                 exp: 97577,
                 loot: [
-                    {
-                        item: "dimensional_thread",
-                        chance: 65
-                    },
-                    {
-                        item: "spatial_gland",
-                        chance: 35
-                    }
+                    { item: "dimensional_thread", chance: 65 },
+                    { item: "spatial_gland", chance: 35 }
                 ]
             },
             {
                 id: "void_seer",
-                name: "Wieszcz Pustki",
+                roomName: "Rozdarty Dziedziniec",
+                image: "assets/locations/dungeon_fractured_fortress_shattered_courtyard.webp",
+                name: "Odłamek Strażnika",
                 hp: 8194,
                 attack: 476,
                 gold: 71370,
                 exp: 122208,
                 loot: [
-                    {
-                        item: "astral_pupil",
-                        chance: 55
-                    },
-                    {
-                        item: "dark_matter",
-                        chance: 40
-                    }
+                    { item: "astral_pupil", chance: 55 },
+                    { item: "dark_matter", chance: 40 }
                 ]
             },
             {
                 id: "chaos_colossus",
-                name: "Kolos Chaosu",
+                roomName: "Komnata Echa",
+                image: "assets/locations/dungeon_fractured_fortress_echo_chamber.webp",
+                name: "Zniekształcony Obrońca",
                 hp: 11272,
                 attack: 535,
                 gold: 92042,
                 exp: 158681,
                 loot: [
-                    {
-                        item: "rift_core",
-                        chance: 60
-                    },
-                    {
-                        item: "interdimensional_bone",
-                        chance: 45
-                    },
-                    {
-                        item: "chaos_essence",
-                        chance: 25
-                    }
+                    { item: "rift_core", chance: 60 },
+                    { item: "interdimensional_bone", chance: 45 },
+                    { item: "chaos_essence", chance: 25 }
                 ]
             },
             {
                 id: "abyss_citadel_sovereign",
-                name: "Suweren Otchłani",
+                roomName: "Serce Fortecy",
+                image: "assets/locations/dungeon_fractured_fortress_heart.webp",
+                name: "Strażnik Rozdarcia",
                 hp: 33816,
                 attack: 856,
                 gold: 181066,
                 exp: 316887,
                 isBoss: true,
                 loot: [
-                    {
-                        item: "abyss_heart",
-                        chance: 100
-                    },
-                    {
-                        item: "chaos_essence",
-                        chance: 80
-                    },
-                    {
-                        item: "dark_matter",
-                        chance: 70
-                    }
+                    { item: "abyss_heart", chance: 100 },
+                    { item: "chaos_essence", chance: 80 },
+                    { item: "dark_matter", chance: 70 }
                 ]
             }
         ],
@@ -592,10 +568,7 @@ const dungeons = {
             gold: 206717,
             exp: 361886,
             items: [
-                {
-                    item: "abyss_sovereign_trophy",
-                    quantity: 1
-                }
+                { item: "abyss_sovereign_trophy", quantity: 1 }
             ]
         }
     },

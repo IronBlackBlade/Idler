@@ -71,6 +71,7 @@ function processOfflineCraftingProgress(
     let completedJobCount = 0;
     let totalCraftingExp = 0;
     let processedJobs = 0;
+    const finishedOutfits = [];
 
     /*
      * Kolejka ma maksymalnie dziesięć
@@ -115,6 +116,10 @@ function processOfflineCraftingProgress(
             break;
         }
 
+        const outfitName = activeJob.outfit && typeof getCraftingJobRecipe === "function"
+            ? getCraftingJobRecipe(activeJob)?.name
+            : null;
+
         const cycleResult =
             completeCraftingQueueCycle(
                 activeJob,
@@ -135,6 +140,7 @@ function processOfflineCraftingProgress(
 
         if (cycleResult.jobFinished) {
             completedJobCount++;
+            if (outfitName) finishedOutfits.push(outfitName);
         }
 
         const completionResult =
@@ -250,6 +256,10 @@ function processOfflineCraftingProgress(
             prefix: "+"
         }
     ];
+
+    finishedOutfits.forEach((name) => {
+        summaryStats.push({ label: "Gotowy strój / biżuteria", value: name });
+    });
 
     if (refundedMaterialCount > 0) {
         summaryStats.push({

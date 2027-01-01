@@ -363,6 +363,7 @@ function resetPlayer() {
     delete player.wornOutfit;
     delete player.outfitPreference;
     delete player.outfitPieces;
+    delete player.outfitJob;
 
     player.gold = 0;
     player.exp = 0;

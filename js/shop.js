@@ -100,10 +100,6 @@ const shopCategories = [
 
     subcategories: [
       {
-        id: "profession_tools",
-        name: "🛠️ Narzędzia",
-      },
-      {
         id: "fishing_supplies",
         name: "🎣 Zaopatrzenie",
       },
@@ -383,40 +379,6 @@ function rebuildShopItems() {
       type,
     });
   });
-
-  // ==================================================
-  // 2. NARZĘDZIA PROFESJI
-  //    professionTools.js
-  // ==================================================
-
-  if (typeof professionToolItems !== "undefined") {
-    Object.values(professionToolItems).forEach((item) => {
-      if (!item || item.type !== "profession_tool" || item.toolTier !== 1) {
-        return;
-      }
-
-      const price = Number(item.shopPrice);
-
-      if (!Number.isFinite(price) || price <= 0) {
-        console.warn("Brak prawidłowej ceny narzędzia:", item.id);
-
-        return;
-      }
-
-      rebuiltShopItems.push({
-        itemId: item.id,
-        price,
-        category: "profession",
-        subcategory: "profession_tools",
-        type: "profession_tool",
-
-        // Zachowujemy dodatkowe dane
-        // na wypadek przyszłych potrzeb.
-        toolType: item.toolType,
-        toolTier: item.toolTier,
-      });
-    });
-  }
 
   // ==================================================
   // 3. PRZYNĘTY WĘDKARSKIE

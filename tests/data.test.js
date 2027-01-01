@@ -32,14 +32,15 @@ test("drzewka umiejętności: wymagania wskazują istniejące umiejętności", a
 test("umiejętność z niespełnionym wymaganiem nie może być rozwinięta", async () => {
     const g = await openGame();
     const r = await g.evaluate(() => {
-        const id = Object.keys(skills).find((k) => (getSkillPrerequisites(k) || []).length > 0);
-        if (!id) return { skip: true };
+        const id = Object.keys(skills).find((k) => getSkillPrerequisites(skills[k]).length > 0);
+        if (!id) return { id: null };
         player.level = 100;
         player.gold = 1e9;
         player.skillPoints = 50;
-        return { skip: false, id, can: canUpgradeSkill(id) };
+        return { id, can: canUpgradeSkill(id) };
     });
-    if (!r.skip) assert.ok(!(r.can === true || (r.can && r.can.ok)), "wymagana poprzednia gałąź");
+    assert.ok(r.id, "w grze jest umiejętność z wymaganiem");
+    assert.ok(!(r.can === true || (r.can && r.can.ok)), "wymagana poprzednia gałąź");
     await g.close();
 });
 
@@ -47,54 +48,25 @@ test("zadania dzienne: przerzut ograniczony liczbą dozwolonych przerzutów", as
     const g = await openGame();
     const r = await g.evaluate(() => {
         ensureDailyQuestState();
-        return typeof rerollDailyQuest === "function" && typeof getDailyRerollsLeft === "function";
+        const entry = () => player.dailyQuests.daily[0];
+        const limit = DAILY_REROLL_LIMIT.daily;
+        const seen = [entry().type];
+        for (let i = 0; i < limit; i++) {
+            rerollDailyQuest("daily", 0);
+            seen.push(entry().type);
+        }
+        const last = entry().type;
+        rerollDailyQuest("daily", 0);
+        return {
+            limit, changes: seen.filter((type, i) => i > 0 && type !== seen[i - 1]).length,
+            left: getDailyRerollsLeft("daily", entry()), blocked: entry().type === last
+        };
     });
-    assert.equal(r, true);
+    assert.ok(r.limit >= 1);
+    assert.equal(r.changes, r.limit, "każdy dozwolony przerzut zmienia zlecenie");
+    assert.equal(r.left, 0);
+    assert.equal(r.blocked, true, "po wykorzystaniu limitu zlecenie zostaje");
     await g.close();
-});
-
-test("brak zduplikowanych globalnych funkcji w js/ (późniejsza definicja po cichu nadpisuje wcześniejszą)", () => {
-    const fs = require("node:fs");
-    const root = path.join(__dirname, "..", "js");
-    const seen = {};
-    const walk = (dir) => {
-        for (const name of fs.readdirSync(dir)) {
-            const full = path.join(dir, name);
-            if (fs.statSync(full).isDirectory()) walk(full);
-            else if (full.endsWith(".js")) {
-                const text = fs.readFileSync(full, "utf8");
-                for (const m of text.matchAll(/^function\s+([A-Za-z0-9_$]+)/gm)) {
-                    (seen[m[1]] = seen[m[1]] || []).push(path.relative(root, full));
-                }
-            }
-        }
-    };
-    walk(root);
-    const dups = Object.entries(seen).filter(([, files]) => files.length > 1).map(([n, f]) => n + ": " + f.join(", "));
-    assert.deepEqual(dups, []);
-});
-
-test("index.html jest zgodny z build/assets.json (kolejność skryptów i cache-busting z hasha)", () => {
-    execFileSync("node", [path.join(__dirname, "..", "tools", "buildIndex.js"), "--check"], { encoding: "utf8" });
-});
-
-test("każdy plik js/ jest w build/assets.json (nic nie leży nieładowane)", () => {
-    const fs = require("node:fs");
-    const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "build", "assets.json"), "utf8"));
-    const listed = new Set(manifest.js);
-    const missing = [];
-    const walk = (dir) => {
-        for (const name of fs.readdirSync(dir)) {
-            const full = path.join(dir, name);
-            if (fs.statSync(full).isDirectory()) walk(full);
-            else if (full.endsWith(".js")) {
-                const rel = path.relative(path.join(__dirname, ".."), full).split(path.sep).join("/");
-                if (!listed.has(rel)) missing.push(rel);
-            }
-        }
-    };
-    walk(path.join(__dirname, "..", "js"));
-    assert.deepEqual(missing, []);
 });
 
 test("audyt kodu: brak niezdefiniowanych wywołań, duplikatów i nieładowanych plików", () => {
@@ -311,7 +283,7 @@ test("czasy wytwarzania sprzętu: broń/pancerz 30 s, 2 min, potem 5–20 min, b
             amulet6: pick("amulet", 6).craftingTimeSeconds,
             sword13: pick("sword", 13).craftingTimeSeconds,
             sword14: pick("sword", 14).craftingTimeSeconds,
-            tool: recipes.filter(x => items[x.resultItemId] && items[x.resultItemId].toolType).every(x => x.craftingTimeSeconds <= 120),
+            tool: recipes.filter(x => items[x.resultItemId] && items[x.resultItemId].toolType).every(x => [120, 900, 3600, 14400, 28800].includes(x.craftingTimeSeconds)),
             ms: getRecipeCraftingDurationMs(pick("sword", 12))
         };
     });
@@ -326,7 +298,7 @@ test("czasy wytwarzania sprzętu: broń/pancerz 30 s, 2 min, potem 5–20 min, b
     assert.equal(r.amulet6, r.armor6, "biżuteria ma ten sam czas co pancerz tej samej rangi");
     assert.equal(r.sword13, 1800);
     assert.equal(r.sword14, 3600);
-    assert.equal(r.tool, true, "narzędzia zawodowe bez zmian");
+    assert.equal(r.tool, true, "ulepszenia narzędzi: 15 min – 8 h");
     assert.ok(r.ms <= 1200000 && r.ms >= 300000);
     await g.close();
 });
@@ -355,7 +327,7 @@ test("wyrównanie kosztów: tańszy materiał zbroi/biżuterii ma podniesioną i
         const ids = Object.keys(craftingBalance.materialQuantityOverrides);
         return {
             count: ids.length,
-            allApplied: ids.every(id => Object.entries(craftingBalance.materialQuantityOverrides[id]).every(([item, q]) => { const rec = recipes.find(x => x.id === id); const mult = craftingBalance.slotQuantityMultipliers[rec.subcategory] || 1; const expected = q >= craftingBalance.slotQuantityMinimum && mult !== 1 ? Math.round(q * mult) : q; return get(id, item) === expected; })),
+            allApplied: ids.every(id => Object.entries(craftingBalance.materialQuantityOverrides[id]).every(([item, q]) => { const rec = recipes.find(x => x.id === id); const mult = craftingBalance.slotQuantityMultipliers[rec.subcategory] || 1; let expected = q >= craftingBalance.slotQuantityMinimum && mult !== 1 ? Math.round(q * mult) : q; const scale = craftingBalance.halfProductScaling.find(s => (rec.requiredCraftingLevel || 1) >= s.minLevel); if (scale && recipes.some(x => x.category === "materials" && x.resultItemId === item)) expected = Math.ceil(expected * scale.quantity); return get(id, item) === expected; })),
             sample: get(ids[0], Object.keys(craftingBalance.materialQuantityOverrides[ids[0]])[0])
         };
     });
@@ -486,57 +458,41 @@ test("półprodukty (sztabki, osełki) powstają natychmiast, bez kolejki; sprz�
     await g.close();
 });
 
-/* EXP craftingu: sprawdzamy mnożniki nagród i globalne skalowanie, nie udział w poziomie. */
-test("crafting: wyposażenie ma właściwy mnożnik EXP, a nagroda podlega skali profesji", async () => {
+/* EXP craftingu: komplet z progu daje najwyżej 70% drogi do następnego, resztę dają dodatkowe półprodukty. */
+test("crafting: komplet z półproduktami nie wystarcza sam na następny próg, ale daje większość drogi", async () => {
     const g = await openGame();
     const r = await g.evaluate(() => {
-        const gear = ["weapon", "armor", "helmet", "pants", "boots", "gloves", "shield", "ring", "amulet", "talisman"];
-        const rows = recipes
-            .filter(rc => items[rc.resultItemId] && gear.includes(items[rc.resultItemId].type) && rc.tier)
-            .map(rc => ({
-                id: rc.id,
-                tier: rc.tier,
-                requiredLevel: rc.requiredCraftingLevel || 1,
-                baseExp: Number(rc.craftingExp) || craftingBalance.experience.defaultRecipeExp,
-                lowTierFactor: getLowTierCraftingExpFactor(rc),
-                gearMultiplier: getCraftedGearExpMultiplier(rc),
-                rawExp: getRecipeCraftingExp(rc)
-            }));
-        const material = recipes.find(rc => !rc.tier && items[rc.resultItemId] && !gear.includes(items[rc.resultItemId].type));
-        const realRandom = Math.random;
-        Math.random = () => 1;
-        const scaledExp = rows.map(row => scaleProfessionExp(row.rawExp));
-        Math.random = realRandom;
-        return {
-            rows,
-            scaledExp,
-            materialExp: getRecipeCraftingExp(material),
-            materialDefault: material.craftingExp || craftingBalance.experience.defaultRecipeExp,
-            professionScale: REWARD_SCALE.professionExp,
-            gearMultiplier: craftingBalance.experience.gearMultiplier,
-            setGearMultiplier: craftingBalance.experience.setGearMultiplier
+        const types = ["weapon", "armor", "helmet", "pants", "boots", "gloves", "shield", "ring", "amulet", "talisman"];
+        const half = new Map(recipes.filter(isInstantCraftingRecipe).map(rc => [rc.resultItemId, rc]));
+        const halfExp = (id, quantity) => {
+            const recipe = half.get(id);
+            if (!recipe) return 0;
+            const crafts = quantity / (recipe.resultQuantity || 1);
+            return crafts * getRecipeCraftingExp(recipe) * REWARD_SCALE.professionExp +
+                recipe.materials.reduce((sum, m) => sum + halfExp(m.itemId, m.quantity * crafts), 0);
         };
+        const gear = recipes.filter(rc => !isProfessionToolUpgradeRecipe(rc) && types.includes(items[rc.resultItemId]?.type));
+        const levels = [...new Set(gear.map(rc => rc.requiredCraftingLevel || 1))].sort((a, b) => a - b);
+        const total = level => { let sum = 0; for (let l = 1; l < level; l++) sum += getCraftingExpToNextLevel(l); return sum; };
+        const tiers = levels.map((level, i) => {
+            const ofLevel = gear.filter(rc => (rc.requiredCraftingLevel || 1) === level);
+            const set = types.reduce((sum, type) => {
+                const list = ofLevel.filter(rc => items[rc.resultItemId].type === type);
+                return sum + list.reduce((part, rc) => part + getRecipeCraftingExp(rc) * REWARD_SCALE.professionExp +
+                    rc.materials.reduce((h, m) => h + halfExp(m.itemId, m.quantity), 0), 0) / list.length;
+            }, 0);
+            return { level, share: set / (total(levels[i + 1] || level + 5) - total(level)),
+                item: getRecipeCraftingExp(ofLevel[0]) };
+        });
+        return { tiers, halfByLevel: [...half.values()].map(rc => [getRecipeRequiredCraftingLevel(rc), getRecipeCraftingExp(rc)])
+            .sort((a, b) => a[0] - b[0]).map(entry => entry[1]), outfitLevels: professionOutfits.crafting.tiers.map(t => t.level) };
     });
-    assert.ok(r.rows.length > 100, "sprawdzono wszystkie receptury wyposażenia");
-    r.rows.forEach((row, index) => {
-        const expectedGearMultiplier = row.tier >= 13
-            ? r.setGearMultiplier
-            : r.gearMultiplier;
-        assert.equal(row.gearMultiplier, expectedGearMultiplier, row.id + " – mnożnik wyposażenia");
-        assert.ok(row.lowTierFactor >= 1 && row.lowTierFactor <= 1.8, row.id + " – bonus niskiego poziomu");
-        assert.equal(
-            row.rawExp,
-            Math.max(1, Math.floor(row.baseExp * row.lowTierFactor * expectedGearMultiplier)),
-            row.id + " – surowy EXP receptury"
-        );
-        assert.equal(
-            r.scaledExp[index],
-            Math.floor(row.rawExp * r.professionScale),
-            row.id + " – EXP po globalnym skalowaniu (losowanie ustawione na dół)"
-        );
+    r.tiers.forEach((tier, i) => {
+        assert.ok(tier.share >= 0.6 && tier.share <= 0.7, "próg " + tier.level + ": komplet daje " + tier.share.toFixed(2));
+        assert.ok(i === 0 || tier.item >= r.tiers[i - 1].item, "próg " + tier.level + ": nie mniej EXP niż niższy");
     });
-    assert.ok(r.rows.some(row => row.tier >= 13), "uwzględniono zestawy tier 13+");
-    assert.ok(r.materialExp <= r.materialDefault * 2, "materiały nie dostały mnożnika wyposażenia");
+    assert.deepEqual(r.halfByLevel, [...r.halfByLevel].sort((a, b) => a - b), "wyższy półprodukt nie daje mniej");
+    assert.equal(Math.max(...r.outfitLevels), 65);
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });
@@ -702,4 +658,17 @@ test("craftingBalance: klucze materialQuantityOverrides nie powtarzają się (os
     const keys = [...text.slice(start, end).matchAll(/^\s{4}(\w+_recipe):/gm)].map(m => m[1]);
     const duplicates = keys.filter((key, index) => keys.indexOf(key) !== index);
     assert.deepEqual(duplicates, []);
+});
+
+test("każde zadanie na polowanie wskazuje potwora lub bossa, który istnieje w lokacji", async () => {
+    const game = await openGame({ seed: 1 });
+    try {
+        const missing = await game.evaluate(() => {
+            const names = new Set(Object.values(locations).flatMap(l => [l.boss, ...l.enemies]).map(e => e.name));
+            return combatQuests.filter(q => !names.has(q.targetEnemyName)).map(q => q.id + ": " + q.targetEnemyName);
+        });
+        assert.deepEqual(missing, []);
+    } finally {
+        await game.close();
+    }
 });

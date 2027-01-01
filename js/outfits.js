@@ -166,31 +166,162 @@ function announceOutfit(message) {
     saveGame();
 }
 
-function upgradeOutfit(professionId) {
-    const outfit = professionOutfits[professionId];
-    const tier = getOutfitTier(professionId);
-    const next = outfit?.tiers[tier];
-    if (!next || getOutfitUpgradeBlocker(professionId) || !canPayOutfitCost(next)) {
+/*
+ * Stroje i biżuteria powstają w zwykłej kolejce wytwarzania (player.crafting.queue),
+ * tak jak broń czy zbroja. Zadanie ma dodatkowo pole outfit: { professionId, slot (null = strój), level }.
+ */
+const OUTFIT_JOB_MINUTES = [5, 15, 30, 60, 120, 180, 240, 360, 480, 720];
+
+/* Biżuteria to połowa czasu i EXP stroju na tym samym poziomie. */
+function getOutfitJobBaseExp(level, slot) {
+    const { min, max } = craftingBalance.experience.outfitExpPerSecond;
+    const seconds = (OUTFIT_JOB_MINUTES[level - 1] || 0) * 60 * (slot ? 0.5 : 1);
+    return Math.floor((min + (max - min) * (level - 1) / 9) * seconds);
+}
+
+/* Te same premie do szybkości co przy zwykłych recepturach. */
+function getOutfitJobDurationMs(level, slot) {
+    const base = (OUTFIT_JOB_MINUTES[level - 1] || 0) * 60000 * (slot ? 0.5 : 1);
+    const reduction = typeof getTotalCraftingSpeedReduction === "function" ? getTotalCraftingSpeedReduction() : 0;
+    return Math.round(base * (1 - reduction / 100));
+}
+
+function getOutfitJobName(outfitJob) {
+    const outfit = professionOutfits[outfitJob.professionId];
+    return outfitJob.slot ? outfit.pieces[outfitJob.slot].name : outfit.name;
+}
+
+function getOutfitJobCost(outfitJob) {
+    const outfit = professionOutfits[outfitJob.professionId];
+    return (outfitJob.slot ? outfit.pieces[outfitJob.slot].tiers : outfit.tiers)[outfitJob.level - 1];
+}
+
+/* „Receptura” zadania ze strojem, żeby kolejka pokazywała je jak każdy inny przedmiot. */
+function getOutfitQueueRecipe(job) {
+    const data = job?.outfit;
+    if (!data || !professionOutfits[data.professionId]) {
+        return null;
+    }
+    const cost = getOutfitJobCost(data);
+    return {
+        id: job.recipeId,
+        name: getOutfitJobName(data) + " (" + (data.slot ? "poziom " : "stopień ") + data.level + ")",
+        category: "outfit",
+        outfit: data,
+        resultItemId: null,
+        resultQuantity: 1,
+        materials: Object.entries(cost?.materials || {}).map(([itemId, quantity]) => ({ itemId, quantity }))
+    };
+}
+
+/* Czy ten strój (slot = null) albo element biżuterii już czeka w kolejce. */
+function getOutfitQueuedJob(professionId, slot = null) {
+    return getCraftingQueue().find((job) =>
+        job.outfit?.professionId === professionId && (job.outfit.slot || null) === slot) || null;
+}
+
+function createOutfitQueueJob(professionId, slot, level) {
+    const cost = getOutfitJobCost({ professionId, slot, level });
+    return {
+        id: "crafting_job_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8),
+        recipeId: "outfit_" + professionId + (slot ? "_" + slot : ""),
+        outfit: { professionId, slot, level },
+        totalCraftCount: 1,
+        completedCraftCount: 0,
+        reservedGoldCost: cost.gold,
+        reservedMaterials: Object.entries(cost.materials).map(([itemId, quantity]) => ({ itemId, quantity })),
+        professionToolUpgrade: null,
+        craftingDurationMs: Math.max(1000, getOutfitJobDurationMs(level, slot)),
+        cycleStartedAt: 0,
+        cycleFinishesAt: 0
+    };
+}
+
+function queueOutfitJob(professionId, slot, level) {
+    const queue = getCraftingQueue();
+    if (queue.length >= craftingBalance.queue.maxSize || getOutfitQueuedJob(professionId, slot) ||
+        !canPayOutfitCost(getOutfitJobCost({ professionId, slot, level }))) {
         return false;
     }
-    payOutfitCost(next);
-    player.outfits = { ...(player.outfits || {}), [professionId]: tier + 1 };
+    const job = createOutfitQueueJob(professionId, slot, level);
+    if (!reserveCraftingJobResources(job)) {
+        return false;
+    }
+    queue.push(job);
+    if (queue.length === 1) {
+        startNextCraftingQueueJob();
+    }
+    saveGame();
+    return true;
+}
+
+/* Wywoływane przy ukończeniu zadania z kolejki (także offline). Zwraca zdobyte EXP rzemiosła. */
+function completeOutfitQueueJob(job) {
+    const { professionId, slot, level } = job.outfit;
+    if (slot) {
+        finishOutfitPiece(professionId, slot, level);
+    } else {
+        finishOutfitTier(professionId, level);
+    }
+    const exp = getOutfitJobBaseExp(level, slot);
+    addCraftingExp(exp);
+    return exp;
+}
+
+/* Stare zapisy miały osobne szycie (player.outfitJob): przenosimy je do kolejki, bez utraty czasu. */
+function migrateLegacyOutfitJob() {
+    const old = player?.outfitJob;
+    if (!old) {
+        return;
+    }
+    delete player.outfitJob;
+    if (!professionOutfits[old.professionId] || !getOutfitJobCost(old)) {
+        return;
+    }
+    const queue = player.crafting.queue;
+    const job = createOutfitQueueJob(old.professionId, old.slot || null, old.level);
+    const now = Date.now();
+    const finishesAt = Number(old.finishesAt) || now;
+    const startedAt = Math.min(Number(old.startedAt) || now, finishesAt - 1000);
+    if (finishesAt <= now || queue.length === 0) {
+        job.craftingDurationMs = finishesAt - startedAt;
+        job.cycleStartedAt = startedAt;
+        job.cycleFinishesAt = finishesAt;
+        /* Skończone szycie idzie na początek i domknie się przy najbliższym takcie. */
+        queue.unshift(job);
+    } else {
+        job.craftingDurationMs = Math.max(1000, finishesAt - now);
+        queue.push(job);
+    }
+}
+
+function upgradeOutfit(professionId) {
+    const tier = getOutfitTier(professionId);
+    const next = professionOutfits[professionId]?.tiers[tier];
+    if (!next || getOutfitUpgradeBlocker(professionId)) {
+        return false;
+    }
+    return queueOutfitJob(professionId, null, tier + 1);
+}
+
+function finishOutfitTier(professionId, level) {
+    const outfit = professionOutfits[professionId];
+    player.outfits = { ...(player.outfits || {}), [professionId]: level };
     /* Świeżo uszyty strój zakładamy od razu, jeśli gracz akurat nie robi nic innego. */
     const activity = player.mining?.isMining ? "mining"
         : player.herbalism?.isGathering ? "herbalism"
             : player.fishing?.isFishing ? "fishing" : null;
     const busy = (typeof isFighting !== "undefined" && isFighting) ||
         (activity ? activity !== professionId : Boolean(getWornOutfit()));
-    if (tier === 0 && !busy) {
+    if (level === 1 && !busy) {
         setOutfitWorn(professionId, true);
     }
     Object.values(outfit.pieces)
-        .filter((piece) => piece.unlockTier === tier + 1)
+        .filter((piece) => piece.unlockTier === level)
         .forEach((piece) => announceOutfit("Odblokowano do wytworzenia: " + piece.name + "."));
-    announceOutfit(tier === 0
+    announceOutfit(level === 1
         ? "Uszyto: " + outfit.name + "."
-        : outfit.name + " ulepszony na stopień " + (tier + 1) + ".");
-    return true;
+        : outfit.name + " ulepszony na stopień " + level + ".");
 }
 
 /* Co blokuje następny poziom biżuterii (poza kosztem). Pusty napis = nic. */
@@ -210,18 +341,21 @@ function upgradeOutfitPiece(professionId, slot) {
     const piece = professionOutfits[professionId]?.pieces[slot];
     const level = getOutfitPieceLevel(professionId, slot);
     const next = piece?.tiers[level];
-    if (!next || getOutfitPieceBlocker(professionId, slot) || !canPayOutfitCost(next)) {
+    if (!next || getOutfitPieceBlocker(professionId, slot)) {
         return false;
     }
-    payOutfitCost(next);
+    return queueOutfitJob(professionId, slot, level + 1);
+}
+
+function finishOutfitPiece(professionId, slot, level) {
+    const piece = professionOutfits[professionId].pieces[slot];
     player.outfitPieces = {
         ...(player.outfitPieces || {}),
-        [professionId]: { ...(player.outfitPieces?.[professionId] || {}), [slot]: level + 1 }
+        [professionId]: { ...(player.outfitPieces?.[professionId] || {}), [slot]: level }
     };
-    announceOutfit(level === 0
+    announceOutfit(level === 1
         ? "Wytworzono: " + piece.name + "."
-        : piece.name + " ulepszony na poziom " + (level + 1) + ".");
-    return true;
+        : piece.name + " ulepszony na poziom " + level + ".");
 }
 
 /* „Serce Góry” zostało zastąpione biżuterią: oddajemy koszt, jeśli ktoś je wytworzył. */

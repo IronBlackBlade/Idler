@@ -453,7 +453,69 @@ const IdlerCloudSaveUI = (function () {
 
   // ---------- Start ----------
 
+  // ---------- Czekanie na zapis z chmury (nowe urządzenie) ----------
+
+  let waitOverlay = null;
+  let waitDismissed = false;
+
+  function closeWaiting() {
+    waitOverlay?.remove();
+    waitOverlay = null;
+  }
+
+  // Bez tego okna gracz widziałby poziom 1 i myślał, że stracił postęp.
+  function updateWaiting(state) {
+    if (!state.waitingForSave || waitDismissed) {
+      closeWaiting();
+      return;
+    }
+
+    const failed = state.status === "offline" || state.status === "error";
+    const dialog = el("section", "game-dialog account-dialog cloud-wait-dialog");
+    dialog.setAttribute("role", "dialog");
+    dialog.setAttribute("aria-modal", "true");
+    dialog.appendChild(el("h2", "game-dialog-title", failed ? "Nie pobrano zapisu" : "Wczytuję Twój zapis…"));
+
+    const body = el("div", "game-dialog-message");
+    body.appendChild(
+      el(
+        "p",
+        "",
+        failed
+          ? "Nie udało się pobrać zapisu z chmury. Twój postęp nie zniknął – sprawdź internet i spróbuj ponownie."
+          : "Sprawdzam zapis postaci w chmurze. To zajmuje zwykle kilka sekund.",
+      ),
+    );
+    if (failed && state.message) {
+      body.appendChild(el("p", "account-message error", state.message));
+    }
+    dialog.appendChild(body);
+
+    const actions = el("div", "game-dialog-actions");
+    const skip = el("button", "game-dialog-cancel", "Graj mimo to");
+    skip.type = "button";
+    skip.addEventListener("click", () => {
+      waitDismissed = true;
+      closeWaiting();
+    });
+    const retry = el("button", "game-dialog-confirm", "Spróbuj ponownie");
+    retry.type = "button";
+    retry.addEventListener("click", () => window.location.reload());
+    actions.append(skip, retry);
+    dialog.appendChild(actions);
+
+    if (!waitOverlay) {
+      waitOverlay = el("div", "game-dialog-overlay");
+      document.body.appendChild(waitOverlay);
+    }
+
+    waitOverlay.textContent = "";
+    waitOverlay.appendChild(dialog);
+  }
+
   function onCloudState(state) {
+    updateWaiting(state);
+
     if (window.IdlerAccountUI && typeof window.IdlerAccountUI.renderCard === "function") {
       window.IdlerAccountUI.renderCard();
     }
@@ -482,7 +544,7 @@ const IdlerCloudSaveUI = (function () {
     start();
   }
 
-  return { buildBlock, _openConflictDialog: openConflictDialog };
+  return { buildBlock, _openConflictDialog: openConflictDialog, _updateWaiting: updateWaiting };
 })();
 
 window.IdlerCloudSaveUI = IdlerCloudSaveUI;

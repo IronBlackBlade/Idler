@@ -363,7 +363,6 @@
   background: linear-gradient(180deg, rgba(31,43,49,.98), rgba(17,25,30,.99));
   border-top: 1px solid rgba(196,163,106,.48);
   box-shadow: 0 -6px 18px rgba(0,0,0,.38);
-  backdrop-filter: blur(10px);
 }
 
 .bottom-tab {

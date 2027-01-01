@@ -254,57 +254,52 @@ defineBestiaryBoss("flame_tyrant", "flow", ["volcano"], {
     outcome: "Po jego upadku żar słabnie i komora milknie."
 }, "volcanoHeart");
 
-/* ---------- Cytadela Otchłani (abyssCitadel) ---------- */
-defineBestiaryCreature("memory_keeper", "anomaly", ["abyss"], "territorial", {
-    look: "Wysoka postać z licznymi lustrami zamiast twarzy.",
-    trait: "Strażnik wspomnień, które nie należą do nikogo.",
-    origin: "Pochodzenie nieznane. Opowieści łączą go z Echem.",
-    habitat: "Sale lustrzane.",
-    behavior: "Odtwarza wspomnienia i atakuje tych, którzy je zakłócają.",
-    echo: "Związany z Echem.",
-    trivia: "W jego lustrach widać sceny, których nigdy nie było."
+/* ---------- Forteca Pękniętej Rzeczywistości (abyssCitadel) ---------- */
+defineBestiaryCreature("memory_keeper", "anomaly", ["abyss"], "aggressive", {
+    look: "Humanoidalna istota o nieregularnej sylwetce; fragmenty jej ciała są przesunięte względem siebie.",
+    trait: "Rozdarci Wędrowcy pojawiają się w pobliżu Pękniętej Bramy.",
+    origin: "Nieznane. Nie wiadomo, czy byli kiedyś ludźmi, czy od początku należeli do innej formy życia.",
+    habitat: "Pęknięta Brama Fortecy.",
+    behavior: "Poruszają się chwiejnie, jakby ich części nie zajmowały tego samego miejsca.",
+    trivia: "Ich sylwetki czasem na ułamek chwili układają się w kilka niezgodnych pozycji."
 }, "abyssCitadel");
 defineBestiaryCreature("rift_stalker", "anomaly", ["abyss"], "aggressive", {
-    look: "Szybka, cienista sylwetka, która wyłania się z pęknięć.",
-    trait: "Łowca, który tropi tych, którzy wchodzą w rozdarcia.",
-    origin: "Nieznane. Jest związany z niestabilnością rzeczywistości.",
-    habitat: "Rozdarcia wewnątrz cytadeli.",
-    behavior: "Podąża za wędrowcami i atakuje, gdy ci się zatrzymają.",
-    echo: "Prawdopodobnie związany z Rozdarciem.",
-    trivia: "Pojawia się zawsze tuż za plecami."
+    look: "Smukły, czworonożny drapieżnik o ciemnej skórze i ostrych kończynach.",
+    trait: "Potrafi na krótko zniknąć i pojawić się w innym miejscu.",
+    origin: "Nieznane. Jego zdolności są związane z zaburzeniami przestrzeni wewnątrz fortecy.",
+    habitat: "Sala Zniekształceń.",
+    behavior: "Obserwuje ofiarę, po czym błyskawicznie zmienia pozycję i atakuje.",
+    trivia: "Ślady jego łap nie zawsze pojawiają się w miejscu, w którym dotknął podłoża."
 }, "abyssCitadel");
-defineBestiaryCreature("void_seer", "anomaly", ["abyss"], "territorial", {
-    look: "Szczupła postać z szeroko otwartymi, pustymi oczami.",
-    trait: "Wieszcz, który zagląda w pustkę.",
-    origin: "Nieznane. Mówi się, że przepowiada rzeczy, które się nie wydarzyły.",
-    habitat: "Komnaty wieszczów.",
-    behavior: "Mruczy przepowiednie i atakuje, gdy ktoś je przerywa.",
-    echo: "Jego wizje mogą być echem alternatywnych wersji wydarzeń.",
-    trivia: "Przepowiednie wieszcza czasem się sprawdzają, ale w innej kolejności."
+defineBestiaryCreature("void_seer", "construct", ["abyss"], "territorial", {
+    look: "Walcząca konstrukcja złożona z oderwanych fragmentów pancerza i surowych kryształów.",
+    trait: "Fragmenty pancerza utrzymują się wokół niej mimo braku widocznych połączeń.",
+    origin: "Nieznane. Nie wiadomo, czy była częścią dawnego wyposażenia fortecy.",
+    habitat: "Rozdarty Dziedziniec.",
+    behavior: "Atakuje intruzów, wykorzystując ciężkie odłamki pancerza.",
+    trivia: "Po jej zatrzymaniu fragmenty przez pewien czas nadal unoszą się nad ziemią."
 }, "abyssCitadel");
-defineBestiaryCreature("chaos_colossus", "anomaly", ["abyss"], "territorial", {
-    look: "Olbrzymia bryła, której kształt zmienia się z każdym krokiem.",
-    trait: "Zapora przed władcą cytadeli.",
-    origin: "Nieznane. Nie wiadomo, czy ktoś go stworzył.",
-    habitat: "Sala przed tronem.",
-    behavior: "Broni wejścia i nie rozpoznaje nikogo.",
-    flow: "Napędzany niestabilnym Przepływem.",
-    echo: "Jego kształt może być zbiorem dawnych form.",
-    trivia: "Żadne dwa jego ciosy nie są takie same."
+defineBestiaryCreature("chaos_colossus", "undead", ["abyss"], "aggressive", {
+    look: "Dawny wojownik, którego ciało i zbroja zostały połączone w jedną niestabilną formę.",
+    trait: "Zbroja wrasta w ciało, a dawna sylwetka obrońcy jest wciąż rozpoznawalna.",
+    origin: "Nieznane. Nie wiadomo, kim był przed przemianą ani co ją spowodowało.",
+    habitat: "Komnata Echa.",
+    behavior: "Walczy pozostałościami dawnej broni i ciężarem zrośniętej z ciałem zbroi.",
+    trivia: "W jego ruchach czasem można dostrzec ślady dawnego wyszkolenia."
 }, "abyssCitadel");
 defineBestiaryBoss("abyss_citadel_sovereign", "anomaly", ["abyss"], {
-    story: "Suweren, który rządzi cytadelą w sercu Otchłani.",
-    place: "Cytadela wyrasta z rozdarcia, jej mury są zbudowane z czegoś, co wygląda jak zastygłe wspomnienia.",
-    meaning: "Panuje nad strażnikami Rubieży.",
-    origin: "Nie wiadomo, kim był przed objęciem tronu. Imię zostało zapomniane.",
-    role: "Władca cytadeli.",
-    reason: "Blokuje dostęp do najgłębszych sal.",
-    ancient: "Cytadela mogła istnieć przed Rozdarciem. Nie ma na to dowodów.",
-    flowEcho: "Związek z Echem jest oczywisty, ale jego natura nie.",
-    placeHistory: "Mury cytadeli zmieniają się, gdy nikt na nie nie patrzy.",
-    trueNature: "Nie wiadomo, czy jest sługą Władcy Otchłani, czy jego rywalem.",
-    secret: "Na jego tronie wyryto imię, którego nie da się przeczytać dwa razy tak samo.",
-    outcome: "Po jego upadku cytadela milknie, ale Rozdarcie pozostaje otwarte."
+    story: "Strażnik Rozdarcia zamyka drogę do najgłębszej części fortecy.",
+    place: "Serce Fortecy, którego architektura nie odpowiada zewnętrznemu kształtowi budowli.",
+    meaning: "Potężna istota o nieznanym pochodzeniu.",
+    origin: "Nieznane. Nie ma pewności, czy została stworzona, czy pojawiła się w wyniku zdarzeń w tym miejscu.",
+    role: "Strzeże Serca Fortecy.",
+    reason: "Atakuje każdego, kto dociera do finałowej komnaty.",
+    ancient: "Nie wiadomo, czy istniał przed Wielkim Rozdarciem.",
+    flowEcho: "Nie przesądzamy, czy jego natura ma związek z Echem, Przepływem czy innym zjawiskiem.",
+    placeHistory: "Wnętrze fortecy nie zgadza się z jej zewnętrzną architekturą.",
+    trueNature: "Pochodzenie i natura Strażnika pozostają nieznane.",
+    secret: "Fragmenty jego ciała nie zawsze pozostają w tej samej pozycji.",
+    outcome: "Po jego pokonaniu forteca pozostaje tajemnicza, a anomalie nie znikają."
 }, "abyssCitadel");
 
 /* ---------- Pałac Głębin (deepPalace) ---------- */

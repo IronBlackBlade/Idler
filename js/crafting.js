@@ -42,34 +42,6 @@ function hasRequiredProfessionLevelForRecipe(recipe) {
   return !requirement || requirement.met;
 }
 
-// Niskopoziomowe receptury na ekwipunek dają więcej EXP profesji
-// (do +80% przy poziomie 1, malejąco do zera przy poziomie 30), bo ich
-// przedmioty gracz nosi krótko, a to one budują poziom rzemiosła.
-function getLowTierCraftingExpFactor(recipe) {
-  const resultItem =
-    typeof items !== "undefined" ? items[recipe?.resultItemId] : null;
-
-  if (
-    !resultItem ||
-    !["weapon", "armor", "helmet", "pants", "boots", "gloves", "shield", "ring", "amulet", "talisman"].includes(
-      resultItem.type,
-    )
-  ) {
-    return 1;
-  }
-
-  const craftingLevel = Math.max(
-    1,
-    Number(recipe?.requiredCraftingLevel) || 1,
-  );
-
-  if (craftingLevel >= 30) {
-    return 1;
-  }
-
-  return 1 + (0.8 * (30 - craftingLevel)) / 29;
-}
-
 const CRAFTED_GEAR_TYPES = [
   "weapon",
   "armor",
@@ -83,37 +55,33 @@ const CRAFTED_GEAR_TYPES = [
   "talisman",
 ];
 
-// Wytworzenie sztuki ekwipunku to kamień milowy (zwykle robi się je raz),
-// więc daje wielokrotnie więcej EXP niż materiał czy półprodukt.
-// Zestawy (tier 13+) są najcenniejsze.
-function getCraftedGearExpMultiplier(recipe) {
-  const resultItem =
-    typeof items !== "undefined" ? items[recipe?.resultItemId] : null;
+/* Wartość z tabeli dla najbliższego progu nie wyższego niż wymagany poziom. */
+function getCraftingExpFromTable(table, requiredLevel) {
+  const level = Object.keys(table)
+    .map(Number)
+    .filter((entry) => entry <= Math.max(1, Number(requiredLevel) || 1))
+    .pop();
 
-  if (!resultItem || !CRAFTED_GEAR_TYPES.includes(resultItem.type)) {
-    return 1;
-  }
-
-  const isSetTier = Number(recipe?.tier) >= 13;
-
-  return (
-    Number(
-      isSetTier
-        ? craftingBalance.experience.setGearMultiplier
-        : craftingBalance.experience.gearMultiplier,
-    ) || 1
-  );
+  return table[level];
 }
 
+/* EXP ekwipunku i półproduktów pochodzi z tabel w craftingBalance, reszta z receptury. */
 function getRecipeCraftingExp(recipe) {
+  const resultItem =
+    typeof items !== "undefined" ? items[recipe?.resultItemId] : null;
+  const balance = craftingBalance.experience;
+
+  if (resultItem && CRAFTED_GEAR_TYPES.includes(resultItem.type)) {
+    return getCraftingExpFromTable(balance.gearExpByLevel, recipe.requiredCraftingLevel);
+  }
+
+  if (resultItem && isInstantCraftingRecipe(recipe)) {
+    return getCraftingExpFromTable(balance.halfProductExpByLevel, recipe.requiredCraftingLevel);
+  }
+
   return Math.max(
     1,
-    Math.floor(
-      (Number(recipe?.craftingExp) ||
-        craftingBalance.experience.defaultRecipeExp) *
-        getLowTierCraftingExpFactor(recipe) *
-        getCraftedGearExpMultiplier(recipe),
-    ),
+    Math.floor(Number(recipe?.craftingExp) || balance.defaultRecipeExp),
   );
 }
 
@@ -150,7 +118,7 @@ function getCraftingExpToNextLevel(level) {
         Math.pow(levelIndex, craftingBalance.experience.power) *
           craftingBalance.experience.powerMultiplier) *
         curveMultiplier *
-        getProfessionRequirementScale(normalizedLevel, 65.79),
+        getProfessionRequirementScale(normalizedLevel, 20),
     ),
   );
 }
@@ -235,6 +203,23 @@ function ensureCraftingState() {
   if (!Array.isArray(player.crafting.queue)) {
     player.crafting.queue = [];
   }
+
+  if (player.outfitJob && typeof migrateLegacyOutfitJob === "function") {
+    migrateLegacyOutfitJob();
+  }
+}
+
+/* Receptura zadania z kolejki: zwykła albo strój/biżuteria. */
+function getCraftingJobRecipe(job) {
+  if (!job) {
+    return null;
+  }
+
+  if (job.outfit) {
+    return typeof getOutfitQueueRecipe === "function" ? getOutfitQueueRecipe(job) : null;
+  }
+
+  return recipes.find((recipeEntry) => recipeEntry.id === job.recipeId) || null;
 }
 
 function recordCraftingProgress(amount = 1) {
@@ -267,6 +252,25 @@ function isInstantCraftingRecipe(recipe) {
   return recipe.category === "materials" && resultItem?.type === "processed_material";
 }
 
+/* Łączne skrócenie czasu wytwarzania w procentach (maks. 75). */
+function getTotalCraftingSpeedReduction() {
+  const potionSpeedReduction =
+    typeof getActivePotionEffectValue === "function"
+      ? Math.max(0, Number(getActivePotionEffectValue("crafting_speed")) || 0)
+      : 0;
+
+  return Math.min(
+    75,
+    (typeof getCraftingSpeedReduction === "function"
+      ? getCraftingSpeedReduction()
+      : 0) + potionSpeedReduction +
+      (typeof getSettlementBonus === "function"
+        ? Math.max(0, Number(getSettlementBonus("productionSpeedPercent")) || 0)
+        : 0) +
+      (typeof getOutfitBonus === "function" ? getOutfitBonus("crafting", "speedPercent") : 0),
+  );
+}
+
 function getRecipeCraftingDurationMs(recipe) {
   if (isInstantCraftingRecipe(recipe)) {
     return 0;
@@ -280,21 +284,7 @@ function getRecipeCraftingDurationMs(recipe) {
 
   const baseDurationMs = Math.round(durationSeconds * 1000);
 
-  const potionSpeedReduction =
-    typeof getActivePotionEffectValue === "function"
-      ? Math.max(0, Number(getActivePotionEffectValue("crafting_speed")) || 0)
-      : 0;
-
-  const speedReduction = Math.min(
-    75,
-    (typeof getCraftingSpeedReduction === "function"
-      ? getCraftingSpeedReduction()
-      : 0) + potionSpeedReduction +
-      (typeof getSettlementBonus === "function"
-        ? Math.max(0, Number(getSettlementBonus("productionSpeedPercent")) || 0)
-        : 0) +
-      (typeof getOutfitBonus === "function" ? getOutfitBonus("crafting", "speedPercent") : 0),
-  );
+  const speedReduction = getTotalCraftingSpeedReduction();
 
   /*
    * Przykład:
@@ -337,11 +327,11 @@ function createCraftingQueueJob(recipe, craftCount) {
   const activeProfessionToolId = resultItem?.toolType
     ? player.professionTools?.[resultItem.toolType]
     : null;
-  const shouldReplaceActiveTool = Boolean(
-    sourceItemId &&
-    activeProfessionToolId === sourceItemId &&
-    sourceQuantityBeforeReservation <= sourceQuantityToReserve,
-  );
+  // Nowe narzędzie (bez poprzednika) zakłada się samo, gdy slot jest pusty.
+  const shouldReplaceActiveTool = sourceItemId
+    ? activeProfessionToolId === sourceItemId &&
+      sourceQuantityBeforeReservation <= sourceQuantityToReserve
+    : Boolean(isToolUpgrade && !activeProfessionToolId);
 
   return {
     id:
@@ -737,6 +727,20 @@ function addCraftingQueueJob(recipe, craftCount) {
 
   const queue = getCraftingQueue();
 
+  const toolType = items[recipe.resultItemId]?.toolType;
+
+  if (
+    typeof isProfessionToolUpgradeRecipe === "function" &&
+    isProfessionToolUpgradeRecipe(recipe) &&
+    queue.some((job) => job.professionToolUpgrade?.toolType === toolType)
+  ) {
+    if (typeof showNotification === "function") {
+      showNotification("To narzędzie jest już w kolejce wytwarzania.", "error");
+    }
+
+    return null;
+  }
+
   if (queue.length >= craftingBalance.queue.maxSize) {
     if (typeof showNotification === "function") {
       showNotification(
@@ -886,48 +890,6 @@ function enqueueCraftingJob(recipe, safeCraftCount) {
   }
 
   return job;
-}
-
-function upgradeProfessionToolImmediately(recipe) {
-  const isToolUpgrade =
-    typeof isProfessionToolUpgradeRecipe === "function" &&
-    isProfessionToolUpgradeRecipe(recipe);
-
-  if (!isToolUpgrade || !canCraftRecipe(recipe, 1)) {
-    return false;
-  }
-
-  const job = createCraftingQueueJob(recipe, 1);
-
-  if (!reserveCraftingJobResources(job)) {
-    return false;
-  }
-
-  const completionResult = addCompletedCraftingResults(recipe, 1);
-
-  job.completedCraftCount = 1;
-
-  activateCompletedProfessionToolUpgrade(recipe, job);
-
-  notifyCraftingQueueJobCompleted(recipe, job);
-
-  if (typeof saveGame === "function") {
-    saveGame();
-  }
-
-  if (typeof render === "function") {
-    render();
-  }
-
-  if (typeof refreshCraftingView === "function") {
-    refreshCraftingView();
-  }
-
-  return {
-    recipeId: recipe.id,
-    resultItemId: recipe.resultItemId,
-    completionResult,
-  };
 }
 
 function getBaseCraftingGoldCost(recipe) {
@@ -1824,6 +1786,40 @@ function getEquipmentUpgradeCraftingSeconds(recipe, resultItem) {
   return Math.round(range.first + (range.last - range.first) * progress);
 }
 
+/* Jednorazowo po wczytaniu receptur: ilości półproduktów w sprzęcie i ich koszt złota. */
+function applyHalfProductScaling() {
+  if (typeof recipes === "undefined" || typeof items === "undefined") {
+    return;
+  }
+
+  const scaleFor = (level) =>
+    craftingBalance.halfProductScaling.find((entry) => (level || 1) >= entry.minLevel);
+  const halfProducts = recipes.filter((recipe) => recipe.category === "materials");
+  const halfIds = new Set(halfProducts.map((recipe) => recipe.resultItemId));
+
+  recipes.forEach((recipe) => {
+    const scale = scaleFor(recipe.requiredCraftingLevel);
+
+    if (!scale || !CRAFTED_GEAR_TYPES.includes(items[recipe.resultItemId]?.type)) {
+      return;
+    }
+
+    recipe.materials = recipe.materials.map((material) =>
+      halfIds.has(material.itemId)
+        ? { ...material, quantity: Math.ceil(material.quantity * scale.quantity) }
+        : material,
+    );
+  });
+
+  halfProducts.forEach((recipe) => {
+    const scale = scaleFor(recipe.requiredCraftingLevel);
+
+    if (scale && recipe.goldCost) {
+      recipe.goldCost = Math.max(1, Math.round(recipe.goldCost * scale.gold));
+    }
+  });
+}
+
 function initializeEquipmentCraftingTimes() {
   if (typeof recipes === "undefined" || typeof items === "undefined") {
     return;
@@ -2632,7 +2628,8 @@ function notifyCraftingQueueJobCompleted(recipe, job) {
 
   const isToolUpgrade =
     typeof isProfessionToolUpgradeRecipe === "function" &&
-    isProfessionToolUpgradeRecipe(recipe);
+    isProfessionToolUpgradeRecipe(recipe) &&
+    Boolean(recipe.upgradeFromItemId);
 
   const message = isToolUpgrade
     ? "Ulepszono narzędzie: " + resultName
@@ -2796,9 +2793,7 @@ function completeCraftingQueueCycle(
     firstCycleFinishesAt +
     (safeCompletedCycleCount - 1) * job.craftingDurationMs;
 
-  const recipe = recipes.find((recipeEntry) => {
-    return recipeEntry.id === job.recipeId;
-  });
+  const recipe = getCraftingJobRecipe(job);
 
   if (!recipe) {
     cancelCraftingQueueJob(job.id);
@@ -2838,10 +2833,9 @@ function completeCraftingQueueCycle(
   const totalCompletedCycleCount =
     safeCompletedCycleCount + appliedInstantCycleCount;
 
-  const completionResult = addCompletedCraftingResults(
-    recipe,
-    totalCompletedCycleCount,
-  );
+  const completionResult = job.outfit
+    ? { resultQuantity: 1, finalCraftingExp: completeOutfitQueueJob(job), refundedMaterials: [] }
+    : addCompletedCraftingResults(recipe, totalCompletedCycleCount);
 
   recordCraftingProgress(totalCompletedCycleCount);
 
@@ -2926,7 +2920,8 @@ function completeCraftingQueueCycle(
   if (jobFinished) {
     activateCompletedProfessionToolUpgrade(recipe, job);
 
-    if (options.notify !== false) {
+    /* Strój sam ogłasza ukończenie. */
+    if (options.notify !== false && !job.outfit) {
       notifyCraftingQueueJobCompleted(recipe, job);
     }
 
@@ -2980,7 +2975,10 @@ function completeCraftingQueueCycle(
     render();
   }
 
-  if (options.render !== false && typeof refreshCraftingView === "function") {
+  /* Po ukończeniu stroju karta zmienia stopień, więc przerysowujemy ją od razu (także pod kursorem). */
+  if (options.render !== false && job.outfit && typeof renderCrafting === "function") {
+    renderCrafting();
+  } else if (options.render !== false && typeof refreshCraftingView === "function") {
     refreshCraftingView();
   }
 
@@ -3135,4 +3133,5 @@ mergeDuplicateRecipeMaterials();
 applyRecipeMaterialQuantityOverrides();
 applyRecipeSlotQuantityMultipliers();
 initializeEquipmentUpgradeData();
+applyHalfProductScaling();
 initializeEquipmentCraftingTimes();
