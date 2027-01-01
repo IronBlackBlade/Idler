@@ -1,3 +1,7 @@
+## [0.5.254] - MNIEJ EXP ZA STROJE
+
+- Stroje i biżuteria dają 5 razy mniej EXP wytwarzania niż w 0.5.252–0.5.253: są dodatkiem, a nie skrótem przez progi.
+
 ## [0.5.253] - KOMPLETY I PÓŁPRODUKTY
 
 - Komplet z danego progu (razem ze zużytymi półproduktami) daje około 70% drogi do następnego progu; resztę trzeba dobić półproduktami.

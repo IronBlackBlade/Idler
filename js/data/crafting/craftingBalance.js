@@ -22,7 +22,7 @@ const craftingBalance = {
       35: 1283, 45: 1603, 50: 2209, 55: 2972, 60: 3917,
     },
     // Stroje i biżuteria zawodów: surowy EXP za sekundę (stopień 1 = min, stopień 10 = max).
-    outfitExpPerSecond: { min: 5, max: 15 },
+    outfitExpPerSecond: { min: 1, max: 3 },
   },
 
   queue: {
