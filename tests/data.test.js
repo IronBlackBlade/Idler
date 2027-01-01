@@ -516,7 +516,7 @@ test("crafting: komplet z półproduktami nie wystarcza sam na następny próg, 
             .sort((a, b) => a[0] - b[0]).map(entry => entry[1]), outfitLevels: professionOutfits.crafting.tiers.map(t => t.level) };
     });
     r.tiers.forEach((tier, i) => {
-        assert.ok(tier.share >= 0.6 && tier.share <= 0.9, "próg " + tier.level + ": komplet daje " + tier.share.toFixed(2));
+        assert.ok(tier.share >= 0.6 && tier.share <= 0.85, "próg " + tier.level + ": komplet daje " + tier.share.toFixed(2));
         assert.ok(i === 0 || tier.item >= r.tiers[i - 1].item, "próg " + tier.level + ": nie mniej EXP niż niższy");
     });
     assert.deepEqual(r.halfByLevel, [...r.halfByLevel].sort((a, b) => a - b), "wyższy półprodukt nie daje mniej");

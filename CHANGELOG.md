@@ -1,3 +1,8 @@
+## [0.5.259] - Trochę mniej EXP za sprzęt na poziomach 30–55
+
+- Sprzęt: poziom 30 i 40 o 6% mniej EXP, poziomy 45–55 o ok. 15% mniej.
+- Komplet z półproduktami daje teraz ok. 70–82% drogi do następnego progu.
+
 ## [0.5.258] - Składniki narzędzi z ich profesji
 
 - Każde narzędzie (wytworzenie i ulepszenia) wymaga składników ze swojej profesji oraz sztabek, kamienia i podobnych materiałów.
