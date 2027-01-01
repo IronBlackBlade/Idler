@@ -727,6 +727,20 @@ function addCraftingQueueJob(recipe, craftCount) {
 
   const queue = getCraftingQueue();
 
+  const toolType = items[recipe.resultItemId]?.toolType;
+
+  if (
+    typeof isProfessionToolUpgradeRecipe === "function" &&
+    isProfessionToolUpgradeRecipe(recipe) &&
+    queue.some((job) => job.professionToolUpgrade?.toolType === toolType)
+  ) {
+    if (typeof showNotification === "function") {
+      showNotification("To narzędzie jest już w kolejce wytwarzania.", "error");
+    }
+
+    return null;
+  }
+
   if (queue.length >= craftingBalance.queue.maxSize) {
     if (typeof showNotification === "function") {
       showNotification(
@@ -876,48 +890,6 @@ function enqueueCraftingJob(recipe, safeCraftCount) {
   }
 
   return job;
-}
-
-function upgradeProfessionToolImmediately(recipe) {
-  const isToolUpgrade =
-    typeof isProfessionToolUpgradeRecipe === "function" &&
-    isProfessionToolUpgradeRecipe(recipe);
-
-  if (!isToolUpgrade || !canCraftRecipe(recipe, 1)) {
-    return false;
-  }
-
-  const job = createCraftingQueueJob(recipe, 1);
-
-  if (!reserveCraftingJobResources(job)) {
-    return false;
-  }
-
-  const completionResult = addCompletedCraftingResults(recipe, 1);
-
-  job.completedCraftCount = 1;
-
-  activateCompletedProfessionToolUpgrade(recipe, job);
-
-  notifyCraftingQueueJobCompleted(recipe, job);
-
-  if (typeof saveGame === "function") {
-    saveGame();
-  }
-
-  if (typeof render === "function") {
-    render();
-  }
-
-  if (typeof refreshCraftingView === "function") {
-    refreshCraftingView();
-  }
-
-  return {
-    recipeId: recipe.id,
-    resultItemId: recipe.resultItemId,
-    completionResult,
-  };
 }
 
 function getBaseCraftingGoldCost(recipe) {

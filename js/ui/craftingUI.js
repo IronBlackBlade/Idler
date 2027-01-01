@@ -422,6 +422,10 @@ function getProfessionToolUpgradeBonusRows(sourceItem, resultItem) {
 }
 
 function getProfessionToolUpgradeButtonText(recipe, sourceItem) {
+  if (getQueuedProfessionToolUpgrade(items[recipe.resultItemId]?.toolType)) {
+    return "W kolejce";
+  }
+
   if (!hasRequiredCraftingLevel(recipe)) {
     return "Wymaga rzemiosła Lv. " + getRecipeRequiredCraftingLevel(recipe);
   }
@@ -489,7 +493,9 @@ function createProfessionToolUpgradeCard(recipe) {
   const sourceOwned = getInventoryItemQuantity(recipe.upgradeFromItemId);
   const sourceIsActive =
     player.professionTools?.[resultItem.toolType] === recipe.upgradeFromItemId;
-  const canUpgrade = canCraftRecipe(recipe, 1);
+  const canUpgrade =
+    !getQueuedProfessionToolUpgrade(resultItem.toolType) &&
+    canCraftRecipe(recipe, 1);
   const craftingExp = getRecipeCraftingExp(recipe);
   const craftingDurationSeconds = Math.ceil(
     getRecipeCraftingDurationMs(recipe) / 1000,

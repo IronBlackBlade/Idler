@@ -1,3 +1,9 @@
+## [0.5.256] - Ulepszenia narzędzi z czasem i większym EXP
+
+- Ulepszenia narzędzi trwają 15 min / 1 h / 4 h / 8 h i dają dużo więcej EXP wytwarzania.
+- Przycisk „Ulepsz” w panelu narzędzia dodaje pracę do kolejki zamiast ulepszać natychmiast.
+- Ulepszane narzędzie daje swój bonus do końca pracy.
+
 ## [0.5.255] - WIĘCEJ PÓŁPRODUKTÓW, TAŃSZE WYTWARZANIE
 
 - Sprzęt i biżuteria biorą więcej półproduktów: od 10 poziomu 1,5 raza, od 30 poziomu 2 razy.

@@ -311,7 +311,7 @@ test("czasy wytwarzania sprzętu: broń/pancerz 30 s, 2 min, potem 5–20 min, b
             amulet6: pick("amulet", 6).craftingTimeSeconds,
             sword13: pick("sword", 13).craftingTimeSeconds,
             sword14: pick("sword", 14).craftingTimeSeconds,
-            tool: recipes.filter(x => items[x.resultItemId] && items[x.resultItemId].toolType).every(x => x.craftingTimeSeconds <= 120),
+            tool: recipes.filter(x => items[x.resultItemId] && items[x.resultItemId].toolType).every(x => [900, 3600, 14400, 28800].includes(x.craftingTimeSeconds)),
             ms: getRecipeCraftingDurationMs(pick("sword", 12))
         };
     });
@@ -326,7 +326,7 @@ test("czasy wytwarzania sprzętu: broń/pancerz 30 s, 2 min, potem 5–20 min, b
     assert.equal(r.amulet6, r.armor6, "biżuteria ma ten sam czas co pancerz tej samej rangi");
     assert.equal(r.sword13, 1800);
     assert.equal(r.sword14, 3600);
-    assert.equal(r.tool, true, "narzędzia zawodowe bez zmian");
+    assert.equal(r.tool, true, "ulepszenia narzędzi: 15 min – 8 h");
     assert.ok(r.ms <= 1200000 && r.ms >= 300000);
     await g.close();
 });

@@ -385,8 +385,9 @@ const professionToolUpgradeRecipes = professionToolTypeConfig.flatMap(
             toolDefinition.toolType === "craftingHammer"
               ? tierDefinition.requiredProfessionLevel
               : Math.ceil(tierDefinition.requiredProfessionLevel / 2),
-          craftingExp: [75, 250, 800, 2500][tierIndex],
-          craftingTimeSeconds: [15, 30, 60, 120][tierIndex],
+          // Czas i EXP w tej samej skali co stroje: 15 min, 1 h, 4 h, 8 h.
+          craftingExp: [1300, 6000, 33000, 80000][tierIndex],
+          craftingTimeSeconds: [900, 3600, 14400, 28800][tierIndex],
           requiresScroll: false,
           unlockCost: 0,
           goldCost: tierDefinition.shopPrice,
