@@ -47,7 +47,8 @@ test("gotowanie: dodanie do kolejki zabiera składniki, a potrawy pojawiają si�
     assert.equal(first.meal, 1, "po 30 s jedna porcja");
     assert.equal(first.remaining, 2);
 
-    await g.advance(65000);
+    await g.skip(65000);
+    await g.advance(2000);
     const done = await g.evaluate(() => ({
         meal: getInventoryItemQuantity(cookingRecipes[0].resultItemId),
         queue: player.cooking.queue.length,

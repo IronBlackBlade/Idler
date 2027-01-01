@@ -18,7 +18,8 @@ test("strój górnika: uszycie z zakładki „Zawód” pobiera koszt i daje pre
     await g.page.click("#crafting-list .outfit-card button");
     /* Szycie trwa 5 minut, więc przewijamy zegar. */
     assert.equal(await g.evaluate(() => getOutfitTier("mining")), 0);
-    await g.advance(5 * 60000 + 2000);
+    await g.skip(5 * 60000);
+    await g.advance(2000);
     const r = await g.evaluate(() => ({
         tier: getOutfitTier("mining"), gold: player.gold, stone: getInventoryItemQuantity("stone"),
         exp: getProfessionSkillBonus("mining", "expPercent"),

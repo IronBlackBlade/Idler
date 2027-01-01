@@ -119,6 +119,8 @@ async function openGame(options = {}) {
         pageErrors,
         evaluate: (fn, arg) => page.evaluate(fn, arg),
         advance: milliseconds => page.clock.runFor(milliseconds),
+        /* Skok w czasie: timery odpalają się raz zamiast co tyknięcie – szybkie dla długich zadań. */
+        skip: milliseconds => page.clock.fastForward(milliseconds),
         close: () => context.close()
     };
 }
