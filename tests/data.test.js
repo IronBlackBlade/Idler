@@ -355,7 +355,7 @@ test("wyrównanie kosztów: tańszy materiał zbroi/biżuterii ma podniesioną i
         const ids = Object.keys(craftingBalance.materialQuantityOverrides);
         return {
             count: ids.length,
-            allApplied: ids.every(id => Object.entries(craftingBalance.materialQuantityOverrides[id]).every(([item, q]) => { const rec = recipes.find(x => x.id === id); const mult = craftingBalance.slotQuantityMultipliers[rec.subcategory] || 1; const expected = q >= craftingBalance.slotQuantityMinimum && mult !== 1 ? Math.round(q * mult) : q; return get(id, item) === expected; })),
+            allApplied: ids.every(id => Object.entries(craftingBalance.materialQuantityOverrides[id]).every(([item, q]) => { const rec = recipes.find(x => x.id === id); const mult = craftingBalance.slotQuantityMultipliers[rec.subcategory] || 1; let expected = q >= craftingBalance.slotQuantityMinimum && mult !== 1 ? Math.round(q * mult) : q; const scale = craftingBalance.halfProductScaling.find(s => (rec.requiredCraftingLevel || 1) >= s.minLevel); if (scale && recipes.some(x => x.category === "materials" && x.resultItemId === item)) expected = Math.ceil(expected * scale.quantity); return get(id, item) === expected; })),
             sample: get(ids[0], Object.keys(craftingBalance.materialQuantityOverrides[ids[0]])[0])
         };
     });
@@ -516,7 +516,7 @@ test("crafting: komplet z półproduktami nie wystarcza sam na następny próg, 
             .sort((a, b) => a[0] - b[0]).map(entry => entry[1]), outfitLevels: professionOutfits.crafting.tiers.map(t => t.level) };
     });
     r.tiers.forEach((tier, i) => {
-        assert.ok(tier.share >= 0.6 && tier.share <= 0.8, "próg " + tier.level + ": komplet daje " + tier.share.toFixed(2));
+        assert.ok(tier.share >= 0.6 && tier.share <= 0.9, "próg " + tier.level + ": komplet daje " + tier.share.toFixed(2));
         assert.ok(i === 0 || tier.item >= r.tiers[i - 1].item, "próg " + tier.level + ": nie mniej EXP niż niższy");
     });
     assert.deepEqual(r.halfByLevel, [...r.halfByLevel].sort((a, b) => a - b), "wyższy półprodukt nie daje mniej");

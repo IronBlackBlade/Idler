@@ -1814,6 +1814,40 @@ function getEquipmentUpgradeCraftingSeconds(recipe, resultItem) {
   return Math.round(range.first + (range.last - range.first) * progress);
 }
 
+/* Jednorazowo po wczytaniu receptur: ilości półproduktów w sprzęcie i ich koszt złota. */
+function applyHalfProductScaling() {
+  if (typeof recipes === "undefined" || typeof items === "undefined") {
+    return;
+  }
+
+  const scaleFor = (level) =>
+    craftingBalance.halfProductScaling.find((entry) => (level || 1) >= entry.minLevel);
+  const halfProducts = recipes.filter((recipe) => recipe.category === "materials");
+  const halfIds = new Set(halfProducts.map((recipe) => recipe.resultItemId));
+
+  recipes.forEach((recipe) => {
+    const scale = scaleFor(recipe.requiredCraftingLevel);
+
+    if (!scale || !CRAFTED_GEAR_TYPES.includes(items[recipe.resultItemId]?.type)) {
+      return;
+    }
+
+    recipe.materials = recipe.materials.map((material) =>
+      halfIds.has(material.itemId)
+        ? { ...material, quantity: Math.ceil(material.quantity * scale.quantity) }
+        : material,
+    );
+  });
+
+  halfProducts.forEach((recipe) => {
+    const scale = scaleFor(recipe.requiredCraftingLevel);
+
+    if (scale && recipe.goldCost) {
+      recipe.goldCost = Math.max(1, Math.round(recipe.goldCost * scale.gold));
+    }
+  });
+}
+
 function initializeEquipmentCraftingTimes() {
   if (typeof recipes === "undefined" || typeof items === "undefined") {
     return;
@@ -3126,4 +3160,5 @@ mergeDuplicateRecipeMaterials();
 applyRecipeMaterialQuantityOverrides();
 applyRecipeSlotQuantityMultipliers();
 initializeEquipmentUpgradeData();
+applyHalfProductScaling();
 initializeEquipmentCraftingTimes();

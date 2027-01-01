@@ -1,4 +1,13 @@
 const craftingBalance = {
+  /*
+   * Od tych progów sprzęt i biżuteria biorą więcej półproduktów (quantity),
+   * a sam półprodukt z tego poziomu kosztuje mniej złota (gold).
+   */
+  halfProductScaling: [
+    { minLevel: 30, quantity: 2, gold: 1 / 4 },
+    { minLevel: 10, quantity: 1.5, gold: 1 / 3 },
+  ],
+
   experience: {
     base: 300,
     linearPerLevel: 110,

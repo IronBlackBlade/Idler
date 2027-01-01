@@ -1,3 +1,9 @@
+## [0.5.255] - WIĘCEJ PÓŁPRODUKTÓW, TAŃSZE WYTWARZANIE
+
+- Sprzęt i biżuteria biorą więcej półproduktów: od 10 poziomu 1,5 raza, od 30 poziomu 2 razy.
+- Koszt złota za sprzęt od 10 poziomu spadł o połowę, a za półprodukty o 2/3 (od 10 poziomu) i 3/4 (od 30).
+- EXP za sztuki bez zmian; komplet z półproduktami daje teraz 70–88% drogi do następnego progu.
+
 ## [0.5.254] - MNIEJ EXP ZA STROJE
 
 - Stroje i biżuteria dają 5 razy mniej EXP wytwarzania niż w 0.5.252–0.5.253: są dodatkiem, a nie skrótem przez progi.

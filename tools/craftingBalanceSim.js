@@ -71,6 +71,7 @@ function loadGameData() {
     "applyRecipeMaterialQuantityOverrides",
     "applyRecipeSlotQuantityMultipliers",
     "initializeEquipmentUpgradeData",
+    "applyHalfProductScaling",
     "initializeEquipmentCraftingTimes",
   ]) {
     vm.runInContext(`${functionName}()`, context);
