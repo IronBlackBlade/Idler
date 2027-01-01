@@ -32,7 +32,13 @@ test("ulepszenie z panelu idzie do kolejki, stary bonus działa do końca, potem
         };
     });
     assert.deepEqual(queued, { before: 2.5, added: true, again: false, queue: 1, during: 2.5, old: 0, isQueued: true, duration: 900000 });
-    await g.advance(900000 + 2000);
+    /* Symulacja całych 15 minut trwa zbyt długo, więc przesuwamy koniec zadania. */
+    await g.evaluate(() => {
+        const job = player.crafting.queue[0];
+        job.cycleStartedAt -= job.craftingDurationMs;
+        job.cycleFinishesAt -= job.craftingDurationMs;
+    });
+    await g.advance(2000);
     const done = await g.evaluate(() => ({
         queue: player.crafting.queue.length, active: player.professionTools.pickaxe,
         bonus: getProfessionToolBonus("pickaxe", "miningSpeedPercent")
