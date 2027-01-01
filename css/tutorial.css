@@ -73,6 +73,19 @@
   line-height: 1.52;
 }
 
+.tutorial-checklist {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  line-height: 1.9;
+}
+.tutorial-checklist .is-done { color: var(--vm-muted, #aab8b2); }
+
+.tutorial-card.is-compact .tutorial-text { display: none; }
+/* Miejsce pod towarami, żeby dało się je przewinąć ponad kartę. */
+body.tutorial-shopping #screen-shop { padding-bottom: 300px; }
+
 .tutorial-actions {
   display: flex;
   flex-wrap: wrap;

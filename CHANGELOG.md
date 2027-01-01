@@ -1,3 +1,8 @@
+## [0.5.262] - Samouczek prowadzi do pierwszej broni
+
+- Nowy krok samouczka: 150 złota na start, zakup broni, założenie i pierwsze polowanie.
+- Złoto dostaje też nowa postać, która pominie samouczek.
+
 ## [0.5.261] - Wdrożenie lokacji i lochu 6
 
 - Dodano zatwierdzone grafiki 16:9 dla Ziem Pękniętej Rzeczywistości: tło lokacji oraz portrety przeciwników i bossa.

@@ -2,6 +2,7 @@
  * Krótki samouczek dla początkujących.
  *
  * - Pokazuje się sam nowej postaci (poziom 1, bez postępu); starych zapisów nie dotyka.
+ * - Krok „Pierwsza broń” daje nowej postaci złoto i prowadzi: kup → załóż → poluj.
  * - Każdy krok ma przycisk „Pokaż”, który otwiera odpowiedni ekran gry.
  * - Można go pominąć i otworzyć ponownie w Ustawieniach (openTutorial()).
  * - Stan: player.tutorialDone (zapisuje się razem z postacią).
@@ -13,6 +14,14 @@ const TUTORIAL_STEPS = Object.freeze([
         text: [
             "Bohater walczy i rozwija się sam, także gdy nie patrzysz. Ty decydujesz, gdzie walczy, czym się wyposaża i jak rozdaje punkty.",
             "Gdy zamkniesz kartę, postęp biegnie dalej, a po powrocie zobaczysz podsumowanie nieobecności."
+        ]
+    },
+    {
+        icon: "🗡️",
+        title: "Pierwsza broń",
+        firstWeapon: true,
+        text: [
+            "Bez broni bohater bije bardzo słabo. Kup ją u kupca, załóż i ruszaj na pierwsze polowanie."
         ]
     },
     {
@@ -150,14 +159,90 @@ const TUTORIAL_STEPS = Object.freeze([
     }
 ]);
 
+/* Wystarcza na każdą bazową broń od kupca (najdroższa kosztuje 140). */
+const TUTORIAL_START_GOLD = 150;
+
 let tutorialStep = 0;
 let tutorialNode = null;
+let tutorialWatchTimer = null;
 
 function isTutorialOpen() {
     return Boolean(tutorialNode);
 }
 
+function getTutorialOwnedWeapon() {
+    const entry = (player.inventory || []).find((item) => items[item.itemId]?.type === "weapon");
+    return entry ? items[entry.itemId] : null;
+}
+
+/* Jednorazowo i tylko dla nowej postaci bez broni. */
+function grantTutorialStartGold() {
+    if (player.tutorialGoldGiven || !isFreshCharacter() || player.equipment?.weapon || getTutorialOwnedWeapon()) {
+        return;
+    }
+    player.tutorialGoldGiven = true;
+    player.gold = (Number(player.gold) || 0) + TUTORIAL_START_GOLD;
+    if (typeof showNotification === "function") {
+        showNotification("Na start dostajesz " + TUTORIAL_START_GOLD + " złota na broń.", "success");
+    }
+    if (typeof saveGame === "function") {
+        saveGame();
+    }
+    if (typeof render === "function") {
+        render();
+    }
+}
+
+function getTutorialWeaponState() {
+    const equipped = Boolean(player.equipment?.weapon);
+    const owned = getTutorialOwnedWeapon();
+    const hunting = Boolean(player.isFighting) ||
+        (typeof getJournalTotalLocationCounter === "function" && getJournalTotalLocationCounter("totalKills") > 0);
+    return { bought: equipped || Boolean(owned), equipped, hunting: equipped && hunting, owned };
+}
+
+function getTutorialWeaponAction(state) {
+    if (!state.bought) {
+        return {
+            label: "Idź do kupca",
+            run: () => {
+                showScreen("screen-shop");
+                setShopCategory("equipment");
+            }
+        };
+    }
+    if (!state.equipped) {
+        return { label: "Załóż: " + state.owned.name, run: () => equipItem(state.owned.id) };
+    }
+    if (!state.hunting) {
+        return {
+            label: "Rozpocznij polowanie",
+            run: () => {
+                showScreen("screen-combat");
+                startFight();
+            }
+        };
+    }
+    return null;
+}
+
+/* U kupca karta jest niska, żeby nie zasłaniała towarów. */
+function isTutorialShopping() {
+    return !getTutorialWeaponState().bought && Boolean(document.getElementById("screen-shop")?.offsetParent);
+}
+
+function getTutorialStateKey() {
+    const state = getTutorialWeaponState();
+    return [state.bought, state.equipped, state.hunting, isTutorialShopping()].join();
+}
+
 function finishTutorial(markDone) {
+    window.clearInterval(tutorialWatchTimer);
+    document.body.classList.remove("tutorial-shopping");
+    /* Pominięcie samouczka też nie zostawia nowej postaci bez złota na broń. */
+    if (markDone && player) {
+        grantTutorialStartGold();
+    }
     if (tutorialNode) {
         tutorialNode.remove();
         tutorialNode = null;
@@ -209,17 +294,50 @@ function renderTutorial() {
         tutorialNode.appendChild(paragraph);
     });
 
+    window.clearInterval(tutorialWatchTimer);
+    let action = step.action;
+    const shopping = Boolean(step.firstWeapon) && isTutorialShopping();
+    tutorialNode.classList.toggle("is-compact", shopping);
+    document.body.classList.toggle("tutorial-shopping", shopping);
+
+    if (step.firstWeapon) {
+        grantTutorialStartGold();
+        const state = getTutorialWeaponState();
+        const list = document.createElement("ul");
+        list.className = "tutorial-checklist";
+        [
+            [state.bought, "Kup broń u kupca" + (player.tutorialGoldGiven ? " (dostajesz " + TUTORIAL_START_GOLD + " złota)" : "")],
+            [state.equipped, "Załóż ją"],
+            [state.hunting, "Rozpocznij polowanie"]
+        ].forEach(([done, label]) => {
+            const row = document.createElement("li");
+            row.className = done ? "is-done" : "";
+            row.textContent = (done ? "✅ " : "⬜ ") + label;
+            list.appendChild(row);
+        });
+        tutorialNode.appendChild(list);
+        action = shopping ? null : getTutorialWeaponAction(state);
+
+        /* Karta odświeża się sama po zakupie, założeniu i starcie walki. */
+        const shown = getTutorialStateKey();
+        tutorialWatchTimer = window.setInterval(() => {
+            if (getTutorialStateKey() !== shown) {
+                renderTutorial();
+            }
+        }, 500);
+    }
+
     const actions = document.createElement("div");
     actions.className = "tutorial-actions";
 
-    if (step.action) {
+    if (action) {
         const show = document.createElement("button");
         show.type = "button";
         show.className = "tutorial-show";
-        show.textContent = "👉 " + step.action.label;
+        show.textContent = "👉 " + action.label;
         show.addEventListener("click", () => {
             try {
-                step.action.run();
+                action.run();
             } catch (error) {
                 console.error(error);
             }

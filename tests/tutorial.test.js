@@ -32,3 +32,54 @@ test("samouczek: pełny przewodnik, każdy krok ma tekst i działającą akcję 
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });
+
+test("samouczek: nowa postać dostaje złoto, kupuje broń, zakłada ją i rusza na polowanie", async () => {
+    const g = await openGame();
+    const show = () => g.page.click("#tutorial-card .tutorial-show");
+    const label = () => g.page.textContent("#tutorial-card .tutorial-show");
+    await g.evaluate(() => {
+        openTutorial();
+        document.querySelector(".tutorial-next").click();
+    });
+    assert.equal(await g.evaluate(() => player.gold), 150);
+    assert.match(await label(), /Idź do kupca/);
+    await show();
+    await g.evaluate(() => buyItem("old_sword", 90));
+    await g.advance(600);
+    assert.match(await label(), /Załóż/);
+    await show();
+    await g.advance(600);
+    assert.match(await label(), /Rozpocznij polowanie/);
+    await show();
+    await g.advance(600);
+    const r = await g.evaluate(() => {
+        /* Ponowne otwarcie nie daje złota drugi raz. */
+        const gold = player.gold;
+        openTutorial();
+        document.querySelector(".tutorial-next").click();
+        return {
+            weapon: player.equipment.weapon, fighting: Boolean(player.isFighting),
+            done: document.querySelectorAll(".tutorial-checklist .is-done").length, same: player.gold === gold
+        };
+    });
+    assert.deepEqual(r, { weapon: "old_sword", fighting: true, done: 3, same: true });
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
+
+test("samouczek: pominięcie też daje złoto na broń, ale nie starej postaci", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        openTutorial();
+        document.querySelector(".tutorial-skip").click();
+        const fresh = player.gold;
+        player.tutorialGoldGiven = false;
+        player.level = 20;
+        openTutorial();
+        document.querySelector(".tutorial-next").click();
+        return { fresh, old: player.gold };
+    });
+    assert.deepEqual(r, { fresh: 150, old: 150 });
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});
