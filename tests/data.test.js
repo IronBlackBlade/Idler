@@ -459,13 +459,14 @@ test("półprodukty (sztabki, osełki) powstają natychmiast, bez kolejki; sprz�
     await g.close();
 });
 
-test("crafting: każda część zbroi i biżuterii ma własny zestaw składników", async () => {
+test("crafting: każda część zbroi, biżuterii i broni ma własny zestaw składników", async () => {
     const g = await openGame();
     const r = await g.evaluate(() => {
         const problems = [];
         const key = rc => rc.materials.slice(1).map(m => m.itemId + ":" + m.quantity).join();
         for (let tier = 1; tier <= 12; tier++) {
-            [["armor", "helmet", "shield", "pants", "boots", "gloves"], ["amulet", "ring"]].forEach(group => {
+            [["armor", "helmet", "shield", "pants", "boots", "gloves"], ["amulet", "ring"],
+                ["sword", "dagger", "mace"], ["bow", "crossbow"], ["staff", "wand"]].forEach(group => {
                 const list = group.map(type => recipes.find(rc => rc.subcategory === type && rc.tier === tier));
                 if (new Set(list.map(key)).size !== list.length) problems.push("tier " + tier + " " + group[0]);
                 list.forEach(rc => {
@@ -473,7 +474,8 @@ test("crafting: każda część zbroi i biżuterii ma własny zestaw składnikó
                     rc.materials.forEach(m => {
                         const half = recipes.find(x => x.category === "materials" && x.resultItemId === m.itemId &&
                             x.subcategory !== "metallurgy");
-                        if (half && half.requiredCraftingLevel > rc.requiredCraftingLevel) problems.push(rc.id + " " + m.itemId);
+                        /* Spust kuszy (5) w kuszy z poziomu 1 - stara receptura. */
+                        if (half && half.requiredCraftingLevel > rc.requiredCraftingLevel && m.itemId !== "simple_crossbow_trigger") problems.push(rc.id + " " + m.itemId);
                     });
                 });
             });

@@ -1631,9 +1631,10 @@ function applyRecipeMaterialQuantityOverrides() {
 }
 
 /*
- * Własny zestaw składników dla każdej części zbroi i biżuterii - patrz craftingBalance.slotRecipes.
+ * Własny zestaw składników dla każdej części zbroi, biżuterii i broni - patrz craftingBalance.slotRecipes.
  * Receptura bazowa ma układ: poprzedni przedmiot, drop A, drop B, półprodukt lub klejnot,
  * (część bossa), sztabka.
+ * Gdy drop B to rzadka część bossa (1-4 szt.), zostaje bez zmian, a drop A dostają wszystkie części.
  */
 function applySlotRecipeVariety() {
   const config = craftingBalance.slotRecipes;
@@ -1661,10 +1662,15 @@ function applySlotRecipeVariety() {
     const scaled = (quantity, factor) => Math.max(1, Math.round(quantity * factor));
     const result = [previous];
 
-    if (parts.monsterA) {
-      result.push({ itemId: monsterA.itemId, quantity: scaled(monsterA.quantity, parts.monsterA) });
+    const rareB = monsterB.quantity < craftingBalance.slotQuantityMinimum;
+    const factorA = parts.monsterA || (rareB ? parts.monsterB : 0);
+
+    if (factorA) {
+      result.push({ itemId: monsterA.itemId, quantity: scaled(monsterA.quantity, factorA) });
     }
-    if (parts.monsterB) {
+    if (rareB) {
+      result.push({ ...monsterB });
+    } else if (parts.monsterB) {
       result.push({ itemId: monsterB.itemId, quantity: scaled(monsterB.quantity, parts.monsterB) });
     }
     ["plate", "leather", "cloth"].forEach((kind) => {
@@ -1678,8 +1684,8 @@ function applySlotRecipeVariety() {
     if (parts.whetstone) {
       result.push({ itemId: "whetstone", quantity: parts.whetstone });
     }
-    if (parts.gem) {
-      result.push({ itemId: middle.itemId, quantity: scaled(middle.quantity, parts.gem) });
+    if (parts.own) {
+      result.push({ itemId: middle.itemId, quantity: scaled(middle.quantity, parts.own) });
     }
     result.push(...boss);
     if (parts.ingot) {

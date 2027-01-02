@@ -1,3 +1,8 @@
+## [0.5.265] - Różne składniki dla broni
+
+- Każdy rodzaj broni ma własny zestaw: inny drop z potworów i inną liczbę sztabek; sztylet bierze też skórę.
+- Mniej farmienia potworów na jedną broń.
+
 ## [0.5.264] - Skóra ogara lawy od 30. poziomu
 
 - Garbowana skóra ogara lawy wymaga wytwarzania 30 (było 35), tak jak komplet, który jej używa.

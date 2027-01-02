@@ -9,9 +9,10 @@ const craftingBalance = {
   ],
 
   /*
-   * Od 0.5.263: każda część zbroi i biżuterii ma własny zestaw składników (tiery 1-12).
+   * Od 0.5.263: każda część zbroi i biżuterii, a od 0.5.265 też broń, ma własny zestaw składników (tiery 1-12).
    * Liczby to mnożniki ilości z receptury bazowej: monsterA / monsterB - dwa dropy z potworów,
-   * plate / leather / cloth - mnożnik półproduktu, ingot - sztabek, gem - klejnotów,
+   * plate / leather / cloth - mnożnik półproduktu, ingot - sztabek,
+   * own - własnego składnika receptury (klejnot, osełka, głowica, cięciwa, mechanizm, zioło),
    * whetstone - stała liczba kamieni szlifierskich. Brak pola = część tego nie bierze.
    */
   slotRecipes: {
@@ -27,8 +28,15 @@ const craftingBalance = {
       pants: { monsterB: 1.4, leather: 0.75, cloth: 0.5 },
       boots: { monsterB: 1.0, leather: 0.75 },
       gloves: { monsterA: 0.8, leather: 0.5, cloth: 0.4 },
-      amulet: { monsterA: 1.4, gem: 1.5, ingot: 0.5 },
-      ring: { monsterB: 1.4, gem: 1, ingot: 1.5 },
+      amulet: { monsterA: 1.4, own: 1.5, ingot: 0.5 },
+      ring: { monsterB: 1.4, own: 1, ingot: 1.5 },
+      sword: { monsterA: 1.4, own: 1, ingot: 4 / 3 },
+      dagger: { monsterB: 1.4, own: 1, leather: 0.4, ingot: 0.75 },
+      mace: { monsterA: 0.7, monsterB: 0.7, own: 1, ingot: 1.5 },
+      bow: { monsterA: 1.4, own: 1, ingot: 0.5 },
+      crossbow: { monsterB: 1.4, own: 1, ingot: 1.25 },
+      staff: { monsterA: 1.4, own: 1, ingot: 0.75 },
+      wand: { monsterB: 1.4, own: 1, ingot: 1 },
     },
     // Półprodukt od danego tieru (najwyższy pasujący). Wełna wymaga wytwarzania 3, więc od tieru 2.
     plate: { 1: "chitin_plate", 4: "ancient_chitin_plate", 8: "void_plate", 10: "deep_scale_plate", 12: "prismatic_plate" },
