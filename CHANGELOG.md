@@ -1,3 +1,8 @@
+## [0.5.268] - Ikony umiejętności i pierwszy węzeł
+
+- Osobne ikony umiejętności w Eksploracji, Walce, Rzemiośle i Handlu.
+- Pierwsza umiejętność drzewka wygląda jak pozostałe węzły (szczegóły po kliknięciu).
+
 ## [0.5.267] - Porządek w drzewkach umiejętności
 
 - Linie łączą się równo z kartami, także przy dwóch gałęziach i po wybraniu ścieżki.

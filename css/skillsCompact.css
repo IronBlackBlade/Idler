@@ -553,3 +553,17 @@
     display: block !important;
 }
 }
+
+/* Pierwsza umiejętność drzewka to taki sam węzeł jak reszta. */
+.skills-compact .warrior-tree-layout[data-tree] .warrior-tree-root-cards > .skill-card.warrior-tree-node {
+    width: 128px;
+    max-width: 100%;
+    background-color: #1d282c;
+}
+
+.skills-compact .warrior-tree-layout[data-tree] .warrior-tree-root-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}

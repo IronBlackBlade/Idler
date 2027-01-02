@@ -4389,13 +4389,6 @@ function renderSkills() {
             ] ||
             skillsContainer;
 
-        if (
-            targetContainer.classList &&
-            targetContainer.classList.contains("warrior-tree-root-cards")
-        ) {
-            div.classList.add("skill-root-card");
-        }
-
         targetContainer.appendChild(
             div
         );
@@ -5016,11 +5009,65 @@ function toggleSkillsCompactView() {
     }
 })();
 
+/* Własne ikony w głównych drzewkach, żeby sąsiednie węzły się nie powtarzały. */
+const SKILL_NODE_ICONS = {
+    keen_eye: "👁️",
+    treasure_hunter: "🎁",
+    rarity_expert: "💎",
+    lucky_find: "🍀",
+    enduring_traveler: "❤️",
+    swift_return: "💨",
+    unyielding_explorer: "🧭",
+    sword_mastery: "⚔️",
+    sharpened_edge: "🔪",
+    blade_rhythm: "⚡",
+    slashing_capstone: "🗡️",
+    crushing_force: "💪",
+    heavy_swing: "🔨",
+    blunt_capstone: "💥",
+    ranged_mastery: "🏹",
+    magic_weapon_mastery: "🪄",
+    arcane_conduit: "🔗",
+    wand_capstone: "✨",
+    staff_capstone: "🔱",
+    mana_resonance: "🔮",
+    crafting_fundamentals: "⚒️",
+    efficient_workshop: "⏱️",
+    batch_production: "📦",
+    automated_line: "⚙️",
+    crafting_mass_production_capstone: "🏭",
+    efficient_forging: "🪙",
+    material_recovery: "♻️",
+    complete_recovery: "🔄",
+    crafting_lossless_workshop_capstone: "🧰",
+    crafting_practice: "📘",
+    quality_control: "🔍",
+    perfect_batch: "⭐",
+    crafting_masterpiece_capstone: "🏆",
+    trade_fundamentals: "💰",
+    discount_purchases: "🏷️",
+    bulk_purchasing: "🛒",
+    merchant_refund: "💸",
+    bargaining: "🤝",
+    expert_appraisal: "⚖️",
+    hot_merchandise: "🔥",
+    merchant_reputation: "🎖️",
+    experienced_contractor: "📜",
+    timely_completion_bonus: "⏳",
+    trade_purchase_capstone: "🏦",
+    trade_selling_capstone: "👑",
+    trade_orders_capstone: "🖋️",
+};
+
 /*
  * Ikona węzła drzewka - dobierana po słowach w nazwie, a gdy nic nie pasuje,
  * po drzewku, do którego należy umiejętność.
  */
 function getSkillNodeIcon(skill) {
+    if (SKILL_NODE_ICONS[skill.id]) {
+        return SKILL_NODE_ICONS[skill.id];
+    }
+
     const dataIcon =
         typeof getSkillIconFromData === "function"
             ? getSkillIconFromData(skill)
