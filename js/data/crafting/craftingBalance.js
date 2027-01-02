@@ -55,7 +55,7 @@ const craftingBalance = {
       40: 21500, 45: 28000, 50: 38000, 55: 49200, 60: 73700, 65: 101400,
     },
     halfProductExpByLevel: {
-      1: 6, 5: 25, 10: 56, 15: 108, 20: 193, 25: 322,
+      1: 6, 5: 25, 10: 56, 15: 108, 20: 193, 25: 322, 30: 600,
       35: 600, 45: 962, 50: 1325, 55: 1783, 60: 2350,
     },
     // Stroje i biżuteria zawodów: surowy EXP za sekundę (stopień 1 = min, stopień 10 = max).

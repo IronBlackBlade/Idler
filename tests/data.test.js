@@ -473,8 +473,7 @@ test("crafting: każda część zbroi i biżuterii ma własny zestaw składnikó
                     rc.materials.forEach(m => {
                         const half = recipes.find(x => x.category === "materials" && x.resultItemId === m.itemId &&
                             x.subcategory !== "metallurgy");
-                        /* Skóra ogara lawy (35) w komplecie z poziomu 30 - tak było też wcześniej. */
-                        if (half && half.requiredCraftingLevel > rc.requiredCraftingLevel && m.itemId !== "tanned_lava_hound_leather") problems.push(rc.id + " " + m.itemId);
+                        if (half && half.requiredCraftingLevel > rc.requiredCraftingLevel) problems.push(rc.id + " " + m.itemId);
                     });
                 });
             });

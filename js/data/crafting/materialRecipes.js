@@ -401,7 +401,7 @@ window.craftingMaterialRecipes = [
     subcategory: "tanner",
     resultItemId: "tanned_lava_hound_leather",
     tier: 5,
-    requiredCraftingLevel: 35,
+    requiredCraftingLevel: 30,
     craftingExp: 480,
     craftingTimeSeconds: 42,
     requiresScroll: false,

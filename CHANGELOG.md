@@ -1,3 +1,7 @@
+## [0.5.264] - Skóra ogara lawy od 30. poziomu
+
+- Garbowana skóra ogara lawy wymaga wytwarzania 30 (było 35), tak jak komplet, który jej używa.
+
 ## [0.5.263] - Różne składniki dla części zbroi i biżuterii
 
 - Pancerz, hełm i tarcza idą w sztabki i płyty; spodnie, buty i rękawice w skóry i tkaninę.
