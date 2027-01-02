@@ -1,3 +1,9 @@
+## [0.5.267] - Porządek w drzewkach umiejętności
+
+- Linie łączą się równo z kartami, także przy dwóch gałęziach i po wybraniu ścieżki.
+- Po wybraniu ścieżki węższa, wyśrodkowana kolumna; węzły tej samej szerokości, linia nie prześwituje.
+- Telefon: czytelne nazwy klas broni (ikona nad nazwą).
+
 ## [0.5.266] - Kusza z 1. poziomu bez spustu
 
 - Pierwsza kusza wymaga skóry owczej zamiast mechanizmu spustowego (ten robi się dopiero od 5. poziomu).

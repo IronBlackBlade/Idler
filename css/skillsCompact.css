@@ -359,3 +359,197 @@
     background: var(--warrior-tree-line) !important;
 }
 }
+
+/* ---------------------------------------------------------------
+ * Łączniki drzewek (0.5.267). Każda gałąź rysuje swój kawałek
+ * poziomej szyny i pionowy odcinek, więc linie kończą się dokładnie
+ * na środku kart - przy 1, 2 i 3 gałęziach, także po ukryciu części.
+ * --------------------------------------------------------------- */
+.warrior-tree-layout[data-tree] {
+    --tree-gap: 14px;
+    --tree-drop: 22px;
+}
+
+.warrior-tree-layout[data-tree] .warrior-tree-root {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+.warrior-tree-layout[data-tree="combat"] .combat-weapon-specialization-chain:not(:has(.skill-card)) {
+    display: none !important;
+}
+
+.warrior-tree-layout[data-tree] .warrior-tree-root::after {
+    display: none !important;
+}
+
+.warrior-tree-layout[data-tree] .warrior-tree-branches:not(.magic-tree-branches) {
+    display: grid !important;
+    grid-template-columns: none !important;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: var(--tree-gap) !important;
+    margin-top: var(--tree-drop) !important;
+    padding: 0 !important;
+}
+
+/* Jedna gałąź: wąska, wyśrodkowana kolumna zamiast karty na cały ekran. */
+.warrior-tree-layout[data-tree] .warrior-tree-branches:not(.magic-tree-branches):not(:has(> .warrior-tree-branch:not([hidden]) ~ .warrior-tree-branch:not([hidden]))) {
+    grid-auto-columns: minmax(0, 440px);
+    justify-content: center;
+}
+
+/* Pień od punktu wyjścia do szyny. */
+.warrior-tree-layout[data-tree] .warrior-tree-branches:not(.magic-tree-branches)::before,
+.warrior-tree-layout[data-tree="combat"] .combat-weapon-specializations[data-parent-branch]::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    top: calc(-1 * var(--tree-drop)) !important;
+    bottom: auto !important;
+    left: 50% !important;
+    right: auto !important;
+    width: 2px !important;
+    height: var(--tree-drop) !important;
+    transform: translateX(-50%) !important;
+    background: var(--warrior-tree-line) !important;
+}
+
+.warrior-tree-layout[data-tree] .warrior-tree-branches:not(.magic-tree-branches)::after,
+.warrior-tree-layout[data-tree="combat"] .combat-weapon-specializations[data-parent-branch]::after {
+    display: none !important;
+}
+
+.warrior-tree-layout[data-tree="combat"] .combat-weapon-specializations[data-parent-branch] {
+    position: relative;
+    display: grid !important;
+    grid-template-columns: none !important;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: var(--tree-gap) !important;
+    margin-top: 0 !important;
+    padding: 0 !important;
+}
+
+.warrior-tree-layout[data-tree="combat"] .combat-weapon-specializations[data-parent-branch]:not(:has(> .combat-weapon-specialization:not([hidden]) ~ .combat-weapon-specialization:not([hidden]))) {
+    grid-auto-columns: minmax(0, 260px);
+    justify-content: center;
+}
+
+.warrior-tree-layout[data-tree] .warrior-tree-branches:not(.magic-tree-branches) > .warrior-tree-branch,
+.warrior-tree-layout[data-tree="combat"] .combat-weapon-specializations > .combat-weapon-specialization {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding-top: var(--tree-drop) !important;
+}
+
+.warrior-tree-layout[data-tree] .warrior-tree-branches > .warrior-tree-branch[hidden],
+.warrior-tree-layout[data-tree] .combat-weapon-specialization[hidden] {
+    display: none !important;
+}
+
+/* Pozioma szyna: od środka pierwszej do środka ostatniej widocznej gałęzi. */
+.warrior-tree-layout[data-tree] .warrior-tree-branches:not(.magic-tree-branches) > .warrior-tree-branch::before,
+.warrior-tree-layout[data-tree="combat"] .combat-weapon-specializations > .combat-weapon-specialization::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: calc(var(--tree-gap) / -2) !important;
+    right: calc(var(--tree-gap) / -2) !important;
+    width: auto !important;
+    height: 2px !important;
+    transform: none !important;
+    background: var(--warrior-tree-line) !important;
+}
+
+/* Pionowy odcinek do karty. */
+.warrior-tree-layout[data-tree] .warrior-tree-branches:not(.magic-tree-branches) > .warrior-tree-branch::after,
+.warrior-tree-layout[data-tree="combat"] .combat-weapon-specializations > .combat-weapon-specialization::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 50% !important;
+    width: 2px !important;
+    height: var(--tree-drop) !important;
+    transform: translateX(-50%) !important;
+    background: var(--warrior-tree-line) !important;
+}
+
+.warrior-tree-layout[data-tree] .warrior-tree-branches > .warrior-tree-branch:not([hidden]):not(.warrior-tree-branch:not([hidden]) ~ .warrior-tree-branch)::before,
+.warrior-tree-layout[data-tree] .combat-weapon-specialization:not([hidden]):not(.combat-weapon-specialization:not([hidden]) ~ .combat-weapon-specialization)::before {
+    left: 50% !important;
+}
+
+.warrior-tree-layout[data-tree] .warrior-tree-branches > .warrior-tree-branch:not([hidden]):not(:has(~ .warrior-tree-branch:not([hidden])))::before,
+.warrior-tree-layout[data-tree] .combat-weapon-specialization:not([hidden]):not(:has(~ .combat-weapon-specialization:not([hidden])))::before {
+    right: 50% !important;
+}
+
+/* Karty klas broni tej samej wysokości. */
+.warrior-tree-layout[data-tree="combat"] .combat-weapon-specialization > .combat-weapon-specialization-heading {
+    flex: 1;
+}
+
+/* Linia łańcucha wystawała pod kartami klas broni. */
+.warrior-tree-layout[data-tree="combat"] .combat-main-chain::before {
+    display: none !important;
+}
+
+.skills-compact .warrior-tree-layout[data-tree] .combat-main-chain {
+    align-items: stretch;
+}
+
+.skills-compact .warrior-tree-layout[data-tree] .warrior-tree-chain > .skill-card.warrior-tree-node:not(.skill-root-card) {
+    width: min(100%, 128px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    align-self: center;
+}
+
+/* Węzły nieprzezroczyste - linia nie prześwituje przez nazwy. */
+.skills-compact .warrior-tree-layout[data-tree] .warrior-tree-chain > .skill-card.warrior-tree-node {
+    opacity: 1 !important;
+    background-color: #1d282c;
+}
+
+.skills-compact .warrior-tree-layout[data-tree] .warrior-tree-chain > .skill-card.skill-locked > :not(.skill-node-icon) {
+    opacity: 0.75;
+}
+
+/* Telefon: klasy broni są wąskie - ikona nad nazwą, bez opisu. */
+@media (max-width: 700px) {
+.warrior-tree-layout[data-tree="combat"] .combat-weapon-specialization > .combat-weapon-specialization-heading {
+    flex-direction: column !important;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    min-height: 0;
+    gap: 4px !important;
+    padding: 6px 2px !important;
+}
+
+.warrior-tree-layout[data-tree="combat"] .combat-weapon-specialization-heading small {
+    display: none !important;
+}
+
+.warrior-tree-layout[data-tree="combat"] .combat-weapon-specialization-heading strong {
+    font-size: 0.62rem !important;
+    line-height: 1.15;
+    overflow-wrap: normal !important;
+    hyphens: manual !important;
+}
+
+.warrior-tree-layout[data-tree] {
+    --tree-gap: 6px;
+}
+}
+
+/* Po wybraniu ścieżki na telefonie pień też ma być widoczny. */
+@media (max-width: 700px) {
+.skills-compact .warrior-tree-layout[data-tree="combat"] .warrior-tree-branches.combat-tree-branches:has(> .warrior-tree-branch[hidden])::before {
+    display: block !important;
+}
+}
