@@ -1,3 +1,9 @@
+## [0.5.263] - Różne składniki dla części zbroi i biżuterii
+
+- Pancerz, hełm i tarcza idą w sztabki i płyty; spodnie, buty i rękawice w skóry i tkaninę.
+- Każda część zbroi bierze jeden z dwóch dropów z potworów zamiast obu (mniej farmienia).
+- Amulet idzie w klejnoty, pierścień w sztabki.
+
 ## [0.5.262] - Samouczek prowadzi do pierwszej broni
 
 - Nowy krok samouczka: 150 złota na start, zakup broni, założenie i pierwsze polowanie.

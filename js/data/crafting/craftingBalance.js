@@ -8,6 +8,34 @@ const craftingBalance = {
     { minLevel: 10, quantity: 1.5, gold: 1 / 3 },
   ],
 
+  /*
+   * Od 0.5.263: każda część zbroi i biżuterii ma własny zestaw składników (tiery 1-12).
+   * Liczby to mnożniki ilości z receptury bazowej: monsterA / monsterB - dwa dropy z potworów,
+   * plate / leather / cloth - mnożnik półproduktu, ingot - sztabek, gem - klejnotów,
+   * whetstone - stała liczba kamieni szlifierskich. Brak pola = część tego nie bierze.
+   */
+  slotRecipes: {
+    maxTier: 12,
+    // Podstawa dla mnożników plate / leather / cloth.
+    halfUnit: 8,
+    // Od tego tieru nie więcej sztabek niż baza - wyższy tier nie może brać ich mniej niż niższy.
+    ingotCapFromTier: 11,
+    parts: {
+      armor: { monsterA: 1.6, plate: 0.75, ingot: 4 / 3 },
+      helmet: { monsterB: 1.2, plate: 0.5, ingot: 1 },
+      shield: { monsterA: 1.2, whetstone: 3, ingot: 1 },
+      pants: { monsterB: 1.4, leather: 0.75, cloth: 0.5 },
+      boots: { monsterB: 1.0, leather: 0.75 },
+      gloves: { monsterA: 0.8, leather: 0.5, cloth: 0.4 },
+      amulet: { monsterA: 1.4, gem: 1.5, ingot: 0.5 },
+      ring: { monsterB: 1.4, gem: 1, ingot: 1.5 },
+    },
+    // Półprodukt od danego tieru (najwyższy pasujący). Wełna wymaga wytwarzania 3, więc od tieru 2.
+    plate: { 1: "chitin_plate", 4: "ancient_chitin_plate", 8: "void_plate", 10: "deep_scale_plate", 12: "prismatic_plate" },
+    leather: { 1: "tanned_sheep_leather", 2: "tanned_wolf_leather", 5: "tanned_ice_wolf_leather", 7: "tanned_lava_hound_leather" },
+    cloth: { 2: "wool_cloth" },
+  },
+
   experience: {
     base: 300,
     linearPerLevel: 110,
@@ -23,7 +51,7 @@ const craftingBalance = {
      * Przy zmianie krzywej poziomów te liczby trzeba przeliczyć.
      */
     gearExpByLevel: {
-      1: 84, 5: 492, 10: 1000, 15: 2090, 20: 3660, 25: 6400, 30: 21500,
+      1: 84, 5: 480, 10: 1000, 15: 2090, 20: 3450, 25: 6400, 30: 21500,
       40: 21500, 45: 28000, 50: 38000, 55: 49200, 60: 73700, 65: 101400,
     },
     halfProductExpByLevel: {

@@ -1631,6 +1631,68 @@ function applyRecipeMaterialQuantityOverrides() {
 }
 
 /*
+ * Własny zestaw składników dla każdej części zbroi i biżuterii - patrz craftingBalance.slotRecipes.
+ * Receptura bazowa ma układ: poprzedni przedmiot, drop A, drop B, półprodukt lub klejnot,
+ * (część bossa), sztabka.
+ */
+function applySlotRecipeVariety() {
+  const config = craftingBalance.slotRecipes;
+
+  if (typeof recipes === "undefined" || !config) {
+    return;
+  }
+
+  const byTier = (table, tier) => {
+    const key = Object.keys(table).map(Number).filter((from) => from <= tier).sort((a, b) => b - a)[0];
+    return key === undefined ? null : table[key];
+  };
+
+  recipes.forEach((recipe) => {
+    const parts = config.parts[recipe?.subcategory];
+    const materials = recipe?.materials;
+
+    if (!parts || !recipe.tier || recipe.tier > config.maxTier || !materials || materials.length < 5) {
+      return;
+    }
+
+    const [previous, monsterA, monsterB, middle] = materials;
+    const ingot = materials[materials.length - 1];
+    const boss = materials.slice(4, -1);
+    const scaled = (quantity, factor) => Math.max(1, Math.round(quantity * factor));
+    const result = [previous];
+
+    if (parts.monsterA) {
+      result.push({ itemId: monsterA.itemId, quantity: scaled(monsterA.quantity, parts.monsterA) });
+    }
+    if (parts.monsterB) {
+      result.push({ itemId: monsterB.itemId, quantity: scaled(monsterB.quantity, parts.monsterB) });
+    }
+    ["plate", "leather", "cloth"].forEach((kind) => {
+      const itemId = parts[kind] && byTier(config[kind], recipe.tier);
+      if (itemId) {
+        /* Bez tkaniny (tier 1) trochę więcej skóry. */
+        const extra = kind === "leather" && !byTier(config.cloth, recipe.tier) ? parts.cloth || 0 : 0;
+        result.push({ itemId, quantity: scaled(config.halfUnit, parts[kind] + extra) });
+      }
+    });
+    if (parts.whetstone) {
+      result.push({ itemId: "whetstone", quantity: parts.whetstone });
+    }
+    if (parts.gem) {
+      result.push({ itemId: middle.itemId, quantity: scaled(middle.quantity, parts.gem) });
+    }
+    result.push(...boss);
+    if (parts.ingot) {
+      const factor = recipe.tier >= config.ingotCapFromTier ? Math.min(1, parts.ingot) : parts.ingot;
+      result.push({ itemId: ingot.itemId, quantity: scaled(ingot.quantity, factor) });
+    }
+
+    recipe.materials = result;
+    recipe.hasSlotRecipe = true;
+  });
+}
+
+/*
  * Różne ilości materiałów dla poszczególnych elementów pancerza (zbroja, spodnie,
  * tarcza, hełm, buty, rękawice) - patrz craftingBalance.slotQuantityMultipliers.
  */
@@ -1648,6 +1710,7 @@ function applyRecipeSlotQuantityMultipliers() {
     const multiplier = multipliers[recipe?.subcategory];
 
     if (
+      recipe?.hasSlotRecipe ||
       !multiplier ||
       multiplier === 1 ||
       !Array.isArray(recipe.materials)
@@ -3131,6 +3194,7 @@ startCraftingTimer();
 initializeCraftingLocationMaterials();
 mergeDuplicateRecipeMaterials();
 applyRecipeMaterialQuantityOverrides();
+applySlotRecipeVariety();
 applyRecipeSlotQuantityMultipliers();
 initializeEquipmentUpgradeData();
 applyHalfProductScaling();

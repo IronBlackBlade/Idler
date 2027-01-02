@@ -71,6 +71,7 @@ function loadGameData() {
     "initializeCraftingLocationMaterials",
     "mergeDuplicateRecipeMaterials",
     "applyRecipeMaterialQuantityOverrides",
+    "applySlotRecipeVariety",
     "applyRecipeSlotQuantityMultipliers",
     "initializeEquipmentUpgradeData",
     "applyHalfProductScaling",
