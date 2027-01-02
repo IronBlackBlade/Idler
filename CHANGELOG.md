@@ -1,3 +1,8 @@
+## [0.5.270] - Zwarte drzewka klas
+
+- Drzewka klas i podklas mają kilka węzłów w rzędzie (3 na tablecie, 2 na telefonie), z numerami kolejności.
+- Pasywna Kusznika „Ciężki bełt” to teraz „Pierwszy bełt”.
+
 ## [0.5.269] - Drzewka klas i magii
 
 - Linie łączą się z kartami w drzewkach magii, klas i podklas (także na telefonie).

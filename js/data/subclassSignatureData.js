@@ -20,7 +20,7 @@ const SUBCLASS_SIGNATURE_ROWS = {
         ["arc_evasive_shot", "Strzał z uniku", "support", 66, 3, "dodgeCounter", 6, "Po uniku następny atak zadaje o 6% więcej obrażeń za każdy poziom."]
     ],
     hunter_crossbowman: [
-        ["xb_heavy_bolt", "Ciężki bełt", "offense", 56, 3, "openingStrike", 8, "Pierwszy atak na każdego przeciwnika zadaje o 8% więcej obrażeń za każdy poziom."],
+        ["xb_heavy_bolt", "Pierwszy bełt", "offense", 56, 3, "openingStrike", 8, "Pierwszy atak na każdego przeciwnika zadaje o 8% więcej obrażeń za każdy poziom."],
         ["xb_blood_bolt", "Krwiopijca", "support", 62, 3, "critLifesteal", 4, "Trafienia krytyczne leczą Cię za 4% zadanych obrażeń za każdy poziom."]
     ],
     mage_warlock: [
