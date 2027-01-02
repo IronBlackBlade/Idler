@@ -1,3 +1,7 @@
+## [0.5.272] - Znacznik wolnego budowniczego
+
+- Przy Osadzie w menu pojawia się „!”, gdy budowniczy jest wolny i stać Cię na budowę.
+
 ## [0.5.271] - Budowa budynków trwa w czasie
 
 - Ulepszenie budynku to teraz budowa: od 1 godz. (poziom 1) do 48 godz. (poziom 10), także pod nieobecność.

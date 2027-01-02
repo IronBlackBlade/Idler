@@ -222,3 +222,18 @@ function upgradeSettlementBuildingFromUI(buildingId) {
     }
     renderSettlementScreen();
 }
+
+/* Kropka przy Osadzie: budowniczy wolny i stać Cię na przynajmniej jedną budowę. */
+function updateSettlementMenuBadge() {
+    const button = document.querySelector('[data-menu-section="settlement"]');
+    if (!button || typeof player === "undefined" || !player) {
+        return;
+    }
+
+    const ready = !getSettlementConstruction() &&
+        Object.keys(SETTLEMENT_BUILDINGS).some(canUpgradeSettlementBuilding);
+    button.classList.toggle("has-free-builder", ready);
+    button.title = ready ? "Budowniczy jest wolny - możesz rozpocząć budowę" : "";
+}
+
+setInterval(updateSettlementMenuBadge, 2000);

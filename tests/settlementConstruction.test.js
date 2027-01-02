@@ -60,3 +60,18 @@ test("osada: budowa trwa, blokuje budowniczego, daje poziom po czasie i da się 
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });
+
+test("osada: znacznik w menu tylko gdy budowniczy jest wolny i stać na budowę", async () => {
+    const g = await openGame();
+    const marked = () => g.evaluate(() => {
+        updateSettlementMenuBadge();
+        return document.querySelector('[data-menu-section="settlement"]').classList.contains("has-free-builder");
+    });
+    assert.equal(await marked(), false);
+    await g.evaluate(rich);
+    assert.equal(await marked(), true);
+    await g.evaluate(() => upgradeSettlementBuilding("town_hall"));
+    assert.equal(await marked(), false);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});

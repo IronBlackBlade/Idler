@@ -282,3 +282,25 @@
 #screen-settlement .settlement-build-time {
     margin: 8px 0;
 }
+
+[data-menu-section="settlement"].has-free-builder {
+    position: relative;
+    border-color: #d3a63b;
+}
+
+[data-menu-section="settlement"].has-free-builder::after {
+    content: "!";
+    position: absolute;
+    top: -6px;
+    right: -4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #d3a63b;
+    color: #1d180f;
+    font-size: 12px;
+    font-weight: 700;
+}
