@@ -75,3 +75,14 @@ test("osada: znacznik w menu tylko gdy budowniczy jest wolny i stać na budowę"
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });
+
+test("osada: na telefonie kliknięcie w menu zamyka je i pokazuje osadę", async () => {
+    const g = await openGame();
+    await g.page.setViewportSize({ width: 390, height: 844 });
+    await g.page.click(".mobile-topbar-menu");
+    await g.page.click('[data-menu-section="settlement"]');
+    assert.equal(await g.evaluate(() => document.body.classList.contains("mobile-menu-open")), false);
+    assert.equal(await g.page.locator("#screen-settlement").isVisible(), true);
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});

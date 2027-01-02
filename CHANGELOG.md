@@ -1,3 +1,7 @@
+## [0.5.275] - Osada zamyka menu na telefonie
+
+- Po wybraniu Osady na telefonie menu się zwija i widać ekran osady.
+
 ## [0.5.274] - Ranking, konto i zgłoszenia w nowych kolorach
 
 - Zakładki rankingu, forum, zgłaszanie błędów, panel admina i okna konta nie używają już starych brązów.

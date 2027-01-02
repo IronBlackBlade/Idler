@@ -164,7 +164,8 @@
         // Rozwijanie grup i podmenu Bohatera nie zamyka panelu,
         // dopiero wybór ekranu lub zakładki.
         if (
-            button.classList.contains("menu-category-toggle") ||
+            (button.classList.contains("menu-category-toggle") &&
+                !button.classList.contains("menu-standalone-tile")) ||
             button.classList.contains("hero-menu-toggle")
         ) {
             return;
