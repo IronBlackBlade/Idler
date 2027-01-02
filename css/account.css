@@ -14,7 +14,7 @@
 }
 
 .account-card-status strong {
-  color: #e6c04a;
+  color: var(--vm-gold-bright);
 }
 
 .account-card-hint {
@@ -45,17 +45,17 @@
   flex: 1 1 0;
   padding: 9px 8px;
   font-size: 17px;
-  background: linear-gradient(#4b392a, #392a1e);
-  color: #e4d1b0;
+  background: var(--vm-button-bg);
+  color: var(--vm-text);
   border: 0;
-  box-shadow: inset 0 0 0 1px #6a4a30;
+  box-shadow: inset 0 0 0 1px var(--vm-control-border);
   cursor: pointer;
 }
 
 .account-tab[aria-selected="true"] {
-  background: linear-gradient(#a03b2f, #6f241c);
-  color: #f6e8cc;
-  box-shadow: inset 0 0 0 1px #e3c27a;
+  background: var(--vm-button-primary);
+  color: var(--vm-text-strong);
+  box-shadow: inset 0 0 0 1px var(--vm-gold-bright);
 }
 
 .account-form {
@@ -65,7 +65,7 @@
   padding: 14px 16px;
   background: linear-gradient(var(--parch-1, #c8b08a), var(--parch-2, #b39a72));
   color: #3a2614;
-  box-shadow: inset 0 0 18px #5b432599, 0 3px 0 #150f0b;
+  box-shadow: inset 0 0 18px var(--vm-line)99, 0 3px 0 #150f0b;
   border-radius: 2px;
 }
 
@@ -94,15 +94,15 @@
   padding: 10px 12px;
   font-family: inherit;
   font-size: 17px;
-  color: #ead9bd;
-  background: #1d130d;
+  color: var(--vm-text);
+  background: var(--vm-control-bg);
   border: 0;
   border-radius: 2px;
-  box-shadow: inset 0 2px 5px #000c, 0 0 0 1px #6a4a30;
+  box-shadow: inset 0 2px 5px #000c, 0 0 0 1px var(--vm-control-border);
 }
 
 .account-field input:focus-visible {
-  outline: 2px solid #e3c27a;
+  outline: 2px solid var(--vm-gold-bright);
   outline-offset: 2px;
 }
 
@@ -174,7 +174,7 @@
 .cloud-save-block {
   margin-top: 12px;
   padding-top: 10px;
-  border-top: 1px solid #6a4a30;
+  border-top: 1px solid var(--vm-control-border);
 }
 
 .cloud-options {
@@ -190,7 +190,7 @@
   gap: 6px;
   padding: 10px 12px;
   background: #00000022;
-  box-shadow: inset 0 0 0 1px #5b4325;
+  box-shadow: inset 0 0 0 1px var(--vm-line);
   border-radius: 2px;
 }
 

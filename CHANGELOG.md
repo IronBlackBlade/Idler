@@ -1,3 +1,7 @@
+## [0.5.274] - Ranking, konto i zgłoszenia w nowych kolorach
+
+- Zakładki rankingu, forum, zgłaszanie błędów, panel admina i okna konta nie używają już starych brązów.
+
 ## [0.5.273] - Czat w nowych kolorach
 
 - Czat, wiadomości prywatne, dolny pasek i okno logu mają tło i napisy zgodne z resztą gry zamiast starych brązów.
