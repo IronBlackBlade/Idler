@@ -728,3 +728,57 @@
 .skills-compact .warrior-tree-layout[data-class-tree] .warrior-tree-branches .warrior-tree-chain {
     flex: 1;
 }
+
+/* Równe kafelki: drzewka zawodów i kategorie drzewek - 3 w rzędzie, na szerokim ekranie 6 */
+html body #profession-skills-card-body,
+html body .skills-panel .skill-tree-tabs,
+html body .skills-panel .magic-category-tabs:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+html body #profession-skills-card-body .profession-skills-open,
+html body .skills-panel .skill-tree-tabs button,
+html body .skills-panel .magic-category-tabs button {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    margin: 0;
+    padding: 6px 4px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.25;
+    font-size: 13px;
+    border-radius: var(--vm-radius-control, 7px);
+    overflow-wrap: anywhere;
+}
+
+/* „Widok” to zwykły przełącznik, nie czerwony przycisk jak reset */
+html body .skills-panel #skills-compact-toggle {
+    border-color: var(--vm-control-border);
+    background: var(--vm-button-bg);
+    color: var(--vm-text);
+}
+
+@media (min-width: 1001px) {
+    html body #profession-skills-card-body,
+    html body .skills-panel .skill-tree-tabs,
+    html body .skills-panel .magic-category-tabs:not([hidden]) {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+
+/* To samo tło co kafelki zawodów, wybrana kategoria jak aktywna zakładka bohatera */
+html body .skills-panel .skill-tree-tabs button:not(.active),
+html body .skills-panel .magic-category-tabs button:not(.active) {
+    background: var(--vm-button-bg);
+    border-color: var(--vm-control-border);
+}
+
+html body .skills-panel .skill-tree-tabs button.active,
+html body .skills-panel .magic-category-tabs button.active {
+    background: var(--vm-button-primary);
+    border-color: var(--vm-primary-border);
+}

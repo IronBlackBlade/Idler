@@ -1,3 +1,8 @@
+## [0.5.276] - Równe kafelki w umiejętnościach
+
+- Drzewka zawodów i kategorie drzewek mają jednakową wielkość i układ w siatce.
+- Przełącznik „Widok” nie wygląda już jak czerwony przycisk resetu.
+
 ## [0.5.275] - Osada zamyka menu na telefonie
 
 - Po wybraniu Osady na telefonie menu się zwija i widać ekran osady.
