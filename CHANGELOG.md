@@ -1,3 +1,7 @@
+## [0.5.277] - Renoma za kontrakty
+
+- Odebrany kontrakt daje renomę Karczmy: 2 godz. +1, 6 godz. +2, 12 godz. +3, 24 godz. +5.
+
 ## [0.5.276] - Równe kafelki w umiejętnościach
 
 - Drzewka zawodów i kategorie drzewek mają jednakową wielkość i układ w siatce.

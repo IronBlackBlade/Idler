@@ -274,3 +274,23 @@ test("karczma: wybrane danie idzie na kontrakt w pierwszej kolejności, bez wybo
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });
+
+test("karczma: odebrany kontrakt daje renomę, tylko raz", async () => {
+    const g = await openGame();
+    const r = await g.evaluate(() => {
+        player.mining.level = 50;
+        player.gold = 10000;
+        addItemToInventory("mint_carp_broth", 5);
+        hireTavernAdventurer("tavern_miner", getUnlockedTavernAreas("mining")[0].id, "short");
+        player.tavern.activeJob.finishesAt = Date.now() - 1;
+        completeTavernJob();
+        const before = player.tavern.kitchen.reputation;
+        claimTavernLastReturn();
+        const after = player.tavern.kitchen.reputation;
+        claimTavernLastReturn();
+        return { before, after, again: player.tavern.kitchen.reputation };
+    });
+    assert.deepEqual(r, { before: 0, after: 1, again: 1 });
+    assert.deepEqual(g.pageErrors, []);
+    await g.close();
+});

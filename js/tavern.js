@@ -1197,6 +1197,7 @@ function completeTavernJob(options = {}) {
         adventurerId: job.adventurerId,
         activityType: job.activityType,
         areaId: job.areaId,
+        tierId: job.tierId,
         completedAt: Date.now(),
         rewards: rewards,
         claimed: false
@@ -1498,16 +1499,26 @@ function claimTavernLastReturn() {
 
     lastJob.claimed = true;
 
+    /* Renoma za kontrakt - przy odbiorze, więc tylko raz. */
+    const renownReward =
+        getTavernContractTier(lastJob.tierId)?.renownReward || 0;
+    const renownLevels =
+        renownReward > 0 ? addTavernReputation(renownReward) : 0;
+    const renownText =
+        renownReward > 0 ? " +" + renownReward + " renomy." : "";
+
     if (typeof addSystemLog === "function") {
         addSystemLog(
-            "🎒 Odebrano łupy ze zlecenia śmiałka.",
+            "🎒 Odebrano łupy ze zlecenia śmiałka." + renownText,
             "tavern"
         );
     }
 
     if (typeof showNotification === "function") {
         showNotification(
-            "Odebrano łupy z karczmy.",
+            renownLevels > 0
+                ? "Wzrosła renoma Karczmy! Poziom " + getTavernRenownLevel() + "."
+                : "Odebrano łupy z karczmy." + renownText,
             "success"
         );
     }

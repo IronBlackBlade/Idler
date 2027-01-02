@@ -430,7 +430,7 @@ function getTavernAdventurerRowHtml(adventurer) {
 
                 return `
                 <option value="${tier.id}" ${unlocked ? "" : "disabled"}>
-                    ${tier.hours} godz. – ${tier.goldCost} 💰 + ${tier.dishes} 🍲${unlocked ? "" : " (renoma " + tier.requiredRenown + ")"}
+                    ${tier.hours} godz. – ${tier.goldCost} 💰 + ${tier.dishes} 🍲 • +${tier.renownReward} renomy${unlocked ? "" : " (renoma " + tier.requiredRenown + ")"}
                 </option>
             `;
             })

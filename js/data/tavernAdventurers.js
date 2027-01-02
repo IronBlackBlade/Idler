@@ -59,6 +59,7 @@ const tavernContractTiers = [
         goldCost: 400,
         dishes: 1,
         requiredRenown: 1,
+        renownReward: 1,
         efficiencyPercent: 6,
         specialChancePercent: 15
     },
@@ -69,6 +70,7 @@ const tavernContractTiers = [
         goldCost: 1500,
         dishes: 2,
         requiredRenown: 3,
+        renownReward: 2,
         efficiencyPercent: 6,
         specialChancePercent: 25
     },
@@ -79,6 +81,7 @@ const tavernContractTiers = [
         goldCost: 2500,
         dishes: 3,
         requiredRenown: 7,
+        renownReward: 3,
         efficiencyPercent: 6,
         specialChancePercent: 35
     },
@@ -89,6 +92,7 @@ const tavernContractTiers = [
         goldCost: 6000,
         dishes: 4,
         requiredRenown: 10,
+        renownReward: 5,
         efficiencyPercent: 6,
         specialChancePercent: 50,
         specialQuantity: 2
