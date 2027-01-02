@@ -1,3 +1,7 @@
+## [0.5.273] - Czat w nowych kolorach
+
+- Czat, wiadomości prywatne, dolny pasek i okno logu mają tło i napisy zgodne z resztą gry zamiast starych brązów.
+
 ## [0.5.272] - Znacznik wolnego budowniczego
 
 - Przy Osadzie w menu pojawia się „!”, gdy budowniczy jest wolny i stać Cię na budowę.
