@@ -313,9 +313,9 @@ test("UI: ikony węzłów – wszystkie umiejętności mają ikonę, a ✨ nie j
     });
     assert.deepEqual(r.empty, []);
     assert.deepEqual(r.generic, []);
-    assert.equal(r.rogueMelee, "🗡️");
+    assert.equal(r.rogueMelee, "🔪");
     assert.equal(r.crit, "🎯");
-    assert.equal(r.hp, "❤️");
+    assert.equal(r.hp, "🐂");
     assert.deepEqual(g.pageErrors, []);
     await g.close();
 });

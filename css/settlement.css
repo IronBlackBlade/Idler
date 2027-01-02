@@ -249,3 +249,36 @@
   border-color: var(--vm-primary-border, #57917f);
   background: var(--vm-button-primary, #356c5e);
 }
+
+#screen-settlement .settlement-construction {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 12px;
+    padding: 12px;
+    border: 1px solid var(--vm-gold-bright, #dfc58e);
+    border-radius: 10px;
+}
+
+#screen-settlement .settlement-construction-bar {
+    height: 10px;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+}
+
+#screen-settlement .settlement-construction-bar span {
+    display: block;
+    height: 100%;
+    background: var(--vm-gold-bright, #dfc58e);
+}
+
+#screen-settlement .settlement-cancel-button {
+    justify-self: start;
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+}
+
+#screen-settlement .settlement-build-time {
+    margin: 8px 0;
+}

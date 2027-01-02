@@ -216,6 +216,8 @@ const SETTLEMENT_BUILDINGS = Object.freeze({
 });
 
 const SETTLEMENT_COST_GROWTH_EXPONENT = 1.2;
+/* Czas budowy rośnie z poziomem docelowym: poz. 1 = 1 godz., poz. 10 = 48 godz. */
+const SETTLEMENT_BUILD_HOURS = Object.freeze({ first: 1, last: 48, lastLevel: 10 });
 const SETTLEMENT_TIERED_MATERIALS = Object.freeze({
     town_hall: [
         { itemId: "tin_ingot", quantity: 1, unlockLevel: 3 },
@@ -339,7 +341,74 @@ function ensureSettlementState() {
         );
     }
 
+    const job = player.settlement.construction;
+    if (job && (!SETTLEMENT_BUILDINGS[job.buildingId] || !Number.isFinite(Number(job.endsAt)))) {
+        delete player.settlement.construction;
+    }
+
     return player.settlement;
+}
+
+function getSettlementBuildDurationMs(targetLevel) {
+    const { first, last, lastLevel } = SETTLEMENT_BUILD_HOURS;
+    const progress = Math.max(0, Math.min(1, (targetLevel - 1) / (lastLevel - 1)));
+    const minutes = Math.round(first * Math.pow(last / first, progress) * 60);
+    return minutes * 60 * 1000;
+}
+
+/* Budowniczy jest jeden: naraz powstaje tylko jeden poziom jednego budynku. */
+function getSettlementConstruction() {
+    return ensureSettlementState().construction || null;
+}
+
+function getSettlementConstructionRemainingMs() {
+    const job = getSettlementConstruction();
+    return job ? Math.max(0, job.endsAt - Date.now()) : 0;
+}
+
+/* Kończy budowę, której czas minął (także pod nieobecność gracza). */
+function processSettlementConstruction() {
+    const job = player?.settlement?.construction;
+    if (!job || Date.now() < job.endsAt) {
+        return false;
+    }
+
+    ensureSettlementState();
+    delete player.settlement.construction;
+    const building = SETTLEMENT_BUILDINGS[job.buildingId];
+    const level = Math.min(building.maxLevel, player.settlement.buildings[job.buildingId] + 1);
+    player.settlement.buildings[job.buildingId] = level;
+
+    const message = "🏘️ Budowa zakończona: " + building.name + " (poz. " + level + ").";
+    if (typeof addSystemLog === "function") {
+        addSystemLog(message, "settlement");
+    }
+    if (typeof showNotification === "function") {
+        showNotification(message, "success");
+    }
+    if (typeof saveGame === "function") {
+        saveGame();
+    }
+    if (typeof render === "function") {
+        render();
+    }
+    return true;
+}
+
+/* Anulowanie zwraca pełny koszt, żeby pomyłka nie blokowała budowniczego na dni. */
+function cancelSettlementConstruction() {
+    const job = getSettlementConstruction();
+    if (!job || Date.now() >= job.endsAt) {
+        return false;
+    }
+
+    delete player.settlement.construction;
+    player.gold = (Number(player.gold) || 0) + (Number(job.cost?.gold) || 0);
+    (job.cost?.materials || []).forEach((material) => addItemToInventory(material.itemId, material.quantity));
+    if (typeof saveGame === "function") {
+        saveGame();
+    }
+    return true;
 }
 
 function getSettlementBuildingLevel(buildingId) {
@@ -426,6 +495,10 @@ function canUpgradeSettlementBuilding(buildingId) {
         return false;
     }
 
+    if (getSettlementConstruction()) {
+        return false;
+    }
+
     const currentLevel = getSettlementBuildingLevel(buildingId);
     if (currentLevel >= getSettlementBuildingUpgradeLimit(buildingId)) {
         return false;
@@ -449,6 +522,7 @@ function canUpgradeSettlementBuilding(buildingId) {
 }
 
 function upgradeSettlementBuilding(buildingId) {
+    processSettlementConstruction();
     if (!canUpgradeSettlementBuilding(buildingId)) {
         return {
             ok: false,
@@ -464,11 +538,14 @@ function upgradeSettlementBuilding(buildingId) {
     }
 
     player.gold = Math.max(0, Number(player.gold) - cost.gold);
-    player.settlement.buildings[buildingId] += 1;
+    const level = player.settlement.buildings[buildingId] + 1;
+    const startedAt = Date.now();
+    const durationMs = getSettlementBuildDurationMs(level);
+    player.settlement.construction = { buildingId, startedAt, durationMs, endsAt: startedAt + durationMs, cost };
 
     if (typeof addSystemLog === "function") {
         addSystemLog(
-            "🏘️ Ulepszono budynek: " + SETTLEMENT_BUILDINGS[buildingId].name + " (poz. " + player.settlement.buildings[buildingId] + ").",
+            "🏗️ Rozpoczęto budowę: " + SETTLEMENT_BUILDINGS[buildingId].name + " (poz. " + level + ").",
             "settlement"
         );
     }
@@ -479,7 +556,8 @@ function upgradeSettlementBuilding(buildingId) {
     return {
         ok: true,
         buildingId,
-        level: player.settlement.buildings[buildingId]
+        level,
+        endsAt: startedAt + durationMs
     };
 }
 
@@ -505,6 +583,9 @@ function getSettlementBuildingInfo() {
         cost: getSettlementBuildingUpgradeCost(building.id),
         prerequisites: getSettlementBuildingPrerequisites(building.id),
         canUpgrade: canUpgradeSettlementBuilding(building.id),
+        buildDurationMs: getSettlementBuildDurationMs(getSettlementBuildingLevel(building.id) + 1),
         bonusesPerLevel: { ...building.bonusesPerLevel }
     }));
 }
+
+setInterval(processSettlementConstruction, 1000);

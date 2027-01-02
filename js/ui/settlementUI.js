@@ -37,6 +37,66 @@ function formatSettlementNumber(value) {
     });
 }
 
+function formatSettlementDuration(ms) {
+    const seconds = Math.max(0, Math.ceil(ms / 1000));
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    if (hours) {
+        return hours + " godz." + (minutes ? " " + minutes + " min" : "");
+    }
+    return minutes ? minutes + " min " + (seconds % 60) + " s" : seconds + " s";
+}
+
+function getSettlementConstructionHtml() {
+    const job = getSettlementConstruction();
+    if (!job) {
+        return "";
+    }
+
+    const remaining = getSettlementConstructionRemainingMs();
+    const percent = Math.min(100, Math.max(0, 100 - (remaining / job.durationMs) * 100));
+    return '<div class="settlement-construction">' +
+        '<strong>🏗️ Budowa: ' + SETTLEMENT_BUILDINGS[job.buildingId].name +
+        ' (poz. ' + (getSettlementBuildingLevel(job.buildingId) + 1) + ')</strong>' +
+        '<div class="settlement-construction-bar"><span style="width:' + percent + '%"></span></div>' +
+        '<small>Pozostało: <b class="settlement-construction-left">' + formatSettlementDuration(remaining) + '</b></small>' +
+        '<button type="button" class="settlement-cancel-button" onclick="cancelSettlementConstructionFromUI()">Anuluj (zwrot kosztów)</button>' +
+        '</div>';
+}
+
+function cancelSettlementConstructionFromUI() {
+    if (!window.confirm("Anulować budowę? Złoto i materiały wrócą do Ciebie, a postęp przepadnie.")) {
+        return;
+    }
+    cancelSettlementConstruction();
+    if (typeof render === "function") {
+        render();
+    }
+    renderSettlementScreen();
+}
+
+/* Odświeża tylko licznik i pasek; cały ekran przerysowuje się po zakończeniu budowy. */
+let settlementShownJob = null;
+setInterval(() => {
+    const container = document.getElementById("settlement-content");
+    if (!container || !container.offsetParent) {
+        return;
+    }
+
+    const job = getSettlementConstruction();
+    const key = job ? job.buildingId + job.endsAt : null;
+    if (key !== settlementShownJob) {
+        renderSettlementScreen();
+        return;
+    }
+    if (job) {
+        const remaining = getSettlementConstructionRemainingMs();
+        container.querySelector(".settlement-construction-left").textContent = formatSettlementDuration(remaining);
+        container.querySelector(".settlement-construction-bar span").style.width =
+            Math.min(100, 100 - (remaining / job.durationMs) * 100) + "%";
+    }
+}, 1000);
+
 function getSettlementBuildingBonusText(building) {
     const [bonusKey, bonusPerLevel] = Object.entries(building.bonusesPerLevel || {})[0] || [];
     if (!bonusKey) {
@@ -84,21 +144,31 @@ function getSettlementBuildingCardHtml(building, isOpen) {
                     '</span><strong>' + prerequisite.currentLevel + "/" + prerequisite.requiredLevel + "</strong></li>";
             }).join("") + '</ul></div>'
         : "";
+    const job = getSettlementConstruction();
+    const buildingNow = job?.buildingId === building.id;
     const buttonDisabled = atBuildingLimit || atTownHallLimit || !building.canUpgrade;
-    const buttonLabel = atBuildingLimit
+    const buttonLabel = buildingNow
+        ? "W budowie"
+        : atBuildingLimit
         ? "Maksymalny poziom"
         : atTownHallLimit
             ? "Ulepsz najpierw Ratusz"
-            : unmetPrerequisites.length
+            : job
+                ? "Budowniczy zajęty"
+                : unmetPrerequisites.length
                 ? "Rozwiń wymagane budynki"
                 : building.canUpgrade
-                    ? "Ulepsz budynek"
+                    ? "Rozpocznij budowę"
                     : "Brakuje zasobów";
-    const statusLabel = atBuildingLimit
+    const statusLabel = buildingNow
+        ? "🏗️ W budowie"
+        : atBuildingLimit
         ? "Maksymalny poziom"
         : atTownHallLimit
             ? "Wymagany wyższy Ratusz"
-            : unmetPrerequisites.length
+            : job
+                ? "Budowniczy zajęty"
+                : unmetPrerequisites.length
                 ? "Wymagany rozwój innych budynków"
                 : building.canUpgrade
                     ? "Gotowe do ulepszenia"
@@ -115,6 +185,7 @@ function getSettlementBuildingCardHtml(building, isOpen) {
         '<p class="settlement-building-bonus">' + getSettlementBuildingBonusText(building) + '</p>' +
         prerequisitesHtml +
         '<div class="settlement-building-cost"><h4>Koszt następnego poziomu</h4><ul>' + costHtml + '</ul></div>' +
+        (atBuildingLimit ? "" : '<p class="settlement-build-time">⏱️ Czas budowy: <strong>' + formatSettlementDuration(building.buildDurationMs) + '</strong></p>') +
         '<button type="button" class="settlement-upgrade-button" onclick="upgradeSettlementBuildingFromUI(\'' + building.id + '\')" ' +
         (buttonDisabled ? "disabled" : "") + ">" + buttonLabel + "</button></div></details>";
 }
@@ -125,6 +196,9 @@ function renderSettlementScreen() {
         return;
     }
 
+    processSettlementConstruction();
+    const shownJob = getSettlementConstruction();
+    settlementShownJob = shownJob ? shownJob.buildingId + shownJob.endsAt : null;
     const buildings = getSettlementBuildingInfo();
     const townHall = buildings.find((building) => building.id === "town_hall");
     // Przerysowanie ekranu nie może zwijać kafelków, które gracz rozwinął.
@@ -133,6 +207,7 @@ function renderSettlementScreen() {
     container.innerHTML =
         '<div class="settlement-overview"><div><span class="settlement-eyebrow">Poziom osady</span>' +
         '<strong>' + townHall.level + '</strong></div><p>Ratusz odblokowuje kolejne poziomy, a część budynków wymaga rozwoju innych. Premie działają stale, także poza ekranem osady.</p></div>' +
+        getSettlementConstructionHtml() +
         '<div class="settlement-building-grid">' + buildings.map((building) => getSettlementBuildingCardHtml(building, openIds.has(building.id))).join("") + '</div>';
 }
 

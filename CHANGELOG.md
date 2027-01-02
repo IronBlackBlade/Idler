@@ -1,3 +1,8 @@
+## [0.5.271] - Budowa budynków trwa w czasie
+
+- Ulepszenie budynku to teraz budowa: od 1 godz. (poziom 1) do 48 godz. (poziom 10), także pod nieobecność.
+- Naraz buduje się jedno; budowę można anulować ze zwrotem kosztów.
+
 ## [0.5.270] - Zwarte drzewka klas
 
 - Drzewka klas i podklas mają kilka węzłów w rzędzie (3 na tablecie, 2 na telefonie), z numerami kolejności.
