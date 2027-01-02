@@ -25,7 +25,7 @@ const SUBCLASS_SIGNATURE_ROWS = {
     ],
     mage_warlock: [
         ["wl_arcane_overflow", "Przepełnienie arkanów", "offense", 56, 3, "fullManaDamage", 4, "Gdy masz co najmniej 70% many, zadajesz o 4% więcej obrażeń za każdy poziom."],
-        ["wl_soul_siphon", "Wyssanie duszy", "support", 62, 3, "killMana", 3, "Po pokonaniu przeciwnika odzyskujesz 3% maks. many za każdy poziom."]
+        ["wl_soul_siphon", "Syfon dusz", "support", 62, 3, "killMana", 3, "Po pokonaniu przeciwnika odzyskujesz 3% maks. many za każdy poziom."]
     ],
     mage_druid: [
         ["dr_wild_growth", "Dzika regeneracja", "support", 56, 3, "combatRegen", 0.4, "Co turę przeciwnika odnawiasz 0,4% maks. HP za każdy poziom."],

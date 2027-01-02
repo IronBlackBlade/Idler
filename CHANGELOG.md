@@ -1,3 +1,9 @@
+## [0.5.269] - Drzewka klas i magii
+
+- Linie łączą się z kartami w drzewkach magii, klas i podklas (także na telefonie).
+- Każda umiejętność w drzewku ma inną ikonę; opis następnego poziomu tylko po kliknięciu.
+- „Wyssanie duszy” (pasywna Czarnoksiężnika) to teraz „Syfon dusz”, bo dublowało nazwę czaru.
+
 ## [0.5.268] - Ikony umiejętności i pierwszy węzeł
 
 - Osobne ikony umiejętności w Eksploracji, Walce, Rzemiośle i Handlu.

@@ -383,7 +383,7 @@
     display: none !important;
 }
 
-.warrior-tree-layout[data-tree] .warrior-tree-branches:not(.magic-tree-branches) {
+.warrior-tree-layout[data-tree] .warrior-tree-branches {
     display: grid !important;
     grid-template-columns: none !important;
     grid-auto-flow: column;
@@ -394,13 +394,13 @@
 }
 
 /* Jedna gałąź: wąska, wyśrodkowana kolumna zamiast karty na cały ekran. */
-.warrior-tree-layout[data-tree] .warrior-tree-branches:not(.magic-tree-branches):not(:has(> .warrior-tree-branch:not([hidden]) ~ .warrior-tree-branch:not([hidden]))) {
+.warrior-tree-layout[data-tree] .warrior-tree-branches:not(:has(> .warrior-tree-branch:not([hidden]) ~ .warrior-tree-branch:not([hidden]))) {
     grid-auto-columns: minmax(0, 440px);
     justify-content: center;
 }
 
 /* Pień od punktu wyjścia do szyny. */
-.warrior-tree-layout[data-tree] .warrior-tree-branches:not(.magic-tree-branches)::before,
+.warrior-tree-layout[data-tree] .warrior-tree-branches::before,
 .warrior-tree-layout[data-tree="combat"] .combat-weapon-specializations[data-parent-branch]::before {
     content: "" !important;
     display: block !important;
@@ -415,7 +415,7 @@
     background: var(--warrior-tree-line) !important;
 }
 
-.warrior-tree-layout[data-tree] .warrior-tree-branches:not(.magic-tree-branches)::after,
+.warrior-tree-layout[data-tree] .warrior-tree-branches::after,
 .warrior-tree-layout[data-tree="combat"] .combat-weapon-specializations[data-parent-branch]::after {
     display: none !important;
 }
@@ -436,7 +436,7 @@
     justify-content: center;
 }
 
-.warrior-tree-layout[data-tree] .warrior-tree-branches:not(.magic-tree-branches) > .warrior-tree-branch,
+.warrior-tree-layout[data-tree] .warrior-tree-branches > .warrior-tree-branch,
 .warrior-tree-layout[data-tree="combat"] .combat-weapon-specializations > .combat-weapon-specialization {
     position: relative;
     display: flex;
@@ -450,7 +450,7 @@
 }
 
 /* Pozioma szyna: od środka pierwszej do środka ostatniej widocznej gałęzi. */
-.warrior-tree-layout[data-tree] .warrior-tree-branches:not(.magic-tree-branches) > .warrior-tree-branch::before,
+.warrior-tree-layout[data-tree] .warrior-tree-branches > .warrior-tree-branch::before,
 .warrior-tree-layout[data-tree="combat"] .combat-weapon-specializations > .combat-weapon-specialization::before {
     content: "" !important;
     display: block !important;
@@ -465,7 +465,7 @@
 }
 
 /* Pionowy odcinek do karty. */
-.warrior-tree-layout[data-tree] .warrior-tree-branches:not(.magic-tree-branches) > .warrior-tree-branch::after,
+.warrior-tree-layout[data-tree] .warrior-tree-branches > .warrior-tree-branch::after,
 .warrior-tree-layout[data-tree="combat"] .combat-weapon-specializations > .combat-weapon-specialization::after {
     content: "" !important;
     display: block !important;
@@ -566,4 +566,113 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
+}
+
+/* Opis następnego poziomu tylko w oknie po kliknięciu, nie w węźle. */
+.skills-compact .warrior-tree-layout[data-tree] .warrior-tree-node .skill-signature-detail {
+    display: none;
+}
+
+/* Drzewka klas i magii: wspólna szyna, szerokość jak w pozostałych. */
+.warrior-tree-layout[data-tree="magic"] .warrior-tree-branches.magic-tree-branches {
+    width: min(100%, 920px);
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.warrior-tree-layout[data-tree="magic"] .magic-tree-lower-connector .magic-tree-connector-center {
+    bottom: 0 !important;
+}
+
+/* Telefon: łączniki nad i pod Adeptami takie same jak na tablecie. */
+@media (max-width: 700px) {
+.warrior-tree-layout[data-tree="magic"][data-tree] .magic-tree-root .magic-tree-connector {
+    display: block !important;
+    width: 100% !important;
+    height: 38px !important;
+    margin: 0 auto !important;
+}
+
+.warrior-tree-layout[data-tree="magic"][data-tree] .magic-tree-root-cards {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: var(--tree-gap) !important;
+    width: 100% !important;
+}
+
+.warrior-tree-layout[data-tree="magic"][data-tree] .magic-tree-root-cards::before {
+    display: none !important;
+}
+
+.warrior-tree-layout[data-tree="magic"][data-tree]:not([data-no-root-cards="1"]) .magic-tree-connector::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    top: 18px !important;
+    left: 25% !important;
+    right: 25% !important;
+    width: auto !important;
+    height: 2px !important;
+    transform: none !important;
+    background: var(--warrior-tree-line) !important;
+}
+
+.warrior-tree-layout[data-tree="magic"][data-tree]:not([data-no-root-cards="1"]) .magic-tree-connector-leg {
+    display: block !important;
+    position: absolute !important;
+    height: 20px !important;
+    width: 2px !important;
+    background: var(--warrior-tree-line) !important;
+    transform: translateX(-50%) !important;
+}
+
+.warrior-tree-layout[data-tree="magic"][data-tree] .magic-tree-upper-connector .magic-tree-connector-leg { top: 18px !important; }
+.warrior-tree-layout[data-tree="magic"][data-tree] .magic-tree-lower-connector .magic-tree-connector-leg { top: 0 !important; }
+.warrior-tree-layout[data-tree="magic"][data-tree] .magic-tree-connector-left { left: 25% !important; }
+.warrior-tree-layout[data-tree="magic"][data-tree] .magic-tree-connector-right { left: 75% !important; }
+
+.warrior-tree-layout[data-tree="magic"][data-tree]:not([data-no-root-cards="1"]) .magic-tree-upper-connector::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 50% !important;
+    width: 2px !important;
+    height: 20px !important;
+    transform: translateX(-50%) !important;
+    background: var(--warrior-tree-line) !important;
+}
+
+.warrior-tree-layout[data-tree="magic"][data-tree] .magic-tree-lower-connector .magic-tree-connector-center {
+    display: block !important;
+    position: absolute !important;
+    top: 18px !important;
+    left: 50% !important;
+    width: 2px !important;
+    height: auto !important;
+    background: var(--warrior-tree-line) !important;
+    transform: translateX(-50%) !important;
+}
+
+.warrior-tree-layout[data-tree="magic"][data-no-root-cards="1"] .magic-tree-lower-connector .magic-tree-connector-center {
+    top: 0 !important;
+}
+}
+
+/* Telefon: pień nad gałęziami (przebija starsze reguły z poziomą kreską). */
+@media (max-width: 700px) {
+.skills-compact .warrior-tree-layout[data-tree][data-tree] .warrior-tree-branches.warrior-tree-branches::before {
+    top: calc(-1 * var(--tree-drop)) !important;
+    left: 50% !important;
+    right: auto !important;
+    width: 2px !important;
+    height: var(--tree-drop) !important;
+    transform: translateX(-50%) !important;
+}
+}
+
+@media (max-width: 700px) {
+.skills-compact .warrior-tree-layout[data-tree][data-tree] .warrior-tree-branches.warrior-tree-branches {
+    padding: 0 !important;
+}
 }
