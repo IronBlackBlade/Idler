@@ -510,7 +510,7 @@ window.craftingWeaponRecipes = [
       { itemId: "simple_crossbow", quantity: 1 },
       { itemId: "wolf_claw", quantity: 4 },
       { itemId: "goblin_blade_fragment", quantity: 4 },
-      { itemId: "simple_crossbow_trigger", quantity: 3 },
+      { itemId: "tanned_sheep_leather", quantity: 4 },
       { itemId: "copper_ingot", quantity: 6 },
     ],
   },

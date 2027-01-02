@@ -1,3 +1,7 @@
+## [0.5.266] - Kusza z 1. poziomu bez spustu
+
+- Pierwsza kusza wymaga skóry owczej zamiast mechanizmu spustowego (ten robi się dopiero od 5. poziomu).
+
 ## [0.5.265] - Różne składniki dla broni
 
 - Każdy rodzaj broni ma własny zestaw: inny drop z potworów i inną liczbę sztabek; sztylet bierze też skórę.

@@ -474,8 +474,7 @@ test("crafting: każda część zbroi, biżuterii i broni ma własny zestaw skł
                     rc.materials.forEach(m => {
                         const half = recipes.find(x => x.category === "materials" && x.resultItemId === m.itemId &&
                             x.subcategory !== "metallurgy");
-                        /* Spust kuszy (5) w kuszy z poziomu 1 - stara receptura. */
-                        if (half && half.requiredCraftingLevel > rc.requiredCraftingLevel && m.itemId !== "simple_crossbow_trigger") problems.push(rc.id + " " + m.itemId);
+                        if (half && half.requiredCraftingLevel > rc.requiredCraftingLevel) problems.push(rc.id + " " + m.itemId);
                     });
                 });
             });
